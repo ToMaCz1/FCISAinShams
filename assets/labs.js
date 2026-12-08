@@ -1,4 +1,4 @@
-﻿/* FCIS Study Hub — reusable labs + live animations.
+/* FCIS Study Hub — reusable labs + live animations.
    Labs:  <div class="lab" data-lab="freeFall" data-num="4" data-title="…" data-predict="…" data-reveal="…" data-opts='{"v":15,"h":40}'></div>
    Anims: <div class="anim" data-anim="distanceDisplacement" data-opts='{}'></div>
    Text in canvases understands subscripts: "x_D", "v_i", "t_{AB}". */
@@ -249,8 +249,65 @@
     };
   };
 
+  /* constant acceleration: a cart slows down, stops, comes back; x–t, v–t, a–t draw themselves */
+  Anim.constantAcceleration = function(cv, o){
+    const V0 = 10, A = -5, TT = 2*(-V0/A), TURN = TT/2, XMAX = V0*TURN + .5*A*TURN*TURN;
+    const SEG = [ {k:'stop', d:1.5, at:0,    card:'At the start: x = 0, v > 0'},
+                  {k:'move', d:2.4, from:0, to:TURN},
+                  {k:'stop', d:2.0, at:TURN, card:'It turns around when v = 0, and there x = max'},
+                  {k:'move', d:2.4, from:TURN, to:TT},
+                  {k:'stop', d:2.2, at:TT,   card:'Back at the start: x = 0, v < 0'},
+                  {k:'fade', d:.6, at:TT} ];
+    const TOTAL = SEG.reduce((a,s) => a+s.d, 0);
+    const X = t => V0*t + .5*A*t*t, V = t => V0 + A*t;
+    return function draw(T){
+      const [g,w,h] = fit(cv); const t0 = T % TOTAL;
+      let acc = 0, seg = SEG[0], u = 0;
+      for (const S of SEG){ if (t0 < acc + S.d){ seg = S; u = (t0-acc)/S.d; break; } acc += S.d; }
+      const t = seg.k === 'move' ? seg.from + (seg.to-seg.from)*u : seg.at;
+      const alpha = seg.k === 'fade' ? 1-u : 1;
+      g.fillStyle = C.bg2; g.fillRect(0,0,w,h);
+      // track + cart
+      const L = w*.12, R = w*.88, ty = Math.max(h*.27, 78), cx = L + (R-L)*X(t)/XMAX;
+      g.strokeStyle = C.faint; g.lineWidth = 1; g.beginPath(); g.moveTo(w*.08,ty+12); g.lineTo(w*.92,ty+12); g.stroke();
+      for (let k = 0; k <= 10; k++){ const gx = L+(R-L)*k/10; g.beginPath(); g.moveTo(gx,ty+8); g.lineTo(gx,ty+16); g.stroke(); }
+      txt(g,'x = 0',L,ty+32,'#6e727b',11,'center',false,MONO);
+      g.globalAlpha = alpha;
+      g.strokeStyle = 'rgba(242,242,242,.5)'; g.lineWidth = 2; g.beginPath(); g.moveTo(L,ty+12); g.lineTo(cx,ty+12); g.stroke();
+      g.save(); g.shadowColor = '#fff'; g.shadowBlur = 12; g.fillStyle = C.ink; g.fillRect(cx-16,ty-6,32,16); g.restore();
+      const v = V(t), vk = (R-L)*.012;
+      if (Math.abs(v) > .2){ arrow(g,cx,ty-18,cx+v*vk,ty-18,C.red,3); txt(g,'v',cx+v*vk+(v>0?8:-8),ty-14,C.red,13,v>0?'left':'right',true,MONO); }
+      const al = Math.max(24, w*.05); arrow(g,cx+al/2,ty-38,cx-al/2,ty-38,C.amber,2.5); txt(g,'a',cx,ty-44,C.amber,13,'center',true,MONO);
+      // three graphs
+      const gy0 = h*.46, gh = h*.30, gw = w*.25, gap = (w*.86 - 3*gw)/2, gx0 = w*.07;
+      const panels = [ {lab:'x', f:X, lo:0, hi:XMAX*1.1, col:C.ink, cap:'slope = v'},
+                       {lab:'v', f:V, lo:-V0*1.15, hi:V0*1.15, col:C.red, cap:'slope = a'},
+                       {lab:'a', f:() => A, lo:A*1.6, hi:-A*1.6, col:C.amber, cap:'never changes'} ];
+      panels.forEach((p,i) => {
+        const x0 = gx0 + i*(gw+gap), PX = s => x0 + gw*s/TT, PY = val => gy0 + gh - gh*(val-p.lo)/(p.hi-p.lo);
+        g.strokeStyle = '#2a2d33'; g.lineWidth = 1; g.beginPath(); g.moveTo(x0,gy0); g.lineTo(x0,gy0+gh); g.lineTo(x0+gw,gy0+gh); g.stroke();
+        if (p.lo < 0){ g.setLineDash([3,4]); g.beginPath(); g.moveTo(x0,PY(0)); g.lineTo(x0+gw,PY(0)); g.stroke(); g.setLineDash([]); }
+        txt(g,p.lab,x0+6,gy0+12,'#8b8f98',13,'left',true,MONO); txt(g,'t',x0+gw-4,gy0+gh-6,'#5c6068',11,'right',false,MONO);
+        txt(g,p.cap,x0+gw/2,gy0+gh+22,'#6e727b',11,'center',false,MONO);
+        if (t > 0.01){
+          g.save(); g.shadowColor = p.col; g.shadowBlur = 8; g.strokeStyle = p.col; g.lineWidth = 2; g.beginPath();
+          for (let s = 0; s <= t+1e-9; s += TT/160){ const c = [PX(s),PY(p.f(s))]; s ? g.lineTo(...c) : g.moveTo(...c); } g.stroke(); g.restore();
+        }
+        g.save(); g.shadowColor = p.col; g.shadowBlur = 10; g.fillStyle = p.col; g.beginPath(); g.arc(PX(t),PY(p.f(t)),4,0,7); g.fill(); g.restore();
+        if (i === 0){ g.save(); g.beginPath(); g.rect(x0,gy0,gw,gh); g.clip(); // tangent on x–t: its slope is v
+          const dx = gw*.12, sl = (PY(X(t)+V(t)*0.01) - PY(X(t)))/(PX(0.01)-PX(0));
+          g.strokeStyle = C.red; g.lineWidth = 1.5; g.beginPath(); g.moveTo(PX(t)-dx, PY(X(t))-sl*dx); g.lineTo(PX(t)+dx, PY(X(t))+sl*dx); g.stroke(); g.restore();
+        }
+      });
+      g.globalAlpha = 1;
+      const stopIdx = SEG.filter(x => x.k === 'stop').indexOf(seg);
+      frame(g, w, h, 'constant acceleration', stopIdx >= 0 ? `0${stopIdx+1} / 03` : '', t0/TOTAL, 't = ' + t0.toFixed(2) + ' s');
+      if (seg.k === 'stop'){ g.globalAlpha = Math.min(1, u*6); keyCard(g, w, seg.card, 24, ty+24); g.globalAlpha = 1; }
+    };
+  };
+
   Anim.mount = function(box, name, opts, extra){
-    const cv = document.createElement('canvas'); cv.width = 1280; cv.height = 620; cv.dataset.minh = 230; box.appendChild(cv);
+    const cv = document.createElement('canvas'); cv.width = 1280; cv.height = 620; cv.dataset.minh = name === 'constantAcceleration' ? 330 : 230; box.appendChild(cv);
     const hint = document.createElement('div'); hint.className = 'hint'; box.appendChild(hint);
     const draw = Anim[name](cv, opts||{}); let T = 0, last = performance.now(), playing = true, visible = true, alive = true;
     if (!(extra && extra.big)){
