@@ -59,26 +59,53 @@
 
   /* ---------- pathDistance: points on a line, distance vs displacement ---------- */
   Lab.pathDistance = function(el, o){
-    const pts = o.points || [2,12,6,9], max = o.max || 20, names = ['A','B','C','D'];
-    const q = shell(el, `<canvas width="900" height="230" data-minh="230"></canvas><div class="ctrls">`
-      + names.map((n,i) => slider('x'+i, `x<sub>${n}</sub>${i==0?' (start)':i==3?' (end)':''}`, 0, max, 1, pts[i])).join('')
-      + `</div><div class="readout"></div>`);
+    const max = o.max || 20, names = ['A','B','C','D'];
+    const presets = o.presets || [['Straight trip',[2,6,11,15]], ['There and back',[4,14,9,4]], ['Back and forth',[2,12,6,9]]];
+    const pts = o.points || presets[2][1];
+    const q = shell(el, `<div class="choices">${presets.map((p,i) => `<button class="ghost" type="button" data-p="${i}">${p[0]}</button>`).join('')}</div>
+      <canvas width="900" height="250" data-minh="250"></canvas><div class="ctrls">`
+      + names.map((n,i) => slider('x'+i, `<b style="color:#F2F2F2">${n}</b>${i==0?' start':i==3?' end':''}`, 0, max, 1, pts[i])).join('')
+      + `</div><div class="readout"></div><div class="key" data-verdict style="margin-bottom:0"></div>`);
     const cv = q('canvas');
+    el.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { presets[b.dataset.p][1].forEach((v,i) => q(`[data-k=x${i}]`).value = v); draw(); });
     function draw(){
-      const xs = names.map((n,i) => +q(`[data-k=x${i}]`).value); xs.forEach((v,i) => q(`[data-o=x${i}]`).textContent = v + ' m');
+      const xs = names.map((n,i) => +q(`[data-k=x${i}]`).value); xs.forEach((v,i) => q(`[data-o=x${i}]`).textContent = 'x = ' + v + ' m');
       const [g,w,h] = fit(cv); g.clearRect(0,0,w,h);
-      const L = 40, R = w-30, X = v => L + (R-L)*v/max, base = h-60;
+      const L = 30, R = w-30, X = v => L + (R-L)*v/max, base = h-92, rowH = 30;
+      // number line
       g.strokeStyle = C.soft; g.lineWidth = 2; g.beginPath(); g.moveTo(L,base); g.lineTo(R,base); g.stroke();
-      for (let v = 0; v <= max; v += 2){ g.beginPath(); g.moveTo(X(v),base-4); g.lineTo(X(v),base+4); g.stroke(); txt(g,v,X(v),base+20,'#5b5b5b',11,'center'); }
-      let dist = 0;
-      for (let i = 1; i < 4; i++){ const y = base-28-i*26, d = Math.abs(xs[i]-xs[i-1]); dist += d;
-        g.strokeStyle = C.red; g.lineWidth = 3; g.beginPath(); g.moveTo(X(xs[i-1]),y+26); g.lineTo(X(xs[i-1]),y); g.lineTo(X(xs[i]),y); g.stroke();
-        txt(g,`|x_${names[i]} − x_${names[i-1]}| = ${d}`,(X(xs[i-1])+X(xs[i]))/2,y-6,C.red,11,'center'); }
-      arrow(g,X(xs[0]),base,X(xs[3]),base,C.ink,4);
-      names.forEach((n,i) => { const end = i==0||i==3; g.fillStyle = end?C.ink:C.muted; g.beginPath(); g.arc(X(xs[i]),base,end?6:4,0,7); g.fill();
-        txt(g,'x_'+n,X(xs[i]),base+38,end?C.ink:C.muted,13,'center',true); });
-      const dx = xs[3]-xs[0];
-      q('.readout').innerHTML = `<div><b>Δx = x<sub>D</sub> − x<sub>A</sub></b>${dx} m</div><div><b>distance</b><span style="color:${C.red}">${dist} m</span></div><div><b>distance ≥ |Δx|?</b>${dist >= Math.abs(dx) ? 'yes, always' : '—'}</div>`;
+      for (let v = 0; v <= max; v += 2){ g.beginPath(); g.moveTo(X(v),base-4); g.lineTo(X(v),base+4); g.stroke(); txt(g,v,X(v),base+18,'#5b5b5b',11,'center'); }
+      // the path: one red arrow per leg, each on its own row
+      const legs = []; let dist = 0;
+      for (let i = 1; i < 4; i++){
+        const d = Math.abs(xs[i]-xs[i-1]); dist += d; legs.push(d);
+        const y = base - 22 - (3-i)*rowH;
+        g.setLineDash([2,4]); g.strokeStyle = '#3a3a3a'; g.lineWidth = 1;
+        g.beginPath(); g.moveTo(X(xs[i-1]),base); g.lineTo(X(xs[i-1]),y); g.stroke(); g.setLineDash([]);
+        if (d > 0) arrow(g, X(xs[i-1]), y, X(xs[i]), y, C.red, 3);
+        else { g.fillStyle = C.red; g.beginPath(); g.arc(X(xs[i]),y,3,0,7); g.fill(); }
+        const right = xs[i] >= xs[i-1];
+        txt(g, d + ' m', X(xs[i]) + (right ? 8 : -8), y + 4, C.red, 12, right ? 'left' : 'right', true);
+      }
+      // points + letters (stagger letters that are too close)
+      const used = [];
+      names.forEach((n,i) => { const x = X(xs[i]), end = i==0||i==3;
+        g.fillStyle = end ? C.ink : '#9a9a9a'; g.beginPath(); g.arc(x,base,end?6:4.5,0,7); g.fill();
+        let ly = base + 36; while (used.some(u => Math.abs(u[0]-x) < 16 && u[1] === ly)) ly += 15; used.push([x,ly]);
+        txt(g, n, x, ly, end ? C.ink : '#9a9a9a', 13, 'center', true); });
+      // displacement: one white arrow from start to end
+      const dx = xs[3]-xs[0], yd = h - 18;
+      if (dx !== 0) arrow(g, X(xs[0]), yd, X(xs[3]), yd, C.ink, 3.5);
+      else { g.fillStyle = C.ink; g.beginPath(); g.arc(X(xs[0]),yd,4,0,7); g.fill(); }
+      txt(g, 'Δx = ' + dx + ' m', Math.max(X(xs[0]),X(xs[3])) + 10, yd + 4, C.ink, 12, 'left', true);
+      // readout
+      q('.readout').innerHTML =
+        `<div><b>Distance (red)</b><span style="color:${C.red}">${legs.join(' + ')} = ${dist} m</span></div>`
+      + `<div><b>Displacement Δx (white)</b>${xs[3]} − ${xs[0]} = ${dx} m</div>`;
+      q('[data-verdict]').innerHTML = `<span class="tag">RESULT</span><div>` + (dist === Math.abs(dx)
+        ? `Distance = |Δx|, because the path <b>never turned back</b>.`
+        : dx === 0 ? `Δx = 0: it ended where it started, but the distance is still <b>${dist} m</b>.`
+        : `Distance &gt; |Δx|, because the path <b>turned back</b>. Going back adds to the distance but takes away from the displacement.`) + `</div>`;
     }
     el.addEventListener('input', draw); addEventListener('resize', draw); draw();
   };

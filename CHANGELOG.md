@@ -2,7 +2,20 @@
 
 Every change is made on its own branch and explained here before it is merged into `main`.
 
-## Branch `live-animations` (2026-12-08)
+## Branch `lab1-simpler` (2026-12-08)
+
+**What changed:** Lab 1 (distance vs displacement) was redesigned to be simpler and clearer.
+- **Three trip buttons:** "Straight trip", "There and back" and "Back and forth". One click shows each case.
+- **The path:** one red arrow per leg, each on its own row and labelled with just its length (e.g. "5 m"). The old staircase lines and the long |x<sub>B</sub> − x<sub>A</sub>| labels are gone.
+- **The points** are just A, B, C and D under the number line. Letters that are too close no longer overlap.
+- **Displacement:** one white arrow under the line, labelled "Δx = … m".
+- **The results show the working:** "Distance = 4 + 5 + 4 = 13 m" and "Δx = 15 − 2 = 13 m".
+- **A RESULT box explains the outcome in words:** equal when the path never turns back; distance is bigger when it turns back; Δx = 0 when it ends where it started.
+- The sliders are labelled "A start", "B", "C" and "D end", with the position shown as "x = 5 m".
+
+**What to check:** Lecture 1 → section 2 → Lab 1. Click the three trip buttons, then drag the sliders.
+
+## Branch `live-animations` (2026-12-08, merged)
 
 **What changed**
 - **GIFs removed. All visuals are now live animations** drawn by the page itself (`assets/labs.js`). They stay sharp at any size, are tiny to load, can be paused with a click, and enlarge with ⤢.
