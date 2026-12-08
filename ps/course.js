@@ -1,0 +1,36 @@
+/* Probability & Statistics — every real file from the course Google Drive, organised by lecture.
+   Course folder: "Probability and Statistics --- Mainstream --- Fall 2026" (Dr. Soad Bakry).
+   Only real Drive files. Anything missing is simply left out (never invent a link).
+   Sections (the tutorials) are matched to lectures by TOPIC, not by number. */
+window.COURSE = {
+  code: "P&S", title: "Probability & Statistics", year: 1,
+  lectures: [
+    { n: 1, title: "Sample Space & Events", ch: "Ch. 2", page: "ps/lecture-01/",
+      files: { slides: ["13-bk43VuihReTLT-NY-d6brxtX7mexkD", "Slides"],
+               tutorial: ["1utgERhD1l96yW8WC0GUY7iSdpI426VTI", "Section 1 (with answers)"], answers: ["1Vp9lEoeBp9hG9VGD1KGfRJ13Vq8QlyiR", "Section 1 · Dr. Soad's handwritten"] },
+      topics: [ ["t-sample", "Random experiment & sample space"], ["t-events", "Events"], ["t-complement", "Complement"],
+                ["t-ops", "Intersection, union & mutually exclusive"], ["t-section", "Section 1 · step by step"] ] },
+    { n: 2, title: "Counting Sample Points & Probability of an Event", ch: "Ch. 2",
+      files: { slides: ["1Uub7bneDEjU2GyNndMBCNLEibQHlOLFy", "Slides"],
+               tutorial: ["1vTZGtP5oXr0B6lJXvleh1UGpA360o1KF", "Section 2 · Counting I (with answers)"], answers: ["1yhhHrypd2WdDG7kLrjbI062CWXV6Nrao", "Section 2 · Dr. Soad's handwritten"],
+               tutorial2: ["1maIyn9DzpLVl9UWE_Gdqcjzg8cmLc7Ry", "Section 3 · Counting II (with answers)"], answers2: ["17aUYtyyzfncJ4huJa18LqiS7PJcY9omM", "Section 3 · Dr. Soad's handwritten"] } },
+    { n: 3, title: "Probability, Conditional Probability & Bayes' Rule", ch: "Ch. 2",
+      files: { slides: ["108cXdvXIl9reT7lXWTmUxNgl_u66zbj9", "Slides"], tutorial: ["1LLj2-AAEX1NPQzNSFipoPOzt9ZQnx7C7", "Section 4 · Probability of events"] } },
+    { n: 4, title: "Bayes' Rule & Intro to Random Variables", ch: "Ch. 2–3",
+      files: { slides: ["1TR64Clrs3WzUaw_G8u_sIZyXQUmQkfVt", "Slides"], tutorial: ["1ZaNGCSGK9KWZFulp6px3wSdyMaZbY-VZ", "Section 5 · Conditional probability + Bayes"] } },
+    { n: 5, title: "Random Variables & Probability Distributions", ch: "Ch. 3",
+      files: { video: ["1S1A-sKlQ13msIeLeoR0-_SG77ayNwSbD", "Recording"], slides: ["1MXGMcbGpUHgLWyocdMtXUC9DRxKYp_jZ", "Slides"],
+               tutorial: ["1P_5VS0ZrgUHnQtn_ZiB2DXZLnFCZnPJ6", "Section 6 · Random variables"] } },
+    { n: 6, title: "Mathematical Expectation", ch: "Ch. 4",
+      files: { slides: ["1MaAHNVUsNFNfHbF0dkskAx0Juuq5o4I5", "Slides"], tutorial: ["15XA2PcuvrqItotQtmuH3Bp2bxB4Exz5_", "Section 7 · Expectation, variance, SD"] } },
+    { n: 7, title: "Some Discrete Probability Distributions", ch: "Ch. 5",
+      files: { slides: ["1F9yTQyJzUClbfCcNCy9gew7yQmVXFmHj", "Slides"], tutorial: ["1_jKDQ4zhGINlp_GYk8HzaNWeTylqHemn", "Section 8 · Discrete distributions"] } },
+    { n: 8, title: "Normal Distribution", ch: "Ch. 6", files: { slides: ["1HLRXBqWkVod1R3TjiPY-5nlQSrqEMXxS", "Slides"] } },
+    { n: 9, title: "Uniform Distribution", ch: "Ch. 6", files: { slides: ["1VND9SF5xrnY-IkkUexXI3reC0M2Lwphs", "Slides"] } },
+    { n: 10, title: "Joint Probability Distributions", ch: "Ch. 3", files: { slides: ["1myngPvl54upFOWULRjhbBypt7OLOmXGQ", "Slides"] } }
+  ],
+  pastExams: [ ["1nuGeXH8NeUIoGYDdwDep5zcBA-UKwQFj", "Midterm · Fall 2024 (A)"], ["1nP_DHHicTPzT0XumBaXlTqEXN1py7mH-", "Midterm · Fall 2025"] ],   // no official answers in the Drive
+  extrasTitle: "Assignment & textbook",
+  extras: [ ["1NT4tFixUWH080w5olGNzfttzWwmJB5Ox", "Probability Assignment 1"],
+            ["1_HKQwcsjrv7MP5JaC9I88K4uU0eg3LOA", "Textbook · Walpole, 9th ed."] ]
+};

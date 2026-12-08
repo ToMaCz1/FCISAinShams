@@ -209,7 +209,7 @@ button.ghost.on{border-color:var(--red);color:var(--red)}
   .wrap,body.hide-rail .wrap,body.hide-toc .wrap{grid-template-columns:1fr;gap:0}
   aside.rail{position:static;order:-1;padding-bottom:0;max-height:none}
   .slide-view{display:none} .panel.expanded .slide-view{display:block}
-  .pair,.compare{grid-template-columns:1fr} .qa{grid-template-columns:1fr}
+  .pair,.compare{grid-template-columns:minmax(0,1fr)} .qa{grid-template-columns:minmax(0,1fr)}
   .hero h1{font-size:32px} .crumbs,.prog{display:none} .top{gap:10px;padding:0 14px} .tbtn{padding:5px 8px}
   .collapse{display:none}
 }

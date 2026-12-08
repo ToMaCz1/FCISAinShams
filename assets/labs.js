@@ -338,8 +338,180 @@
     };
   };
 
+  /* ================= Probability & Statistics ================= */
+  const RED_FILL = 'rgba(208,2,27,.55)';
+  const setStr = a => a.length ? '{' + a.join(', ') + '}' : '∅';
+
+  /* ---------- diceGrid: two dice, 36 outcomes (x, y); an event lights up, optional complement ---------- */
+  Lab.diceGrid = function(el, o){
+    const R = (o.rules || [['x + y &lt; 8','x+y<8'], ['x &gt; y','x>y'], ['x + y = 10','x+y==10'], ['x + y &gt; 8','x+y>8'], ['a 2 on either die','x==2||y==2'], ['x &gt; 4','x>4']])
+      .map(([l,e]) => [l, new Function('x','y','return ' + e)]);
+    let ri = o.rule || 0, comp = !!o.complement;
+    const q = shell(el, `<div class="choices">${R.map((r,i) => `<button class="ghost" type="button" data-i="${i}">E: ${r[0]}</button>`).join('')}</div>
+      <div class="choices"><button class="ghost" type="button" data-c>Show the complement E′</button></div>
+      <canvas width="900" height="400" data-minh="330"></canvas><div class="readout"></div><div class="key" data-verdict style="margin-bottom:0"></div>`);
+    const cv = q('canvas');
+    el.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { ri = +b.dataset.i; draw(); });
+    q('[data-c]').onclick = () => { comp = !comp; draw(); };
+    function draw(){
+      el.querySelectorAll('[data-i]').forEach(b => b.classList.toggle('on', +b.dataset.i === ri)); q('[data-c]').classList.toggle('on', comp);
+      const f = R[ri][1], [g,w,h] = fit(cv); g.clearRect(0,0,w,h);
+      const cs = Math.min((w-60)/6, (h-60)/6, 58), X0 = 44, Y0 = 40, shown = [];
+      txt(g,'y (2nd die) →',X0,20,C.muted,11,'left',false,MONO); txt(g,'x ↓',8,Y0-8,C.muted,11,'left',false,MONO);
+      for (let k = 1; k <= 6; k++){ txt(g,k,X0+(k-.5)*cs,Y0-8,'#8a8a8a',12,'center',true,MONO); txt(g,k,X0-14,Y0+(k-.5)*cs+4,'#8a8a8a',12,'center',true,MONO); }
+      let n = 0;
+      for (let x = 1; x <= 6; x++) for (let y = 1; y <= 6; y++){
+        const inE = !!f(x,y); if (inE) n++; const on = comp ? !inE : inE; if (on) shown.push(`(${x},${y})`);
+        const cx = X0+(y-1)*cs, cy = Y0+(x-1)*cs;
+        if (on){ g.save(); g.shadowColor = C.red; g.shadowBlur = 8; g.fillStyle = RED_FILL; g.fillRect(cx+2,cy+2,cs-4,cs-4); g.restore(); }
+        else { g.fillStyle = '#141414'; g.fillRect(cx+2,cy+2,cs-4,cs-4); }
+        g.strokeStyle = on ? C.red : C.soft; g.lineWidth = 1; g.strokeRect(cx+2.5,cy+2.5,cs-5,cs-5);
+        txt(g,`${x},${y}`,cx+cs/2,cy+cs/2+4,on ? C.ink : '#5b5b5b',Math.max(10,cs*.24),'center',false,MONO);
+      }
+      const name = comp ? 'E′' : 'E', cnt = comp ? 36-n : n;
+      if (w >= 560){ const rx = X0 + 6*cs + 40;
+        txt(g,'n(S) = 36',rx,Y0+20,C.muted,14,'left',false,MONO);
+        txt(g,`n(E) = ${n}`,rx,Y0+56,comp ? '#8a8a8a' : C.ink,22,'left',true,MONO);
+        txt(g,`n(E′) = ${36-n}`,rx,Y0+92,comp ? C.ink : '#8a8a8a',22,'left',true,MONO);
+        if (comp) txt(g,`${n} + ${36-n} = 36`,rx,Y0+130,C.red,16,'left',true,MONO); }
+      q('.readout').innerHTML = `<div><b>${name} = ${comp ? 'not (' + R[ri][0] + ')' : R[ri][0]}</b>${cnt} of 36 outcomes</div><div style="flex-basis:100%"><b>${name}</b><span style="font-family:var(--mono);font-size:12.5px">${setStr(shown)}</span></div>`;
+      q('[data-verdict]').innerHTML = `<span class="tag">KEY POINT</span><div>` + (comp
+        ? `E′ holds every outcome of S that is <b>not</b> in E. E and E′ share nothing and together fill S: ${n} + ${36-n} = 36.`
+        : `An event is a <b>subset</b> of S: here ${n} of the 36 outcomes make "${R[ri][0]}" true.`) + `</div>`;
+    }
+    addEventListener('resize', draw); draw();
+  };
+
+  /* ---------- Venn helpers ---------- */
+  function vennFill(g, op, A, B, rect, alpha=1){
+    const circ = (c) => { g.moveTo(c[0]+c[2],c[1]); g.arc(c[0],c[1],c[2],0,Math.PI*2); };
+    g.save(); g.globalAlpha *= alpha; g.fillStyle = RED_FILL; g.shadowColor = C.red; g.shadowBlur = 12;
+    if (op === 'and' || op === 'minus'){ g.beginPath(); circ(A); g.clip(); }
+    g.beginPath();
+    if (op === 'and') { circ(B); g.fill(); }
+    else if (op === 'or') { circ(A); circ(B); g.fill(); }
+    else if (op === 'notA') { g.rect(...rect); circ(A); g.fill('evenodd'); }
+    else if (op === 'minus') { g.rect(...rect); circ(B); g.fill('evenodd'); }
+    g.restore();
+  }
+  function vennLines(g, A, B, rect){
+    g.strokeStyle = '#5b5b5b'; g.lineWidth = 1; g.strokeRect(...rect); txt(g,'S',rect[0]+10,rect[1]+18,'#8a8a8a',14,'left',true,MONO);
+    g.lineWidth = 2; g.strokeStyle = C.ink; g.beginPath(); g.arc(A[0],A[1],A[2],0,7); g.stroke();
+    g.strokeStyle = C.red; g.beginPath(); g.arc(B[0],B[1],B[2],0,7); g.stroke();
+    txt(g,'A',A[0]-A[2]*.72,A[1]-A[2]*.72,C.ink,15,'center',true,MONO); txt(g,'B',B[0]+B[2]*.72,B[1]-B[2]*.72,C.red,15,'center',true,MONO);
+  }
+
+  /* ---------- vennDie: one die, S = {1..6}; pick A, B and an operation ---------- */
+  Lab.vennDie = function(el, o){
+    const EV = o.events || [['even',[2,4,6]], ['odd',[1,3,5]], ['greater than 3',[4,5,6]], ['divisible by 3',[3,6]], ['less than 3',[1,2]]];
+    const OPS = [['and','A ∩ B'], ['or','A ∪ B'], ['notA','A′'], ['minus','A − B']];
+    let a = o.a ?? 0, b = o.b ?? 2, op = o.op || 'and';
+    const row = (k, lab) => `<div class="choices"><b style="align-self:center;min-width:22px;color:${k === 'a' ? C.ink : C.red}">${lab}</b>${EV.map((e,i) => `<button class="ghost" type="button" data-${k}="${i}">${e[0]}</button>`).join('')}</div>`;
+    const q = shell(el, row('a','A') + row('b','B') + `<div class="choices"><b style="align-self:center;min-width:22px;color:${C.muted}">→</b>${OPS.map(([k,l]) => `<button class="ghost" type="button" data-op="${k}">${l}</button>`).join('')}</div>
+      <canvas width="900" height="360" data-minh="260"></canvas><div class="readout"></div><div class="key" data-verdict style="margin-bottom:0"></div>`);
+    const cv = q('canvas');
+    el.addEventListener('click', e => { const t = e.target.closest('button'); if (!t) return;
+      if (t.dataset.a) a = +t.dataset.a; else if (t.dataset.b) b = +t.dataset.b; else if (t.dataset.op) op = t.dataset.op; else return; draw(); });
+    function draw(){
+      el.querySelectorAll('[data-a]').forEach(x => x.classList.toggle('on', +x.dataset.a === a));
+      el.querySelectorAll('[data-b]').forEach(x => x.classList.toggle('on', +x.dataset.b === b));
+      el.querySelectorAll('[data-op]').forEach(x => x.classList.toggle('on', x.dataset.op === op));
+      const SA = EV[a][1], SB = EV[b][1], inA = n => SA.includes(n), inB = n => SB.includes(n), S = [1,2,3,4,5,6];
+      const both = S.filter(n => inA(n) && inB(n)), res = S.filter(n => op === 'and' ? inA(n) && inB(n) : op === 'or' ? inA(n) || inB(n) : op === 'notA' ? !inA(n) : inA(n) && !inB(n));
+      const [g,w,h] = fit(cv); g.clearRect(0,0,w,h);
+      const rect = [16,16,w-32,h-32], cy = h/2 + 6, r = Math.min(h*.33, w*.18), apart = !both.length;
+      const A = [w/2 - r*(apart ? 1.18 : .6), cy, r], B = [w/2 + r*(apart ? 1.18 : .6), cy, r];
+      vennFill(g, op, A, B, rect); vennLines(g, A, B, rect);
+      const place = (list, x) => list.forEach((n,k) => txt(g, n, x, cy + (k-(list.length-1)/2)*24 + 6, res.includes(n) ? C.ink : '#6b6b6b', 18, 'center', true, MONO));
+      place(S.filter(n => inA(n) && !inB(n)), apart ? A[0] : A[0] - r*.45);
+      place(both, w/2);
+      place(S.filter(n => inB(n) && !inA(n)), apart ? B[0] : B[0] + r*.45);
+      const spots = [[w/2, 40], [44, h-30], [w-44, h-30], [w/2, h-26], [w-44, 40], [70, 40]];
+      S.filter(n => !inA(n) && !inB(n)).forEach((n,k) => txt(g, n, spots[k][0], spots[k][1], res.includes(n) ? C.ink : '#6b6b6b', 18, 'center', true, MONO));
+      const opName = OPS.find(x => x[0] === op)[1];
+      q('.readout').innerHTML = `<div><b>A (${EV[a][0]})</b>${setStr(SA)}</div><div><b>B (${EV[b][0]})</b>${setStr(SB)}</div><div><b>${opName}</b><span style="color:${C.red}">${setStr(res)}</span></div>`;
+      q('[data-verdict]').innerHTML = `<span class="tag">KEY POINT</span><div>` + (apart
+        ? `A ∩ B = ∅: A and B have no outcomes in common, so they are <b>mutually exclusive (disjoint)</b>. They can't happen together.`
+        : { and: `A ∩ B = the outcomes in A <b>and</b> in B (the common ones).`, or: `A ∪ B = everything in A <b>or</b> B or both. A repeated outcome is written only once.`,
+            notA: `A′ = everything in S that is <b>not</b> in A.`, minus: `A − B = the outcomes in A but <b>not</b> in B (A without A ∩ B).` }[op]) + `</div>`;
+    }
+    addEventListener('resize', draw); draw();
+  };
+
+  /* tree diagram: coin, then a 2nd coin (after H) or a die (after T); each path = one outcome */
+  Anim.treeDiagram = function(cv, o){
+    const KIDS = [['H',['H','T']], ['T',['1','2','3','4','5','6']]];
+    const SEG = [ {k:'stop', d:1.6, card:'Draw a tree one stage at a time'},
+                  {k:'grow1', d:1.4},
+                  {k:'stop', d:1.8, card:'Stage 1: the coin gives H or T'},
+                  {k:'grow2', d:1.8},
+                  {k:'trace', d:3.6},
+                  {k:'stop', d:2.2, card:'Each path from start to end = one outcome'},
+                  {k:'stop', d:2.6, card:'8 outcomes: S = {HH, HT, T1, T2, T3, T4, T5, T6}'},
+                  {k:'fade', d:.6} ];
+    const TOTAL = SEG.reduce((a,s) => a+s.d, 0);
+    const leaves = []; KIDS.forEach(([p,ks]) => ks.forEach(k => leaves.push([p,k])));
+    const edge = (g,x1,y1,x2,y2,p,col,lw) => { if (p <= 0) return; g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); g.moveTo(x1,y1); g.lineTo(x1+(x2-x1)*p, y1+(y2-y1)*p); g.stroke(); };
+    return function draw(T){
+      const [g,w,h] = fit(cv); const t = T % TOTAL;
+      let acc = 0, seg = SEG[0], u = 0, idx = 0;
+      for (let i = 0; i < SEG.length; i++){ if (t < acc + SEG[i].d){ seg = SEG[i]; idx = i; u = (t-acc)/SEG[i].d; break; } acc += SEG[i].d; }
+      const p1 = idx > 1 ? 1 : idx === 1 ? ease(u) : 0, p2 = idx > 3 ? 1 : idx === 3 ? ease(u) : 0;
+      const traced = idx > 4 ? 8 : idx === 4 ? Math.min(8, u*8.6) : 0, alpha = seg.k === 'fade' ? 1-u : 1;
+      const narrow = w < 560, top = 68, bot = h - (narrow ? 104 : 86);
+      const x0 = w*.08, x1 = w*(narrow ? .3 : .26), x2 = w*(narrow ? .56 : .46), xl = x2 + 14;
+      const ly = leaves.map((_,i) => top + (bot-top)*i/7), ny = [ (ly[0]+ly[1])/2, (ly[2]+ly[7])/2 ], y0 = (ny[0]+ny[1])/2;
+      g.fillStyle = C.bg2; g.fillRect(0,0,w,h); g.globalAlpha = alpha;
+      txt(g,'stage 1',x1,top-14,'#5c6068',10,'center',false,MONO); txt(g,'stage 2',x2,top-14,'#5c6068',10,'center',false,MONO);
+      if (!narrow) txt(g,'outcomes',xl+40,top-14,'#5c6068',10,'center',false,MONO);
+      KIDS.forEach(([p], i) => edge(g,x0,y0,x1,ny[i],p1,'#6e727b',1.5));
+      leaves.forEach(([p], i) => edge(g,x1,ny[p === 'H' ? 0 : 1],x2,ly[i],p2,'#6e727b',1.5));
+      const cur = Math.floor(traced);
+      if (idx === 4 && cur < 8){ const i = cur, pi = leaves[i][0] === 'H' ? 0 : 1;
+        g.save(); g.shadowColor = C.red; g.shadowBlur = 10; edge(g,x0,y0,x1,ny[pi],1,C.red,2.5); edge(g,x1,ny[pi],x2,ly[i],1,C.red,2.5); g.restore(); }
+      const dot = (x,y,col,r=4) => { g.fillStyle = col; g.beginPath(); g.arc(x,y,r,0,7); g.fill(); };
+      g.save(); g.shadowColor = '#fff'; g.shadowBlur = 10; dot(x0,y0,C.ink,6); g.restore(); txt(g,'start',x0,y0+20,'#7b7f88',11,'center',false,MONO);
+      if (p1 >= 1) KIDS.forEach(([p], i) => { dot(x1,ny[i],C.ink); txt(g,p,x1,ny[i]-9,C.ink,14,'center',true,MONO); });
+      if (p2 >= 1) leaves.forEach(([p,k], i) => { dot(x2,ly[i],'#9a9a9a',3); txt(g,k,x2-10,ly[i]+4,'#9a9a9a',12,'right',false,MONO); });
+      leaves.forEach(([p,k], i) => { if (i < traced) txt(g,p+k,xl,ly[i]+5,i === cur && idx === 4 ? C.red : C.ink,14,'left',true,MONO); });
+      if (!narrow && traced > 0) txt(g,'n = ' + Math.min(8, Math.ceil(traced)),w*.8,h*.42,C.ink,28,'center',true,MONO);
+      g.globalAlpha = 1;
+      const stops = SEG.filter(x => x.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, 'tree diagram', si >= 0 ? `0${si+1} / 0${stops.length}` : '', t/TOTAL, 't = ' + t.toFixed(2) + ' s');
+      if (seg.k === 'stop'){ g.globalAlpha = Math.min(1, u*6); keyCard(g, w, seg.card, 24, h - (narrow ? 92 : 74)); g.globalAlpha = 1; }
+    };
+  };
+
+  /* Venn operations: disjoint → overlap (∩) → union (∪) → complement (′) */
+  Anim.vennOps = function(cv, o){
+    const SEG = [ {k:'stop', d:2.2, s:0, card:'No common outcomes: A ∩ B = ∅, so A and B are mutually exclusive'},
+                  {k:'move', d:2.0},
+                  {k:'stop', d:2.2, s:1, op:'and', card:'The overlap is A ∩ B: A and B happen together'},
+                  {k:'stop', d:2.2, s:1, op:'or', card:'A ∪ B: A happens, B happens, or both'},
+                  {k:'stop', d:2.2, s:1, op:'notA', card:'A′: everything in S that is not in A'},
+                  {k:'fade', d:.6, s:1, op:'notA'} ];
+    const TOTAL = SEG.reduce((a,s) => a+s.d, 0);
+    return function draw(T){
+      const [g,w,h] = fit(cv); const t = T % TOTAL;
+      let acc = 0, seg = SEG[0], u = 0;
+      for (const S of SEG){ if (t < acc + S.d){ seg = S; u = (t-acc)/S.d; break; } acc += S.d; }
+      const s = seg.k === 'move' ? ease(u) : seg.s, alpha = seg.k === 'fade' ? 1-u : 1, narrow = w < 560;
+      const top = narrow ? 104 : 98, rect = [w*.08, top, w*.84, h-top-34], cy = top + rect[3]/2;
+      const r = Math.min(rect[3]*.4, w*.17), off = r*(1.3 - .7*s), A = [w/2-off, cy, r], B = [w/2+off, cy, r];
+      g.fillStyle = C.bg2; g.fillRect(0,0,w,h); g.globalAlpha = alpha;
+      if (seg.op) vennFill(g, seg.op, A, B, rect, Math.min(1, u*4) * (seg.k === 'fade' ? 1 : 1));
+      vennLines(g, A, B, rect);
+      if (seg.op) txt(g, {and:'A ∩ B', or:'A ∪ B', notA:'A′'}[seg.op], rect[0]+rect[2]-12, rect[1]+20, C.red, 15, 'right', true, MONO);
+      g.globalAlpha = 1;
+      const stops = SEG.filter(x => x.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, 'operations with events', si >= 0 ? `0${si+1} / 0${stops.length}` : '', t/TOTAL, 't = ' + t.toFixed(2) + ' s');
+      if (seg.k === 'stop'){ g.globalAlpha = Math.min(1, u*6); keyCard(g, w, seg.card, 24, 34); g.globalAlpha = 1; }
+    };
+  };
+
+  const MINH = { constantAcceleration:330, treeDiagram:320, vennOps:290 };
   Anim.mount = function(box, name, opts, extra){
-    const cv = document.createElement('canvas'); cv.width = 1280; cv.height = 620; cv.dataset.minh = name === 'constantAcceleration' ? 330 : 230; box.appendChild(cv);
+    const cv = document.createElement('canvas'); cv.width = 1280; cv.height = 620; cv.dataset.minh = MINH[name] || 230; box.appendChild(cv);
     const hint = document.createElement('div'); hint.className = 'hint'; box.appendChild(hint);
     const draw = Anim[name](cv, opts||{}); let T = 0, last = performance.now(), playing = true, visible = true, alive = true;
     if (!(extra && extra.big)){

@@ -114,5 +114,5 @@ GitHub Pages publishes `main`, so the live site updates about a minute after a m
 ## 7. Status / next steps
 
 - Lecture 1 (Physics 1) is done and is the template.
-- Visuals are **live canvas animations only** (no GIFs, no video files). Available: `distanceDisplacement`, `constantAcceleration`. Style: thin faint lines, glow on the moving thing, small mono corner labels, corner brackets, a timeline, and KEY POINT stops.
+- Visuals are **live canvas animations only** (no GIFs, no video files). Available: `distanceDisplacement`, `constantAcceleration`, `treeDiagram`, `vennOps` (labs for P&S: `diceGrid`, `vennDie`). Style: thin faint lines, glow on the moving thing, small mono corner labels, corner brackets, a timeline, and KEY POINT stops.
 - Next: turn this guide into a reusable skill and do Physics lectures 2+, then the other courses.

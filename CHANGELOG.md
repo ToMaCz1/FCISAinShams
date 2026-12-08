@@ -2,6 +2,16 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · Probability & Statistics: Lecture 1 + subject skill (2026-12-08)
+- **New subject P&S** (`ps/`). `ps/course.js` holds every real file from the course Drive: slides for lectures 1–10, Sections 1–8 (matched to lectures by topic), the Lecture 5 recording (the only one), 2 past midterms, Assignment 1 and the textbook.
+- **`ps/lecture-01/`: Sample Space & Events** in the course layout. 4 topics (sample space · events · complement · ∩/∪/mutually exclusive/difference) plus **Section 1 · step by step** (11 book exercises, all solved). The sheet's typos are noted on the page (2.9e, 2.10b, 2.12c), and 2.18(d) has an AI box explaining the doubt.
+- **New visuals in `assets/labs.js`:** `Anim.treeDiagram`, `Anim.vennOps`, `Lab.diceGrid` (two dice, events + complement) and `Lab.vennDie` (one die, A/B with ∩ ∪ ′ −).
+- `assets/course.js`: extra file keys `tutorial2`/`answers2` (a lecture with two sections), plus an optional `extrasTitle` for the bottom sidebar group. Physics is unchanged.
+- `assets/lesson.css`: on phones, `.pair`/`.qa` columns can now shrink (`minmax(0,1fr)`), so a wide formula no longer makes the whole page wider than the screen.
+- Home page: `"1:P&S"` → Lecture 1. **New skill `skills/fcis-ps/SKILL.md`** (Drive map, lecture↔section table, conventions, practicals, Lecture 1 decisions).
+
+**What to check:** home → Year 1 → P&S → Lecture 1. The slides and Section 1 open in the viewer, the 3 practicals open, and the page works at phone width. Physics demo sidebar still looks the same.
+
 ## `main` · Skills for building lectures (2026-12-08)
 - New **`skills/`** folder, so anyone (Claude Code, Antigravity, any AI) builds lectures the same way:
   - `skills/fcis-lesson/SKILL.md`: **shared** steps for every subject. Collect the real Drive files, extract the text, group the lecture into 4–6 topics, follow the content rules, build from the reference page, check, then CHANGELOG and push.
