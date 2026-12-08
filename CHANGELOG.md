@@ -10,7 +10,7 @@ Every change is made on its own branch and explained here before it is merged in
   - Works seamlessly with **⤢ Expand** (students can enlarge any video or PDF to full screen and switch tabs without leaving Expand mode; on phones, tapping any tab opens the expanded viewer right away).
   - Updates the live badge (`● VIDEO` / `● SLIDES` / `● PDF`), hides the slide-number map when viewing non-slide sources, and updates the external `Open in Google Drive ↗` / `Open on YouTube ↗` link dynamically.
 - **Full link parser & Admin-Dashboard-ready `sources` schema**:
-  - `drive` fields (`video`, `slides`, `tutorial`, `answers`) and `[data-drive]` links now accept full Google Drive sharing URLs, bare Drive IDs, or YouTube links.
+  - `drive` fields (`video`, `slides`, `tutorial`, `answers`) and `[data-drive]` links now accept full Google Drive sharing URLs, native Google Slides/Docs URLs, Drive folder links, bare Drive IDs, or YouTube links.
   - Supports an optional `sources: [{ key, type, label, url }]` array on `window.LESSON` for lectures with multiple videos/PDFs or future Admin Dashboard output, while staying 100% backward-compatible with existing `drive: { slides, tutorial, answers }`.
 - `AGENTS.md` updated to document `drive.video`, full URLs, and `sources`.
 
@@ -21,7 +21,44 @@ Every change is made on its own branch and explained here before it is merged in
 - Lecture 1 → right-hand `Original lecture` panel: `▤ Slides`, `▤ Tutorial` and `▤ Answers` tabs switch the viewer above, `Where things are` appears only on `Slides`, and `⤢ Expand` enlarges the active source (with tab switching + `Open ↗` + `Esc` to close).
 - Adding `video: "<Drive or YouTube link>"` to `window.LESSON.drive` adds `▶ Recording` automatically; omitting `video` shows only the available PDF tabs.
 
-## Branch `live-animations` (2026-12-08)
+## Branch `home-page` (2026-12-08)
+
+Built on top of `lab1-simpler`, so merging `home-page` also brings in those changes.
+
+**What changed:** a real home page that shows the years (it replaces the old redirect to Lecture 1).
+- **Big title + numbers:** 4 years · 74 subjects · lessons ready.
+- **Four year tabs (01–04).** Pick your year and the site remembers it next time.
+- **Years 3–4 have department buttons** (All · CS · IS · CSys · SC). They show only that department's subjects plus the shared ones, and each subject is tagged with its departments.
+- **Two columns: 1st term and 2nd term.** Every subject shows its short code and name.
+  - Subjects with finished lectures are bright, with a lecture count and a red link for each lecture (e.g. "L1 · Motion in One Dimension · Open →").
+  - The others are dimmed and marked **Soon**.
+- **The subject list lives in one file, `assets/catalog.js`.** It comes from the agreed subject list in the announcements project. To show a new lecture on the home page, add one line there.
+- **Lesson pages link home:** clicking "FCIS / Study Hub" at the top goes back to the home page.
+- On phones, the year tabs become a 2×2 grid and the terms stack.
+- `AGENTS.md` updated (new files, plus "add the lecture to catalog.js when done").
+
+**What to check:** open the home page, switch between the years, try the department buttons in Year 3, and click Physics 1 → L1.
+
+## Branch `lab1-simpler` (2026-12-08)
+
+**What changed:** Lab 1 (distance vs displacement) was redesigned to be simpler and clearer.
+- **Three trip buttons:** "Straight trip", "There and back" and "Back and forth". One click shows each case.
+- **The path:** one red arrow per leg, each on its own row and labelled with just its length (e.g. "5 m"). The old staircase lines and the long |x<sub>B</sub> − x<sub>A</sub>| labels are gone.
+- **The points** are just A, B, C and D under the number line. Letters that are too close no longer overlap.
+- **Displacement:** one white arrow under the line, labelled "Δx = … m".
+- **The results show the working:** "Distance = 4 + 5 + 4 = 13 m" and "Δx = 15 − 2 = 13 m".
+- **A RESULT box explains the outcome in words:** equal when the path never turns back; distance is bigger when it turns back; Δx = 0 when it ends where it started.
+- The sliders are labelled "A start", "B", "C" and "D end", with the position shown as "x = 5 m".
+
+**Also on this branch (second commit):**
+- **"Labs" are now called "Practicals"** on the page: the boxes say **PRACTICAL 1–4**, and the header says "4 practicals". (The code still calls them labs.)
+- **Practicals are collapsed by default,** so they don't take up the screen. Click the header or **Try it ▾** to open one, and **Close ▴** to fold it back. The drawings resize when opened.
+- Scrollbars on wide formulas are now thin and dark (they were bright white on phones).
+- `AGENTS.md` updated: practicals naming and the collapsed-by-default rule.
+
+**What to check:** Lecture 1 → all four Practical boxes start closed. Open Practical 1, click the three trip buttons, then drag the sliders.
+
+## Branch `live-animations` (2026-12-08, merged)
 
 **What changed**
 - **GIFs removed. All visuals are now live animations** drawn by the page itself (`assets/labs.js`). They stay sharp at any size, are tiny to load, can be paused with a click, and enlarge with ⤢.
