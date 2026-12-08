@@ -6,6 +6,25 @@ Every change is explained here (newest first), so everyone knows what happened.
 - **New team rule:** anyone with access can push straight to `main`. Pull first, and add a CHANGELOG entry with each change. Branches and pull requests are now optional, for big or risky changes (see `AGENTS.md` → Publishing).
 - Site and repo moved: the live site is **https://fcis-ultimate.github.io/** and the repo is `fcis-ultimate/fcis-ultimate.github.io`.
 
+## Branch `feat/lecture-media-switcher` (2026-12-08)
+
+**What changed**
+- **Video & PDF source switcher in the right-hand Lecture panel** (`assets/lesson.js`, `assets/lesson.css`):
+  - Shows clickable tabs (`▶ Recording`, `▤ Slides`, `▤ Tutorial`, `▤ Answers`) for whichever official files exist in the lecture, and loads the selected video or PDF directly in the top viewer.
+  - Works seamlessly with **⤢ Expand** (students can enlarge any video or PDF to full screen and switch tabs without leaving Expand mode; on phones, tapping any tab opens the expanded viewer right away).
+  - Updates the live badge (`● VIDEO` / `● SLIDES` / `● PDF`), hides the slide-number map when viewing non-slide sources, and updates the external `Open in Google Drive ↗` / `Open on YouTube ↗` link dynamically.
+- **Full link parser & Admin-Dashboard-ready `sources` schema**:
+  - `drive` fields (`video`, `slides`, `tutorial`, `answers`) and `[data-drive]` links now accept full Google Drive sharing URLs, native Google Slides/Docs URLs, Drive folder links, bare Drive IDs, or YouTube links.
+  - Supports an optional `sources: [{ key, type, label, url }]` array on `window.LESSON` for lectures with multiple videos/PDFs or future Admin Dashboard output, while staying 100% backward-compatible with existing `drive: { slides, tutorial, answers }`.
+- `AGENTS.md` updated to document `drive.video`, full URLs, and `sources`.
+
+**Why**
+- Some courses have both recorded lecture videos and PDFs, while others only have PDFs. Students need to pick which video or PDF appears in the top viewer and expand it while studying, and future Admin Dashboard edits will supply full Google Drive/YouTube links.
+
+**What to check**
+- Lecture 1 → right-hand `Original lecture` panel: `▤ Slides`, `▤ Tutorial` and `▤ Answers` tabs switch the viewer above, `Where things are` appears only on `Slides`, and `⤢ Expand` enlarges the active source (with tab switching + `Open ↗` + `Esc` to close).
+- Adding `video: "<Drive or YouTube link>"` to `window.LESSON.drive` adds `▶ Recording` automatically; omitting `video` shows only the available PDF tabs.
+
 ## Branch `home-page` (2026-12-08)
 
 Built on top of `lab1-simpler`, so merging `home-page` also brings in those changes.
