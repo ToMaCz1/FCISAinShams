@@ -1,6 +1,10 @@
 # Changelog
 
-Every change is made on its own branch and explained here before it is merged into `main`.
+Every change is explained here (newest first), so everyone knows what happened.
+
+## `main` · direct pushes allowed (2026-12-08)
+- **New team rule:** anyone with access can push straight to `main`. Pull first, and add a CHANGELOG entry with each change. Branches and pull requests are now optional, for big or risky changes (see `AGENTS.md` → Publishing).
+- Site and repo moved: the live site is **https://fcis-ultimate.github.io/** and the repo is `fcis-ultimate/fcis-ultimate.github.io`.
 
 ## Branch `home-page` (2026-12-08)
 

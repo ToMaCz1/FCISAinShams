@@ -95,12 +95,12 @@ assets/home.css/.js    home page look and logic (reads catalog.js)
 ## 6. Publishing
 
 The site is plain HTML (no build step needed to view it). Preview locally with `python -m http.server` in the repo folder, then open `http://localhost:8000/physics/lecture-01/`.
-**Team rule: never push straight to `main`.**
-1. Pull first.
-2. Make a branch for your change (e.g. `lecture-02`).
-3. Add an entry to `CHANGELOG.md` saying what you changed, why, and what to check.
-4. Push the branch and open a pull request.
-5. The other person reviews it, then it's merged into `main`.
+**Team rule: anyone with access may push straight to `main`.**
+1. **Pull first** (`git pull`), so you don't overwrite the other person's work.
+2. Make your change and add a short entry at the top of `CHANGELOG.md`: what you changed, why, and what to check. That way the other person knows what happened.
+3. Commit and push to `main`. The live site updates in about a minute.
+
+Branches and pull requests are optional. Use one for big or risky changes you want the other person to look at first.
 
 GitHub Pages publishes `main`, so the live site updates about a minute after a merge.
 
