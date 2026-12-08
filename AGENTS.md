@@ -34,13 +34,16 @@ assets/lesson.js       builds the section list, slides panel (Google Drive), foc
 assets/labs.js         reusable labs + live animations (Lab.*, Anim.*)
 assets/mathbasics.js   reusable beginner math explanations (keys listed below)
 physics/lecture-01/index.html   a lesson page: CONTENT ONLY
-index.html             home page (temporary redirect)
+index.html             home page: pick a year → 1st/2nd term subjects → ready lectures
+assets/catalog.js      THE LIST of years, terms, subjects (and departments for years 3–4) + which lectures are ready
+assets/home.css/.js    home page look and logic (reads catalog.js)
 ```
 
 **Lesson pages hold content only.** Don't put CSS or JS in a lesson page. If a lesson needs something new and reusable, add it to `assets/`.
 
 ## 4. Making a new lesson
 
+0. When the lesson is finished, add it to `assets/catalog.js` so it shows on the home page, e.g. `"1:PHY1": [ {n:1, …}, {n:2, title:"Vectors", href:"physics/lecture-02/"} ]`. The key is `year:CODE`, because some codes repeat across years.
 1. Copy `physics/lecture-01/index.html` to e.g. `physics/lecture-02/index.html`. Keep the `<head>`, top bar, `<nav id="toc">` and `<aside id="rail">` exactly as they are.
 2. Edit `window.LESSON` in the head:
    ```js

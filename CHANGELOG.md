@@ -2,6 +2,24 @@
 
 Every change is made on its own branch and explained here before it is merged into `main`.
 
+## Branch `home-page` (2026-12-08)
+
+Built on top of `lab1-simpler`, so merging `home-page` also brings in those changes.
+
+**What changed:** a real home page that shows the years (it replaces the old redirect to Lecture 1).
+- **Big title + numbers:** 4 years · 74 subjects · lessons ready.
+- **Four year tabs (01–04).** Pick your year and the site remembers it next time.
+- **Years 3–4 have department buttons** (All · CS · IS · CSys · SC). They show only that department's subjects plus the shared ones, and each subject is tagged with its departments.
+- **Two columns: 1st term and 2nd term.** Every subject shows its short code and name.
+  - Subjects with finished lectures are bright, with a lecture count and a red link for each lecture (e.g. "L1 · Motion in One Dimension · Open →").
+  - The others are dimmed and marked **Soon**.
+- **The subject list lives in one file, `assets/catalog.js`.** It comes from the agreed subject list in the announcements project. To show a new lecture on the home page, add one line there.
+- **Lesson pages link home:** clicking "FCIS / Study Hub" at the top goes back to the home page.
+- On phones, the year tabs become a 2×2 grid and the terms stack.
+- `AGENTS.md` updated (new files, plus "add the lecture to catalog.js when done").
+
+**What to check:** open the home page, switch between the years, try the department buttons in Year 3, and click Physics 1 → L1.
+
 ## Branch `lab1-simpler` (2026-12-08)
 
 **What changed:** Lab 1 (distance vs displacement) was redesigned to be simpler and clearer.
