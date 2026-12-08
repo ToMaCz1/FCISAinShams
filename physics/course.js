@@ -4,12 +4,12 @@
 window.COURSE = {
   code: "PHY1", title: "Physics 1", year: 1,
   lectures: [
-    { n: 1, title: "Motion in One Dimension", ch: "Ch. 2", page: "physics/demo/",
+    { n: 1, title: "Motion in One Dimension", ch: "Ch. 2", page: "physics/lecture-01/",
       files: { video: ["1IsZNwyUbvY5kW57RU5PtOWeYegJRY_EA", "Recording (2025)"], slides: ["1kbl1V8L_a3_Jrsbgpeak8iQ_2SXx78Mb", "Slides (with notes)"],
                tutorial: ["1aqKCd_A709BLEHc1H-EAiluEN1_O3lib", "Tutorial 1"], answers: ["1MOULb0UlVJ_cXOmMt8vFrNGvvWkM_ZdT", "Tutorial 1 answers"],
                bank: ["14LdGFksd6NTqH4OdXkoD2PsiGz_ycktt", "Test bank · Ch. 2"], bankAns: ["1MaynBn6r3Xaga7KSQifPqvsSbm3O_t1k", "Test bank · Ch. 2 answers"] },
       topics: [ ["t-position", "Position, displacement & distance"], ["t-velocity", "Velocity & speed"], ["t-accel", "Acceleration"],
-                ["t-kinematics", "Constant acceleration & the 4 equations"], ["t-freefall", "Free fall"] ] },
+                ["t-kinematics", "Constant acceleration & the 4 equations"], ["t-freefall", "Free fall"], ["t-tutorial", "Tutorial 1 · step by step"] ] },
     { n: 2, title: "Vectors", ch: "Ch. 3",
       files: { video: ["1lFRQpJing1pNxpAXNrzdqPMRHm319oTJ", "Recording (2024)"], slides: ["10ffMiiqIDtJ3vQHVuZc108Vcdivj5Hsu", "Slides (with notes)"],
                tutorial: ["1iXa0Uj35Jk7C-Ox_83snJTRTLiLvXw-v", "Tutorial 2"],

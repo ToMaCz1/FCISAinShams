@@ -2,6 +2,18 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · Course layout is now the real Physics 1 Lecture 1 (2026-12-08)
+- **`physics/lecture-01/` now uses the course layout** (it was the demo):
+  - a course sidebar (Lectures 1–9 with topics, recordings, slides, tutorials, answers, test banks; past exams);
+  - the original lecture in the centre viewer;
+  - 5 concise topics.
+- **New 6th topic, "Tutorial 1 · step by step":** all 15 tutorial problems with their step-by-step solutions (moved over from the old long page). They're in the sidebar too.
+- The old long Lecture 1 page is replaced. `physics/demo/` now forwards to `physics/lecture-01/`, so old links still work.
+- `physics/course.js`: Lecture 1's page now points to `physics/lecture-01/`, plus the new tutorial topic.
+- `AGENTS.md` and `skills/fcis-physics1`: the reference lecture is now `physics/lecture-01/`. The "making a new lesson" steps describe the course layout: `course.js` first, then `data-lecture`, `.cside`, `#stage`, `section.topic`, and the last topic `t-tutorial`.
+
+**What to check:** https://fcis-ultimate.github.io/physics/lecture-01/ (sidebar → "Tutorial 1 · step by step" → open a solution), and that the home page's Physics 1 → L1 link opens it.
+
 ## `main` · Probability & Statistics: Lecture 1 + subject skill (2026-12-08)
 - **New subject P&S** (`ps/`). `ps/course.js` holds every real file from the course Drive: slides for lectures 1–10, Sections 1–8 (matched to lectures by topic), the Lecture 5 recording (the only one), 2 past midterms, Assignment 1 and the textbook.
 - **`ps/lecture-01/`: Sample Space & Events** in the course layout. 4 topics (sample space · events · complement · ∩/∪/mutually exclusive/difference) plus **Section 1 · step by step** (11 book exercises, all solved). The sheet's typos are noted on the page (2.9e, 2.10b, 2.12c), and 2.18(d) has an AI box explaining the doubt.

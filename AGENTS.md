@@ -4,7 +4,7 @@ A free study website for FCIS Ain Shams students. It will hold all 4 years of co
 Live: https://fcis-ultimate.github.io/ · Repo: https://github.com/fcis-ultimate/fcis-ultimate.github.io
 Reference lesson (copy its format exactly): `physics/lecture-01/index.html`
 
-**Making a lecture? Use the skills:** `skills/fcis-lesson/SKILL.md` (shared steps) + `skills/fcis-<subject>/SKILL.md` (e.g. `fcis-physics1`). See `skills/README.md`. New lectures use the **course layout** (`physics/demo/` is the reference): course sidebar, lecture viewer in the centre, 4–6 concise topics.
+**Making a lecture? Use the skills:** `skills/fcis-lesson/SKILL.md` (shared steps) + `skills/fcis-<subject>/SKILL.md` (e.g. `fcis-physics1`). See `skills/README.md`. New lectures use the **course layout** (`physics/lecture-01/` is the reference): course sidebar, lecture viewer in the centre, 4–6 concise topics.
 
 ---
 
@@ -46,27 +46,17 @@ assets/home.css/.js    home page look and logic (reads catalog.js)
 ## 4. Making a new lesson
 
 0. When the lesson is finished, add it to `assets/catalog.js` so it shows on the home page, e.g. `"1:PHY1": [ {n:1, …}, {n:2, title:"Vectors", href:"physics/lecture-02/"} ]`. The key is `year:CODE`, because some codes repeat across years.
-1. Copy `physics/lecture-01/index.html` to e.g. `physics/lecture-02/index.html`. Keep the `<head>`, top bar, `<nav id="toc">` and `<aside id="rail">` exactly as they are.
-2. Edit `window.LESSON` in the head:
-   ```js
-   window.LESSON = {
-     course: "Physics 1", lecture: "Lecture 2 · Vectors", lecturers: "NN slides · Drs. …",
-     // Accepts Google Drive file IDs, full Google Drive links, or YouTube links. Omit any field a lecture doesn't have:
-     drive: { video: "<Drive or YouTube link/id>", slides: "<Drive link/id>", tutorial: "<link/id>", answers: "<link/id>" },
-     // Optional custom list (e.g. from an Admin Dashboard or multi-part recordings); overrides `drive` for the viewer tabs:
-     // sources: [{ key: "video", type: "video", label: "Recording", url: "…" }, { key: "slides", type: "pdf", label: "Slides", url: "…" }],
-     slideMap: [[10,"Topic"], …],      // labels shown under the viewer when Slides is selected
-     extras: [{title, sub, url}]       // optional outside links (shown as "not part of the lecture")
-   };
-   ```
-3. Write sections. The section list and numbers are built automatically:
+1. **Course data first:** add the lecture to `<subject>/course.js` (e.g. `physics/course.js`): `n`, `title`, `ch`, `page: "physics/lecture-02/"`, `files` (`video`, `slides`, `tutorial`, `answers`, `bank`, `bankAns`, each `[driveId, label]`, only real Drive files) and `topics` (`[sectionId, title]`, 4–6 topics + `["t-tutorial", "Tutorial N · step by step"]`). The course sidebar and the centre viewer are built from this.
+2. Copy `physics/lecture-01/index.html` to e.g. `physics/lecture-02/index.html`. Set `<body data-lecture="2">`. Keep the `<head>` scripts, the header (`.ctools`), `<nav class="cside">` and `<div class="stage" id="stage">` exactly as they are. Only replace the title and the content inside `<main>`.
+3. Write one section per topic. The ids must match `topics` in course.js:
    ```html
-   <section class="s" id="vectors" data-title="Vectors" data-group="Group name (optional)">
-     <div class="s-head"><span class="s-num"></span><h2>Title</h2></div>
+   <section class="topic" id="t-vectors">
+     <h2><span class="tn">01</span>Title</h2>
      <span class="src">Slides 5–9</span>
-     …content…
+     …short bullets, formula boxes, KEY POINTs, folded examples (<details class="more">), practicals…
    </section>
    ```
+   The last topic is `id="t-tutorial"`: every tutorial problem as a `.tq` block with a "Solution" toggle.
 4. Building blocks:
    - Formula box: `<div class="eq"><div class="lbl">Name</div>$$…$$</div>`
    - Key point: `<div class="key"><span class="tag">KEY POINT</span><div>…</div></div>`
@@ -113,6 +103,6 @@ GitHub Pages publishes `main`, so the live site updates about a minute after a m
 
 ## 7. Status / next steps
 
-- Lecture 1 (Physics 1) is done and is the template.
+- Lecture 1 (Physics 1) is done in the **course layout** and is the template (`physics/demo/` now forwards to it).
 - Visuals are **live canvas animations only** (no GIFs, no video files). Available: `distanceDisplacement`, `constantAcceleration`, `treeDiagram`, `vennOps` (labs for P&S: `diceGrid`, `vennDie`). Style: thin faint lines, glow on the moving thing, small mono corner labels, corner brackets, a timeline, and KEY POINT stops.
 - Next: turn this guide into a reusable skill and do Physics lectures 2+, then the other courses.

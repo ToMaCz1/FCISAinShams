@@ -10,7 +10,7 @@ Always use this together with **`skills/fcis-lesson/SKILL.md`**, which has the b
 ## Basics
 - **Code / year:** PHY1 · Year 1 · 1st term. Home-page key: `"1:PHY1"` in `assets/catalog.js`.
 - **Folder in the repo:** `physics/` · course data `physics/course.js` · lectures `physics/lecture-NN/`.
-- **Reference lecture (copy its structure):** `physics/demo/index.html`. This is Lecture 1 in the final course layout.
+- **Reference lecture (copy its structure):** `physics/lecture-01/index.html`. This is Lecture 1 in the final course layout (the old `physics/demo/` address now forwards there).
 - **Doctors:** Dr. Salsabil Amin, Dr. Amr Mahmoud, Dr. Assem Abdel Nabi.
 - **Textbook:** Serway & Jewett, *Physics for Scientists and Engineers*, 6th ed.
 
@@ -55,5 +55,5 @@ Always use this together with **`skills/fcis-lesson/SKILL.md`**, which has the b
 ## Lecture 1 decisions (keep the same style)
 - 5 topics: Position, displacement & distance · Velocity & speed · Acceleration · Constant acceleration & the 4 equations · Free fall.
 - Board examples (slides 15, 26), the 50 m building (40–43) and the keys example (44) sit in folded "＋" boxes with answer badges.
-- Tutorial 1: all 15 problems solved step by step (currently on `physics/lecture-01/`, to be moved into the course layout). Q5's official method uses $x_f - x_i = v_f t - \tfrac12 a t^2$, which isn't one of the lecture's 4 equations, so it's explained in an AI box.
+- Tutorial 1: all 15 problems solved step by step, as the last topic "Tutorial 1 · step by step". Q5's official method uses $x_f - x_i = v_f t - \tfrac12 a t^2$, which isn't one of the lecture's 4 equations, so it's explained in an AI box.
 - Known board answers: slide 15 → Δx = 8 m, distance = 16 m (using the slide's numbers); slide 26 → 8 m/s, 4 m/s, 12 m/s², 18 m/s².
