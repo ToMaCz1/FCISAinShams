@@ -2,6 +2,13 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · DEMO: test banks moved into their lectures (2026-12-08)
+- Each lecture now lists its chapter's **test bank and its answers**, right under the tutorial (like the tutorials): Ch. 2 → L1, Ch. 3 → L2, Ch. 4 → L3 and L5 (both are Ch. 4), Ch. 5 → L4.
+- The separate "Test banks" group at the bottom of the sidebar was removed. "Past year exams" stays as the subject-level section.
+- Files: `physics/course.js` (data) and `assets/course.js` (new icons for test bank ☰ and its answers ✓).
+
+**What to check:** demo sidebar → open Lecture 2 → "Test bank · Ch. 3" opens in the viewer.
+
 ## `main` · DEMO: course layout with the lecture in the centre (2026-12-08)
 
 A **demo only**, at `physics/demo/`. The real Lecture 1 page (`physics/lecture-01/`) is unchanged.

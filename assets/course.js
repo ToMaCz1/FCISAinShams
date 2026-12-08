@@ -7,8 +7,8 @@
   const store = { get:(k,d)=>{ try{ const v = localStorage.getItem('fsh.'+k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
                   set:(k,v)=>{ try{ localStorage.setItem('fsh.'+k, JSON.stringify(v)); }catch(e){} } };
   const preview = id => `https://drive.google.com/file/d/${id}/preview`, openUrl = id => `https://drive.google.com/file/d/${id}/view`;
-  const KIND = { video:['▶','video'], video2:['▶','video'], slides:['▤','pdf'], slides2:['▤','pdf'], tutorial:['✎','pdf'], answers:['✓','pdf'] };
-  const ORDER = ['video','video2','slides','slides2','tutorial','answers'];
+  const KIND = { video:['▶','video'], video2:['▶','video'], slides:['▤','pdf'], slides2:['▤','pdf'], tutorial:['✎','pdf'], answers:['✓','pdf'], bank:['☰','pdf'], bankAns:['✓','pdf'] };
+  const ORDER = ['video','video2','slides','slides2','tutorial','answers','bank','bankAns'];
 
   /* ---------- top bar tools ---------- */
   $('.ctools').innerHTML =
