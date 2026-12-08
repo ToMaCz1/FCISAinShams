@@ -4,6 +4,8 @@ A free study website for FCIS Ain Shams students. It will hold all 4 years of co
 Live: https://fcis-ultimate.github.io/ · Repo: https://github.com/fcis-ultimate/fcis-ultimate.github.io
 Reference lesson (copy its format exactly): `physics/lecture-01/index.html`
 
+**Making a lecture? Use the skills:** `skills/fcis-lesson/SKILL.md` (shared steps) + `skills/fcis-<subject>/SKILL.md` (e.g. `fcis-physics1`). See `skills/README.md`. New lectures use the **course layout** (`physics/demo/` is the reference): course sidebar, lecture viewer in the centre, 4–6 concise topics.
+
 ---
 
 ## 1. Content rules (most important)

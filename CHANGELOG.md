@@ -2,6 +2,15 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · Skills for building lectures (2026-12-08)
+- New **`skills/`** folder, so anyone (Claude Code, Antigravity, any AI) builds lectures the same way:
+  - `skills/fcis-lesson/SKILL.md`: **shared** steps for every subject. Collect the real Drive files, extract the text, group the lecture into 4–6 topics, follow the content rules, build from the reference page, check, then CHANGELOG and push.
+  - `skills/fcis-physics1/SKILL.md`: the **Physics 1 profile**. Drive folders, the lecture ↔ chapter map, conventions (up = +, g = 9.8), practicals that fit, and Lecture 1's decisions.
+  - `skills/README.md`: how to use them in Claude Code or Antigravity, and how to add a skill for a new subject (after its Lecture 1 is approved).
+- `AGENTS.md` now points to the skills, and says new lectures use the **course layout** (`physics/demo/` is the reference).
+- Workflow rule (also in the skill): **edit inside the repo, `git pull` first, commit only the files you changed.**
+
+**What to check:** read `skills/README.md`, then try e.g. "Read AGENTS.md and skills/fcis-lesson + skills/fcis-physics1, then make Physics 1 lecture 2".
 ## `main` · DEMO: test banks moved into their lectures (2026-12-08)
 - Each lecture now lists its chapter's **test bank and its answers**, right under the tutorial (like the tutorials): Ch. 2 → L1, Ch. 3 → L2, Ch. 4 → L3 and L5 (both are Ch. 4), Ch. 5 → L4.
 - The separate "Test banks" group at the bottom of the sidebar was removed. "Past year exams" stays as the subject-level section.
