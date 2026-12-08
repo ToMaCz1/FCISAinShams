@@ -13,7 +13,13 @@ Every change is made on its own branch and explained here before it is merged in
 - **A RESULT box explains the outcome in words:** equal when the path never turns back; distance is bigger when it turns back; Δx = 0 when it ends where it started.
 - The sliders are labelled "A start", "B", "C" and "D end", with the position shown as "x = 5 m".
 
-**What to check:** Lecture 1 → section 2 → Lab 1. Click the three trip buttons, then drag the sliders.
+**Also on this branch (second commit):**
+- **"Labs" are now called "Practicals"** on the page: the boxes say **PRACTICAL 1–4**, and the header says "4 practicals". (The code still calls them labs.)
+- **Practicals are collapsed by default,** so they don't take up the screen. Click the header or **Try it ▾** to open one, and **Close ▴** to fold it back. The drawings resize when opened.
+- Scrollbars on wide formulas are now thin and dark (they were bright white on phones).
+- `AGENTS.md` updated: practicals naming and the collapsed-by-default rule.
+
+**What to check:** Lecture 1 → all four Practical boxes start closed. Open Practical 1, click the three trip buttons, then drag the sliders.
 
 ## Branch `live-animations` (2026-12-08, merged)
 

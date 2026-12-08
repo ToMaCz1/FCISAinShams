@@ -46,11 +46,16 @@
   }
   function shell(el, inner){
     el.classList.add('lab');
-    el.innerHTML = `<div class="lab-h"><span class="tag">LAB ${el.dataset.num||''}</span><h3>${el.dataset.title||''}</h3></div><div class="lab-b">`
+    el.innerHTML = `<button type="button" class="lab-h" aria-expanded="false"><span class="tag">PRACTICAL ${el.dataset.num||''}</span><h3>${el.dataset.title||''}</h3><span class="lab-toggle">Try it ▾</span></button><div class="lab-b" hidden>`
       + (el.dataset.predict ? `<div class="predict"><b>Predict first:</b> ${el.dataset.predict}`
         + (el.dataset.reveal ? ` <button class="ghost" data-r type="button" style="margin-left:6px;padding:3px 9px">Reveal</button> <span data-ra style="display:none">${el.dataset.reveal}</span>` : '') + `</div>` : '')
       + inner + `</div>`;
     const rb = el.querySelector('[data-r]'); if (rb) rb.onclick = () => { el.querySelector('[data-ra]').style.display = 'inline'; rb.remove(); };
+    // collapsed by default: open/close from the header; redraw canvases once they're visible
+    const head = el.querySelector('.lab-h'), body = el.querySelector('.lab-b'), tg = el.querySelector('.lab-toggle');
+    head.onclick = () => { const open = body.hidden; body.hidden = !open; el.classList.toggle('open', open);
+      head.setAttribute('aria-expanded', open); tg.textContent = open ? 'Close ▴' : 'Try it ▾';
+      if (open) window.dispatchEvent(new Event('resize')); };
     const q = s => el.querySelector(s); return q;
   }
   const slider = (id, label, min, max, step, val) => `<label><span>${label}</span><output data-o="${id}"></output><input type="range" data-k="${id}" min="${min}" max="${max}" step="${step}" value="${val}"></label>`;
