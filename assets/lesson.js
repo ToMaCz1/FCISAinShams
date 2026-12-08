@@ -15,6 +15,10 @@
     const s = raw.trim(); if (!s) return null;
     if (/^[\w-]{15,}$/.test(s)) return { provider:'drive', embedUrl:driveView(s), openUrl:driveOpen(s) };
     if (!/^https?:\/\//i.test(s)) return null;
+    const gdoc = s.match(/docs\.google\.com\/(presentation|document|spreadsheets)\/d\/([\w-]+)/i);
+    if (gdoc) { const kind = gdoc[1].toLowerCase(), id = gdoc[2]; return { provider:'drive', embedUrl:`https://docs.google.com/${kind}/d/${id}/preview`, openUrl:`https://docs.google.com/${kind}/d/${id}/edit` }; }
+    const gfold = s.match(/drive\.google\.com\/drive\/(?:u\/\d+\/)?folders\/([\w-]+)/i);
+    if (gfold) return { provider:'drive', embedUrl:`https://drive.google.com/embeddedfolderview?id=${gfold[1]}#list`, openUrl:`https://drive.google.com/drive/folders/${gfold[1]}` };
     const dm = s.match(/\/file\/d\/([\w-]+)/) || ((/drive\.google\.com|docs\.google\.com/i.test(s)) && s.match(/[?&]id=([\w-]+)/));
     if (dm) return { provider:'drive', embedUrl:driveView(dm[1]), openUrl:driveOpen(dm[1]) };
     const ym = s.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|live\/|shorts\/))([\w-]{6,})/i);
@@ -28,7 +32,8 @@
       lesson.sources.forEach((item, idx) => {
         if (!item) return;
         const r = resolveMedia(item.url ?? item.id); if (!r) return;
-        const type = (item.type === 'video' || r.provider === 'youtube') ? 'video' : 'pdf';
+        const inferredVid = !item.type && /^(video|rec)/i.test(String(item.key || ''));
+        const type = (item.type === 'video' || r.provider === 'youtube' || inferredVid) ? 'video' : 'pdf';
         const key = String(item.key || (type === 'video' ? 'video' : 'doc-' + idx));
         const label = String(item.label || (type === 'video' ? 'Recording' : (key === 'slides' ? 'Slides' : 'PDF')));
         const badge = type === 'video' ? 'VIDEO' : (key === 'slides' ? 'SLIDES' : 'PDF');
@@ -111,7 +116,7 @@
   // links to tutorial / answers
   $$('[data-drive]').forEach(a => {
     const key = a.dataset.drive;
-    const r = resolveMedia((L.drive||{})[key]) || sources.find(s => s.key === key);
+    const r = sources.find(s => s.key === key) || resolveMedia((L.drive||{})[key]);
     if (r) { a.href = r.openUrl; a.target = '_blank'; a.rel = 'noopener'; }
   });
 
