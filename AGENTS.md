@@ -1,7 +1,7 @@
 # FCIS Study Hub: guide for humans and AI agents
 
 A free study website for FCIS Ain Shams students. It will hold all 4 years of courses, with each lecture explained in detail.
-Live: https://fcis-ultimate.github.io/FCIS_Ultimate/ · Repo: https://github.com/fcis-ultimate/FCIS_Ultimate
+Live: https://fcis-ultimate.github.io/ · Repo: https://github.com/fcis-ultimate/fcis-ultimate.github.io
 Reference lesson (copy its format exactly): `physics/lecture-01/index.html`
 
 ---
