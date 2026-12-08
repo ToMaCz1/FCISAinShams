@@ -2,6 +2,23 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · DEMO: course layout with the lecture in the centre (2026-12-08)
+
+A **demo only**, at `physics/demo/`. The real Lecture 1 page (`physics/lecture-01/`) is unchanged.
+- **Left sidebar = the whole course:** Physics 1 → Lecture 1…9. Each lecture holds:
+  - its grouped topics (Lecture 1 is now **5 topics instead of 14**);
+  - its Recording, Slides, Tutorial and Tutorial answers.
+  After the lectures come **Past year exams** (none in the course Drive yet, so it says so) and **Test banks** (Ch. 2–5 with answers).
+- **Centre = the original lecture:** a big viewer with tabs (▶ Recording · Slides · Tutorial · Answers), **⤢ Expand** to full screen, and "Open in Google Drive ↗". Anything clicked in the sidebar, from any lecture, opens here. The right-hand slides panel is gone.
+- **Concise notes:** each topic is short bullets, formula boxes and KEY POINTs. Worked examples are folded into "＋" boxes. Practicals and animations are kept. The 15 solved tutorial problems stay on the full Lecture 1 page, which the demo links to.
+- **Every file is a real Drive file** (`physics/course.js`). Missing ones are left out, not invented.
+  - Lectures 7–9 aren't uploaded yet (only Tutorial 7 exists).
+  - Some lectures have no slides or answers in the Drive.
+  - **Recordings are from previous years (2024/2025)**, from the doctor's own folder, and are labelled with their year.
+- New shared files: `assets/course.css` and `assets/course.js`. On phones, the sidebar becomes a "☰ Course" drawer.
+
+**What to check:** open https://fcis-ultimate.github.io/physics/demo/. Play the recording, switch tabs, use Expand, click Tutorial 4 answers under Lecture 4, then scroll the notes.
+
 ## `main` · direct pushes allowed (2026-12-08)
 - **New team rule:** anyone with access can push straight to `main`. Pull first, and add a CHANGELOG entry with each change. Branches and pull requests are now optional, for big or risky changes (see `AGENTS.md` → Publishing).
 - Site and repo moved: the live site is **https://fcis-ultimate.github.io/** and the repo is `fcis-ultimate/fcis-ultimate.github.io`.

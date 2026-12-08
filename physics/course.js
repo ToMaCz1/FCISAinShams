@@ -1,0 +1,38 @@
+/* Physics 1 — every real file from the course Google Drive, organised by lecture.
+   Only real Drive files. Anything missing is simply left out (never invent a link).
+   Recordings come from the doctor's previous-year folder, so their year is shown. */
+window.COURSE = {
+  code: "PHY1", title: "Physics 1", year: 1,
+  lectures: [
+    { n: 1, title: "Motion in One Dimension", ch: "Ch. 2", page: "physics/demo/",
+      files: { video: ["1IsZNwyUbvY5kW57RU5PtOWeYegJRY_EA", "Recording (2025)"], slides: ["1kbl1V8L_a3_Jrsbgpeak8iQ_2SXx78Mb", "Slides (with notes)"],
+               tutorial: ["1aqKCd_A709BLEHc1H-EAiluEN1_O3lib", "Tutorial 1"], answers: ["1MOULb0UlVJ_cXOmMt8vFrNGvvWkM_ZdT", "Tutorial 1 answers"] },
+      topics: [ ["t-position", "Position, displacement & distance"], ["t-velocity", "Velocity & speed"], ["t-accel", "Acceleration"],
+                ["t-kinematics", "Constant acceleration & the 4 equations"], ["t-freefall", "Free fall"] ] },
+    { n: 2, title: "Vectors", ch: "Ch. 3",
+      files: { video: ["1lFRQpJing1pNxpAXNrzdqPMRHm319oTJ", "Recording (2024)"], slides: ["10ffMiiqIDtJ3vQHVuZc108Vcdivj5Hsu", "Slides (with notes)"],
+               tutorial: ["1iXa0Uj35Jk7C-Ox_83snJTRTLiLvXw-v", "Tutorial 2"] } },
+    { n: 3, title: "Motion in Two Dimensions", ch: "Ch. 4",
+      files: { video: ["1VD8BMG7JuJtpBReCCfcUxODZRduyosW4", "Recording (2024)"],
+               tutorial: ["1u8GVqJwymhIvlr2isx4UFU08rEsXyhTi", "Tutorial 3"], answers: ["1gXnOKITV0GrhGt7p4-PTqExjN_86i12b", "Tutorial 3 answers"] } },
+    { n: 4, title: "The Laws of Motion", ch: "Ch. 5",
+      files: { video: ["1U8VienE7bnl2dDFiXLpG4Aj6PHdb2uJX", "Recording (2024)"],
+               tutorial: ["1MumvaKESzi-PnSUcb5Ow40_oQlYvAReE", "Tutorial 4"], answers: ["1zMI55mUFO_OLSECjfjqbCJd2yGW1_5UL", "Tutorial 4 answers"] } },
+    { n: 5, title: "Circular Motion (Ch. 4) + Revision", ch: "Ch. 4",
+      files: { video: ["1bfwYEnLwr5SX-PFfPFS2WVotEQJVeSES", "Recording · Part 1 (2025)"], video2: ["1WaV7rpQTLvKJ_w0j2oqmzE0TAe37UYES", "Recording · Part 2 revision (2024)"],
+               slides: ["18nfHeEBZJbThWnPX00pGgh6gpnqWssSw", "Slides · Part 1 (with notes)"], slides2: ["1sygHkcP1EplfnsYqLtUUrj52LAcBdFs-", "Slides · Part 2 revision (with notes)"] } },
+    { n: 6, title: "Circular Motion (Ch. 6)", ch: "Ch. 6",
+      files: { video: ["1VpDGtc4hEQPWVY4kSjfxQDGKyrMX--fA", "Recording (2025)"], slides: ["19tssEpwGQwdW6ytiNEwRCQgYq-8SYmBM", "Slides"],
+               tutorial: ["1g5A_omG2SjHwspdbBZWY4e6MPW9cOBln", "Tutorial 6"] } },
+    { n: 7, title: "Not uploaded yet", files: { tutorial: ["10XW7u9-5ivrCslQ7ImtjfWj6adpiHZrq", "Tutorial 7"] } },
+    { n: 8, title: "Not uploaded yet", files: {} },
+    { n: 9, title: "Not uploaded yet", files: {} }
+  ],
+  pastExams: [],   // none in the course Drive yet — add {id, label} when found
+  extras: [
+    ["1MaynBn6r3Xaga7KSQifPqvsSbm3O_t1k", "Test bank · Ch. 2 answers"], ["14LdGFksd6NTqH4OdXkoD2PsiGz_ycktt", "Test bank · Ch. 2"],
+    ["1uo0zR2Ei1xwVivXeOk39h3YypsRXDrId", "Test bank · Ch. 3"], ["14Fwr8iYfp_ioSamia1xeGiulUUzBUeZo", "Test bank · Ch. 3 answers"],
+    ["1W7BMXpmEL3H6RNacIV5w_xb36p2H3U56", "Test bank · Ch. 4"], ["1pSS5zHsUtDH0zBAwR6xnGJbeZSNNEcom", "Test bank · Ch. 4 answers"],
+    ["1gAPFh2OiiR2hBTJ98Y5LatxFX0M5OPVy", "Test bank · Ch. 5"], ["1wGSvJIdfd1M-ygSA79YGMma02wbLduNB", "Test bank · Ch. 5 answers"]
+  ]
+};
