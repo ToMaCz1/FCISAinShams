@@ -8,6 +8,44 @@
                   set:(k,v)=>{ try{ localStorage.setItem('fsh.'+k,JSON.stringify(v)); }catch(e){} } };
   const driveView = id => `https://drive.google.com/file/d/${id}/preview`;
   const driveOpen = id => `https://drive.google.com/file/d/${id}/view`;
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  function resolveMedia(raw){
+    if (typeof raw !== 'string') return null;
+    const s = raw.trim(); if (!s) return null;
+    if (/^[\w-]{15,}$/.test(s)) return { provider:'drive', embedUrl:driveView(s), openUrl:driveOpen(s) };
+    if (!/^https?:\/\//i.test(s)) return null;
+    const dm = s.match(/\/file\/d\/([\w-]+)/) || ((/drive\.google\.com|docs\.google\.com/i.test(s)) && s.match(/[?&]id=([\w-]+)/));
+    if (dm) return { provider:'drive', embedUrl:driveView(dm[1]), openUrl:driveOpen(dm[1]) };
+    const ym = s.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|live\/|shorts\/))([\w-]{6,})/i);
+    if (ym) return { provider:'youtube', embedUrl:`https://www.youtube.com/embed/${ym[1]}`, openUrl:`https://www.youtube.com/watch?v=${ym[1]}` };
+    return { provider:'external', embedUrl:s, openUrl:s };
+  }
+
+  function normalizeSources(lesson){
+    const out = [];
+    if (Array.isArray(lesson?.sources) && lesson.sources.length) {
+      lesson.sources.forEach((item, idx) => {
+        if (!item) return;
+        const r = resolveMedia(item.url ?? item.id); if (!r) return;
+        const type = (item.type === 'video' || r.provider === 'youtube') ? 'video' : 'pdf';
+        const key = String(item.key || (type === 'video' ? 'video' : 'doc-' + idx));
+        const label = String(item.label || (type === 'video' ? 'Recording' : (key === 'slides' ? 'Slides' : 'PDF')));
+        const badge = type === 'video' ? 'VIDEO' : (key === 'slides' ? 'SLIDES' : 'PDF');
+        out.push({ key, type, label, badge, ...r });
+      });
+      if (out.length) return out;
+    }
+    if (lesson?.drive) {
+      [['video','video','Recording','VIDEO'],['slides','pdf','Slides','SLIDES'],['tutorial','pdf','Tutorial','PDF'],['answers','pdf','Answers','PDF']].forEach(([key, defType, label, defBadge]) => {
+        const r = resolveMedia(lesson.drive[key]); if (!r) return;
+        const type = (defType === 'video' || r.provider === 'youtube') ? 'video' : 'pdf';
+        const badge = type === 'video' ? 'VIDEO' : defBadge;
+        out.push({ key, type, label, badge, ...r });
+      });
+    }
+    return out;
+  }
 
   /* ----- top bar tools ----- */
   const tools = $('.tools');
@@ -29,28 +67,53 @@
   // section numbers
   secs.forEach((s,i) => { const n = s.querySelector('.s-num'); if (n) n.textContent = String(i+1).padStart(2,'0'); });
 
-  /* ----- rail: slides from Google Drive + optional links ----- */
-  const rail = $('#rail');
-  if (rail && L.drive) {
-    const map = (L.slideMap||[]).map(([p,l]) => `<span>${p} · ${l}</span>`).join('');
-    const extras = (L.extras||[]).map(e => `<a href="${e.url}" target="_blank" rel="noopener">${e.title}<span>${e.sub||''}</span></a>`).join('');
+  /* ----- rail: lecture media switcher (video + PDFs) + optional links ----- */
+  const rail = $('#rail'), sources = normalizeSources(L);
+  const extrasHtml = (L.extras||[]).filter(e => e && /^https?:\/\//i.test(e.url||'')).map(e => `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}<span>${esc(e.sub||'')}</span></a>`).join('');
+  if (rail && (sources.length || extrasHtml)) {
+    const map = (L.slideMap||[]).map(([p,l]) => `<span>${esc(p)} · ${esc(l)}</span>`).join('');
+    const openLabel = p => p === 'youtube' ? 'Open on YouTube ↗' : (p === 'drive' ? 'Open in Google Drive ↗' : 'Open source ↗');
+    const first = sources[0];
+    const tabsHtml = sources.map((s, i) =>
+      `<button type="button" class="m-tab${i===0?' on':''}" data-idx="${i}" role="tab" aria-selected="${i===0}"><i>${s.type==='video'?'▶':'▤'}</i>${esc(s.label)}</button>`
+    ).join('');
     rail.innerHTML =
-      `<div class="collapse"><span>Lecture</span><button data-hide="rail" title="Hide">⟩</button></div>
-       <div class="panel" id="slidesPanel">
-         <div class="panel-h"><span>Original lecture</span><span class="live">● SLIDES</span><button id="btnExpand">⤢ Expand</button></div>
-         <div class="slide-view"><iframe title="Lecture slides" loading="lazy" allow="autoplay" src="${driveView(L.drive.slides)}"></iframe></div>
-         <div class="panel-b"><b>${L.lecture||''}</b><br><span class="muted">${L.lecturers||''}</span>
-           ${map ? `<div class="muted" style="margin-top:10px;font-size:12px">Where things are (scroll the viewer):</div><div class="slide-map">${map}</div>` : ''}
-           <div style="margin-top:10px;font-size:13px"><a href="${driveOpen(L.drive.slides)}" target="_blank" rel="noopener">Open in Google Drive ↗</a></div>
+      `<div class="collapse"><span>Lecture</span><button data-hide="rail" title="Hide">⟩</button></div>` +
+      (first ? `<div class="panel" id="slidesPanel">
+         <div class="panel-h"><span>Original lecture</span><span class="live" id="mediaBadge">● ${first.badge}</span><button id="btnExpand" type="button">⤢ Expand</button></div>
+         <div class="media-tabs" id="mediaTabs" role="tablist">${tabsHtml}<a class="m-open" id="mediaTabOpen" href="${esc(first.openUrl)}" target="_blank" rel="noopener">Open ↗</a></div>
+         <div class="slide-view"><iframe id="mediaFrame" title="Lecture media" loading="lazy" allow="autoplay; fullscreen" allowfullscreen src="${esc(first.embedUrl)}"></iframe></div>
+         <div class="panel-b"><b>${esc(L.lecture||'')}</b><br><span class="muted">${esc(L.lecturers||'')}</span>
+           ${map ? `<div id="slideMapWrap"${first.key === 'slides' ? '' : ' hidden'}><div class="muted" style="margin-top:10px;font-size:12px">Where things are (scroll the viewer):</div><div class="slide-map">${map}</div></div>` : ''}
+           <div style="margin-top:10px;font-size:13px"><a id="mediaOpenLink" href="${esc(first.openUrl)}" target="_blank" rel="noopener">${openLabel(first.provider)}</a></div>
          </div>
-       </div>
-       ${extras ? `<div class="extra"><h4>Other explanations (optional)</h4><div class="warn">⚠ Not part of the lecture. Your course may cover some details differently.</div>${extras}</div>` : ''}`;
-    const panel = $('#slidesPanel'), bx = $('#btnExpand');
-    bx.onclick = () => { const on = panel.classList.toggle('expanded'); bx.textContent = on ? '✕ Close' : '⤢ Expand'; };
-    addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('expanded')) bx.click(); });
+       </div>` : '') +
+      (extrasHtml ? `<div class="extra"><h4>Other explanations (optional)</h4><div class="warn">⚠ Not part of the lecture. Your course may cover some details differently.</div>${extrasHtml}</div>` : '');
+    if (first) {
+      const panel = $('#slidesPanel'), bx = $('#btnExpand'), frame = $('#mediaFrame'), badge = $('#mediaBadge');
+      const mapWrap = $('#slideMapWrap'), openLink = $('#mediaOpenLink'), tabOpen = $('#mediaTabOpen'), tabs = [...panel.querySelectorAll('.m-tab')];
+      const setExpanded = force => { const on = panel.classList.toggle('expanded', force); bx.textContent = on ? '✕ Close' : '⤢ Expand'; };
+      const selectSource = (idx, fromClick) => {
+        const s = sources[idx]; if (!s) return;
+        tabs.forEach((b, i) => { b.classList.toggle('on', i === idx); b.setAttribute && b.setAttribute('aria-selected', String(i === idx)); });
+        if (frame && frame.src !== s.embedUrl) frame.src = s.embedUrl;
+        if (badge) badge.textContent = '● ' + s.badge;
+        if (mapWrap) mapWrap.hidden = s.key !== 'slides';
+        if (openLink) { openLink.href = s.openUrl; openLink.textContent = openLabel(s.provider); }
+        if (tabOpen) tabOpen.href = s.openUrl;
+        if (fromClick && window.matchMedia && matchMedia('(max-width: 900px)').matches && !panel.classList.contains('expanded')) setExpanded(true);
+      };
+      tabs.forEach((b, i) => { b.onclick = () => selectSource(i, true); });
+      bx.onclick = () => setExpanded();
+      addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('expanded')) setExpanded(false); });
+    }
   }
   // links to tutorial / answers
-  $$('[data-drive]').forEach(a => { const id = (L.drive||{})[a.dataset.drive]; if (id) { a.href = driveOpen(id); a.target = '_blank'; a.rel = 'noopener'; } });
+  $$('[data-drive]').forEach(a => {
+    const key = a.dataset.drive;
+    const r = resolveMedia((L.drive||{})[key]) || sources.find(s => s.key === key);
+    if (r) { a.href = r.openUrl; a.target = '_blank'; a.rel = 'noopener'; }
+  });
 
   /* ----- layout: focus mode + collapse ----- */
   function applyLayout(){
@@ -92,6 +155,8 @@
     addEventListener('keydown', onKey);
   }
   window.FSH = {
+    resolveMedia,
+    normalizeSources,
     lightboxAnim: (name, opts) => lightbox(lb => { const box = document.createElement('div'); box.className = 'lb-anim anim'; lb.appendChild(box); return Anim.mount(box, name, opts, {big:true}); })
   };
   document.addEventListener('click', e => {

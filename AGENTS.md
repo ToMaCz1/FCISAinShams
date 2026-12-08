@@ -30,7 +30,7 @@ Reference lesson (copy its format exactly): `physics/lecture-01/index.html`
 
 ```
 assets/lesson.css      the whole look: badges, KEY POINT, AI and Math-basics boxes, focus mode, lightbox
-assets/lesson.js       builds the section list, slides panel (Google Drive), focus mode, Math-help switch, lightbox, formulas
+assets/lesson.js       builds the section list, lecture media panel (video + PDFs), focus mode, Math-help switch, lightbox, formulas
 assets/labs.js         reusable labs + live animations (Lab.*, Anim.*)
 assets/mathbasics.js   reusable beginner math explanations (keys listed below)
 physics/lecture-01/index.html   a lesson page: CONTENT ONLY
@@ -46,8 +46,11 @@ index.html             home page (temporary redirect)
    ```js
    window.LESSON = {
      course: "Physics 1", lecture: "Lecture 2 · Vectors", lecturers: "NN slides · Drs. …",
-     drive: { slides: "<Drive file id>", tutorial: "<id>", answers: "<id>" },   // from the batch Google Drive
-     slideMap: [[10,"Topic"], …],      // labels shown under the slides
+     // Accepts Google Drive file IDs, full Google Drive links, or YouTube links. Omit any field a lecture doesn't have:
+     drive: { video: "<Drive or YouTube link/id>", slides: "<Drive link/id>", tutorial: "<link/id>", answers: "<link/id>" },
+     // Optional custom list (e.g. from an Admin Dashboard or multi-part recordings); overrides `drive` for the viewer tabs:
+     // sources: [{ key: "video", type: "video", label: "Recording", url: "…" }, { key: "slides", type: "pdf", label: "Slides", url: "…" }],
+     slideMap: [[10,"Topic"], …],      // labels shown under the viewer when Slides is selected
      extras: [{title, sub, url}]       // optional outside links (shown as "not part of the lecture")
    };
    ```
