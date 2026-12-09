@@ -779,7 +779,206 @@
     };
   };
 
-  const MINH = { constantAcceleration:330, treeDiagram:320, vennOps:290, functionMachine:300 };
+  /* ================= Intro to Computer Science ================= */
+  function box(g, x, y, w, h, label, on, col){ // rounded-ish node with 1–2 line label
+    g.save(); if (on){ g.shadowColor = col || C.red; g.shadowBlur = 18; }
+    g.fillStyle = on ? 'rgba(208,2,27,.2)' : '#0f1013'; g.fillRect(x,y,w,h);
+    g.strokeStyle = on ? (col || C.red) : '#3a3d44'; g.lineWidth = on ? 2 : 1.2; g.strokeRect(x,y,w,h); g.restore();
+    const fs = w < 70 ? 9.5 : w < 100 ? 11 : 13, lines = String(label).split('\n');
+    lines.forEach((l,i) => txt(g, l, x+w/2, y+h/2 + (i - (lines.length-1)/2)*(fs+3) + fs*.35, on ? C.ink : '#a3a3a3', fs, 'center', on, SANS));
+  }
+  function chip(g, x, y, s, col, alpha=1){ // small labelled pill, centred at x,y; returns width
+    g.save(); g.globalAlpha *= alpha; g.font = '11px '+MONO; const w = g.measureText(s).width + 14;
+    g.fillStyle = '#16181c'; g.fillRect(x-w/2, y-9, w, 18); g.strokeStyle = col; g.lineWidth = 1; g.strokeRect(x-w/2, y-9, w, 18);
+    g.fillStyle = col; g.textAlign = 'center'; g.fillText(s, x, y+4); g.restore(); return w;
+  }
+
+  /* ---------- clickToScreen: 5 + 3 travels User → … → CPU (fetch/decode/execute/store) → … → Screen ---------- */
+  Anim.clickToScreen = function(cv, o){
+    const N = ['You\nclick', 'Input\ndevice', 'Operating\nsystem', 'Calculator\napp', 'RAM', 'CPU', 'RAM /\napp', 'OS /\ndisplay', 'Screen'];
+    const PH = ['FETCH', 'DECODE', 'EXECUTE', 'STORE'], PHT = ['get the next instruction from RAM', 'understand what it means', 'the ALU adds 5 + 3', 'save the result back to memory'];
+    const SEG = [ {k:'stop', d:1.8, at:0, card:'You click: 5 + 3 = on the calculator'},
+                  {k:'move', d:1.0, from:0, to:1}, {k:'move', d:1.0, from:1, to:2},
+                  {k:'stop', d:2.4, at:2, card:'Operating system: decides which app gets the input'},
+                  {k:'move', d:1.0, from:2, to:3}, {k:'move', d:1.0, from:3, to:4},
+                  {k:'stop', d:2.4, at:4, card:'RAM: the working area with code and data'},
+                  {k:'move', d:1.0, from:4, to:5},
+                  {k:'ph', d:1.3, ph:0}, {k:'ph', d:1.3, ph:1}, {k:'ph', d:1.3, ph:2},
+                  {k:'stop', d:2.4, at:5, ph:2, card:'EXECUTE: the ALU adds 5 + 3 = 8'},
+                  {k:'ph', d:1.3, ph:3},
+                  {k:'stop', d:2.2, at:5, ph:3, card:'STORE: the result goes back to memory'},
+                  {k:'move', d:1.0, from:5, to:6}, {k:'move', d:1.0, from:6, to:7}, {k:'move', d:1.0, from:7, to:8},
+                  {k:'stop', d:2.6, at:8, card:'Screen shows 8: ready for the next input'},
+                  {k:'fade', d:.6} ];
+    const TOTAL = SEG.reduce((a,s) => a+s.d, 0);
+    return function draw(T){
+      const [g,w,h] = fit(cv); const t = T % TOTAL;
+      let acc = 0, seg = SEG[0], u = 0, idx = 0;
+      for (let i = 0; i < SEG.length; i++){ if (t < acc + SEG[i].d){ seg = SEG[i]; idx = i; u = (t-acc)/SEG[i].d; break; } acc += SEG[i].d; }
+      const narrow = w < 560, alpha = seg.k === 'fade' ? 1-u : 1;
+      // layout: row 1 = nodes 0–4 left→right, row 2 = nodes 5–8 right→left (like slide 40, folded)
+      const m = 24, gap = narrow ? 8 : 16, bw = (w - 2*m - 4*gap)/5, bh = narrow ? 40 : 52, r1 = h*(narrow ? .43 : .30), r2 = h*(narrow ? .62 : .54);
+      const pos = i => i <= 4 ? [m + i*(bw+gap) + bw/2, r1] : [m + (9-i)*(bw+gap) + bw/2, r2];
+      // where is the token?
+      let at = 0, ph = -1;
+      for (let i = 0; i < idx; i++){ const S = SEG[i]; if (S.k === 'move') at = S.to; if (S.k === 'ph') ph = S.ph; }
+      let tp = pos(at);
+      if (seg.k === 'move'){ const a = pos(seg.from), b = pos(seg.to), e = ease(u); tp = [a[0]+(b[0]-a[0])*e, a[1]+(b[1]-a[1])*e]; }
+      if (seg.k === 'ph') ph = seg.ph; if (seg.ph !== undefined) ph = seg.ph;
+      const done = ph >= 2 && (seg.k !== 'ph' || seg.ph > 2 || u > .6) || at >= 6 || (seg.k === 'move' && seg.from >= 5);
+      const label = at >= 3 || (seg.k === 'move' && seg.from >= 3) ? (done ? '8' : '5 + 3') : '5';
+      g.fillStyle = C.bg2; g.fillRect(0,0,w,h); g.globalAlpha = alpha;
+      // links
+      for (let i = 0; i < 8; i++){ const a = pos(i), b = pos(i+1);
+        if (i === 4) arrow(g, a[0], a[1]+bh/2+2, b[0], b[1]-bh/2-4, '#3a3d44', 1.2);
+        else { const dir = i < 4 ? 1 : -1; arrow(g, a[0]+dir*(bw/2+2), a[1], b[0]-dir*(bw/2+4), b[1], '#3a3d44', 1.2); } }
+      // nodes
+      const cur = seg.k === 'move' ? -1 : at;
+      N.forEach((n,i) => { const p = pos(i); box(g, p[0]-bw/2, p[1]-bh/2, bw, bh, n, i === cur, i === 5 ? C.red : C.ink); });
+      // CPU instruction cycle panel
+      const py = h*(narrow ? .785 : .70), ph0 = m, pw = w - 2*m, cw = (pw - 3*gap)/4, ch = narrow ? 30 : 36;
+      const cpuOn = at === 5 && seg.k !== 'move';
+      txt(g, 'CPU instruction cycle', ph0, py - 8, cpuOn ? C.red : '#5c6068', 10, 'left', false, MONO);
+      PH.forEach((s,i) => { const x = ph0 + i*(cw+gap), on = cpuOn && ph === i;
+        box(g, x, py, cw, ch, s, on, C.red); if (i < 3) arrow(g, x+cw+1, py+ch/2, x+cw+gap-1, py+ch/2, '#3a3d44', 1); });
+      if (cpuOn && ph >= 0 && !narrow) txt(g, PHT[ph], ph0 + ph*(cw+gap) + cw/2, py+ch+16, C.muted, 11, 'center', false, SANS);
+      // token
+      if (seg.k !== 'fade' || u < 1){
+        const tx = tp[0], ty = tp[1] - bh/2 - 14;
+        g.save(); g.shadowColor = '#fff'; g.shadowBlur = 14; g.fillStyle = C.ink; g.beginPath(); g.arc(tp[0], tp[1]-bh/2-2, 4, 0, 7); g.fill(); g.restore();
+        txt(g, label, tx, ty, label === '8' ? C.red : C.ink, narrow ? 12 : 15, 'center', true, MONO);
+      }
+      g.globalAlpha = 1;
+      const stops = SEG.filter(x => x.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, 'from click to screen', si >= 0 ? `0${si+1} / 0${stops.length}` : '', t/TOTAL, 't = ' + t.toFixed(2) + ' s');
+      if (seg.k === 'stop'){ g.globalAlpha = Math.min(1, u*6); keyCard(g, w, seg.card, 24, 30); g.globalAlpha = 1; }
+    };
+  };
+
+  /* ---------- memoryLadder: the CPU looks in cache → RAM → secondary storage; power off/on ---------- */
+  Lab.memoryLadder = function(el, o){
+    const ASK = o.ask || [ {label:'Read x = 5', item:'x = 5'}, {label:'Use the calculator app', item:'calc app'}, {label:'Open photo.jpg', item:'photo.jpg'} ];
+    const q = shell(el, `<div class="choices">${ASK.map((a,i) => `<button class="ghost" type="button" data-a="${i}">${a.label}</button>`).join('')}
+        <button class="ghost" type="button" data-pw>⏻ Power off</button><button class="ghost" type="button" data-rs>↺ Reset</button></div>
+      <canvas width="900" height="400" data-minh="390"></canvas><div class="readout"></div><div class="key" data-verdict style="margin-bottom:0"></div>`);
+    const cv = q('canvas');
+    const L = ['CPU', 'Cache', 'RAM', 'Secondary\n(hard disk)'], DW = [0, .35, .8, 1.8]; // dwell = how long a look takes (fastest → slowest)
+    let S;
+    const reset = () => { S = { on:true, lv:{1:['x = 5'], 2:['OS', 'calc app', 'x = 5'], 3:['OS', 'calc app', 'photo.jpg', 'notes.docx']},
+      anim:null, card:null, found:null, log:'Pick something for the CPU to read.' }; };
+    reset();
+    const has = (l, it) => S.lv[l].includes(it), add = (l, it) => { if (!has(l,it)) S.lv[l].push(it); };
+    function ask(i){
+      if (S.anim) return; const it = ASK[i].item;
+      if (!S.on){ S.card = 'Computer is off: power it on first'; draw(); return; }
+      // plan the probe path: CPU → cache → RAM → disk until found
+      const path = []; let f = 0; for (const l of [1,2,3]){ path.push(l); if (has(l,it)){ f = l; break; } }
+      S.anim = {k:'probe', it, path, f, t0:performance.now()}; S.card = null; S.found = null; loop();
+    }
+    function power(){
+      if (S.anim) return;
+      if (S.on){ S.on = false; S.lv[1] = []; S.lv[2] = []; S.card = 'Power off: RAM + cache erased, ROM + disk kept';
+        S.log = 'RAM is volatile. ROM and secondary storage are non-volatile.'; q('[data-pw]').textContent = '⏻ Power on'; draw(); }
+      else { S.on = true; q('[data-pw]').textContent = '⏻ Power off'; S.anim = {k:'boot', t0:performance.now()}; S.card = null; loop(); }
+    }
+    el.querySelectorAll('[data-a]').forEach(b => b.onclick = () => ask(+b.dataset.a));
+    q('[data-pw]').onclick = power; q('[data-rs]').onclick = () => { reset(); q('[data-pw]').textContent = '⏻ Power off'; draw(); };
+    function loop(){ draw(); if (S.anim) requestAnimationFrame(loop); }
+    function geo(w, h){ const m = 20, gap = 14, cw = (w - 2*m - 3*gap)/4; return { m, gap, cw, top: 46, ch: Math.max(150, h*.4), x: l => m + l*(cw+gap) }; }
+    function draw(){
+      const [g,w,h] = fit(cv); g.clearRect(0,0,w,h); g.fillStyle = C.bg2; g.fillRect(0,0,w,h);
+      const G = geo(w,h), now = performance.now(), A = S.anim;
+      let probe = null, hot = -1;
+      if (A && A.k === 'probe'){
+        // timeline: travel .35 s between levels, dwell DW[l] at each
+        let tt = (now - A.t0)/1000, x = 0, done = false;
+        const seq = []; A.path.forEach(l => { seq.push({k:'go', l, d:.35}); seq.push({k:'look', l, d:DW[l]}); });
+        if (A.f) seq.push({k:'back', l:A.f, d: .5 + .3*A.f});
+        for (const s of seq){ if (tt < s.d){ x = {s, u: tt/s.d}; break; } tt -= s.d; }
+        if (!x){ done = true; }
+        if (!done){
+          const s = x.s, prev = s.l - 1;
+          if (s.k === 'go'){ probe = [G.x(prev) + G.cw/2 + (G.x(s.l)-G.x(prev))*ease(x.u), G.top + G.ch*.5]; }
+          else if (s.k === 'look'){ probe = [G.x(s.l) + G.cw/2, G.top + G.ch*.5]; hot = s.l; }
+          else { probe = [G.x(s.l) + G.cw/2 + (G.x(0)-G.x(s.l))*ease(x.u), G.top + G.ch*.5]; }
+        } else {
+          // finished: copy the item up into RAM and cache, report
+          const f = A.f; if (f){ if (f === 3) add(2, A.it); add(1, A.it); }
+          S.found = f; S.anim = null;
+          S.card = !f ? 'Not found anywhere' : f === 1 ? 'Found in cache: the fastest memory'
+            : f === 2 ? 'Found in RAM: the CPU reads it directly' : 'Found on the disk: first copied into RAM';
+          S.log = !f ? '' : `Looked in: ${A.path.map(l => L[l].replace('\n', ' ')).join(' → ')}. Now "${A.it}" is also in RAM and cache, so next time it is found faster.`;
+        }
+      }
+      if (A && A.k === 'boot'){
+        const tt = (now - A.t0)/1000;
+        if (tt < 1.2){ hot = 'rom'; S.card = 'Power on: BIOS in ROM prepares the hardware'; }
+        else if (tt < 2.6){ const u = ease((tt-1.2)/1.4); probe = [G.x(3)+G.cw/2 + (G.x(2)-G.x(3))*u, G.top + G.ch*.5]; S.card = 'BIOS loads the OS: from storage into RAM'; }
+        else { add(2, 'OS'); S.anim = null; S.card = 'OS is in RAM: the computer is ready'; S.log = 'Booting: ROM (BIOS) → loads OS from secondary storage → RAM.'; }
+      }
+      // level boxes
+      for (let l = 0; l < 4; l++){
+        const x = G.x(l), on = hot === l, isCpu = l === 0;
+        g.save(); if (on){ g.shadowColor = C.red; g.shadowBlur = 16; }
+        g.fillStyle = on ? 'rgba(208,2,27,.16)' : '#0f1013'; g.fillRect(x, G.top, G.cw, G.ch);
+        g.strokeStyle = on ? C.red : isCpu ? C.ink : '#3a3d44'; g.lineWidth = on ? 2 : 1.2; g.strokeRect(x, G.top, G.cw, G.ch); g.restore();
+        L[l].split('\n').forEach((s,i) => txt(g, s, x + G.cw/2, G.top - 22 + i*13, l && !S.on && l < 3 ? '#5c6068' : C.ink, w < 560 ? 10 : 12, 'center', !i, SANS));
+        if (isCpu){ txt(g, 'registers', x + G.cw/2, G.top + 22, '#7b7f88', 10, 'center', false, MONO); txt(g, S.on ? '' : 'off', x + G.cw/2, G.top + G.ch/2, C.muted, 12, 'center', false, MONO); continue; }
+        const items = S.lv[l]; items.forEach((it,i) => chip(g, x + G.cw/2, G.top + 22 + i*24, it, it === (A && A.it) && hot === l ? C.red : '#c8c8c8'));
+        if (!items.length) txt(g, l < 3 && !S.on ? 'empty (power off)' : 'empty', x + G.cw/2, G.top + G.ch/2, '#5c6068', 10, 'center', false, MONO);
+      }
+      // ROM under RAM/disk gap
+      const rx = G.x(2), ry = G.top + G.ch + 14, rw = G.cw, rh = 30, ron = hot === 'rom';
+      g.save(); if (ron){ g.shadowColor = C.red; g.shadowBlur = 16; } g.fillStyle = ron ? 'rgba(208,2,27,.16)' : '#0f1013'; g.fillRect(rx, ry, rw, rh);
+      g.strokeStyle = ron ? C.red : '#3a3d44'; g.strokeRect(rx, ry, rw, rh); g.restore();
+      txt(g, 'ROM', rx - 6, ry + rh/2 + 4, C.ink, 11, 'right', true, SANS); chip(g, rx + rw/2, ry + rh/2, 'BIOS', '#c8c8c8');
+      // speed scale (no numbers, like slide 25)
+      const sy = h - 26; g.strokeStyle = '#3a3d44'; g.lineWidth = 1.2; arrow(g, w/2, sy, G.m + 4, sy, '#3a3d44', 1.2); arrow(g, w/2, sy, w - G.m - 4, sy, '#3a3d44', 1.2);
+      txt(g, 'FASTEST', G.m + 18, sy - 7, C.muted, 10, 'left', true, MONO); txt(g, 'SLOWEST', w - G.m - 18, sy - 7, C.muted, 10, 'right', true, MONO);
+      // probe dot
+      if (probe){ g.save(); g.shadowColor = '#fff'; g.shadowBlur = 14; g.fillStyle = C.ink; g.beginPath(); g.arc(probe[0], probe[1], 6, 0, 7); g.fill(); g.restore(); }
+      if (S.card) keyCard(g, w, S.card, 12, ry + rh + 12);
+      const fl = S.found; q('.readout').innerHTML = `<div><b>power</b>${S.on ? 'on' : '<span style="color:' + C.red + '">off</span>'}</div>`
+        + `<div><b>found in</b>${fl ? L[fl].replace('\n', ' ') : '—'}</div><div><b>speed</b>${fl ? ['', 'fastest', 'fast', 'slowest'][fl] : '—'}</div>`;
+      q('[data-verdict]').innerHTML = `<span class="tag">NOTE</span><div>${S.log}</div>`;
+    }
+    addEventListener('resize', draw); draw();
+  };
+
+  /* ---------- sorter: put each item in the right group (presets of bins + items) ---------- */
+  Lab.sorter = function(el, o){
+    const P = o.presets || []; let pi = 0, order = [], k = 0, score = 0, placed = [], last = null;
+    const q = shell(el, `<div class="choices" data-ps>${P.map((p,i) => `<button class="ghost" type="button" data-p="${i}">${p.label}</button>`).join('')}</div>
+      <div data-card style="margin:12px 0;padding:14px 16px;border:1px solid #2E2E2E;background:#0f1013;font:600 18px Helvetica,Arial,sans-serif;text-align:center"></div>
+      <div class="choices" data-bins></div><div class="readout"></div><div class="key" data-verdict style="margin-bottom:0"></div>
+      <div data-done style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:10px"></div>`);
+    function start(i){
+      pi = i; const p = P[i]; order = p.items.map((_,j) => j); for (let j = order.length-1; j > 0; j--){ const r = Math.floor(Math.random()*(j+1)); [order[j], order[r]] = [order[r], order[j]]; }
+      k = 0; score = 0; placed = []; last = null;
+      q('[data-bins]').innerHTML = p.bins.map((b,j) => `<button class="ghost" type="button" data-b="${j}">${b}</button>`).join('');
+      el.querySelectorAll('[data-b]').forEach(b => b.onclick = () => pick(+b.dataset.b)); draw();
+    }
+    function pick(b){
+      const p = P[pi]; if (k >= order.length) return; const it = p.items[order[k]], ok = it[1] === b;
+      if (ok) score++; placed.push([it, b]); last = {it, ok, b}; k++; draw();
+    }
+    el.querySelectorAll('[data-p]').forEach(b => b.onclick = () => start(+b.dataset.p));
+    function draw(){
+      const p = P[pi]; if (!p) return;
+      el.querySelectorAll('[data-p]').forEach(b => b.classList.toggle('on', +b.dataset.p === pi));
+      const end = k >= order.length;
+      q('[data-card]').innerHTML = end ? `Done: ${score} / ${order.length} correct <button class="ghost" type="button" data-again style="margin-left:10px;font-size:13px">↻ Again</button>`
+        : `${p.items[order[k]][0]}<div style="font:11px 'JetBrains Mono',Consolas,monospace;color:${C.muted};margin-top:6px">item ${k+1} / ${order.length} · where does it go?</div>`;
+      const ag = q('[data-again]'); if (ag) ag.onclick = () => start(pi);
+      q('.readout').innerHTML = `<div><b>score</b>${score} / ${k}</div>` + (last ? `<div><b>last</b><span style="color:${last.ok ? C.ink : C.red}">${last.ok ? '✓ ' : '✗ '}${last.it[0]} → ${p.bins[last.it[1]]}</span></div>` : '');
+      q('[data-verdict]').innerHTML = last ? `<span class="tag">${last.ok ? 'CORRECT' : 'NOT QUITE'}</span><div>${last.it[2] || (last.it[0] + ' belongs to ' + p.bins[last.it[1]])}</div>` : `<span class="tag">HOW</span><div>${p.how || 'Click the group each item belongs to.'}</div>`;
+      q('[data-done]').innerHTML = p.bins.map((b,j) => `<div style="border:1px solid #2E2E2E;padding:8px 10px;font-size:13px"><b style="font-size:12px">${b}</b><div style="color:${C.muted};margin-top:4px">`
+        + placed.filter(x => x[0][1] === j).map(x => x[1] === j ? x[0][0] : `<span style="color:${C.red}">${x[0][0]}</span>`).join(' · ') + `</div></div>`).join('');
+    }
+    start(Math.min(o.preset || 0, P.length-1));
+  };
+
+  const MINH = { constantAcceleration:330, treeDiagram:320, vennOps:290, functionMachine:300, clickToScreen:340 };
   Anim.mount = function(box, name, opts, extra){
     const cv = document.createElement('canvas'); cv.width = 1280; cv.height = 620; cv.dataset.minh = MINH[name] || 230; box.appendChild(cv);
     const hint = document.createElement('div'); hint.className = 'hint'; box.appendChild(hint);

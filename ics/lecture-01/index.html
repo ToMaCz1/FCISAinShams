@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intro to Computer Science · Lecture 1 · Computer Fundamentals — FCIS Study Hub</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="../../assets/course.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../course.js"></script>
+<script defer src="../../assets/mathbasics.js"></script>
+<script defer src="../../assets/labs.js"></script>
+<script defer src="../../assets/lesson.js"></script>
+<script defer src="../../assets/course.js"></script>
+</head>
+<body data-lecture="1">
+
+<header class="top">
+  <a class="brand" href="../../" style="text-decoration:none">FCIS <b>/</b> Study Hub</a>
+  <div class="crumbs">Year 1 · <span>Intro to Computer Science</span> · Lecture 1</div>
+  <div class="ctools" style="margin-left:auto;display:flex;gap:8px"></div>
+</header>
+
+<div class="cwrap">
+<nav class="cside" aria-label="Course"></nav>
+
+<main class="cmain">
+
+  <div class="lhead">
+    <div><div class="kicker">Lecture 1 · Fundamentals</div><h1>Computer Fundamentals</h1></div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="rule-note" style="margin-top:18px">Course (slides 2–7): Drs. Naglaa Fathy, Doaa Mahmoud, Mohamed Ali · outline: computer fundamentals → numbering systems (binary, decimal, hex) → problem solving (flowcharts + algorithms) → C++ (variables, input/output, conditions, loops) · marks: final 50 · midterm 15 · lab quiz 15 · practical exam 20 · lecture attendance is required · optional book: <i>Understanding Computers: Today and Tomorrow</i>, 15th ed.</div>
+
+  <div class="notes-intro"><h2>Key notes</h2><span>Only from the lecture slides, Lab 1 and the 2024 midterm · 6 topics + step by step</span></div>
+
+  <!-- 1 ─────────────────────────────── -->
+  <section class="topic" id="t-what">
+    <h2><span class="tn">01</span>What computers do</h2>
+    <span class="src">Slides 10–13</span>
+    <ul class="pts">
+      <li>Computing isn't only desktops and laptops: phones, smartwatches, ATMs, smart TVs, car airbag systems, elevator controls and payment terminals are all computing systems.</li>
+      <li>A computing system <b>processes information according to instructions</b>.</li>
+      <li>Computers do <b>information processing</b>: they convert <b>data</b> into <b>information</b>.</li>
+    </ul>
+    <div class="qa">
+      <div><h4>Data</h4>Raw, unorganized facts. Can be text, graphics, audio or video.</div>
+      <div><h4>Information</h4>Data that has been processed into a <b>meaningful</b> form.</div>
+    </div>
+    <details class="more"><summary>Example: data → information (slide 11)</summary><div class="in">
+      <p>One customer's sale at a restaurant is <b>data</b>. It becomes <b>information</b> when the business uses many sales to find the most popular or least popular dish.</p>
+    </div></details>
+    <div class="eq"><div class="lbl">The information-processing cycle (slide 12)</div>Input → Processing → Output → Storage</div>
+    <details class="more"><summary>Example: 2 + 5 (slide 12)</summary><div class="in">
+      <ol class="steps">
+        <li><b>Input:</b> the user types the numbers 2 and 5.</li>
+        <li><b>Processing:</b> the computer adds 2 and 5.</li>
+        <li><b>Output:</b> the computer displays the result, <span class="ans">7</span>.</li>
+        <li><b>Storage:</b> the computer saves the output for future use.</li>
+      </ol>
+    </div></details>
+    <div class="qa">
+      <div><h4>Hardware</h4>The <b>physical parts</b> of a computer.</div>
+      <div><h4>Software</h4>The <b>programs or instructions</b> that tell the hardware what to do.</div>
+    </div>
+    <div class="key"><span class="tag">KEY POINT</span><div>Every computer = hardware + software. It turns data into information by input → processing → output → storage.</div></div>
+  </section>
+
+  <!-- 2 ─────────────────────────────── -->
+  <section class="topic" id="t-hardware">
+    <h2><span class="tn">02</span>Hardware: the five blocks</h2>
+    <span class="src">Slides 14–19, 26–30</span>
+    <ul class="pts">
+      <li>Every modern computer, from smartwatches to supercomputers, has <b>five functional blocks</b>: input · CPU (processing) · output · storage · communication devices.</li>
+    </ul>
+    <div class="note rev" data-kind="Question unclear" data-where="Slide 14 · block diagram">The slide-14 diagram draws <b>Main Memory inside the CPU box</b>. The text on slides 20, 25 and 37 treats RAM as separate from the CPU (the CPU accesses it directly and fetches from it). We follow the text: RAM is primary memory outside the CPU.</div>
+    <div class="tablewrap"><table class="cmp">
+      <tr><th>Block</th><th>Job</th><th>Examples from the slides</th></tr>
+      <tr><td><b>1. Input</b></td><td>Put data into the computer</td><td>Keyboard, pointing device (mouse), graphics tablet, joystick, touch screen, scanner, microphone, digital camera, webcam</td></tr>
+      <tr><td><b>2. Processing</b></td><td>Calculate and control the computer</td><td>CPU, GPU</td></tr>
+      <tr><td><b>3. Output</b></td><td>Show results to the user</td><td>Monitor, printer, speakers, headset, projector, plotter</td></tr>
+      <tr><td><b>4. Storage</b></td><td>Store data on / read data from storage media</td><td>RAM, cache, ROM · hard disk, SD card, flash disk (topic 3)</td></tr>
+      <tr><td><b>5. Communication</b></td><td>Send data and instructions between devices, wired or wireless</td><td>Bluetooth, network cards (NIC), routers, repeaters</td></tr>
+    </table></div>
+    <h3>The CPU (processing)</h3>
+    <ul class="pts">
+      <li>The <b>CPU</b> is the <b>brain</b> of the computer: it performs calculations and controls the computer's operation. Also called the <b>microprocessor</b> or <b>processor</b>. PC CPUs are often made by Intel or AMD.</li>
+      <li>A <b>core</b> is one processing unit inside the CPU. Each core can execute instructions, so more cores = more tasks at the same time.</li>
+      <li>The <b>GPU</b> (graphics processing unit) is a specialized processor that does <b>many calculations in parallel</b>: graphics, video, gaming, AI. It sits on a graphics card or is built into the CPU, and works <b>alongside</b> the CPU, not instead of it.</li>
+    </ul>
+    <details class="more"><summary>Core counts (slide 17)</summary><div class="in">
+      <div class="tablewrap"><table class="cmp">
+        <tr><th>Name</th><th>Processing units on one CPU</th></tr>
+        <tr><td>Dual core</td><td>2</td></tr><tr><td>Quad core</td><td>4</td></tr><tr><td>Hexa-core</td><td>6</td></tr>
+      </table></div>
+    </div></details>
+    <h3>Communication devices &amp; networks</h3>
+    <ul class="pts">
+      <li>A <b>network</b> is a collection of hardware and devices (computers) connected together.</li>
+      <li>On a network, users can <b>share hardware</b> (e.g. a printer), <b>software</b> and <b>data</b> (files).</li>
+    </ul>
+    <h3>The motherboard</h3>
+    <ul class="pts">
+      <li>The <b>motherboard</b> is the main circuit board that physically connects the computer's components. It holds the CPU, RAM, ROM, etc.</li>
+      <li>It has <b>slots</b> for extra hardware, added as <b>expansion cards</b>: graphics cards, sound cards, network interface cards (NIC), wireless cards.</li>
+      <li>Inside a PC case (slide 27): processor (under the heatsink), memory (RAM), motherboard with ports, graphics card, storage (hard drive, optical drive) and the <b>power supply</b>, which converts electricity so the components can use it.</li>
+    </ul>
+    <details class="more"><summary>Labelled motherboard parts (slide 28)</summary><div class="in">
+      <p>CPU socket · heat sink · RAM memory slots · BIOS chip · PCI and AGP slots (for expansion cards) · SATA and IDE connectors (for drives) · 24-pin and 8-pin power connectors · case-fan connector · ports: USB, HDMI, VGA, DVI, PS/2, audio, modem.</p>
+    </div></details>
+    <div data-lab="sorter" data-num="1" data-title="Which hardware block is it?" data-opts='{"presets":[
+      {"label":"Hardware blocks","how":"Click the block each device belongs to (slides 15–26).","bins":["Input","Processing","Output","Storage","Communication"],"items":[
+        ["Keyboard",0],["Scanner",0],["Microphone",0],["Webcam",0],["Touch screen",0,"A touch screen is listed with the input devices on slide 15."],["Joystick",0],
+        ["CPU",1],["GPU",1,"The GPU is a processor (slide 18): it does many calculations in parallel."],
+        ["Monitor",2],["Printer",2],["Projector",2],["Plotter",2],["Speakers",2],
+        ["RAM",3],["Hard disk (HDD)",3],["Flash disk",3],["SD card",3],
+        ["Router",4],["Bluetooth",4],["Network card (NIC)",4],["Repeater",4]]}]}'></div>
+    <div class="key"><span class="tag">KEY POINT</span><div>Input → CPU → output, with storage to keep data and communication devices to share it. The motherboard connects them all.</div></div>
+  </section>
+
+  <!-- 3 ─────────────────────────────── -->
+  <section class="topic" id="t-memory">
+    <h2><span class="tn">03</span>Memory &amp; storage</h2>
+    <span class="src">Slides 20–25</span>
+    <div class="qa">
+      <div><h4>A) Primary memory</h4>Memory the <b>CPU can access directly</b>: RAM, cache, ROM.</div>
+      <div><h4>B) Secondary memory</h4>Long-term, persistent storage, <b>not accessed directly</b> by the CPU: hard disk (HDD), SD cards, flash disk. Keeps data after the power is off.</div>
+    </div>
+    <div class="tablewrap"><table class="cmp">
+      <tr><th>Primary memory</th><th>What it does</th><th>Power off?</th></tr>
+      <tr><td><b>RAM</b> (random access memory, main memory)</td><td>Temporarily stores the programs and data the CPU needs. Very fast, to keep up with the CPU.</td><td><b>Erased</b> (volatile)</td></tr>
+      <tr><td><b>Cache</b></td><td>Small, fast memory that stores <b>frequently accessed</b> data and instructions to speed up processing. <b>Faster</b> than RAM but <b>smaller</b>.</td><td>(part of primary memory)</td></tr>
+      <tr><td><b>ROM</b> (read only memory)</td><td>Stores the <b>BIOS</b> program.</td><td><b>Kept</b> (non-volatile)</td></tr>
+    </table></div>
+    <div class="note rev" data-kind="Question unclear" data-where="Slides 21–22 · where cache is">Slide 21 says cache is "built into the processor". Slide 22 shows two places: cache <b>within the CPU chip</b> and cache on a <b>separate chip close to the CPU</b>. Both are from the lecture; slide 22 is the fuller picture.</div>
+    <ul class="pts">
+      <li><b>BIOS</b> (Basic Input/Output System) starts when the computer is powered on. It <b>initializes the hardware</b> (prepares it for use), then <b>finds the storage device with the operating system and loads the OS into RAM</b>.</li>
+      <li>Traditionally ROM was read-only, but modern computers keep the BIOS in a chip that <b>can be updated</b>.</li>
+    </ul>
+    <div class="eq"><div class="lbl">Speed (slide 25): primary memory is faster than secondary</div>CPU + cache (fastest) → RAM → hard disk (slowest)</div>
+    <div data-lab="memoryLadder" data-num="2" data-title="Where does the CPU find the data? Power off and on" data-predict="the CPU wants photo.jpg, which is only on the hard disk. Can it read it straight from the disk?" data-reveal="No. The disk is secondary memory, so photo.jpg is first loaded into RAM (and cache)."></div>
+    <div class="key"><span class="tag">KEY POINT</span><div>RAM is the fast, temporary working area (erased at power-off). ROM keeps the BIOS. Secondary storage keeps everything long-term but is the slowest.</div></div>
+  </section>
+
+  <!-- 4 ─────────────────────────────── -->
+  <section class="topic" id="t-software">
+    <h2><span class="tn">04</span>Software</h2>
+    <span class="src">Slides 31–35</span>
+    <div class="qa">
+      <div><h4>1) System software</h4>Makes the individual hardware components work smoothly. Three kinds: <b>operating system</b>, <b>drivers</b>, <b>system utilities</b>.</div>
+      <div><h4>2) Application software</h4>A program that helps users do <b>specific tasks</b>: Microsoft Word, Excel, Zoom, Google Apps, media player, Photoshop.</div>
+    </div>
+    <h3>Operating system (OS)</h3>
+    <ul class="pts">
+      <li>The <b>main software</b>: it manages the hardware and runs other programs. It is the <b>intermediary between applications and hardware</b>. Without an OS, a computer cannot work or run apps.</li>
+      <li>Examples: Windows, macOS, Linux (Ubuntu, Fedora, Debian), mobile OS (Android, iOS).</li>
+      <li>What it does:
+        <ul>
+          <li><b>Manages hardware:</b> decides which app uses which hardware (CPU, RAM, storage, input/output) and when.</li>
+          <li><b>Allocates memory:</b> decides how much RAM each app gets.</li>
+          <li><b>Manages CPU usage:</b> schedules processor time so many apps run smoothly.</li>
+        </ul></li>
+    </ul>
+    <h3>Drivers</h3>
+    <ul class="pts">
+      <li>Programs that let the OS <b>recognize and communicate with</b> hardware devices. The driver <b>translates OS commands</b> into instructions the hardware understands.</li>
+      <li>Examples: audio, printer, graphics card and network (Wi-Fi, Ethernet) drivers.</li>
+    </ul>
+    <div class="key"><span class="tag">KEY POINT</span><div>Drivers are <b>software</b>, NOT hardware (slide 34).</div></div>
+    <h3>System utilities</h3>
+    <ul class="pts">
+      <li>System software that <b>optimizes and maintains</b> the computer's hardware, operating system and data.</li>
+      <li>Examples (slide 35): antivirus, firewall, disk cleanup, backup software, file compression, uninstallers, system optimization utilities.</li>
+    </ul>
+    <div data-lab="sorter" data-num="3" data-title="System or application software?" data-opts='{"presets":[
+      {"label":"Software types","how":"Click the kind of software each item is (slides 31–35).","bins":["System: OS","System: driver","System: utility","Application"],"items":[
+        ["Windows",0],["Linux (Ubuntu)",0],["Android",0],["macOS",0],
+        ["Printer driver",1],["Graphics card driver",1],["Wi-Fi driver",1,"Network drivers (Wi-Fi, Ethernet) are on slide 34."],
+        ["Antivirus",2],["Disk cleanup",2],["Backup software",2],["File compression (ZIP)",2],["Uninstaller",2],
+        ["Microsoft Word",3],["Zoom",3],["Photoshop",3],["Media player",3]]}]}'></div>
+  </section>
+
+  <!-- 5 ─────────────────────────────── -->
+  <section class="topic" id="t-click">
+    <h2><span class="tn">05</span>From your click to the screen</h2>
+    <span class="src">Slides 36–40</span>
+    <div class="pair">
+      <div>
+        <p>You open a calculator app and click <b>5 + 3 =</b>. What actually happens?</p>
+        <ol class="steps">
+          <li><b>You click</b> a number on the calculator.</li>
+          <li>The <b>input device</b> receives the position of the button you clicked.</li>
+          <li>The <b>operating system</b> decides which application should receive this input.</li>
+          <li>The <b>calculator app</b> interprets it: you clicked the button for 5. Now it's ready for the next input.</li>
+          <li><b>RAM:</b> the app's instructions (code) and data (state) are in main memory, the computer's <b>working area</b>. The CPU fetches from here.</li>
+          <li><b>Inside the CPU:</b> the instruction cycle runs (below).</li>
+          <li>The result goes back through <b>RAM / the app</b> and the <b>OS / display</b> to the <b>screen</b>.</li>
+        </ol>
+      </div>
+      <figure><div data-anim="clickToScreen"></div><figcaption>Click to pause · ⤢ to enlarge</figcaption></figure>
+    </div>
+    <details class="more"><summary>What RAM holds for 5 + 3 (slide 37)</summary><div class="in">
+      <div class="tablewrap"><table class="cmp">
+        <tr><th>Instructions (code)</th><th>Data (state)</th></tr>
+        <tr><td>LOAD 5</td><td>5</td></tr><tr><td>ADD NEXT</td><td>+</td></tr><tr><td>STORE RESULT</td><td>3</td></tr><tr><td>DISPLAY RESULT</td><td>Result: —</td></tr>
+      </table></div>
+    </div></details>
+    <div class="eq"><div class="lbl">CPU instruction cycle (slide 38) · repeats very fast</div>1 FETCH → 2 DECODE → 3 EXECUTE → 4 STORE → (back to FETCH)</div>
+    <div class="tablewrap"><table class="cmp">
+      <tr><th>Step</th><th>What happens</th></tr>
+      <tr><td><b>Fetch</b></td><td>Get the next instruction from memory</td></tr>
+      <tr><td><b>Decode</b></td><td>Understand what the instruction means</td></tr>
+      <tr><td><b>Execute</b></td><td>Do the operation (e.g. add 5 + 3)</td></tr>
+      <tr><td><b>Store</b></td><td>Save the result back to memory for later use</td></tr>
+    </table></div>
+    <ul class="pts">
+      <li>Each operation the CPU performs is called an <b>instruction</b>.</li>
+      <li>The CPU is made of three parts (slide 39):
+        <ul>
+          <li><b>Control unit (CU):</b> gets instructions from memory, interprets them and carries them out.</li>
+          <li><b>Arithmetic logic unit (ALU):</b> arithmetic (+, −, ×, ÷) and logical operations (comparing data items).</li>
+          <li><b>Registers:</b> hold intermediate results during processing.</li>
+        </ul></li>
+    </ul>
+    <div class="key"><span class="tag">KEY POINT</span><div>Cache stores the <b>frequently used</b> data; a register stores the data the CPU is <b>processing right now</b> (slide 39).</div></div>
+  </section>
+
+  <!-- 6 ─────────────────────────────── -->
+  <section class="topic" id="t-types">
+    <h2><span class="tn">06</span>Types of computers &amp; choosing a laptop</h2>
+    <span class="src">Slides 41–48</span>
+    <div class="qa">
+      <div><h4>Personal computers</h4>Designed for <b>one user at a time</b>: desktop, all-in-one, laptop, tablet, smartphone.</div>
+      <div><h4>Computers for organizations</h4>Used by <b>many people at the same time</b>.</div>
+    </div>
+    <div class="tablewrap"><table class="cmp">
+      <tr><th>Organization computer</th><th>Used for</th></tr>
+      <tr><td><b>Minicomputers</b> (midrange servers)</td><td>Smaller companies</td></tr>
+      <tr><td><b>Mainframes</b></td><td>Large processing jobs</td></tr>
+      <tr><td><b>Supercomputers</b></td><td>Extremely high-speed processing</td></tr>
+    </table></div>
+    <details class="more"><summary>Tips for choosing a laptop (slides 44–48)</summary><div class="in">
+      <ul class="pts">
+        <li><b>Prioritize an SSD</b> (solid state drive) over an older mechanical hard drive, for fast booting and file loading.</li>
+        <li><b>Target 16 GB of RAM.</b> 8 GB is common in budget laptops, but 16 GB is better for multitasking and lasts longer.</li>
+        <li><b>Check upgradeability:</b> laptop memory and storage are often soldered, so check what can be upgraded before buying.</li>
+        <li><b>Compare CPUs with PassMark</b> (CPUBenchmark.net), using the CPU Mark score: under 6,000 = low performance for basic tasks · 10,000 = baseline for modern daily use and Windows 11 · 20,000+ = high performance. Slides 47–48 show lookups for an Intel Ultra 7 255U and an AMD R7-170H.</li>
+      </ul>
+      <details class="ai"><summary>Further details · Generated by AI <em>not from the lecture</em></summary><div class="body">
+        <p>An <b>SSD</b> is secondary storage (like a hard disk) but it stores data on flash memory chips with no moving parts, which is why it is much faster than a mechanical hard drive.</p>
+      </div></details>
+    </div></details>
+    <div class="key"><span class="tag">KEY POINT</span><div>One user at a time → personal computer. Many users at the same time → minicomputer, mainframe or supercomputer.</div></div>
+  </section>
+
+  <!-- 7 ─────────────────────────────── -->
+  <section class="topic" id="t-steps">
+    <h2><span class="tn">07</span>Midterm Q1 + Lab 1 · step by step</h2>
+    <span class="src">Midterm 2024 Q1 · Lab 1</span>
+    <p style="color:var(--muted,#A3A3A3)">Lecture 1 has no section sheet (Sheet 1 is on numbering systems, Lectures 2–3). These are the Lecture-1 questions from the <b>2024 midterm</b> (Question 1, 5 marks) and the steps from <b>Lab 1</b>.</p>
+    <div class="note rev" data-kind="Answer missing steps" data-where="Midterm 2024 · Question 1">The Drive has <b>no answer key</b> for the 2024 midterm. The answers below are ours, each checked against the slide named in the solution.</div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">1</span><div>
+      <p>…… is the brain of the computer that performs calculations and controls the computer's operation.<br>a) Hard drive · b) CPU · c) RAM · d) Network card</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Slide 16: "CPU is the brain of a computer. It performs calculations and control computer's operation."</li>
+        <li><span class="ans">b) CPU</span></li>
+      </ol></details></div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">2</span><div>
+      <p>Which of the following is NOT an example of application software?<br>a) Microsoft Word · b) Google Chrome · c) Windows OS · d) Adobe Photoshop</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Slide 32: Windows is an <b>operating system</b>, which is <b>system software</b>.</li>
+        <li>Word and Photoshop are listed as application software (slide 31). Chrome isn't named on the slides, but it is a program for a specific task (browsing), so it is an application too.</li>
+        <li><span class="ans">c) Windows OS</span></li>
+      </ol></details></div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">3</span><div>
+      <p>Anti-virus programs, disk cleanup and backup software are examples of …… software.<br>a) utility · b) system · c) application · d) firmware</p>
+      <div class="note rev" data-kind="Question unclear" data-where="Midterm 2024 · Q1.3">By slide 35, utilities <b>are</b> system software ("System Software: 3. System Utilities"), so (a) and (b) both fit the lecture. We pick (a), the more specific name the slide uses for these exact examples.</div>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Slide 35 lists antivirus, disk cleanup and backup software as <b>examples of utility software</b>.</li>
+        <li><span class="ans">a) utility</span></li>
+      </ol></details></div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">4</span><div>
+      <p>…… is a primary memory used to store frequently accessed data.<br>a) ROM · b) RAM · c) Register · d) Cache</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Slide 21: cache memory "is used to store frequently accessed data and instructions". Slide 39 agrees: cache stores the frequently used data, while a register holds the data being processed now.</li>
+        <li><span class="ans">d) Cache</span></li>
+      </ol></details></div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">5</span><div>
+      <p>…… is designed to meet the needs of smaller companies or businesses.<br>a) Personal computer · b) Minicomputer · c) Mainframe · d) Supercomputer</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Slide 43: minicomputers (midrange servers) are "for smaller companies".</li>
+        <li><span class="ans">b) Minicomputer</span></li>
+      </ol></details></div></div></div>
+
+    <h3>Lab 1 · Word, Google Drive &amp; Gmail</h3>
+    <p style="color:var(--muted,#A3A3A3)">Lab 1 is hands-on (it is not about the lecture topics). The lab's exercise: make a document like the one in the lab picture in 15 minutes. <a class="src" data-drive="tutorial" href="#">Lab 1 slides ↗</a></p>
+    <div class="note rev" data-kind="Possible error in source" data-where="Lab 1 · slide 7">Slide 7 says Word was first released in 1990 and that Word 2010 is "Version 13". These dates/version numbers look doubtful and should be checked. They are not needed for the exercise, so they are left out here.</div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">A</span><div>
+      <p>Make Word build the table of contents for you.</p>
+      <details class="sol"><summary>Steps</summary><ol class="steps">
+        <li>Home ribbon → <b>Styles</b>: format each chapter title, section and subsection with a heading style (Chapter 1 · Section 1 · Subsection 1).</li>
+        <li>Because the headings use styles, Word can <b>auto-generate the table of contents</b> (lab slide 21).</li>
+      </ol></details></div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">B</span><div>
+      <p>Number your figures automatically.</p>
+      <details class="sol"><summary>Steps</summary><ol class="steps">
+        <li>Select the picture → References ribbon → <b>Insert Caption</b>.</li>
+        <li>Name it; Word numbers the figures automatically (lab slide 32).</li>
+      </ol></details></div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">C</span><div>
+      <p>Add headers, footers and page numbers.</p>
+      <details class="sol"><summary>Steps</summary><ol class="steps">
+        <li>Insert ribbon → header/footer, or <b>double-click</b> the header/footer area to edit it.</li>
+        <li>Header &amp; Footer Tools: insert page number, number of pages, date, time; set a different first page; restart numbering (1, i, a…) per chapter or section.</li>
+        <li>To give each chapter its own header/footer, separate chapters with <b>Breaks</b> (Page Layout ribbon) (lab slides 14, 33).</li>
+      </ol></details></div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">D</span><div>
+      <p>Check spelling and track changes with other authors.</p>
+      <details class="sol"><summary>Steps</summary><ol class="steps">
+        <li>Review ribbon → select text (or nothing, for the whole document) → <b>Spelling &amp; Grammar</b> → accept or ignore each suggestion. Don't add wrong words to the dictionary.</li>
+        <li>Turn on <b>Track Changes</b> so others see your edits; add <b>comments</b>; accept or reject each change.</li>
+        <li>No tracking? Use <b>Compare</b> to see the differences between two versions, or <b>Combine</b> changes from several authors (lab slides 34–36).</li>
+      </ol></details></div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">E</span><div>
+      <p>Useful keys (lab slide 20).</p>
+      <details class="sol"><summary>Steps</summary><ol class="steps">
+        <li><b>Enter</b> = new paragraph · <b>Shift+Enter</b> = new line in the same paragraph · <b>Ctrl+Enter</b> = new section (as the lab slide says).</li>
+      </ol></details></div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">F</span><div>
+      <p>Share a Google Drive file or folder, and send an email.</p>
+      <details class="sol"><summary>Steps</summary><ol class="steps">
+        <li>google.com → log in → Google Apps menu → <b>Drive</b>. "My Drive" = your files, "Shared with me" = files others shared.</li>
+        <li>Share with one person: right-click the file/folder → <b>Share</b> → enter their email → choose <b>edit</b> or <b>view</b>.</li>
+        <li>Share with many people: right-click → <b>Get shareable link</b> → sharing settings.</li>
+        <li>Gmail: Google Apps menu → Gmail → <b>Compose</b> → <b>To</b> (the address) and <b>Subject</b> (a short title) (lab slides 42–54).</li>
+      </ol></details></div></div></div>
+  </section>
+
+</main>
+</div>
+</body>
+</html>

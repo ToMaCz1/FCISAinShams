@@ -8,6 +8,7 @@ Each skill is a plain instruction file an AI follows to build lecture pages the 
 | `fcis-physics1/` | **Subject profile:** Physics 1's Drive folders, lecture↔chapter map, conventions and fitting practicals. |
 | `fcis-ps/` | **Subject profile:** Probability & Statistics (Drive folders, lecture↔section map, conventions, practicals). |
 | `fcis-calc1/` | **Subject profile:** Calculus 1 (Drive folders, where the handwritten-section transcriptions are, lecture↔section map, conventions, practicals). |
+| `fcis-ics/` | **Subject profile:** Intro to Computer Science (Drive folders, where the handwritten-notes transcriptions are, lecture↔sheet/lab map, conventions, practicals). |
 | `fcis-<subject>/` | Added for each subject after its **Lecture 1** is finished and approved. |
 
 ## How to use them

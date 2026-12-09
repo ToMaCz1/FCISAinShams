@@ -2,6 +2,14 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · Intro to Computer Science Lecture 1 + the fcis-ics skill (2026-12-09)
+- **New page `ics/lecture-01/`** (Computer Fundamentals), course layout. 6 topics + "Midterm Q1 + Lab 1 · step by step". Lecture 1 has no section sheet (Sheet 1 is on number systems), so the step-by-step part covers the 5 Lecture-1 MCQs from Midterm 2024 Q1 plus how-to steps from Lab 1 (Word, Drive, Gmail).
+- **`ics/course.js`**: Lectures 1–10 with every real Drive file: slides, "with notes" slides (L2–L10, as `slides2`), 2026 recordings, Sheets 1–2, Labs 1–9 (as extras), and Midterm 2024. Lab numbers don't match lecture numbers.
+- **New in `assets/labs.js`** (Intro to CS block): `Anim.clickToScreen` (5 + 3 from your click through the OS, RAM and the CPU's fetch/decode/execute/store cycle to the screen), `Lab.memoryLadder` (cache → RAM → disk lookup; power off/on), and `Lab.sorter` (a generic "put each item in the right group" quiz with presets). `assets/catalog.js`: `"1:ICS"` on the home page.
+- **`skills/fcis-ics/`**: the subject profile (Drive folders, where the handwritten-notes transcriptions for L2–L10 are in `fcis-notes/ics/`, the lecture ↔ sheet/lab map, conventions and practicals).
+- Review notes (Review mode only): slide 14 puts main memory inside the CPU · slides 21/22 disagree on where the cache is · Midterm 2024 has no answer key (our answers) · Midterm Q1.3 has two fitting answers · Lab 1 slide 7's Word dates/version look doubtful. No corrections.
+
+**What to check:** https://fcis-ultimate.github.io/ics/lecture-01/?review=1 (open the 3 practicals; try "Open photo.jpg" then "Power off" in Practical 2).
 ## `main` · Calculus 1 Lecture 1 + the fcis-calc1 skill (2026-12-09)
 - **New page `calc1/lecture-01/`** (Inequalities, Functions, Domain & Range), course layout. 5 topics + "Section 1 · step by step" (inequalities Q1–Q7, vertical line test graphs 1–4, domain & range of 6 functions).
 - **`calc1/course.js`**: Lectures 1–9 with every real Drive file (slides, recordings, Section 1–9, Midterm 27, Assignment 27). The "Records" videos are dated 2023, so they are labelled "Recording (earlier year)".
