@@ -213,3 +213,6 @@ button.ghost.on{border-color:var(--red);color:var(--red)}
   .hero h1{font-size:32px} .crumbs,.prog{display:none} .top{gap:10px;padding:0 14px} .tbtn{padding:5px 8px}
   .collapse{display:none}
 }
+
+/* sub-headings inside a topic (e.g. Calculus 1 Lecture 1) */
+.topic h3{margin:24px 0 8px;font-size:15px;color:var(--ink)}

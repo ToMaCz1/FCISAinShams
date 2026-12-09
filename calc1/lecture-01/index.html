@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculus 1 · Lecture 1 · Inequalities, Functions, Domain &amp; Range — FCIS Study Hub</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="../../assets/course.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../course.js"></script>
+<script defer src="../../assets/mathbasics.js"></script>
+<script defer src="../../assets/labs.js"></script>
+<script defer src="../../assets/lesson.js"></script>
+<script defer src="../../assets/course.js"></script>
+</head>
+<body data-lecture="1">
+
+<header class="top">
+  <a class="brand" href="../../" style="text-decoration:none">FCIS <b>/</b> Study Hub</a>
+  <div class="crumbs">Year 1 · <span>Calculus 1</span> · Lecture 1</div>
+  <div class="ctools" style="margin-left:auto;display:flex;gap:8px"></div>
+</header>
+
+<div class="cwrap">
+<nav class="cside" aria-label="Course"></nav>
+
+<main class="cmain">
+
+  <div class="lhead">
+    <div><div class="kicker">Lecture 1 · Chapter 1</div><h1>Inequalities, Functions, Domain &amp; Range</h1></div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="rule-note" style="margin-top:18px">Course (slide 2): book <i>Calculus</i>, 3rd edition · final exam 60 · midterm 15 · assignments 20 · quizzes 5 · sections = exercises on the lectures.</div>
+
+  <div class="notes-intro"><h2>Key notes</h2><span>Only from the lecture slides + Section 1 · 5 topics + section</span></div>
+
+  <!-- 1 ─────────────────────────────── -->
+  <section class="topic" id="t-sets">
+    <h2><span class="tn">01</span>Calculus, number sets &amp; symbols</h2>
+    <span class="src">Slides 3–13</span>
+    <ul class="pts">
+      <li><b>Calculus</b> studies the <b>continuous change of functions</b>. It has two branches that work together:</li>
+    </ul>
+    <div class="qa">
+      <div><h4>Differential calculus</h4>Studies <b>instantaneous rates of change</b>: how fast something is changing at one specific moment.</div>
+      <div><h4>Integral calculus</h4>Studies <b>accumulation</b>: it adds up infinitely small parts to get a total (areas under or between curves, volumes).</div>
+    </div>
+    <details class="more"><summary>Why calculus? Examples from the lecture (slides 4–7)</summary><div class="in">
+      <ul class="pts">
+        <li>It is used in medicine, engineering, economics and science.</li>
+        <li><b>Medicine:</b> differentiating blood-flow and velocity functions shows how clots form and where vessels may rupture.</li>
+        <li><b>Weather:</b> the pressure gradient (a derivative) predicts wind speed and storm strength.</li>
+        <li><b>AI:</b> a loss function measures the error. Its derivative tells us if a tiny change to one weight makes the error go up or down, so we update the weights until the error is as small as possible.</li>
+        <li><b>Games:</b> velocity is the derivative of position, and acceleration (gravity) is the derivative of velocity. Game engines integrate many times per second to add up small changes into smooth movement.</li>
+      </ul>
+    </div></details>
+
+    <h3>Number sets</h3>
+    <div class="tablewrap"><table class="cmp">
+      <tr><th>Set</th><th>What it holds</th></tr>
+      <tr><td>Empty set</td><td>$\{\ \} = \varnothing$ (no elements)</td></tr>
+      <tr><td>Natural numbers $\mathbb N$</td><td>$\{0, 1, 2, 3, \dots\}$</td></tr>
+      <tr><td>Integers $\mathbb Z$</td><td>$\{\dots, -3, -2, -1, 0, 1, 2, 3, \dots\}$</td></tr>
+      <tr><td>Rational numbers $\mathbb Q$</td><td>$\{p/q : p, q \in \mathbb Z,\ q \neq 0\}$</td></tr>
+      <tr><td>Real numbers $\mathbb R$</td><td>integers, rational <b>and</b> irrational numbers</td></tr>
+      <tr><td>Imaginary numbers</td><td>include $i = \sqrt{-1}$ (a negative number under a square root)</td></tr>
+      <tr><td>Complex numbers $\mathbb C$</td><td>$\mathbb C = \mathbb R + I$ (a real part plus an imaginary part)</td></tr>
+    </table></div>
+    <div class="key"><span class="tag">KEY POINT</span><div>The sets sit inside each other (slide 8 diagram): $\mathbb N \subset \mathbb Z \subset \mathbb Q \subset \mathbb R \subset \mathbb C$.</div></div>
+    <div class="note rev" data-kind="Possible error in source" data-where="Section 1 · page 1">The handwritten section writes "$\mathbb R = \{Q, Z, N\}$". That leaves out the irrational numbers. This page uses the lecture's wording (slide 8): $\mathbb R$ includes integers, rational and irrational numbers.</div>
+
+    <h3>Symbols</h3>
+    <div class="tablewrap"><table class="cmp">
+      <tr><th>Symbol</th><th>Meaning</th><th>Symbol</th><th>Meaning</th></tr>
+      <tr><td>$\subset$</td><td>subset</td><td>$\because$</td><td>since</td></tr>
+      <tr><td>$\in$</td><td>element of</td><td>$\therefore$</td><td>therefore</td></tr>
+      <tr><td>$\cup$</td><td>union</td><td>$\rightarrow$</td><td>implies</td></tr>
+      <tr><td>$\cap$</td><td>intersection</td><td>$\leftrightarrow$</td><td>IFF (if and only if)</td></tr>
+      <tr><td>$\forall$</td><td>for each</td><td>$(\ )$</td><td>open interval</td></tr>
+      <tr><td>$\exists$</td><td>there exist</td><td>$[\ ]$</td><td>closed interval</td></tr>
+      <tr><td>$\Sigma$</td><td>summation</td><td>LHS</td><td>left-hand side</td></tr>
+      <tr><td>S.T.</td><td>such that</td><td>RHS</td><td>right-hand side</td></tr>
+    </table></div>
+
+    <h3>Interval notation</h3>
+    <div class="tablewrap"><table class="cmp">
+      <tr><th>Interval</th><th>Means</th></tr>
+      <tr><td>$x \in (a, b)$</td><td>$a &lt; x &lt; b$ (ends not included)</td></tr>
+      <tr><td>$x \in [a, b]$</td><td>$a \le x \le b$ (ends included)</td></tr>
+      <tr><td>$x \in [a, \infty)$</td><td>$x \ge a$</td></tr>
+      <tr><td>$x \in (-\infty, \infty)$</td><td>$x \in \mathbb R$ (every real number)</td></tr>
+    </table></div>
+    <div class="key"><span class="tag">KEY POINT</span><div>On the number line: a round bracket <b>( )</b> = open dot (the end is not included); a square bracket <b>[ ]</b> = filled dot (the end is included).</div></div>
+  </section>
+
+  <!-- 2 ─────────────────────────────── -->
+  <section class="topic" id="t-ineq">
+    <h2><span class="tn">02</span>Inequality rules: linear &amp; absolute value</h2>
+    <span class="src">Slides 14–19</span>
+    <p class="muted" style="margin-top:0">If $a$, $b$ and $c \in \mathbb R$, then:</p>
+    <ul class="pts">
+      <li>If $a &gt; b$ and $b &gt; c$ → $a &gt; c$.</li>
+      <li>Adding or subtracting the same number keeps the sign: $a &gt; b$ → $a + c &gt; b + c$ and $a - c &gt; b - c$.</li>
+      <li>Multiplying by a <b>positive</b> $c$ keeps the sign: $ac &gt; bc$.</li>
+      <li>Multiplying by a <b>negative</b> $c$ reverses the sign: $ac &lt; bc$.</li>
+    </ul>
+    <div class="key"><span class="tag">KEY POINT</span><div>Multiply or divide both sides by a negative number → the inequality sign reverses ($&gt;$ becomes $&lt;$, $\le$ becomes $\ge$).</div></div>
+    <div class="eq"><div class="lbl">Absolute value rules</div>$$|a| = b \;\rightarrow\; a = b \ \text{or}\ a = -b$$$$|a| &lt; b \;\rightarrow\; -b &lt; a &lt; b \qquad |a| &gt; b \;\rightarrow\; a &gt; b \ \text{or}\ a &lt; -b$$</div>
+    <div class="mb" data-mb="absValue">"Less than" gives one piece between $-b$ and $b$; "greater than" gives two pieces going outwards.</div>
+
+    <details class="more"><summary>Example 1 (slides 16–17): $-5 \le \dfrac{4-3x}{2} &lt; 1$</summary><div class="in">
+      <ol class="steps">
+        <li>Multiply by 2: $-10 \le 4 - 3x &lt; 2$ <div class="mb" data-mb="multiplyBoth"></div></li>
+        <li>Subtract 4: $-14 \le -3x &lt; -2$</li>
+        <li>Multiply by $-1$, so both signs reverse: $14 \ge 3x &gt; 2$</li>
+        <li>Divide by 3: $\tfrac{14}{3} \ge x &gt; \tfrac23$, i.e. $\tfrac23 &lt; x \le \tfrac{14}{3}$ <div class="mb" data-mb="divideBoth"></div></li>
+        <li>On the line: open dot at $\tfrac23$, filled dot at $\tfrac{14}{3}$. <span class="ans">$x \in (\tfrac23, \tfrac{14}{3}]$</span></li>
+      </ol>
+    </div></details>
+    <details class="more"><summary>Example 2 (slides 18–19): $|2x - 7| &gt; 3$</summary><div class="in">
+      <ol class="steps">
+        <li>"Greater than" → two pieces: $2x - 7 &gt; 3$ or $2x - 7 &lt; -3$</li>
+        <li>Add 7: $2x &gt; 10$ or $2x &lt; 4$</li>
+        <li>Divide by 2: $x &gt; 5$ or $x &lt; 2$</li>
+        <li><span class="ans">$x \in (-\infty, 2) \cup (5, \infty)$</span>, also written $x \in \mathbb R - [2, 5]$.</li>
+      </ol>
+    </div></details>
+  </section>
+
+  <!-- 3 ─────────────────────────────── -->
+  <section class="topic" id="t-quad">
+    <h2><span class="tn">03</span>Quadratic inequalities: test the intervals</h2>
+    <span class="src">Slides 15, 20–21 · Section 1</span>
+    <div class="eq"><div class="lbl">Squares (slide 15)</div>$$x^2 &gt; b \;\rightarrow\; |x| &gt; \sqrt b \;\rightarrow\; x &gt; \sqrt b \ \text{or}\ x &lt; -\sqrt b$$$$x^2 &lt; b \;\rightarrow\; |x| &lt; \sqrt b \;\rightarrow\; -\sqrt b &lt; x &lt; \sqrt b$$</div>
+    <div class="mb" data-mb="sqrtBothSides"></div>
+    <p style="margin-bottom:4px"><b>Method</b> (slide 21):</p>
+    <ol class="steps">
+      <li>Turn it into an equation ($= 0$).</li>
+      <li>Solve it (factor) to get the critical points.</li>
+      <li>Draw them on the number line. They cut it into intervals.</li>
+      <li>Try one value from each interval in the inequality: true → that interval is in the answer. Check the critical points themselves too ($\ge$, $\le$ include them).</li>
+    </ol>
+    <div class="key"><span class="tag">KEY POINT</span><div>The sign can only change at a critical point, so one test value tells you the answer for the whole interval.</div></div>
+    <ul class="pts">
+      <li><b>Factoring tip (Section 1)</b> for $x^2 + bx + c$: if $c$ is positive, both numbers have the same sign as $b$; if $c$ is negative, the bigger number takes the sign of $b$ and the smaller one the opposite sign.</li>
+      <li><b>Fractions (Section 1):</b> the zeros of the denominator are critical points too, but they are <b>never</b> included (open dot), because dividing by 0 is not allowed.</li>
+    </ul>
+    <div class="mb" data-mb="quadratic"></div>
+
+    <details class="more"><summary>Example 3 (slides 20–21): $x^2 + 2x - 8 \ge 0$</summary><div class="in">
+      <ol class="steps">
+        <li>Equation: $x^2 + 2x - 8 = 0$ → $(x + 4)(x - 2) = 0$ → $x = -4$ or $x = 2$.</li>
+        <li>Test: $x = -10$ → true · $x = 0$ → false · $x = 4$ → true · at $x = -4$ and $x = 2$ → $0 \ge 0$, true.</li>
+        <li><span class="ans">$x \in (-\infty, -4] \cup [2, \infty)$</span></li>
+      </ol>
+    </div></details>
+
+    <div data-lab="signChart" data-num="1" data-title="Test the intervals of an inequality" data-predict="for x² + 2x − 8 ≥ 0, is the interval between −4 and 2 in the answer?" data-reveal="No: at x = 0 we get −8 ≥ 0, which is false."
+      data-opts='{"presets":[
+        {"label":"x² + 2x − 8 ≥ 0","f":"x*x+2*x-8","op":">=","roots":[-4,2],"holes":[],"x":[-7,5],"ans":"(−∞, −4] ∪ [2, ∞)"},
+        {"label":"x² − 5x + 6 ≤ 0","f":"x*x-5*x+6","op":"<=","roots":[2,3],"holes":[],"x":[-1,6],"ans":"[2, 3]"},
+        {"label":"x³ + 3x² − 4x &gt; 0","f":"x*x*x+3*x*x-4*x","op":">","roots":[-4,0,1],"holes":[],"x":[-6,3],"ans":"(−4, 0) ∪ (1, ∞)"},
+        {"label":"(x² − x − 2)/(x − 3) ≤ 0","f":"(x*x-x-2)/(x-3)","op":"<=","roots":[-1,2],"holes":[3],"x":[-3,6],"ans":"(−∞, −1] ∪ [2, 3)"}]}'></div>
+  </section>
+
+  <!-- 4 ─────────────────────────────── -->
+  <section class="topic" id="t-func">
+    <h2><span class="tn">04</span>Functions &amp; the vertical line test</h2>
+    <span class="src">Slides 22–30 · Section 1.1</span>
+    <div class="pair">
+      <div>
+        <ul class="pts">
+          <li>A <b>function</b> $f$ is a rule that gives each value $x$ in a set $D$ <b>one unique</b> value $f(x)$.</li>
+          <li>$D$ is the <b>domain</b>: the allowed inputs. The <b>range</b> is the set of all values $f(x)$ as $x$ moves over the domain.</li>
+          <li>The <b>independent variable</b> ($x$) goes with the domain; the <b>dependent variable</b> ($y$) belongs to the range.</li>
+          <li>The <b>graph</b> of $f$ is all points $(x, y)$ with $y = f(x)$. The <b>argument</b> is what the function works on: $x$ in $f(x)$.</li>
+        </ul>
+      </div>
+      <figure><div data-anim="functionMachine"></div><figcaption>Figure 1.1: input → f → one output</figcaption></figure>
+    </div>
+    <div class="eq"><div class="lbl">Vertical line test (slide 26)</div>A graph is a function <b>if and only if</b> every vertical line hits it <b>at most once</b>. A graph that fails this test is not a function.</div>
+    <div class="key"><span class="tag">KEY POINT</span><div>Two $y$ values for one $x$ → not a function. Two $x$ values with the same $y$ (e.g. two times with the same temperature, Figure 1.2) → still a function.</div></div>
+    <ul class="pts">
+      <li>Figure 1.3: (a) function · (b) not a function · (c) function · (d) not a function.</li>
+    </ul>
+    <div data-lab="verticalLine" data-num="2" data-title="Vertical line test: drag the line" data-predict="does a circle pass the vertical line test?" data-reveal="No: most vertical lines hit a circle twice."
+      data-opts='{"presets":[
+        {"label":"Sideways parabola (Fig. 1.2)","x":"t*t+0.6","y":"t+2","t":[-1.8,1.8],"win":[0,5,0,4.5]},
+        {"label":"Temperature (Fig. 1.2)","x":"t","y":"2+Math.sin(t)","t":[0,6.2],"win":[0,6.5,0,4]},
+        {"label":"y = x²","x":"t","y":"t*t","t":[-2.2,2.2],"win":[-3,3,-1,5]},
+        {"label":"Circle","x":"2*Math.cos(t)","y":"2*Math.sin(t)","t":[0,6.2832],"win":[-3,3,-3,3]},
+        {"label":"Section graph (1)","x":"t","y":"3*Math.exp(-t*t/2)","t":[-3.5,3.5],"win":[-4,4,-0.5,3.5]},
+        {"label":"Section graph (2)","x":"t*t","y":"t","t":[-2,2],"win":[-0.5,4.5,-2.5,2.5]},
+        {"label":"Section graph (3)","x":"t","y":"0.3*(t-1)*(t-2.5)*(t-4)+2","t":[0.2,5],"win":[0,5.5,-0.5,4]},
+        {"label":"Section graph (4)","x":"2+0.5*t*t*t-1.5*t","y":"3-0.5*t*t","t":[-2.3,2.3],"win":[-1,5,0,3.5]}]}'></div>
+  </section>
+
+  <!-- 5 ─────────────────────────────── -->
+  <section class="topic" id="t-domain">
+    <h2><span class="tn">05</span>Finding domain &amp; range</h2>
+    <span class="src">Slides 31–35 · Section 1</span>
+    <ul class="pts">
+      <li><b>Domain:</b> all $x$ you are allowed to put in. Watch for: a <b>denominator</b> can't be 0, and the quantity under an <b>even root</b> ($\sqrt{\ }$) must be $\ge 0$. With nothing like that, the domain is $\mathbb R$.</li>
+      <li><b>Range:</b> all $y$ values where some $x$ gives $y = f(x)$.</li>
+      <li><b>From a graph (Section 1):</b> read the domain from left to right on the $x$-axis and the range from bottom to top on the $y$-axis.</li>
+    </ul>
+    <div class="eq"><div class="lbl">Rational function (Section 1)</div>$$f = \frac{p(x)}{q(x)} \;\Rightarrow\; \text{Domain} = \mathbb R - \{\text{zeros of } q\}$$</div>
+    <div class="eq"><div class="lbl">Range without a graph (slide 31)</div>Solve $y = f(x)$ for $x$. The range of $f$ = the domain of that new expression in $y$.</div>
+    <details class="more"><summary>Slide 31: range of $f(x) = x^2 + 1$ algebraically</summary><div class="in">
+      <ol class="steps">
+        <li>$y = x^2 + 1$ → $x = \sqrt{y - 1}$ <div class="mb" data-mb="sqrtBothSides"></div></li>
+        <li>This needs $y - 1 \ge 0$, so $y \ge 1$. <span class="ans">Range $= [1, \infty)$</span></li>
+      </ol>
+    </div></details>
+    <div class="key"><span class="tag">KEY POINT</span><div>A square root is never negative, so its range starts at 0 or above. A fraction with a constant top ($1/\dots$) can never equal 0.</div></div>
+
+    <details class="more"><summary>Examples a–c (slides 32–35): graph in the window, then state domain and range</summary><div class="in">
+      <div class="tablewrap"><table class="cmp">
+        <tr><th>Function · window</th><th>Why</th><th>Domain</th><th>Range</th></tr>
+        <tr><td>a. $y = x^2 + 1$<br>$[-3,3]\times[-1,5]$</td><td>defined for every $x$; $x^2 \ge 0$ so $x^2 + 1 \ge 1$</td><td><span class="ans">$\mathbb R$</span></td><td><span class="ans">$[1, \infty)$</span></td></tr>
+        <tr><td>b. $z = \sqrt{4 - t^2}$<br>$[-3,3]\times[-1,3]$</td><td>need $4 - t^2 \ge 0$, so $t^2 \le 4$; max $g(0) = 2$, min $g(\pm2) = 0$</td><td><span class="ans">$[-2, 2]$</span></td><td><span class="ans">$[0, 2]$</span></td></tr>
+        <tr><td>c. $w = \dfrac{1}{u - 1}$<br>$[-3,5]\times[-4,4]$</td><td>undefined at $u = 1$; $w$ takes every value except 0</td><td><span class="ans">$\{u : u \ne 1\}$</span></td><td><span class="ans">$\{w : w \ne 0\}$</span></td></tr>
+      </table></div>
+      <p class="muted">In (c), a graphing tool that draws the vertical line $u = 1$ is wrong: there is no point at $u = 1$ (Figure 1.6).</p>
+    </div></details>
+
+    <div data-lab="domainRange" data-num="3" data-title="Read the domain and range from the graph" data-predict="what is the range of √(4 − x²)?" data-reveal="[0, 2]: the top is at x = 0, and it never goes below 0."
+      data-opts='{"presets":[
+        {"label":"x² + 1","f":"x*x+1","win":[-3,3,-1,5],"dom":"ℝ","ran":"[1, ∞)","asym":[]},
+        {"label":"√(4 − x²)","f":"Math.sqrt(4-x*x)","win":[-3,3,-1,3],"dom":"[−2, 2]","ran":"[0, 2]","asym":[]},
+        {"label":"1/(x − 1)","f":"1/(x-1)","win":[-3,5,-4,4],"dom":"ℝ − {1}","ran":"ℝ − {0}","asym":[1]},
+        {"label":"√(x − 3)","f":"Math.sqrt(x-3)","win":[-1,10,-1,4],"dom":"[3, ∞)","ran":"[0, ∞)","asym":[]},
+        {"label":"3x⁴ − 10","f":"3*x*x*x*x-10","win":[-2.2,2.2,-12,20],"dom":"ℝ","ran":"[−10, ∞)","asym":[]}]}'></div>
+  </section>
+
+  <!-- 6 ─────────────────────────────── -->
+  <section class="topic" id="t-section">
+    <h2><span class="tn">06</span>Section 1 · step by step</h2>
+    <span class="src">Section 1 (handwritten solutions) · <a class="src" data-drive="tutorial" href="#">Section sheet ↗</a> · <a class="src" data-drive="answers" href="#">Handwritten solutions ↗</a></span>
+
+    <h3>[1] Inequalities and the number line</h3>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">1</span><div>
+      <p>$4 \le 3x - 2 &lt; 13$</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Add 2 to all three parts: $6 \le 3x &lt; 15$</li>
+        <li>Divide by 3: $2 \le x &lt; 5$ <div class="mb" data-mb="divideBoth"></div></li>
+        <li>Filled dot at 2, open dot at 5. <span class="ans">$x \in [2, 5)$</span></li>
+      </ol></details></div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">2</span><div>
+      <p>$\dfrac{2x - 5}{3} &lt; 1$</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Multiply by 3: $2x - 5 &lt; 3$ <div class="mb" data-mb="multiplyBoth"></div></li>
+        <li>Add 5: $2x &lt; 8$, then divide by 2: $x &lt; 4$</li>
+        <li><span class="ans">$x \in (-\infty, 4)$</span></li>
+      </ol></details></div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">3</span><div>
+      <p>$x^2 - 5x + 6 \le 0$</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Equation: $x^2 - 5x + 6 = 0$ → $(x - 2)(x - 3) = 0$ → $x = 2, 3$</li>
+        <li>Test: $x = 0$ → $6 \le 0$ false · $x = 2.5$ → $-0.25 \le 0$ true · $x = 4$ → $2 \le 0$ false</li>
+        <li>The ends give $0 \le 0$, so they are included. <span class="ans">$x \in [2, 3]$</span></li>
+      </ol></details></div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">4</span><div>
+      <p>$x^3 + 3x^2 &gt; 4x$</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Move everything to one side: $x^3 + 3x^2 - 4x &gt; 0$ <div class="mb" data-mb="moveAcross"></div></li>
+        <li>Factor: $x(x^2 + 3x - 4) = x(x + 4)(x - 1) &gt; 0$ → critical points $x = -4, 0, 1$</li>
+        <li>Test: $x = -5$ → $-30$ false · $x = -2$ → $12$ true · $x = 0.5$ → $-1.125$ false · $x = 2$ → $12$ true</li>
+        <li>"$&gt;$" so the critical points are not included. <span class="ans">$x \in (-4, 0) \cup (1, \infty)$</span></li>
+      </ol></details></div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">5</span><div>
+      <p>$|3x - 4| &gt; 8$</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>$|a| &gt; b$ → two pieces: $3x - 4 &gt; 8$ or $3x - 4 &lt; -8$ <div class="mb" data-mb="absValue"></div></li>
+        <li>Add 4: $3x &gt; 12$ or $3x &lt; -4$</li>
+        <li>Divide by 3: $x &gt; 4$ or $x &lt; -\tfrac43$</li>
+        <li><span class="ans">$x \in (-\infty, -\tfrac43) \cup (4, \infty)$</span></li>
+      </ol></details></div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">6</span><div>
+      <p>$3 &lt; |2x - 1| &lt; 5$</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Two cases: $3 &lt; 2x - 1 &lt; 5$ or $3 &lt; -(2x - 1) &lt; 5$</li>
+        <li><b>Case 1:</b> add 1: $4 &lt; 2x &lt; 6$ → divide by 2: $2 &lt; x &lt; 3$</li>
+        <li><b>Case 2:</b> multiply by $-1$ (signs reverse): $-3 &gt; 2x - 1 &gt; -5$ → add 1: $-2 &gt; 2x &gt; -4$ → divide by 2: $-1 &gt; x &gt; -2$, i.e. $-2 &lt; x &lt; -1$</li>
+        <li><span class="ans">$x \in (-2, -1) \cup (2, 3)$</span></li>
+      </ol></details></div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">7</span><div>
+      <p>$\dfrac{x^2 - x - 2}{x - 3} \le 0$</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Factor the top: $\dfrac{(x - 2)(x + 1)}{x - 3} \le 0$ → top is 0 at $x = 2, -1$; the bottom needs $x \ne 3$.</li>
+        <li>Test: $x = -2$ → $-\tfrac45$ true · $x = 0$ → $\tfrac23$ false · $x = 2.5$ → $-3.5$ true · $x = 4$ → $10$ false</li>
+        <li>$-1$ and $2$ are included ($0 \le 0$); $3$ is never included. <span class="ans">$x \in (-\infty, -1] \cup [2, 3)$</span></li>
+      </ol></details></div></div></div>
+
+    <h3>[2] Is the graph a function? (vertical line test)</h3>
+    <p class="muted" style="margin-top:0">The four graphs are on the section sheet. Practical 2 above has a copy of each shape ("Section graph 1–4") to try.</p>
+    <div class="tablewrap"><table class="cmp">
+      <tr><th>Graph</th><th>What the vertical lines show</th><th>Answer</th></tr>
+      <tr><td>(1) bell-shaped curve</td><td>every line hits it once</td><td><span class="ans">function</span></td></tr>
+      <tr><td>(2) parabola opening to the right</td><td>lines hit it twice</td><td><span class="ans">not a function</span></td></tr>
+      <tr><td>(3) wavy curve (rises, dips, rises)</td><td>every line hits it once</td><td><span class="ans">function</span></td></tr>
+      <tr><td>(4) curve with a small loop</td><td>a line through the loop hits it 3 times</td><td><span class="ans">not a function</span></td></tr>
+    </table></div>
+
+    <h3>[3] Domain and range</h3>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">1</span><div>
+      <p>Linear: $f(x) = 2x + 3$</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>No denominator or root, so every $x$ is allowed. <span class="ans">Domain $= \mathbb R$</span></li>
+        <li>$x$ can be any positive or negative number, so $f(x)$ can be too. <span class="ans">Range $= \mathbb R$</span></li>
+      </ol></details></div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">2</span><div>
+      <p>$f(x) = 3x^4 - 10$, window $[-2, 2] \times [-10, 15]$</p>
+      <div class="note rev" data-kind="Possible error in source" data-where="Section 1 · page 8 · (2)">The handwritten heading says "Quadratic", but $3x^4 - 10$ has power 4. The table and the answer are worked out for $3x^4 - 10$ and are correct.</div>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Table: $f(\pm2) = 38$, $f(\pm1) = -7$, $f(0) = -10$.</li>
+        <li>$x$ can be anything. <span class="ans">Domain $= \mathbb R$</span></li>
+        <li>The lowest value is $-10$ at $x = 0$, and the graph goes up forever. <span class="ans">Range $= [-10, \infty)$</span></li>
+      </ol></details></div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">3</span><div>
+      <p>Rational: $f(x) = \dfrac{1}{x - 2}$</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Denominator $\ne 0$: $x - 2 \ne 0$ → $x \ne 2$. <span class="ans">Domain $= \mathbb R - \{2\}$</span></li>
+        <li>The top is the constant 1, so $f(x)$ can never be 0. <span class="ans">Range $= \mathbb R - \{0\}$</span></li>
+      </ol></details></div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">4</span><div>
+      <p>$f(x) = \dfrac{x + 1}{(x + 2)(x - 3)}$</p>
+      <div class="note rev" data-kind="Answer missing steps" data-where="Section 1 · page 9 · second function">The handwritten sheet gives Range $= \mathbb R$ with no working. The answer is correct; the check below (in the AI box) is ours, not from the sheet.</div>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Denominator $\ne 0$: $x \ne -2$ and $x \ne 3$. <span class="ans">Domain $= \mathbb R - \{-2, 3\}$</span></li>
+        <li><span class="ans">Range $= \mathbb R$</span> (official answer)</li>
+      </ol>
+      <details class="ai"><summary>Further details · Generated by AI <em>not from the lecture</em></summary><div class="body">
+        <p>Use the slide-31 idea: solve $y = f(x)$ for $x$. $y(x^2 - x - 6) = x + 1$ → $yx^2 - (y + 1)x - (6y + 1) = 0$.</p>
+        <p>If $y = 0$: $x = -1$ works. If $y \ne 0$: this quadratic in $x$ has a solution when $(y+1)^2 + 4y(6y+1) \ge 0$, i.e. $25y^2 + 6y + 1 \ge 0$. That is always true (its own discriminant $36 - 100$ is negative), so every $y$ is reached and the range is $\mathbb R$.</p>
+      </div></details></details></div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">5</span><div>
+      <p>Radical: $f(x) = \sqrt{x - 3}$</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Under the root must be $\ge 0$: $x - 3 \ge 0$ → $x \ge 3$. <span class="ans">Domain $= [3, \infty)$</span></li>
+        <li>A square root never gives a negative number: $f(x) \ge 0$. <span class="ans">Range $= [0, \infty)$</span></li>
+      </ol></details></div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">6</span><div>
+      <p>$f(x) = \sqrt{4 - x^2}$, window $[-4, 4] \times [-4, 4]$</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Table: $x = \pm4, \pm3$ → negative under the root (not allowed); $f(\pm2) = 0$, $f(\pm1) = \sqrt3$, $f(0) = 2$.</li>
+        <li>The graph is the top half of a circle from $-2$ to $2$. <span class="ans">Domain $= [-2, 2]$</span></li>
+        <li>From the bottom ($0$) to the top ($2$). <span class="ans">Range $= [0, 2]$</span></li>
+      </ol></details></div></div></div>
+  </section>
+
+</main>
+</div>
+</body>
+</html>

@@ -31,6 +31,7 @@ window.CATALOG = {
   ],
   lessons: {
     "1:PHY1": [ { n: 1, title: "Motion in One Dimension", href: "physics/lecture-01/" } ],
+    "1:CAL1": [ { n: 1, title: "Inequalities, Functions, Domain & Range", href: "calc1/lecture-01/" } ],
     "1:P&S":  [ { n: 1, title: "Sample Space & Events", href: "ps/lecture-01/" } ]
   }
 };

@@ -2,6 +2,16 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · Calculus 1 Lecture 1 + the fcis-calc1 skill (2026-12-09)
+- **New page `calc1/lecture-01/`** (Inequalities, Functions, Domain & Range), course layout. 5 topics + "Section 1 · step by step" (inequalities Q1–Q7, vertical line test graphs 1–4, domain & range of 6 functions).
+- **`calc1/course.js`**: Lectures 1–9 with every real Drive file (slides, recordings, Section 1–9, Midterm 27, Assignment 27). The "Records" videos are dated 2023, so they are labelled "Recording (earlier year)".
+- **New in `assets/labs.js`** (Calculus 1 block): `Lab.signChart` (test the intervals of an inequality), `Lab.verticalLine` (vertical line test), `Lab.domainRange` (domain/range bars on a graph), `Anim.functionMachine` (one input → one output).
+- `assets/lesson.css`: spacing for `<h3>` sub-headings inside a topic. `assets/catalog.js`: `"1:CAL1"` on the home page.
+- **`skills/fcis-calc1/`**: the subject profile (Drive folders, where the handwritten-section transcriptions are in `fcis-notes/calc1/`, lecture↔section map, practicals).
+- Review notes (Review mode only): Section 1 p1 (ℝ = {Q, Z, N} wording), p8 ("Quadratic" heading for 3x⁴ − 10), p9 (Range = ℝ given without steps; check in an AI box). No corrections: every Section 1 answer checked out.
+
+**What to check:** https://fcis-ultimate.github.io/calc1/lecture-01/?review=1 (open the 3 practicals; try "Section graph 4" in Practical 2).
+
 ## `main` · Correction notes + Review mode for checkers (2026-12-09)
 The site is still being checked, so every doubt is now visible instead of being silently fixed.
 - **Correction note** (blue ⚑, always visible): the official sheet or slide has a real mistake. The official answer stays visible, and the note says what it should be and why.

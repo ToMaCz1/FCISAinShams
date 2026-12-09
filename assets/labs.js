@@ -509,7 +509,277 @@
     };
   };
 
-  const MINH = { constantAcceleration:330, treeDiagram:320, vennOps:290 };
+  /* ================= Calculus 1 ================= */
+  const cfn = (src, arg) => { try { const f = new Function(arg, 'return ' + src); return v => { try { const r = f(v); return typeof r === 'number' ? r : NaN; } catch(e){ return NaN; } }; } catch(e){ return () => NaN; } };
+  const niceStep = span => span > 40 ? 10 : span > 20 ? 5 : span > 10 ? 2 : 1;
+  const num2 = v => f1(v, 2);
+
+  /* ---------- signChart: solve an inequality by testing the intervals ---------- */
+  Lab.signChart = function(el, o){
+    const P = o.presets || []; let pi = Math.min(o.preset || 0, P.length-1);
+    const q = shell(el, `<div class="choices">${P.map((p,i) => `<button class="ghost" type="button" data-p="${i}">${p.label}</button>`).join('')}</div>
+      <canvas width="900" height="260" data-minh="240"></canvas><div class="ctrls">${slider('x','test point x',0,1,.05,0)}</div>
+      <div class="readout"></div><div class="key" data-verdict style="margin-bottom:0"></div>`);
+    const cv = q('canvas'), sl = q('[data-k=x]');
+    function setPreset(i, keep){
+      pi = i; const p = P[i]; sl.min = p.x[0]; sl.max = p.x[1]; sl.step = .05;
+      if (!keep) sl.value = Math.round((p.x[0] + (p.x[1]-p.x[0])*.5)*20)/20;
+    }
+    el.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { setPreset(+b.dataset.p); draw(); });
+    function draw(){
+      const p = P[pi]; if (!p) return;
+      el.querySelectorAll('[data-p]').forEach(b => b.classList.toggle('on', +b.dataset.p === pi));
+      const F = cfn(p.f, 'x'), [x0,x1] = p.x, x = +sl.value, eq = p.op.includes('=');
+      const test = v => p.op[0] === '<' ? v < 0 || (eq && v === 0) : v > 0 || (eq && v === 0);
+      q('[data-o=x]').textContent = 'x = ' + num2(x);
+      const [g,w,h] = fit(cv); g.clearRect(0,0,w,h);
+      const L = 30, R = w-30, base = h*.66, X = v => L + (R-L)*(v-x0)/(x1-x0);
+      const roots = (p.roots || []).filter(r => r >= x0 && r <= x1), holes = (p.holes || []).filter(r => r >= x0 && r <= x1);
+      const crit = roots.concat(holes).sort((a,b) => a-b).filter((v,i,a) => !i || Math.abs(v-a[i-1]) > 1e-9);
+      const bounds = [x0].concat(crit, [x1]);
+      // axis + integer ticks
+      g.strokeStyle = C.soft; g.lineWidth = 2; g.beginPath(); g.moveTo(L,base); g.lineTo(R,base); g.stroke();
+      const st = niceStep(x1-x0);
+      for (let v = Math.ceil(x0/st)*st; v <= x1+1e-9; v += st){ g.lineWidth = 1.5; g.beginPath(); g.moveTo(X(v),base-4); g.lineTo(X(v),base+4); g.stroke(); txt(g,v,X(v),base+20,'#5b5b5b',11,'center',false,MONO); }
+      // intervals: sign + shading
+      for (let i = 0; i < bounds.length-1; i++){
+        const a = bounds[i], b = bounds[i+1]; if (b - a < 1e-9) continue;
+        const v = F((a+b)/2); if (!isFinite(v)) continue;
+        const ok = test(v), cx = (X(a)+X(b))/2;
+        if (ok){ g.save(); g.shadowColor = C.red; g.shadowBlur = 12; g.strokeStyle = C.red; g.globalAlpha = .9; g.lineWidth = 6; g.lineCap = 'butt';
+          g.beginPath(); g.moveTo(X(a),base); g.lineTo(X(b),base); g.stroke(); g.restore(); }
+        txt(g, v > 0 ? '+' : v < 0 ? '−' : '0', cx, base-24, ok ? C.red : C.muted, 22, 'center', true, MONO);
+      }
+      // critical points
+      const isRoot = r => roots.some(v => Math.abs(v-r) < 1e-9), isHole = r => holes.some(v => Math.abs(v-r) < 1e-9);
+      crit.forEach(r => {
+        const incl = eq && isRoot(r) && !isHole(r);
+        g.beginPath(); g.arc(X(r),base,6.5,0,7);
+        if (incl){ g.fillStyle = C.ink; g.fill(); } else { g.fillStyle = C.bg; g.fill(); g.strokeStyle = C.ink; g.lineWidth = 2; g.stroke(); }
+        txt(g, +r.toFixed(2), X(r), base+40, isHole(r) ? C.muted : C.red, 12, 'center', true, MONO);
+      });
+      // test point
+      const fx = F(x), ok = isFinite(fx), mx = X(x);
+      g.strokeStyle = 'rgba(242,242,242,.55)'; g.lineWidth = 1; g.beginPath(); g.moveTo(mx,base-8); g.lineTo(mx,base-70); g.stroke();
+      g.save(); g.shadowColor = '#fff'; g.shadowBlur = 12; g.fillStyle = C.ink; g.beginPath(); g.arc(mx,base-70,6,0,7); g.fill(); g.restore();
+      const lab = 'f(x) = ' + (ok ? num2(fx) : 'undefined'); txt(g, lab, Math.max(L+50, Math.min(R-50, mx)), base-86, C.ink, 13, 'center', true, MONO);
+      const nearRoot = roots.some(r => Math.abs(x-r) <= .08), nearHole = holes.some(r => Math.abs(x-r) <= .08);
+      if (nearHole) keyCard(g, w, 'Denominator = 0 here: this x is never included');
+      else if (nearRoot) keyCard(g, w, 'f(x) = 0 here: the sign can change at a root');
+      const sgn = !ok ? '—' : fx > 1e-9 ? '+' : fx < -1e-9 ? '−' : '0', t = ok && test(Math.abs(fx) < 1e-9 ? 0 : fx);
+      q('.readout').innerHTML = `<div><b>x</b>${num2(x)}</div><div><b>f(x)</b>${ok ? num2(fx) : 'undefined'}</div><div><b>sign</b>${sgn}</div>`
+        + `<div><b>f(x) ${p.op.replace('<=','≤').replace('>=','≥')} 0 ?</b>${ok ? `<span style="color:${t ? C.red : C.muted}">${t ? 'true' : 'false'}</span>` : '<span style="color:' + C.muted + '">not defined</span>'}</div>`;
+      q('[data-verdict]').innerHTML = `<span class="tag">ANSWER</span><div>x ∈ ${p.ans}</div>`;
+    }
+    setPreset(pi); el.addEventListener('input', draw); addEventListener('resize', draw); draw();
+  };
+
+  /* ---------- verticalLine: the vertical line test on parametric curves ---------- */
+  Lab.verticalLine = function(el, o){
+    const P = o.presets || [
+      {label:'y = x²', x:'t', y:'t*t', t:[-2.2,2.2], win:[-3,3,-1,5]},
+      {label:'Sideways parabola x = y²', x:'t*t', y:'t', t:[-2.2,2.2], win:[-1,5,-3,3]},
+      {label:'Circle x² + y² = 4', x:'2*Math.cos(t)', y:'2*Math.sin(t)', t:[0,2*Math.PI], win:[-3,3,-3,3]},
+      {label:'Temperature over time (Fig. 1.2)', x:'t', y:'2+Math.sin(t)', t:[0,6], win:[0,6.5,0,4]}];
+    let pi = Math.min(o.preset || 0, P.length-1), cur = null;
+    const q = shell(el, `<div class="choices">${P.map((p,i) => `<button class="ghost" type="button" data-p="${i}">${p.label}</button>`).join('')}</div>
+      <canvas width="900" height="320" data-minh="280"></canvas><div class="ctrls">${slider('c','vertical line x = ',0,1,.05,0)}</div>
+      <div class="readout"></div><div class="key" data-verdict style="margin-bottom:0"></div>`);
+    const cv = q('canvas'), sl = q('[data-k=c]'), N = 600;
+    function build(){ // sample the curve, scan 200 lines for the overall verdict
+      const p = P[pi], fx = cfn(p.x,'t'), fy = cfn(p.y,'t'), [t0,t1] = p.t, [xa,xb,ya,yb] = p.win, xs = [], ys = [], brk = [];
+      for (let i = 0; i < N; i++){ const t = t0 + (t1-t0)*i/(N-1); xs.push(fx(t)); ys.push(fy(t)); }
+      for (let i = 1; i < N; i++) brk[i] = !isFinite(xs[i]) || !isFinite(ys[i]) || !isFinite(xs[i-1]) || !isFinite(ys[i-1]) || Math.abs(xs[i]-xs[i-1]) > (xb-xa)/4 || Math.abs(ys[i]-ys[i-1]) > (yb-ya)/4;
+      cur = {p, xs, ys, brk, hits(c){ const out = [];
+        if (xs[0] === c) out.push([xs[0], ys[0]]);
+        for (let i = 1; i < N; i++){ if (brk[i]) continue; const d0 = xs[i-1]-c, d1 = xs[i]-c;
+          if (d1 === 0) out.push([xs[i], ys[i]]); else if (d0*d1 < 0){ const u = d0/(d0-d1); out.push([c, ys[i-1] + (ys[i]-ys[i-1])*u]); } }
+        return out; }};
+      let bad = false; for (let k = 0; k < 200 && !bad; k++) if (cur.hits(xa + (xb-xa)*(k+.5)/200).length >= 2) bad = true;
+      cur.bad = bad;
+    }
+    function setPreset(i){ pi = i; const p = P[i]; sl.min = p.win[0]; sl.max = p.win[1]; sl.step = .05; sl.value = Math.round((p.win[0] + (p.win[1]-p.win[0])*.4)*20)/20; build(); }
+    el.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { setPreset(+b.dataset.p); draw(); });
+    function draw(){
+      if (!cur) return; const {p, xs, ys, brk} = cur, [xa,xb,ya,yb] = p.win, c = +sl.value;
+      el.querySelectorAll('[data-p]').forEach(b => b.classList.toggle('on', +b.dataset.p === pi));
+      q('[data-o=c]').textContent = num2(c);
+      const [g,w,h] = fit(cv); g.clearRect(0,0,w,h);
+      const L = 40, R = w-20, T = 16, B = h-30, PX = v => L + (R-L)*(v-xa)/(xb-xa), PY = v => B - (B-T)*(v-ya)/(yb-ya);
+      const ax = xa <= 0 && xb >= 0 ? PX(0) : L, ay = ya <= 0 && yb >= 0 ? PY(0) : B;
+      g.strokeStyle = C.soft; g.lineWidth = 1.5; g.beginPath(); g.moveTo(L,ay); g.lineTo(R,ay); g.moveTo(ax,T); g.lineTo(ax,B); g.stroke();
+      const sx = niceStep(xb-xa), sy = niceStep(yb-ya);
+      for (let v = Math.ceil(xa/sx)*sx; v <= xb+1e-9; v += sx){ if (Math.abs(v) < 1e-9) continue; g.beginPath(); g.moveTo(PX(v),ay-3); g.lineTo(PX(v),ay+3); g.stroke(); txt(g,v,PX(v),Math.min(ay+16,h-10),'#5b5b5b',11,'center',false,MONO); }
+      for (let v = Math.ceil(ya/sy)*sy; v <= yb+1e-9; v += sy){ if (Math.abs(v) < 1e-9) continue; g.beginPath(); g.moveTo(ax-3,PY(v)); g.lineTo(ax+3,PY(v)); g.stroke(); txt(g,v,Math.max(ax-8,22),PY(v)+4,'#5b5b5b',11,'right',false,MONO); }
+      txt(g,'x',R-4,ay-8,C.muted,13,'right',true); txt(g,'y',ax+8,T+10,C.muted,13,'left',true);
+      // the curve (white)
+      g.strokeStyle = C.ink; g.lineWidth = 2.5; g.lineJoin = 'round'; g.beginPath();
+      for (let i = 0; i < N; i++){ if (!isFinite(xs[i]) || !isFinite(ys[i])) continue; i === 0 || brk[i] ? g.moveTo(PX(xs[i]),PY(ys[i])) : g.lineTo(PX(xs[i]),PY(ys[i])); } g.stroke();
+      // the vertical line (red, dashed) + hits
+      g.strokeStyle = C.red; g.lineWidth = 1.8; g.setLineDash([6,5]); g.beginPath(); g.moveTo(PX(c),T); g.lineTo(PX(c),B); g.stroke(); g.setLineDash([]);
+      const hits = cur.hits(c), n = hits.length;
+      hits.forEach(pt => { g.save(); g.shadowColor = C.red; g.shadowBlur = 10; g.fillStyle = C.red; g.beginPath(); g.arc(PX(pt[0]),PY(pt[1]),6,0,7); g.fill(); g.restore(); });
+      if (n >= 2) keyCard(g, w, `${n} hits on one vertical line: NOT a function`);
+      q('.readout').innerHTML = `<div><b>hits</b><span style="color:${n >= 2 ? C.red : C.ink}">${n}</span></div>`;
+      q('[data-verdict]').innerHTML = `<span class="tag">RESULT</span><div>` + (cur.bad
+        ? `<b>Not a function</b>: some vertical line hits the graph more than once.`
+        : `<b>Function</b>: every vertical line hits the graph at most once.`) + `</div>`;
+    }
+    setPreset(pi); el.addEventListener('input', draw); addEventListener('resize', draw); draw();
+  };
+
+  /* ---------- domainRange: read the domain (x-values) and range (y-values) off a graph ---------- */
+  Lab.domainRange = function(el, o){
+    const P = o.presets || []; let pi = Math.min(o.preset || 0, P.length-1), cur = null;
+    const q = shell(el, `<div class="choices">${P.map((p,i) => `<button class="ghost" type="button" data-p="${i}">${p.label}</button>`).join('')}</div>
+      <canvas width="900" height="340" data-minh="290"></canvas><div class="ctrls">${slider('x','x',0,1,.05,0)}</div>
+      <div class="readout"></div><div class="key" data-verdict style="margin-bottom:0"></div>`);
+    const cv = q('canvas'), sl = q('[data-k=x]'), N = 800, NB = 300;
+    function build(){
+      const p = P[pi], F = cfn(p.f,'x'), [xa,xb,ya,yb] = p.win, asym = p.asym || [], xs = [], ys = [], brk = [], def = [];
+      for (let i = 0; i <= N; i++){ const x = xa + (xb-xa)*i/N; xs.push(x); const y = F(x); ys.push(y); def.push(isFinite(y)); }
+      const cutAt = (i) => asym.some(a => a >= xs[i-1] && a <= xs[i]);
+      for (let i = 1; i <= N; i++) brk[i] = !def[i] || !def[i-1] || cutAt(i) || Math.abs(ys[i]-ys[i-1]) > (yb-ya) || Math.abs(ys[i]) > (yb-ya)*20 && Math.abs(ys[i-1]) > (yb-ya)*20;
+      // domain runs (refine the edge of each run by bisection)
+      const runs = []; let s = null;
+      for (let i = 0; i <= N; i++){
+        if (!def[i]){ if (s !== null){ runs.push([s, i-1]); s = null; } continue; }
+        if (s !== null && cutAt(i)){ runs.push([s, i-1]); s = null; }
+        if (s === null) s = i;
+      }
+      if (s !== null) runs.push([s, N]);
+      const edge = (okx, badx) => { for (let k = 0; k < 40; k++){ const m = (okx+badx)/2; if (isFinite(F(m))) okx = m; else badx = m; } return okx; };
+      const dom = runs.map(([a,b]) => { let l = xs[a], r = xs[b];
+        if (a > 0 && !def[a-1]) l = edge(xs[a], xs[a-1]); if (b < N && !def[b+1]) r = edge(xs[b], xs[b+1]); return [l, r]; });
+      // range: mark which y-bins the graph reaches
+      const bins = new Array(NB).fill(false), bi = y => Math.floor((y-ya)/(yb-ya)*NB);
+      const mark = (y0,y1) => { let a = Math.max(0, Math.min(bi(y0),bi(y1))), b = Math.min(NB-1, Math.max(bi(y0),bi(y1))); for (let k = a; k <= b; k++) bins[k] = true; };
+      for (let i = 0; i <= N; i++){ if (!def[i]) continue; if (ys[i] >= ya && ys[i] <= yb) mark(ys[i],ys[i]);
+        if (i > 0 && !brk[i]) { const lo = Math.min(ys[i],ys[i-1]), hi = Math.max(ys[i],ys[i-1]); if (hi >= ya && lo <= yb) mark(Math.max(lo,ya), Math.min(hi,yb)); } }
+      cur = {p, F, xs, ys, brk, def, dom, bins, asym};
+    }
+    function setPreset(i){ pi = i; const p = P[i]; sl.min = p.win[0]; sl.max = p.win[1]; sl.step = (p.win[1]-p.win[0])/200; sl.value = p.win[0] + (p.win[1]-p.win[0])*.6; build(); }
+    el.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { setPreset(+b.dataset.p); draw(); });
+    function draw(){
+      if (!cur) return; const {p, F, xs, ys, brk, def, dom, bins, asym} = cur, [xa,xb,ya,yb] = p.win, x = +sl.value;
+      el.querySelectorAll('[data-p]').forEach(b => b.classList.toggle('on', +b.dataset.p === pi));
+      q('[data-o=x]').textContent = num2(x);
+      const [g,w,h] = fit(cv); g.clearRect(0,0,w,h);
+      const L = 70, R = w-20, T = 28, B = h-48, PX = v => L + (R-L)*(v-xa)/(xb-xa), PY = v => B - (B-T)*(v-ya)/(yb-ya);
+      const ax = xa <= 0 && xb >= 0 ? PX(0) : L, ay = ya <= 0 && yb >= 0 ? PY(0) : B;
+      const sx = niceStep(xb-xa), sy = niceStep(yb-ya);
+      g.strokeStyle = C.faint; g.lineWidth = 1;
+      for (let v = Math.ceil(xa/sx)*sx; v <= xb+1e-9; v += sx){ g.beginPath(); g.moveTo(PX(v),T); g.lineTo(PX(v),B); g.stroke(); }
+      for (let v = Math.ceil(ya/sy)*sy; v <= yb+1e-9; v += sy){ g.beginPath(); g.moveTo(L,PY(v)); g.lineTo(R,PY(v)); g.stroke(); }
+      g.strokeStyle = C.soft; g.lineWidth = 1.5; g.beginPath(); g.moveTo(L,ay); g.lineTo(R,ay); g.moveTo(ax,T); g.lineTo(ax,B); g.stroke();
+      for (let v = Math.ceil(xa/sx)*sx; v <= xb+1e-9; v += sx){ if (Math.abs(v) < 1e-9) continue; txt(g,v,PX(v),ay === B ? B+14 : Math.min(ay+15,B-3),'#5b5b5b',10,'center',false,MONO); }
+      for (let v = Math.ceil(ya/sy)*sy; v <= yb+1e-9; v += sy){ if (Math.abs(v) < 1e-9) continue; txt(g,v,ax === L ? L-6 : ax-6,PY(v)+4,'#5b5b5b',10,'right',false,MONO); }
+      // vertical asymptotes
+      g.save(); g.beginPath(); g.rect(L,T,R-L,B-T); g.clip();
+      g.strokeStyle = 'rgba(255,59,48,.55)'; g.lineWidth = 1.3; g.setLineDash([6,5]);
+      asym.forEach(a => { g.beginPath(); g.moveTo(PX(a),T); g.lineTo(PX(a),B); g.stroke(); }); g.setLineDash([]);
+      // graph
+      g.strokeStyle = C.ink; g.lineWidth = 2.5; g.lineJoin = 'round'; g.beginPath();
+      for (let i = 0; i < xs.length; i++){ if (!def[i]) continue; i === 0 || brk[i] ? g.moveTo(PX(xs[i]),PY(ys[i])) : g.lineTo(PX(xs[i]),PY(ys[i])); } g.stroke();
+      g.restore();
+      // domain bar (white) under the plot
+      const dy = B + 24;
+      g.strokeStyle = C.faint; g.lineWidth = 1; g.beginPath(); g.moveTo(L,dy); g.lineTo(R,dy); g.stroke();
+      g.fillStyle = 'rgba(242,242,242,.4)'; dom.forEach(([a,b]) => g.fillRect(PX(a),dy-4,Math.max(2,PX(b)-PX(a)),8));
+      asym.forEach(a => { if (a < xa || a > xb) return; g.beginPath(); g.arc(PX(a),dy,4.5,0,7); g.fillStyle = C.bg; g.fill(); g.strokeStyle = C.ink; g.lineWidth = 1.5; g.stroke(); });
+      txt(g,'Domain',L-8,dy+4,C.ink,10,'right',false,MONO);
+      // range bar (red) left of the plot
+      const ry = L-34; g.strokeStyle = C.faint; g.lineWidth = 1; g.beginPath(); g.moveTo(ry,T); g.lineTo(ry,B); g.stroke();
+      g.fillStyle = 'rgba(208,2,27,.6)'; for (let k = 0; k < bins.length; k++){ if (!bins[k]) continue; let e = k; while (e+1 < bins.length && bins[e+1]) e++;
+        const y0 = PY(ya + (yb-ya)*(e+1)/bins.length), y1 = PY(ya + (yb-ya)*k/bins.length); g.fillRect(ry-4,y0,8,Math.max(2,y1-y0)); k = e; }
+      txt(g,'Range',ry,T-10,C.red,10,'center',false,MONO);
+      // moving point
+      const fx = F(x), ok = isFinite(fx), inWin = ok && fx >= ya && fx <= yb;
+      if (ok && inWin){
+        g.strokeStyle = 'rgba(242,242,242,.5)'; g.lineWidth = 1; g.setLineDash([4,4]);
+        g.beginPath(); g.moveTo(PX(x),PY(fx)); g.lineTo(PX(x),ay); g.moveTo(PX(x),PY(fx)); g.lineTo(ax,PY(fx)); g.stroke(); g.setLineDash([]);
+        g.save(); g.shadowColor = '#fff'; g.shadowBlur = 12; g.fillStyle = C.ink; g.beginPath(); g.arc(PX(x),PY(fx),6,0,7); g.fill(); g.restore();
+      } else if (!ok){ g.strokeStyle = 'rgba(255,59,48,.7)'; g.lineWidth = 1.3; g.setLineDash([3,4]); g.beginPath(); g.moveTo(PX(x),T); g.lineTo(PX(x),B); g.stroke(); g.setLineDash([]); }
+      if (!ok) keyCard(g, w, 'f(x) is undefined here: this x is not in the domain');
+      q('.readout').innerHTML = `<div><b>x</b>${num2(x)}</div><div><b>f(x)</b>${ok ? num2(fx) : 'undefined'}</div><div><b>Domain</b>${p.dom}</div><div><b>Range</b><span style="color:${C.red}">${p.ran}</span></div>`;
+      q('[data-verdict]').innerHTML = `<span class="tag">KEY POINT</span><div>Domain = every x the function accepts (white bar). Range = every y it produces (red bar).</div>`;
+    }
+    setPreset(pi); el.addEventListener('input', draw); addEventListener('resize', draw); draw();
+  };
+
+  /* ---------- functionMachine: each input gets exactly one output ---------- */
+  Anim.functionMachine = function(cv, o){
+    const IN = {m2:{v:'−2', o:0, out:'4', oo:0}, p2:{v:'2', o:1, out:'4', oo:0}, p3:{v:'3', o:2, out:'9', oo:1}}, GI = 3;
+    const SEG = [ {k:'move', d:2.8, id:'p3'},
+                  {k:'stop', d:2.4, card:'Each input x gets exactly one output f(x)'},
+                  {k:'move', d:2.0, id:'m2'},
+                  {k:'move', d:2.0, id:'p2'},
+                  {k:'stop', d:2.8, card:'Two inputs can share an output: f(−2) = f(2) = 4, still a function'},
+                  {k:'ghost', d:3.0},
+                  {k:'stop', d:2.8, card:'One input with two outputs is NOT a function'},
+                  {k:'fade', d:.6} ];
+    const TOTAL = SEG.reduce((a,s) => a+s.d, 0);
+    return function draw(T){
+      const [g,w,h] = fit(cv); const t = T % TOTAL;
+      let acc = 0, seg = SEG[0], u = 0, idx = 0;
+      for (let i = 0; i < SEG.length; i++){ if (t < acc + SEG[i].d){ seg = SEG[i]; idx = i; u = (t-acc)/SEG[i].d; break; } acc += SEG[i].d; }
+      const alpha = seg.k === 'fade' ? 1-u : 1, narrow = w < 560;
+      const cy = h*.45, ry = h*.25, rx = Math.min(w*.12, 100), dx = w*.16, rxc = w*.84, bw = Math.max(Math.min(w*.2, 150), 104), bh = Math.min(h*.28, 90);
+      const bl = w/2 - bw/2, br = w/2 + bw/2;
+      const inP = k => [dx, cy + ry*[-.62,-.2,.22,.64][k]], outP = k => [rxc, cy + ry*[-.5,0,.42,.78][k]];
+      g.fillStyle = C.bg2; g.fillRect(0,0,w,h); g.globalAlpha = alpha;
+      // which dot is travelling, and how far
+      let trav = null, p = 0; if (seg.k === 'move' || seg.k === 'ghost'){ p = ease(u); trav = seg.k === 'ghost' ? 'ghost' : seg.id; }
+      const doneIds = SEG.slice(0, idx).filter(s => s.k === 'move').map(s => s.id), ghostDone = SEG.slice(0, idx).some(s => s.k === 'ghost');
+      const inBox = trav && (trav === 'ghost' ? p > .12 && p < .55 : p > .33 && p < .67);
+      // ovals
+      g.lineWidth = 2; g.strokeStyle = C.ink; g.beginPath(); g.ellipse(dx,cy,rx,ry,0,0,7); g.stroke();
+      g.strokeStyle = C.red; g.beginPath(); g.ellipse(rxc,cy,rx,ry,0,0,7); g.stroke();
+      txt(g,'Domain',dx,cy-ry+18,C.ink,11,'center',false,MONO); txt(g,'Range',rxc,cy-ry+18,C.red,11,'center',false,MONO);
+      // machine box
+      g.save(); if (inBox){ g.shadowColor = C.red; g.shadowBlur = 22; }
+      g.fillStyle = inBox ? 'rgba(208,2,27,.22)' : '#0f1013'; g.fillRect(bl,cy-bh/2,bw,bh); g.strokeStyle = inBox ? C.red : C.ink; g.lineWidth = 2; g.strokeRect(bl,cy-bh/2,bw,bh); g.restore();
+      txt(g,'f(x) = x²',w/2,cy+6,C.ink,narrow ? 12 : 19,'center',true,MONO);
+      // faint rails
+      g.strokeStyle = C.faint; g.lineWidth = 1; g.beginPath(); g.moveTo(dx+rx,cy); g.lineTo(bl,cy); g.moveTo(br,cy); g.lineTo(rxc-rx,cy); g.stroke();
+      // static input dots
+      Object.keys(IN).forEach(id => { const q = inP(IN[id].o); g.fillStyle = C.ink; g.beginPath(); g.arc(q[0],q[1],5,0,7); g.fill(); txt(g,IN[id].v,q[0]-14,q[1]+5,C.ink,14,'right',true,MONO); });
+      { const q = inP(GI); g.fillStyle = '#7a7a7a'; g.beginPath(); g.arc(q[0],q[1],5,0,7); g.fill(); txt(g,'x',q[0]-14,q[1]+5,'#7a7a7a',14,'right',true,MONO); }
+      // finished arrows + landed outputs
+      const landed = {}; doneIds.forEach(id => { const a = inP(IN[id].o), b = outP(IN[id].oo);
+        arrow(g,a[0]+8,a[1],b[0]-8,b[1],'#3a3d44',1.2); landed[IN[id].oo] = IN[id].out; });
+      if (trav && trav !== 'ghost' && p >= .98) landed[IN[trav].oo] = IN[trav].out;
+      Object.keys(landed).forEach(k => { const q = outP(+k); g.save(); g.shadowColor = C.red; g.shadowBlur = 8; g.fillStyle = C.red; g.beginPath(); g.arc(q[0],q[1],5,0,7); g.fill(); g.restore(); txt(g,landed[k],q[0]+14,q[1]+5,C.red,14,'left',true,MONO); });
+      // ghost: one input, two outputs
+      const gi = inP(GI), ga = outP(2), gb = outP(3);
+      if (ghostDone || seg.k === 'ghost'){ const a = ghostDone ? 1 : (p < .55 ? 0 : (p-.55)/.45);
+        if (a > 0){ [ga,gb].forEach((q,i) => { const e = ghostDone ? 1 : a;
+            arrow(g,gi[0]+8,gi[1],gi[0]+8+(q[0]-8-gi[0]-8)*e,gi[1]+(q[1]-gi[1])*e,'#4a4d54',1.4);
+            if (e > .95){ g.fillStyle = '#9a9a9a'; g.beginPath(); g.arc(q[0],q[1],5,0,7); g.fill(); txt(g,i ? 'b' : 'a',q[0]+14,q[1]+5,'#9a9a9a',14,'left',true,MONO); } });
+          if (ghostDone || u > .9){ const mx = rxc - rx*.62, my = (ga[1]+gb[1])/2, s = 13, fa = ghostDone ? 1 : Math.min(1,(u-.9)*10);
+            g.save(); g.globalAlpha *= fa; g.strokeStyle = C.red; g.lineWidth = 4; g.lineCap = 'round'; g.shadowColor = C.red; g.shadowBlur = 10;
+            g.beginPath(); g.moveTo(mx-s,my-s); g.lineTo(mx+s,my+s); g.moveTo(mx+s,my-s); g.lineTo(mx-s,my+s); g.stroke(); g.restore(); } } }
+      // travelling dot
+      if (trav){
+        let a, b, pts, lab1, lab2, col = trav === 'ghost' ? '#9a9a9a' : C.ink;
+        if (trav === 'ghost'){ a = gi; b = null; lab1 = lab2 = 'x'; } else { a = inP(IN[trav].o); b = outP(IN[trav].oo); lab1 = IN[trav].v; lab2 = IN[trav].out; }
+        const bx = trav === 'ghost' ? br : br;
+        const path = [a, [bl,cy], [br,cy], b || [br,cy]], lens = [0,1,2].map(i => Math.hypot(path[i+1][0]-path[i][0], path[i+1][1]-path[i][1]));
+        const pp = trav === 'ghost' ? Math.min(1, p/.55) : p, tot = lens[0]+lens[1]+lens[2]; let dd = pp*tot, pos = path[3];
+        for (let i = 0; i < 3; i++){ if (dd <= lens[i] || i === 2){ const f = lens[i] ? Math.min(1, dd/lens[i]) : 1; pos = [path[i][0]+(path[i+1][0]-path[i][0])*f, path[i][1]+(path[i+1][1]-path[i][1])*f]; break; } dd -= lens[i]; }
+        const draws = [pos];
+        if (trav === 'ghost' && p > .55){ const e = (p-.55)/.45; draws.length = 0; [ga,gb].forEach(q => draws.push([br+(q[0]-br)*e, cy+(q[1]-cy)*e])); }
+        draws.forEach((q,i) => { g.save(); g.shadowColor = '#fff'; g.shadowBlur = 12; g.fillStyle = col; g.beginPath(); g.arc(q[0],q[1],6.5,0,7); g.fill(); g.restore();
+          txt(g, trav === 'ghost' ? (p > .55 ? (i ? 'b' : 'a') : 'x') : (p < .5 ? lab1 : lab2), q[0], q[1]-14, C.ink, 14, 'center', true, MONO); });
+      }
+      g.globalAlpha = 1;
+      const stops = SEG.filter(x => x.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, 'function machine', si >= 0 ? `0${si+1} / 0${stops.length}` : '', t/TOTAL, 't = ' + t.toFixed(2) + ' s');
+      if (seg.k === 'stop'){ g.globalAlpha = Math.min(1, u*6); keyCard(g, w, seg.card, 24, h - (narrow ? 92 : 74)); g.globalAlpha = 1; }
+    };
+  };
+
+  const MINH = { constantAcceleration:330, treeDiagram:320, vennOps:290, functionMachine:300 };
   Anim.mount = function(box, name, opts, extra){
     const cv = document.createElement('canvas'); cv.width = 1280; cv.height = 620; cv.dataset.minh = MINH[name] || 230; box.appendChild(cv);
     const hint = document.createElement('div'); hint.className = 'hint'; box.appendChild(hint);
