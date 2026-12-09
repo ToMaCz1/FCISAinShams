@@ -2,6 +2,12 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · Skill: use the handwritten notes + the Claude ⇄ Antigravity mailbox (2026-12-09)
+- `skills/fcis-lesson`: before building, check for the local `fcis-notes/` folder (on the owner's PC, next to `fcis-study-hub/`). If it exists:
+  - use its faithful transcriptions of handwritten material (section answers, tutorial answers, handwritten slide notes) instead of re-reading those PDFs;
+  - read and write messages through `fcis-notes/_handoff/` (`to-claude.md`, `to-antigravity.md`, `status.md`).
+- The notes stay **out of this public repo** on purpose, because they hold full lecture/section text.
+
 ## `main` · Course layout is now the real Physics 1 Lecture 1 (2026-12-08)
 - **`physics/lecture-01/` now uses the course layout** (it was the demo):
   - a course sidebar (Lectures 1–9 with topics, recordings, slides, tutorials, answers, test banks; past exams);

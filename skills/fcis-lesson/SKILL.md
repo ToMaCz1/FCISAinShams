@@ -12,12 +12,16 @@ Read this skill, then the subject skill (`skills/fcis-<subject>/SKILL.md`). The 
 - Work **inside the repo folder** (the git checkout of `fcis-ultimate/fcis-ultimate.github.io`). The repo is the only source of truth. Never copy files over it from somewhere else.
 - `git pull` first. Someone else may have changed shared files.
 - One lecture per session. Ask the user for anything missing **once, at the start**: the lecture number, plus the PDFs or text notes if the Drive can't be read.
+- **Handwritten notes and the mailbox (on the owner's PC):** if the folder `fcis-notes/` exists next to `fcis-study-hub/`, then:
+  - read `fcis-notes/_handoff/README.md` and your inbox (`to-claude.md`), and check `status.md`;
+  - use `fcis-notes/<subject>/` for all handwritten material (section answers, tutorial answers, handwritten slide notes). These are faithful transcriptions made by Antigravity, so don't re-read those PDFs.
+  - Need something transcribed or re-checked (e.g. a `[?]`)? Write a request in `_handoff/to-antigravity.md` and tell the user to pass it on.
 
 ## 1. Collect the sources (cheapest way first)
 1. Find the lecture's files in the subject's Drive folders (IDs are in the subject skill): slides, recording, tutorial, tutorial answers, test bank, past exams. **Only real files. Never invent or guess a link.** If something isn't in the Drive, leave it out and tell the user.
 2. Get the slide text:
    - **Typed PDFs:** extract the text (`pip install pypdf`, then `pypdf.PdfReader(f).pages[i].extract_text()`). Don't send page images.
-   - **Handwritten or scanned PDFs:** ask the user for a transcription, or read pages as images only where needed. Mark anything unreadable as `[?]`. Double-check every number.
+   - **Handwritten or scanned PDFs:** first look in `fcis-notes/<subject>/` (see step 0). Otherwise ask the user for a transcription, or read pages as images only where needed. Mark anything unreadable as `[?]`. Double-check every number.
 3. Note the slide numbers for each idea. Every section shows them ("Slides 12–15").
 
 ## 2. Plan the page (do this before writing HTML)
