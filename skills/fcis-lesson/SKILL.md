@@ -37,6 +37,14 @@ Read this skill, then the subject skill (`skills/fcis-<subject>/SKILL.md`). The 
 5. **Practicals and animations** (`assets/labs.js`) show ONE idea, may use any simple values, start collapsed (practicals), and pause with KEY POINT cards at the key moments (a value hits 0, a max, a sign change). No GIFs and no video files: live canvas animations only.
 6. Simple English. Real subscripts (x<sub>D</sub> in HTML, `$x_D$` in KaTeX). Never a plain `x_D`.
 7. Colours: x / v_x white, v / v_y red, a amber, full vector grey. Answer badges use `<span class="ans">`.
+8. **Correction and review notes: the site is still being checked, so every doubt must be visible. Never silently fix anything.**
+   - **Correction note** (always visible to students): the official slide or sheet has a real mistake, e.g. a wrong number, a typo in the question that leads to a wrong answer, or a wrong final answer. Keep the official answer visible and say what it should be, and why, in one line:
+     `<div class="note fix" data-kind="Possible error in source" data-where="Tutorial 4 · Q1(c)">The official answer writes 375 m/s; it should be 37.5 m/s (3.75 × 10).</div>`
+   - **Review note** (shown only in Review mode, i.e. the 🔍 Review button or `?review=1`): the question is poorly worded, the official answer is too short or skips steps (say which steps you added), your answer differs, a transcription is unsure, or you're not 100% sure of a step:
+     `<div class="note rev" data-kind="Answer missing steps" data-where="Section 1 · Q5">…</div>`
+   - `data-kind` is one of: `Possible error in source` · `Question unclear` · `Answer missing steps` · `Our answer differs` · `Unsure transcription`. `data-where` = slide / page / question.
+   - Every `[note: …]` in the `fcis-notes` transcriptions must be checked and turned into a fix or rev note at that spot.
+   - Put the note right next to the step or answer it is about. Each note automatically gets a "Reply on GitHub" link for checkers.
 
 ## 4. Build
 1. **Course data:** add the lecture to `<subject-folder>/course.js`, with title, chapter, `page`, `files` (video, slides, tutorial, answers, bank, bankAns, each as `[driveId, label]`) and `topics` (`[sectionId, title]`). Label recordings from other years with their year, e.g. "Recording (2025)".
@@ -51,13 +59,13 @@ Read this skill, then the subject skill (`skills/fcis-<subject>/SKILL.md`). The 
 ## 5. Check (once, at the end)
 - Run `python -m http.server` in the repo folder, then open `http://localhost:8000/<subject-folder>/lecture-NN/`.
 - Check for no console errors. The sidebar shows the lecture with its topics and files, every Drive file opens in the centre viewer, formulas render, practicals open, and it works at phone width.
-- Re-check: every final answer matches the answer sheet, and nothing in the explanations is outside the lecture.
+- Re-check: every final answer matches the answer sheet (or has a correction note), nothing in the explanations is outside the lecture, and open `?review=1` to see that every doubt has a note.
 
 ## 6. Publish
 1. `git pull` again.
 2. Add an entry at the **top** of `CHANGELOG.md`: what changed, why, and what to check.
 3. Commit **only the files you changed** (`git add <files>`; never `git add -A` blindly), then push to `main`. The live site updates in about a minute.
-4. Tell the user what was added, anything missing from the Drive, and anything you were unsure about.
+4. Tell the user what was added, anything missing from the Drive, and list the correction and review notes you left.
 
 ## Saving tokens
 - Keep the session short: one lecture, with all inputs given up front.

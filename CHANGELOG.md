@@ -2,6 +2,21 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · Correction notes + Review mode for checkers (2026-12-09)
+The site is still being checked, so every doubt is now visible instead of being silently fixed.
+- **Correction note** (blue ⚑, always visible): the official sheet or slide has a real mistake. The official answer stays visible, and the note says what it should be and why.
+  `<div class="note fix" data-kind="Possible error in source" data-where="…">…</div>`
+- **Review note** (blue 🔍, dashed, only in **Review mode**): the question is unclear, the answer skips steps, our answer differs, a transcription is unsure, or a step is uncertain.
+  `<div class="note rev" data-kind="…" data-where="…">…</div>`
+- **Review mode:** a new **🔍 Review (n)** button in the top bar, or add `?review=1` to any link, e.g. https://fcis-ultimate.github.io/ps/lecture-01/?review=1. It shows all review notes, a list of every note with jump links, and a **"Reply on GitHub"** link on each note, which opens a pre-filled issue for checkers' feedback.
+- **The rule is now in `skills/fcis-lesson`** (rule 8) and `AGENTS.md`: never silently fix a source mistake; turn every `[note: …]` from the fcis-notes transcriptions into a fix or rev note; add a rev note wherever an answer was thin or uncertain.
+- **Back-filled:**
+  - P&S L1: 2 corrections (Ex 2.11(f) and 2.12(c), where the sheet labels sets wrongly) and 2 review notes (2.11(g) mislabelled part; 2.18(d), where we think the sheet's answer may be wrong).
+  - Physics L1: 2 review notes (slide 15 has two versions; Tutorial Q5 uses a method outside the lecture).
+- Code: `assets/course.css` and `assets/course.js`. Every course-layout page gets this automatically.
+
+**What to check:** open any lecture with `?review=1`, then try a "Reply on GitHub" link.
+
 ## `main` · Skill: use the handwritten notes + the Claude ⇄ Antigravity mailbox (2026-12-09)
 - `skills/fcis-lesson`: before building, check for the local `fcis-notes/` folder (on the owner's PC, next to `fcis-study-hub/`). If it exists:
   - use its faithful transcriptions of handwritten material (section answers, tutorial answers, handwritten slide notes) instead of re-reading those PDFs;

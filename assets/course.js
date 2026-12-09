@@ -14,7 +14,8 @@
   $('.ctools').innerHTML =
     `<button class="tbtn side-btn" id="btnSideM">☰ Course</button>
      <button class="tbtn math" id="btnMath" title="Show beginner math explanations">Math help</button>
-     <button class="tbtn" id="btnSide" title="Show/hide the course list">◧ Course list</button>`;
+     <button class="tbtn" id="btnSide" title="Show/hide the course list">◧ Course list</button>
+     <button class="tbtn rev-btn" id="btnReview" title="Show notes for people checking this page">🔍 Review</button>`;
   const applyMath = () => { const on = store.get('mathhelp', false); document.body.classList.toggle('mathhelp', on); $('#btnMath').classList.toggle('on', on); };
   $('#btnMath').onclick = () => { store.set('mathhelp', !store.get('mathhelp', false)); applyMath(); }; applyMath();
   const applySide = () => { const hide = store.get('hideSide', false); document.body.classList.toggle('hide-side', hide); $('#btnSide').classList.toggle('on', !hide); dispatchEvent(new Event('resize')); };
@@ -71,4 +72,34 @@
   const links = $$('.lec.current a[href^="#"]'), topics = links.map(a => $(a.getAttribute('href')));
   addEventListener('scroll', () => { const y = scrollY + 140; let k = -1; topics.forEach((t,i) => { if (t && t.offsetTop <= y) k = i; }); links.forEach((a,i) => a.classList.toggle('on', i === k)); }, {passive:true});
   links.forEach(a => a.addEventListener('click', () => document.body.classList.remove('side-open')));
+
+  /* ---------- correction notes (always shown) + review notes (Review mode only) ----------
+     <div class="note fix" data-kind="Possible error in source" data-where="Q5">…</div>
+     <div class="note rev" data-kind="Answer missing steps" data-where="Q3">…</div> */
+  const REPO = 'https://github.com/fcis-ultimate/fcis-ultimate.github.io';
+  const notes = $$('.note.fix, .note.rev');
+  notes.forEach((n, i) => {
+    const fix = n.classList.contains('fix'), kind = n.dataset.kind || (fix ? 'Possible error in source' : 'Review'), where = n.dataset.where || '';
+    n.id = n.id || 'note-' + (i + 1);
+    const title = `[${C.code} L${cur}] ${fix ? 'Correction' : 'Review'} · ${where} · ${kind}`;
+    const body = `Page: ${location.origin}${location.pathname}#${n.id}\n\nNote on the page:\n> ${n.innerText.trim().replace(/\n/g, '\n> ')}\n\nMy feedback:\n`;
+    const head = document.createElement('div'); head.className = 'note-h';
+    head.innerHTML = `<span class="note-tag">${fix ? '⚑ CORRECTION' : '🔍 REVIEW NOTE'}</span><span class="note-kind">${kind}${where ? ' · ' + where : ''}</span>`
+      + `<a class="note-gh" target="_blank" rel="noopener" href="${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}">Reply on GitHub ↗</a>`;
+    n.prepend(head);
+  });
+  const revs = notes.filter(n => n.classList.contains('rev'));
+  const main = $('.cmain'), lhead = $('.lhead');
+  if (main && notes.length) {
+    const box = document.createElement('div'); box.className = 'note-list';
+    box.innerHTML = `<b>Review mode</b> · ${revs.length} review note${revs.length === 1 ? '' : 's'} and ${notes.length - revs.length} correction${notes.length - revs.length === 1 ? '' : 's'} on this page. Checking this page? Use "Reply on GitHub" on any note.`
+      + `<ol>${notes.map(n => `<li><a href="#${n.id}">${n.classList.contains('fix') ? '⚑' : '🔍'} ${n.querySelector('.note-kind').textContent}</a></li>`).join('')}</ol>`;
+    lhead ? lhead.after(box) : main.prepend(box);
+  }
+  const rb = $('#btnReview');
+  rb.innerHTML = '🔍<span class="rev-lbl"> Review</span>' + (revs.length ? ' (' + revs.length + ')' : '');
+  const reviewOn = () => new URLSearchParams(location.search).has('review') || store.get('review', false);
+  const applyReview = () => { const on = reviewOn(); document.body.classList.toggle('review', on); rb.classList.toggle('on', on); };
+  rb.onclick = () => { const p = new URLSearchParams(location.search); if (p.has('review')) { p.delete('review'); history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : '') + location.hash); store.set('review', false); } else store.set('review', !store.get('review', false)); applyReview(); };
+  applyReview();
 })();
