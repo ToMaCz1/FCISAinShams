@@ -35,6 +35,7 @@ assets/lesson.css      the whole look: badges, KEY POINT, AI and Math-basics box
 assets/lesson.js       builds the section list, lecture media panel (video + PDFs), focus mode, Math-help switch, lightbox, formulas
 assets/labs.js         reusable labs + live animations (Lab.*, Anim.*)
 assets/mathbasics.js   reusable beginner math explanations (keys listed below)
+assets/difficulty.js · glossary-ui.js · thinkcard.js · practice.js · learn.css   tutorial learning support (data in <subject>/lecture-NN/tutorial-data.js + <subject>/glossary.js)
 physics/lecture-01/index.html   a lesson page: CONTENT ONLY
 index.html             home page: pick a year → 1st/2nd term subjects → ready lectures
 assets/catalog.js      THE LIST of years, terms, subjects (and departments for years 3–4) + which lectures are ready
@@ -72,6 +73,10 @@ assets/home.css/.js    home page look and logic (reads catalog.js)
    - Text beside a visual (the visual drops below the text on phones): `<div class="pair"><div>text</div><figure>visual</figure></div>`
    - Tutorial problem: `<div class="tq"><div class="tq-h"><span class="tq-n">1</span><div><p>question</p><details class="sol"><summary>Solution</summary><ol class="steps">…</ol></details></div></div></div>`
    - Links to sheets: `<a class="src" data-drive="tutorial" href="#">Tutorial sheet ↗</a>` (also `data-drive="answers"`)
+   - **Tutorial learning support** (no HTML needed; it is built from data):
+     - The difficulty badge + filter (`assets/difficulty.js`), the "عربي" Arabic help + question translations (`assets/glossary-ui.js`), the "🧠 Solve it with me" cards (`assets/thinkcard.js`) and "✎ دورك · Your turn" with new numbers, hints and progress (`assets/practice.js`). They are styled by `assets/learn.css`.
+     - The lecture adds `tutorial-data.js` (`window.TUTORIAL`) next to its page, and the subject has one `glossary.js` (`window.GLOSSARY`).
+     - Format and rules: `skills/fcis-lesson/SKILL.md` §4b. Reference: `physics/lecture-01/tutorial-data.js`.
 5. **Practicals** (hands-on activities; called "labs" in the code). Students see them as **"PRACTICAL n"** boxes, **collapsed by default**, with a **Try it ▾** button so they don't take up the screen. One line each; options are optional:
    ```html
    <div data-lab="pathDistance"   data-num="1" data-title="…" data-predict="…" data-opts='{"points":[2,12,6,9]}'></div>

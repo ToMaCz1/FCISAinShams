@@ -2,6 +2,18 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · Tutorial learning support, piloted on Physics 1 Lecture 1 (2026-12-10)
+**Why:** a student said she understands the lectures but gets lost when solving, and that the English words stop her. This is a pilot: it goes to students for feedback first, then to P&S and the other subjects.
+- **Difficulty badge** on all 15 Tutorial 1 questions: ■□□ Easy / ■■□ Medium / ■■■ Hard, a one-line reason, and ⏱ Long for 4+ calculations. Filter buttons (All · Easy · Medium · Hard) keep the official order.
+- **"عربي" Arabic help** (top bar, off by default, remembered): about 60 physics words and question phrases get a dotted underline; tap one to see the Arabic and the symbol. Every question gets an amber "ترجمة السؤال · AI" translation.
+- **"🧠 Solve it with me"**: 5 thinking cards, one per question type (Q6 direct, Q12 free fall, Q8 two stages, Q9 meeting, Q3 x(t)). Each has 6 steps revealed one at a time, and the student picks the equation before it's shown.
+- **"✎ دورك · Your turn"** after every question: new random numbers (always physically valid), one answer box per part, a Check button (±2%) that never reveals the answer, and 3 hints on request. A progress line, "You solved X of 15 on your own", is saved on the device.
+- **Reusable code:** `assets/difficulty.js`, `glossary-ui.js`, `thinkcard.js`, `practice.js`, `learn.css`. **Data:** `physics/lecture-01/tutorial-data.js` and `physics/glossary.js`. Skills (`fcis-lesson` §4b, `fcis-physics1`) and AGENTS.md now make this a standard part of every tutorial.
+- **Fixed** in Q5's review note: a broken `\tfrac` and a stray `</details>`. **New review note:** the Arabic terms to check (overtakes, released, galloping, speed; Q11 names).
+- All 15 generators were tested 2000 times each, and the original numbers reproduce the official answers.
+
+**What to check:** https://fcis-ultimate.github.io/physics/lecture-01/#t-tutorial. Turn on عربي, open "Solve it with me" on Q9, and try "Your turn" on Q6. Add `?review=1` to see the review notes.
+
 ## `main` · Intro to Computer Science Lecture 1 + the fcis-ics skill (2026-12-09)
 - **New page `ics/lecture-01/`** (Computer Fundamentals), course layout. 6 topics + "Midterm Q1 + Lab 1 · step by step". Lecture 1 has no section sheet (Sheet 1 is on number systems), so the step-by-step part covers the 5 Lecture-1 MCQs from Midterm 2024 Q1 plus how-to steps from Lab 1 (Word, Drive, Gmail).
 - **`ics/course.js`**: Lectures 1–10 with every real Drive file: slides, "with notes" slides (L2–L10, as `slides2`), 2026 recordings, Sheets 1–2, Labs 1–9 (as extras), and Midterm 2024. Lab numbers don't match lecture numbers.

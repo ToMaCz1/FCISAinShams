@@ -56,6 +56,15 @@ Read this skill, then the subject skill (`skills/fcis-<subject>/SKILL.md`). The 
 3. **Visuals:** reuse existing `Lab.*` / `Anim.*` components with new options. Add a new component to `assets/labs.js` only when a new idea needs one, and follow the existing style (`keyCard`, `txt`, `frame`).
 4. **Home page:** add the lecture to `assets/catalog.js` → `lessons["YEAR:CODE"]`.
 
+## 4b. Tutorial learning support (standard in every tutorial)
+Built for students who understand the lecture but get lost when solving, and for Arabic speakers who stop at English words. The code is shared (`assets/difficulty.js`, `glossary-ui.js`, `thinkcard.js`, `practice.js`, `learn.css`). Each lecture adds **only data**, in `<subject>/lecture-NN/tutorial-data.js` (`window.TUTORIAL`), and each subject keeps one glossary, `<subject>/glossary.js` (`window.GLOSSARY`). The reference is `physics/lecture-01/tutorial-data.js`. Add the 2 data scripts and the 4 component scripts + `learn.css` to the page `<head>` after `assets/course.js` (copy the reference page).
+1. **Difficulty badge** on every question: `level` 1–3 (Easy ■□□ / Medium ■■□ / Hard ■■■) + a one-line `why`, and `long: true` (⏱ Long) for about 4+ separate calculations. Long is not the same as hard. The filter (All · Easy · Medium · Hard) never changes the official order. **Each subject skill defines its own difficulty rule.** No new colours (red = key point, amber = AI, grey = math help, blue = notes).
+2. **Arabic help** ("عربي" switch, off by default): the subject glossary lists terms **and question phrases** → Arabic (+ the other common Egyptian term in `also`) + the symbol. Every question gets an `ar` translation; it is shown in an amber "AI" box, closed, only when Arabic is on. Add a review note for any term you are unsure of.
+3. **"Solve it with me" thinking cards**: one card per question **type** (not per question), attached to one question of that type. Each card has the same 6 steps: key words → symbols, givens/unknown table with units, a tiny SVG diagram, the student **picks** the equation, substitute line by line, check sign and units. **Each subject skill lists its question types.** Build cards for at least the hard types.
+4. **"✎ دورك · Your turn"** for every question: `gen` (random but valid numbers; return `null` to reject), `text`, `parts` (one answer box per part, with unit; ±2% is accepted), and 3 `hints` (1 key words → symbols, 2 which equation and why, 3 the full solution with *their* numbers). Reuse the worked solution's maths. If the numbers can't vary, use `mcq` or `none`.
+   - **Test every generator in Node before publishing:** run it about 2000 times (no NaN), and feed the official numbers to check that they reproduce the official answers.
+- Hints and translations are aids. Explanations stay lecture-only (rule 1).
+
 ## 5. Check (once, at the end)
 - Run `python -m http.server` in the repo folder, then open `http://localhost:8000/<subject-folder>/lecture-NN/`.
 - Check for no console errors. The sidebar shows the lecture with its topics and files, every Drive file opens in the centre viewer, formulas render, practicals open, and it works at phone width.
