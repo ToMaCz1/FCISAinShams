@@ -199,6 +199,7 @@ button.ghost.on{border-color:var(--red);color:var(--red)}
 .anim{position:relative}
 .anim canvas{width:100%;display:block;background:#07080A;border:1px solid var(--rule)}
 .anim .hint{position:absolute;left:10px;bottom:10px;font:11px var(--mono);color:#6b6b6b;pointer-events:none}
+.mb-anim{margin-top:10px}
 
 /* ---------- responsive ---------- */
 @media (max-width:1180px){

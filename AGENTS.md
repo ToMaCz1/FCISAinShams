@@ -70,6 +70,7 @@ assets/home.css/.js    home page look and logic (reads catalog.js)
    - **Review note** (only in Review mode, 🔍 button or `?review=1`): `<div class="note rev" data-kind="Answer missing steps" data-where="Q3">…</div>`. Kinds: Possible error in source · Question unclear · Answer missing steps · Our answer differs · Unsure transcription. **Never silently fix a source mistake; always leave a note** (see `skills/fcis-lesson`, rule 8).
    - Math basics: `<div class="mb" data-mb="moveAcross">optional lesson-specific line</div>`
      Keys: moveAcross, divideBoth, multiplyBoth, substitute, subtractNeg, squareNeg, squareRoot, sqrtBothSides, cancelSame, quadratic, powerRule, unitConvert, absValue, average
+     `powerRule` plays a live visual inside the box (`Anim.powerRule`: the power comes down, then −1). For x instead of t: `<div class="mb" data-mb="powerRule" data-anim-opts='{"v":"x"}'></div>`. The animation can also be used on its own: `<div data-anim="powerRule" data-opts='{"v":"x"}'></div>`.
    - Text beside a visual (the visual drops below the text on phones): `<div class="pair"><div>text</div><figure>visual</figure></div>`
    - Tutorial problem: `<div class="tq"><div class="tq-h"><span class="tq-n">1</span><div><p>question</p><details class="sol"><summary>Solution</summary><ol class="steps">…</ol></details></div></div></div>`
    - Links to sheets: `<a class="src" data-drive="tutorial" href="#">Tutorial sheet ↗</a>` (also `data-drive="answers"`)
@@ -111,5 +112,5 @@ GitHub Pages publishes `main`, so the live site updates about a minute after a m
 ## 7. Status / next steps
 
 - Lecture 1 (Physics 1) is done in the **course layout** and is the template (`physics/demo/` now forwards to it).
-- Visuals are **live canvas animations only** (no GIFs, no video files). Available: `distanceDisplacement`, `constantAcceleration`, `treeDiagram`, `vennOps` (labs for P&S: `diceGrid`, `vennDie`). Style: thin faint lines, glow on the moving thing, small mono corner labels, corner brackets, a timeline, and KEY POINT stops.
+- Visuals are **live canvas animations only** (no GIFs, no video files). Available: `distanceDisplacement`, `constantAcceleration`, `treeDiagram`, `vennOps`, `powerRule` (any subject) (labs for P&S: `diceGrid`, `vennDie`). Style: thin faint lines, glow on the moving thing, small mono corner labels, corner brackets, a timeline, and KEY POINT stops.
 - Next: turn this guide into a reusable skill and do Physics lectures 2+, then the other courses.

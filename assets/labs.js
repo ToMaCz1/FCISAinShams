@@ -978,7 +978,82 @@
     start(Math.min(o.preset || 0, P.length-1));
   };
 
-  const MINH = { constantAcceleration:330, treeDiagram:320, vennOps:290, functionMachine:300, clickToScreen:340 };
+  /* ================= Math (shared by every subject) ================= */
+  /* powerRule: d/dt (c·tⁿ). The power drops down in front and multiplies, then the power goes down by 1.
+     opts: { v:'t' (or 'x'), examples:[[c,n],…] }  — default t³, 5t⁴, then a constant 6 (→ 0). */
+  Anim.powerRule = function(cv, o){
+    const V = o.v || 't', EX = o.examples || [[1,3],[5,4],[6,0]];
+    const SUP = n => String(n).split('').map(ch => ch === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[+ch]).join('');
+    const term = (c,n) => n === 0 ? String(c) : (c === 1 ? '' : c) + V + (n === 1 ? '' : SUP(n));
+    const SEG = [];
+    EX.forEach(([c,n]) => {
+      const tc = c !== 1 || n === 0 ? [{id:'c', s:String(c)}] : [], t = {id:'t', s:V, it:true};
+      const L0 = [...tc, t, {id:'e', s:String(n), sup:true, red:true, dim:n === 0}];
+      const front = [{id:'e', s:String(n), red:true}, ...(tc.length ? [{id:'x', s:'×', muted:true}, ...tc] : [])];
+      if (n === 0){ // a constant: c = c·t⁰ → 0 × c = 0
+        const L1 = front, L4 = [{id:'r', s:'0', red:true}];
+        SEG.push({k:'stop', d:2.4, L:L0, start:true, card:`A number alone: ${c} = ${c}${V}⁰ (${V}⁰ = 1)`},
+                 {k:'move', d:1.6, A:L0, B:L1, arc:true}, {k:'stop', d:2.0, L:L1, card:`The power 0 comes down: 0 × ${c} = 0`},
+                 {k:'move', d:1.0, A:L1, B:L4}, {k:'stop', d:2.6, L:L4, card:`So a constant becomes 0: d/d${V} (${c}) = 0`});
+        return;
+      }
+      const L1 = [...front, t], m = n - 1;
+      const L2 = [...L1, {id:'m', s:`${n}−1`, sup:true, red:true}];
+      const L3 = [...L1, ...(m ? [{id:'m', s:String(m), sup:true, red:true}] : [])];
+      const L4 = [{id:'r', s:String(n*c), red:true}, ...(m ? [t] : []), ...(m > 1 ? [{id:'m', s:String(m), sup:true, red:true}] : [])];
+      SEG.push({k:'stop', d:1.4, L:L0, start:true}, {k:'move', d:1.6, A:L0, B:L1, arc:true},
+               {k:'stop', d:2.2, L:L1, card:'① Bring the power down: it multiplies'},
+               {k:'move', d:1.0, A:L1, B:L2}, {k:'stop', d:1.0, L:L2}, {k:'move', d:.7, A:L2, B:L3},
+               {k:'stop', d:2.2, L:L3, card:'② Then lower the power: subtract 1'});
+      if (c !== 1 || m <= 1) SEG.push({k:'move', d:1.0, A:L3, B:L4});
+      SEG.push({k:'stop', d:2.6, L:(c !== 1 || m <= 1) ? L4 : L3, card:`d/d${V} (${term(c,n)}) = ${term(n*c, m)}`});
+    });
+    SEG.push({k:'fade', d:.6, L:SEG[SEG.length-1].L});
+    const TOTAL = SEG.reduce((a,s) => a+s.d, 0);
+    const font = (tk, S) => (tk.it ? 'italic ' : '700 ') + (tk.sup ? S*.58 : S) + 'px ' + (tk.it ? 'Georgia,serif' : SANS);
+    function layout(g, L, cx, by, S){ // → {id: {x,y,size,tk}}, left edge
+      const out = {}; let x = 0;
+      L.forEach((tk,i) => { g.font = font(tk,S); const wd = g.measureText(tk.s).width, gap = tk.id === 'x' || (L[i+1] && L[i+1].id === 'x') ? S*.22 : S*.06;
+        out[tk.id] = {x, y: tk.sup ? by - S*.42 : by, size: tk.sup ? S*.58 : S, tk, w: wd}; x += wd + (tk.sup ? S*.04 : gap); });
+      const off = cx - x/2; Object.values(out).forEach(p => p.x += off); return {P:out, left:off};
+    }
+    function put(g, p, alpha, glow){
+      if (alpha <= .01) return; const tk = p.tk; g.save(); g.globalAlpha *= alpha;
+      g.font = (tk.it ? 'italic ' : '700 ') + p.size + 'px ' + (tk.it ? 'Georgia,serif' : SANS);
+      if (tk.red && glow){ g.shadowColor = C.red; g.shadowBlur = 14; }
+      g.fillStyle = tk.red ? C.red : tk.muted ? C.muted : C.ink; if (tk.dim) g.globalAlpha *= .55;
+      g.textAlign = 'left'; g.fillText(tk.s, p.x, p.y); g.restore();
+    }
+    return function draw(T){
+      const [g,w,h] = fit(cv); const t = T % TOTAL, narrow = w < 560;
+      let acc = 0, seg = SEG[0], u = 0;
+      for (const S of SEG){ if (t < acc + S.d){ seg = S; u = (t-acc)/S.d; break; } acc += S.d; }
+      g.fillStyle = C.bg2; g.fillRect(0,0,w,h);
+      const S = Math.min(w*(narrow ? .11 : .085), h*.22, 66), cx = w*.54, by = h*(narrow ? .76 : .66);
+      g.globalAlpha = seg.k === 'fade' ? 1-u : 1;
+      let left;
+      if (seg.k === 'move'){
+        const e = ease(u), a = layout(g, seg.A, cx, by, S), b = layout(g, seg.B, cx, by, S); left = a.left + (b.left-a.left)*e;
+        new Set([...Object.keys(a.P), ...Object.keys(b.P)]).forEach(id => {
+          const p = a.P[id], q = b.P[id];
+          if (p && q){ const m = {x:p.x+(q.x-p.x)*e, y:p.y+(q.y-p.y)*e, size:p.size+(q.size-p.size)*e};
+            if (seg.arc && id === 'e') m.y += Math.sin(Math.PI*e)*S*.95;      // the power drops DOWN and round to the front
+            if (p.tk.s === q.tk.s) put(g, Object.assign(m,{tk:q.tk}), 1, true);
+            else { put(g, Object.assign({},m,{tk:p.tk}), 1-e, true); put(g, Object.assign({},m,{tk:q.tk}), e, true); } }
+          else if (p) put(g, p, 1-e*1.4, false); else put(g, q, e*1.4-.4, true);
+        });
+      } else { const a = layout(g, seg.L, cx, by, S); left = a.left; Object.values(a.P).forEach(p => put(g, p, 1, true)); }
+      const dA = seg.start ? 1 : seg.arc ? 1 - Math.min(1, u*2) : 0;   // "d/dt" only until the power starts to come down
+      if (dA > 0){ g.save(); g.globalAlpha *= dA; txt(g, `d/d${V}`, left - S*.3, by - S*.12, '#6e727b', Math.max(13, S*.42), 'right', false, MONO); g.restore(); }
+      if (!narrow) txt(g, `rule:  d/d${V} ${V}ⁿ = n·${V}ⁿ⁻¹`, 26, h-30, '#55595f', 12, 'left', false, MONO);
+      g.globalAlpha = 1;
+      const stops = SEG.filter(x => x.card), si = stops.indexOf(seg);
+      frame(g, w, h, 'power rule', si >= 0 ? `${String(si+1).padStart(2,'0')} / ${String(stops.length).padStart(2,'0')}` : '', t/TOTAL, '');
+      if (seg.card){ g.globalAlpha = Math.min(1, u*6); keyCard(g, w, seg.card, 24, 34); g.globalAlpha = 1; }
+    };
+  };
+
+  const MINH = { powerRule:210, constantAcceleration:330, treeDiagram:320, vennOps:290, functionMachine:300, clickToScreen:340 };
   Anim.mount = function(box, name, opts, extra){
     const cv = document.createElement('canvas'); cv.width = 1280; cv.height = 620; cv.dataset.minh = MINH[name] || 230; box.appendChild(cv);
     const hint = document.createElement('div'); hint.className = 'hint'; box.appendChild(hint);

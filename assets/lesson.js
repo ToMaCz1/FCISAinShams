@@ -142,8 +142,13 @@
   $$('.mb[data-mb]').forEach(el => {
     const item = (window.MathBasics||{})[el.dataset.mb]; if (!item) return;
     const own = el.innerHTML.trim();
-    el.innerHTML = `<button type="button">View beginner explanation</button><div class="mbody"><span class="mtag">Math basics</span><div><b>${item.t}</b></div><div>${item.h}</div>${own ? `<div style="margin-top:6px">${own}</div>` : ''}</div>`;
-    el.querySelector('button').onclick = () => el.classList.toggle('open');
+    el.innerHTML = `<button type="button">View beginner explanation</button><div class="mbody"><span class="mtag">Math basics</span><div><b>${item.t}</b></div><div>${item.h}</div>${own ? `<div style="margin-top:6px">${own}</div>` : ''}${item.anim ? '<div class="anim mb-anim"></div>' : ''}</div>`;
+    el.querySelector('button').onclick = () => {
+      el.classList.toggle('open');
+      // optional live visual (item.anim = an Anim.* name); mounted the first time the box opens. Per-box options: data-anim-opts='{"v":"x"}'
+      const box = el.querySelector('.mb-anim');
+      if (box && !box.dataset.on && el.classList.contains('open') && window.Anim && Anim[item.anim]){ box.dataset.on = 1; Anim.mount(box, item.anim, JSON.parse(el.dataset.animOpts || '{}')); }
+    };
   });
   function applyMath(){ const on = store.get('mathhelp', false); document.body.classList.toggle('mathhelp', on); $('#btnMath')?.classList.toggle('on', on); }
   $('#btnMath') && ($('#btnMath').onclick = () => { store.set('mathhelp', !store.get('mathhelp', false)); applyMath(); });

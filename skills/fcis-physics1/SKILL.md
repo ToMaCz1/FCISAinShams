@@ -59,6 +59,7 @@ Always use this together with **`skills/fcis-lesson/SKILL.md`**, which has the b
   - **Hard:** stages or two objects (meeting), a quadratic, or derivatives.
   - **⏱ Long:** about 4 or more separate calculations.
 - **Question types** (L1, extend per lecture): `direct` Direct kinematics · `freefall` Free fall up/down · `twostage` Two stages · `meeting` Meeting problem · `xt` x(t) → differentiate. Thinking-card key words come from the lecture's slide-45 phrases ("starts from rest" → $v_i = 0$, "stops" → $v_f = 0$, "freely falls" → $a = -g$, "max/min velocity" → $a = 0$).
+- **Arabic wording:** acceleration is always **التسارع** (تسارع ثابت, تسارع الجاذبية, تسارعه/تسارعها), **never العجلة**. It is masculine, so write "التسارع ثابت" and "الثابت".
 - **Glossary:** `physics/glossary.js` (one file for the whole course). Add the new terms of each lecture to it; don't make a new file. Use g = 9.8 in generators, like the lecture.
 - **L1 data:** `physics/lecture-01/tutorial-data.js`. It has 15 generators and 5 cards (Q6 direct, Q12 free fall, Q8 two stages, Q9 meeting, Q3 x(t)).
 

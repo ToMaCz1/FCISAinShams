@@ -2,6 +2,14 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · Power-rule visual + Arabic "التسارع" (2026-12-10)
+- **New animation `Anim.powerRule`** (`assets/labs.js`, for any subject): the power drops down in front and multiplies, then the power goes down by 1 (t³ → 3t², 5t⁴ → 4 × 5t³ → 20t³), and a constant becomes 0 (6 = 6t⁰ → 0 × 6 = 0). It has KEY POINT stops and plays inside the "Differentiating a power of t" Math-basics box when the box opens.
+  - Math-basics keys can now carry a visual (`anim` in `assets/mathbasics.js`; it is mounted by `assets/lesson.js`).
+  - For Calculus, use `data-anim-opts='{"v":"x"}'`.
+- **Arabic:** acceleration is now always **التسارع**, never العجلة, in `physics/glossary.js` and all the Tutorial 1 translations. The grammar is fixed too (تسارع is masculine). This rule is in the `fcis-physics1` skill.
+
+**What to check:** https://fcis-ultimate.github.io/physics/lecture-01/. Turn on Math help, then open "View beginner explanation" under "The tangent's slope" (or Tutorial Q3).
+
 ## `main` · Tutorial learning support, piloted on Physics 1 Lecture 1 (2026-12-10)
 **Why:** a student said she understands the lectures but gets lost when solving, and that the English words stop her. This is a pilot: it goes to students for feedback first, then to P&S and the other subjects.
 - **Difficulty badge** on all 15 Tutorial 1 questions: ■□□ Easy / ■■□ Medium / ■■■ Hard, a one-line reason, and ⏱ Long for 4+ calculations. Filter buttons (All · Easy · Medium · Hard) keep the official order.

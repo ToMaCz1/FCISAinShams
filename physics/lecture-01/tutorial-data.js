@@ -82,7 +82,7 @@
             v => T`$t_{total} = \dfrac{d}{${v.a}} + \dfrac{d}{${v.b}}$. (a) $\dfrac{2d}{t_{total}} = \dfrac{2(${v.a})(${v.b})}{${v.a} + ${v.b}} = ${N(2 * v.a * v.b / (v.a + v.b))}$ m/s (the $d$ cancels). (b) $\Delta x = 0$, so $v_{avg} = 0$.` ] } },
 
       2: { level: 2, why: 'cm → m, then equation 3', type: 'direct',
-        ar: 'تُطلق رصاصة عبر لوح سُمكه 14.0 cm، وهي تتحرك عموديًا على سطحه. تدخل اللوح بسرعة 450 m/s وتخرج منه بسرعة 220 m/s. ما عجلتها أثناء مرورها عبر اللوح؟',
+        ar: 'تُطلق رصاصة عبر لوح سُمكه 14.0 cm، وهي تتحرك عموديًا على سطحه. تدخل اللوح بسرعة 450 m/s وتخرج منه بسرعة 220 m/s. ما تسارعها أثناء مرورها عبر اللوح؟',
         practice: {
           gen: R => { const vi = R.step(300, 600, 10); return { d: R.step(5, 20, 0.5), vi, vo: R.step(100, vi - 80, 10) }; },
           text: v => T`A bullet goes through a board ${v.d} cm thick, moving perpendicular to its face. It enters at ${v.vi} m/s and comes out at ${v.vo} m/s. What is its acceleration in the board? <small>(Type $2.5\times10^5$ as 2.5e5.)</small>`,
@@ -104,7 +104,7 @@
             v => T`$v = 3t^2 - ${6 * v.b}t + ${v.c}$, $a = 6t - ${6 * v.b}$. $a = 0$ → $t = ${v.b}$ s, where $v = ${v.c - 3 * v.b * v.b}$ m/s (still +). $x(${v.b}) = ${v.b ** 3} - ${3 * v.b ** 3} + ${v.c * v.b} = ${v.c * v.b - 2 * v.b ** 3}$ m.` ] } },
 
       4: { level: 3, why: 'derivatives (a short one)', type: 'xt',
-        ar: 'موضع جُسيم هو $x = (24t - 2t^3)$ m. ما مقدار عجلته في اللحظة التي تكون فيها سرعته صفرًا؟',
+        ar: 'موضع جُسيم هو $x = (24t - 2t^3)$ m. ما مقدار تسارعه في اللحظة التي تكون فيها سرعته صفرًا؟',
         practice: {
           gen: R => { const B = R.int(1, 3), t0 = R.int(1, 3); return { B, t0, A: 3 * B * t0 * t0 }; },
           text: v => T`A particle's position is $x = (${v.A}t - ${co(v.B, 't^3')})$ m. What is the magnitude of its acceleration at the instant its velocity is zero?`,
@@ -115,7 +115,7 @@
             v => T`$v = ${v.A} - ${3 * v.B}t^2 = 0$ → $t^2 = ${v.t0 * v.t0}$ → $t = ${v.t0}$ s. $a = -${6 * v.B}t = -${6 * v.B * v.t0}$ m/s², so $|a| = ${6 * v.B * v.t0}$ m/s².` ] } },
 
       5: { level: 2, why: 'find the start velocity first', type: 'direct',
-        ar: 'يتحرك جُسيم بعجلة ثابتة من x = 2.0 m إلى x = 8.0 m خلال 2.5 s. سرعته عند x = 8.0 m هي 2.8 m/s. ما عجلته؟',
+        ar: 'يتحرك جُسيم بتسارع ثابت من x = 2.0 m إلى x = 8.0 m خلال 2.5 s. سرعته عند x = 8.0 m هي 2.8 m/s. ما تسارعه؟',
         practice: {
           gen: R => { const x1 = R.step(0, 4, 0.5), dx = R.step(4, 12, 0.5), t = R.step(1.5, 4, 0.5), avg = dx / t,
                             vf = r(Math.round(avg * (1.1 + 0.7 * R.real(0, 1, 3)) * 10) / 10), vi = 2 * avg - vf;
@@ -128,7 +128,7 @@
             v => T`$${v.dx} = \tfrac12(v_i + ${v.vf})(${v.t})$ → $v_i = ${N(v.vi)}$ m/s. Then $${v.vf} = ${N(v.vi)} + a(${v.t})$ → $a = ${N(v.a)}$ m/s².` ] } },
 
       6: { level: 1, why: 'direct substitution', type: 'direct',
-        ar: 'سيارة على مسار مستقيم تتغير سرعتها من 40 m/s إلى 80 m/s خلال مسافة 200 m. ما عجلتها (الثابتة)؟',
+        ar: 'سيارة على مسار مستقيم تتغير سرعتها من 40 m/s إلى 80 m/s خلال مسافة 200 m. ما تسارعها (الثابت)؟',
         practice: {
           gen: R => { const vi = R.step(10, 50, 5); return { vi, vf: vi + R.step(10, 60, 5), d: R.step(100, 400, 20) }; },
           text: v => T`A car on a straight track changes its velocity from ${v.vi} m/s to ${v.vf} m/s in ${v.d} m. What is its (constant) acceleration?`,
@@ -139,7 +139,7 @@
             v => T`$${v.vf}^2 = ${v.vi}^2 + 2a(${v.d})$ → $a = \dfrac{${v.vf ** 2} - ${v.vi ** 2}}{${2 * v.d}} = ${N((v.vf ** 2 - v.vi ** 2) / (2 * v.d))}$ m/s².` ] } },
 
       7: { level: 1, why: 'direct substitution', type: 'direct',
-        ar: 'تزيد سيارة سرعتها من 30.0 m/s إلى 50.0 m/s خلال مسافة 180 m. إذا كانت العجلة ثابتة، فكم من الوقت يستغرق ذلك؟',
+        ar: 'تزيد سيارة سرعتها من 30.0 m/s إلى 50.0 m/s خلال مسافة 180 m. إذا كان التسارع ثابتًا، فكم من الوقت يستغرق ذلك؟',
         practice: {
           gen: R => { const vi = R.step(10, 40, 5); return { vi, vf: vi + R.step(5, 30, 5), d: R.step(80, 300, 10) }; },
           text: v => T`A car speeds up from ${v.vi} m/s to ${v.vf} m/s over ${v.d} m. If the acceleration is constant, how much time does this take?`,
@@ -150,7 +150,7 @@
             v => T`$${v.d} = \tfrac12(${v.vi} + ${v.vf})\,t$ → $t = \dfrac{2(${v.d})}{${v.vi + v.vf}} = ${N(2 * v.d / (v.vi + v.vf))}$ s.` ] } },
 
       8: { level: 3, why: 'two stages', long: true, type: 'twostage',
-        ar: 'يبدأ جُسيم من السكون عند $x_i = 0$ ويتحرك لمدة 10 s بعجلة +2.0 cm/s². وخلال الـ 20 s التالية تكون عجلته −1.0 cm/s². أين يكون في نهاية هذه الحركة؟',
+        ar: 'يبدأ جُسيم من السكون عند $x_i = 0$ ويتحرك لمدة 10 s بتسارع +2.0 cm/s². وخلال الـ 20 s التالية يكون تسارعه −1.0 cm/s². أين يكون في نهاية هذه الحركة؟',
         practice: {
           gen: R => { const a1 = R.step(1, 4, 0.5), t1 = R.int(5, 15), a2 = -R.step(0.5, 2, 0.5), t2 = R.int(10, 25),
                             x1 = a1 * t1 * t1 / 2, v1 = a1 * t1, dx2 = v1 * t2 + a2 * t2 * t2 / 2;
@@ -187,7 +187,7 @@
             v => T`$y_1 = ${v.h} - ${v.v1}t - 4.9t^2$, $y_2 = ${v.v2}t - 4.9t^2$. $${v.h} - ${v.v1}t = ${v.v2}t$ → $t = \dfrac{${v.h}}{${v.v1 + v.v2}} = ${N(v.t)}$ s. $y = ${v.v2}(${N(v.t)}) - 4.9(${N(v.t)})^2 \approx ${N(v.y)}$ m.` ] } },
 
       11: { level: 3, why: 'two objects meet', long: true, type: 'meeting',
-        ar: 'اشترت كاثي سيارة رياضية عجلتها 4.90 m/s². تتسابق مع ستان، وعجلة سيارته 3.50 m/s². يبدأ كلاهما من السكون، لكن ستان يغادر خط البداية قبل كاثي بـ 1.00 s. أوجد: (a) متى تلحق كاثي بستان، (b) المسافة التي تقطعها حتى تلحق به، (c) سرعة كلٍّ منهما في تلك اللحظة.',
+        ar: 'اشترت كاثي سيارة رياضية تسارعها 4.90 m/s². تتسابق مع ستان، وتسارع سيارته 3.50 m/s². يبدأ كلاهما من السكون، لكن ستان يغادر خط البداية قبل كاثي بـ 1.00 s. أوجد: (a) متى تلحق كاثي بستان، (b) المسافة التي تقطعها حتى تلحق به، (c) سرعة كلٍّ منهما في تلك اللحظة.',
         practice: {
           gen: R => { const aK = R.step(3, 6, 0.1), v = { aK, aS: R.step(2, r(aK - 0.5), 0.1), d: R.pick([0.5, 1, 1.5, 2]) };
                       if (v.aS >= aK) return null; const s = q11(v); return s.t > 0 && s.t < 40 ? Object.assign(v, s) : null; },
@@ -233,7 +233,7 @@
             v => T`$${v.h} = 4.9t^2$ → $t = \sqrt{${v.h}/4.9} = ${N(v.t)}$ s. Distance $= ${v.v}(${N(v.t)}) = ${N(v.d)}$ m.` ] } },
 
       15: { level: 3, why: 'three stages', long: true, type: 'twostage',
-        ar: 'يُطلق صاروخ تجريبي رأسيًا لأعلى بسرعة 80.0 m/s من مستوى الأرض. ثم تعطيه محركاته عجلة لأعلى مقدارها 4.00 m/s² حتى يصل إلى ارتفاع 1000 m. عند هذه النقطة تتعطل محركاته ويسقط سقوطًا حرًا ($a = -9.80$ m/s²). (a) كم من الوقت يبقى متحركًا فوق الأرض؟ (b) ما أقصى ارتفاع يصل إليه؟ (c) ما سرعته قبل أن يصطدم بالأرض مباشرةً؟',
+        ar: 'يُطلق صاروخ تجريبي رأسيًا لأعلى بسرعة 80.0 m/s من مستوى الأرض. ثم تعطيه محركاته تسارعًا لأعلى مقداره 4.00 m/s² حتى يصل إلى ارتفاع 1000 m. عند هذه النقطة تتعطل محركاته ويسقط سقوطًا حرًا ($a = -9.80$ m/s²). (a) كم من الوقت يبقى متحركًا فوق الأرض؟ (b) ما أقصى ارتفاع يصل إليه؟ (c) ما سرعته قبل أن يصطدم بالأرض مباشرةً؟',
         practice: {
           gen: R => { const v = { v0: R.step(40, 100, 10), a: R.step(2, 6, 0.5), H: R.step(500, 1500, 100) }; return Object.assign(v, q15(v)); },
           text: v => T`A test rocket is fired straight up at ${v.v0} m/s from ground level. Its engines give it an upward acceleration of ${v.a} m/s² until it reaches ${v.H} m. Then its engines fail and it is in free fall ($a = -9.80$ m/s²). (a) How long is it in motion above the ground? (b) What is its maximum altitude? (c) What is its velocity just before it hits the ground?`,
