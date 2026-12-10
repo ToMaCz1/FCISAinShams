@@ -2,6 +2,19 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · New KEY POINT card (all animations) + power-rule visual v2 (2026-12-10)
+- **KEY POINT card** (`keyCard` in `assets/labs.js`, used by every animation in every subject):
+  - **Look:** bigger, bold text (16 px on phones, 19 px on desktop), a soft red glow, rounded corners and a "● KEY POINT" label on top.
+  - **Wrapping:** long text now wraps by words, measured in bold as drawn, so it never spills out of the card.
+  - **Placement:** the card is pushed up automatically if it would run past the bottom of the canvas.
+- **`Anim.powerRule` v2:**
+  - **Fraction:** "d/dt" is now drawn as a real fraction (d over dt, italic, like the KaTeX formulas).
+  - **The power's path:** the power slides in a straight line past the t to the front, and at the same time the power becomes "n − 1". It no longer loops round in a circle.
+  - **Summary:** each example ends with d/dt 5t⁴ = 20t³.
+  - **The constant is now explained step by step:** "6" alone → 6 = 6t⁰ (anything to the power 0 is 1) → the 0 comes down and multiplies → 0 × 6 = 0 (anything × 0 = 0).
+
+**What to check:** turn on Math help on https://fcis-ultimate.github.io/physics/lecture-01/ and open "View beginner explanation" under "The tangent's slope". Also look at the KEY POINT cards in any other animation (Physics, P&S, Calculus, ICS).
+
 ## `main` · Power-rule visual + Arabic "التسارع" (2026-12-10)
 - **New animation `Anim.powerRule`** (`assets/labs.js`, for any subject): the power drops down in front and multiplies, then the power goes down by 1 (t³ → 3t², 5t⁴ → 4 × 5t³ → 20t³), and a constant becomes 0 (6 = 6t⁰ → 0 × 6 = 0). It has KEY POINT stops and plays inside the "Differentiating a power of t" Math-basics box when the box opens.
   - Math-basics keys can now carry a visual (`anim` in `assets/mathbasics.js`; it is mounted by `assets/lesson.js`).

@@ -35,14 +35,30 @@
     g.beginPath(); g.moveTo(x1,y1); g.lineTo(x2-hl*Math.cos(a)*.8, y2-hl*Math.sin(a)*.8); g.stroke();
     g.beginPath(); g.moveTo(x2,y2); g.lineTo(x2-hl*Math.cos(a-.4),y2-hl*Math.sin(a-.4)); g.lineTo(x2-hl*Math.cos(a+.4),y2-hl*Math.sin(a+.4)); g.fill();
   }
+  /* KEY POINT card: glowing red frame, "● KEY POINT" label on top, big readable text that wraps.
+     It never runs off the canvas: it is pushed up if it would pass the bottom. */
   function keyCard(g, w, s, x=12, y=12){
-    const narrow = w < 560, fs = narrow ? 13 : 15;
-    let lines = [s]; if (measure(g,s,fs) + 110 > w - 24){ const i = s.search(/: |, /); if (i > 0) lines = [s.slice(0,i+1), s.slice(i+2)]; }
-    const lw = Math.max(...lines.map(l => measure(g,l,fs)));
-    const tw = Math.min(w-24, lw + (narrow ? 24 : 112)), hh = narrow ? 24 + lines.length*18 : 12 + lines.length*20 + 4;
-    g.fillStyle = 'rgba(11,11,11,.94)'; g.fillRect(x,y,tw,hh); g.strokeStyle = C.red; g.lineWidth = 1.5; g.strokeRect(x,y,tw,hh);
-    if (narrow){ txt(g,'KEY POINT',x+10,y+15,C.red,10,'left',true); lines.forEach((l,k) => txt(g,l,x+10,y+33+k*18,C.ink,fs)); }
-    else { txt(g,'KEY POINT',x+12,y+22,C.red,11,'left',true); lines.forEach((l,k) => txt(g,l,x+98,y+22+k*20,C.ink,fs)); }
+    const narrow = w < 560, fs = narrow ? 16 : 19, lh = Math.round(fs*1.32), padX = narrow ? 12 : 16, maxW = w - x - 14 - padX*2;
+    const mB = t => { const c = g.fillStyle, wd = txt(g, t, -9999, -9999, 'transparent', fs, 'left', true); g.fillStyle = c; return wd; }; // measured in bold, as drawn
+    const lines = []; // split at ": " first (keeps the two halves of a key point apart), then wrap by words
+    String(s).split(/(?<=:) /).forEach(part => { let cur = '';
+      part.split(' ').forEach(wd => { const t = cur ? cur + ' ' + wd : wd; if (cur && mB(t) > maxW){ lines.push(cur); cur = wd; } else cur = t; });
+      if (cur) lines.push(cur); });
+    const lw = Math.max(...lines.map(mB), narrow ? 90 : 110);
+    const tw = Math.min(w - x - 14, lw + padX*2), hh = 30 + lines.length*lh + (narrow ? 8 : 10), H = g.canvas._h || 1e9;
+    if (y + hh > H - 18) y = Math.max(8, H - hh - 18);
+    const r = 6, path = () => { g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+tw,y,x+tw,y+hh,r); g.arcTo(x+tw,y+hh,x,y+hh,r); g.arcTo(x,y+hh,x,y,r); g.arcTo(x,y,x+tw,y,r); g.closePath(); };
+    g.save();
+    path(); g.fillStyle = 'rgba(16,6,8,.93)'; g.fill();                                   // dark, slightly red-tinted glass
+    g.shadowColor = C.red; g.shadowBlur = 20; g.strokeStyle = C.red; g.lineWidth = 1.6; path(); g.stroke();   // glow
+    g.shadowBlur = 0; const gr = g.createLinearGradient(x, y, x, y+hh); gr.addColorStop(0, 'rgba(255,59,48,.16)'); gr.addColorStop(1, 'rgba(255,59,48,0)');
+    path(); g.fillStyle = gr; g.fill();
+    g.shadowColor = C.red; g.shadowBlur = 8; g.fillStyle = C.red; g.beginPath(); g.arc(x+padX+4, y+17, 3.5, 0, 7); g.fill(); g.shadowBlur = 0;
+    g.font = '700 ' + (narrow ? 11 : 12) + 'px ' + MONO; g.fillStyle = C.red; g.textAlign = 'left';
+    g.fillText('K E Y   P O I N T', x+padX+14, y+21);
+    g.restore();
+    lines.forEach((l,k) => txt(g, l, x+padX, y+30+lh*.78+k*lh, C.ink, fs, 'left', true));
+    return hh;
   }
   function shell(el, inner){
     el.classList.add('lab');
@@ -979,49 +995,71 @@
   };
 
   /* ================= Math (shared by every subject) ================= */
-  /* powerRule: d/dt (c·tⁿ). The power drops down in front and multiplies, then the power goes down by 1.
-     opts: { v:'t' (or 'x'), examples:[[c,n],…] }  — default t³, 5t⁴, then a constant 6 (→ 0). */
+  /* powerRule: the derivative of c·tⁿ. The power slides straight down past the t to the front and multiplies,
+     and at the same time the power becomes n − 1. A constant: 6 = 6t⁰ → the 0 comes down → 0 × 6 = 0.
+     opts: { v:'t' (or 'x'), examples:[[c,n],…] }  — default t³, 5t⁴, then the constant 6. */
   Anim.powerRule = function(cv, o){
     const V = o.v || 't', EX = o.examples || [[1,3],[5,4],[6,0]];
     const SUP = n => String(n).split('').map(ch => ch === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[+ch]).join('');
     const term = (c,n) => n === 0 ? String(c) : (c === 1 ? '' : c) + V + (n === 1 ? '' : SUP(n));
+    const SERIF = 'Georgia,"Times New Roman",serif', GREY = '#8A8A8A';
+    const D = {id:'D', frac:true}, X = {id:'x', s:'×', muted:true}, EQ = {id:'q', s:'=', muted:true}, tt = {id:'t', s:V, it:true};
     const SEG = [];
     EX.forEach(([c,n]) => {
-      const tc = c !== 1 || n === 0 ? [{id:'c', s:String(c)}] : [], t = {id:'t', s:V, it:true};
-      const L0 = [...tc, t, {id:'e', s:String(n), sup:true, red:true, dim:n === 0}];
-      const front = [{id:'e', s:String(n), red:true}, ...(tc.length ? [{id:'x', s:'×', muted:true}, ...tc] : [])];
-      if (n === 0){ // a constant: c = c·t⁰ → 0 × c = 0
-        const L1 = front, L4 = [{id:'r', s:'0', red:true}];
-        SEG.push({k:'stop', d:2.4, L:L0, start:true, card:`A number alone: ${c} = ${c}${V}⁰ (${V}⁰ = 1)`},
-                 {k:'move', d:1.6, A:L0, B:L1, arc:true}, {k:'stop', d:2.0, L:L1, card:`The power 0 comes down: 0 × ${c} = 0`},
-                 {k:'move', d:1.0, A:L1, B:L4}, {k:'stop', d:2.6, L:L4, card:`So a constant becomes 0: d/d${V} (${c}) = 0`});
+      const C0 = {id:'c', s:String(c)};
+      if (n === 0){                                   // a constant
+        const K0 = [D, C0], K1 = [D, C0, tt, {id:'e', s:'0', sup:true, red:true}];
+        const K2 = [{id:'e', s:'0', red:true}, X, C0, {...tt, dim:true}];
+        const K3 = [{id:'e', s:'0', red:true}, X, C0, EQ, {id:'r', s:'0', red:true}];
+        const K4 = [D, {id:'o', s:String(c), muted:true}, EQ, {id:'r', s:'0', red:true}];
+        SEG.push({k:'stop', d:2.0, L:K0, card:`A number on its own: ${c}`},
+                 {k:'move', d:1.3, A:K0, B:K1},
+                 {k:'stop', d:3.2, L:K1, card:`${c} is the same as ${c}${V}⁰: anything to the power 0 is 1`},
+                 {k:'move', d:1.8, A:K1, B:K2, slide:true},
+                 {k:'stop', d:2.8, L:K2, card:'Power rule: the 0 comes down and multiplies'},
+                 {k:'move', d:1.0, A:K2, B:K3},
+                 {k:'stop', d:3.0, L:K3, card:'Anything × 0 = 0: so the derivative of a number is 0'},
+                 {k:'move', d:1.0, A:K3, B:K4}, {k:'stop', d:2.6, L:K4});
         return;
       }
-      const L1 = [...front, t], m = n - 1;
-      const L2 = [...L1, {id:'m', s:`${n}−1`, sup:true, red:true}];
-      const L3 = [...L1, ...(m ? [{id:'m', s:String(m), sup:true, red:true}] : [])];
-      const L4 = [{id:'r', s:String(n*c), red:true}, ...(m ? [t] : []), ...(m > 1 ? [{id:'m', s:String(m), sup:true, red:true}] : [])];
-      SEG.push({k:'stop', d:1.4, L:L0, start:true}, {k:'move', d:1.6, A:L0, B:L1, arc:true},
-               {k:'stop', d:2.2, L:L1, card:'① Bring the power down: it multiplies'},
-               {k:'move', d:1.0, A:L1, B:L2}, {k:'stop', d:1.0, L:L2}, {k:'move', d:.7, A:L2, B:L3},
-               {k:'stop', d:2.2, L:L3, card:'② Then lower the power: subtract 1'});
-      if (c !== 1 || m <= 1) SEG.push({k:'move', d:1.0, A:L3, B:L4});
-      SEG.push({k:'stop', d:2.6, L:(c !== 1 || m <= 1) ? L4 : L3, card:`d/d${V} (${term(c,n)}) = ${term(n*c, m)}`});
+      const m = n - 1, cc = c !== 1 ? [X, C0] : [];
+      const L0 = [D, ...(c !== 1 ? [C0] : []), tt, {id:'e', s:String(n), sup:true, red:true}];
+      const L1 = [{id:'e', s:String(n), red:true}, ...cc, tt, {id:'m', s:`${n}−1`, sup:true, red:true}];
+      const L2 = [{id:'e', s:String(n), red:true}, ...cc, tt, {id:'m', s:String(m), sup:true, red:true}];
+      const L3 = [D, ...(c !== 1 ? [{id:'oc', s:String(c), muted:true}] : []), {id:'ot', s:V, it:true, muted:true}, {id:'oe', s:String(n), sup:true, muted:true}, EQ, {id:'r', s:String(n*c), red:true},
+                  ...(m ? [tt] : []), ...(m > 1 ? [{id:'m', s:String(m), sup:true, red:true}] : [])];
+      SEG.push({k:'stop', d:1.6, L:L0},
+               {k:'move', d:1.9, A:L0, B:L1, slide:true},
+               {k:'stop', d:3.0, L:L1, card:`The ${n} comes down and multiplies: the new power is ${n} − 1`},
+               {k:'move', d:.8, A:L1, B:L2},
+               {k:'stop', d:2.4, L:L2, card:`Lower the power by 1: ${n} − 1 = ${m}`},
+               {k:'move', d:1.1, A:L2, B:L3},
+               {k:'stop', d:3.0, L:L3, card:`So the derivative of ${term(c,n)} is ${term(n*c, m)}`});
     });
     SEG.push({k:'fade', d:.6, L:SEG[SEG.length-1].L});
     const TOTAL = SEG.reduce((a,s) => a+s.d, 0);
-    const font = (tk, S) => (tk.it ? 'italic ' : '700 ') + (tk.sup ? S*.58 : S) + 'px ' + (tk.it ? 'Georgia,serif' : SANS);
-    function layout(g, L, cx, by, S){ // → {id: {x,y,size,tk}}, left edge
-      const out = {}; let x = 0;
-      L.forEach((tk,i) => { g.font = font(tk,S); const wd = g.measureText(tk.s).width, gap = tk.id === 'x' || (L[i+1] && L[i+1].id === 'x') ? S*.22 : S*.06;
-        out[tk.id] = {x, y: tk.sup ? by - S*.42 : by, size: tk.sup ? S*.58 : S, tk, w: wd}; x += wd + (tk.sup ? S*.04 : gap); });
-      const off = cx - x/2; Object.values(out).forEach(p => p.x += off); return {P:out, left:off};
+    const fontOf = (tk, S) => tk.it ? `italic ${tk.sup ? S*.58 : S}px ${SERIF}` : `700 ${tk.sup ? S*.58 : S}px ${SANS}`;
+    function widthOf(g, tk, S){ if (tk.frac){ g.font = `italic ${S*.6}px ${SERIF}`; return g.measureText('d' + V).width + S*.16; }
+      g.font = fontOf(tk, S); return g.measureText(tk.s).width; }
+    function layout(g, L, cx, by, S){ // → {P: {id: {x,y,size,tk}}}
+      const P = {}; let x = 0;
+      L.forEach((tk,i) => { const wd = widthOf(g, tk, S), nx = L[i+1];
+        const gap = tk.frac ? S*.28 : (tk.id === 'x' || tk.id === 'q' || (nx && (nx.id === 'x' || nx.id === 'q'))) ? S*.26 : tk.sup ? S*.06 : S*.05;
+        P[tk.id] = {x, y: tk.sup ? by - S*.44 : by, size: tk.sup ? S*.58 : S, tk, w: wd}; x += wd + gap; });
+      const off = cx - x/2; Object.values(P).forEach(p => p.x += off); return P;
     }
-    function put(g, p, alpha, glow){
-      if (alpha <= .01) return; const tk = p.tk; g.save(); g.globalAlpha *= alpha;
-      g.font = (tk.it ? 'italic ' : '700 ') + p.size + 'px ' + (tk.it ? 'Georgia,serif' : SANS);
-      if (tk.red && glow){ g.shadowColor = C.red; g.shadowBlur = 14; }
-      g.fillStyle = tk.red ? C.red : tk.muted ? C.muted : C.ink; if (tk.dim) g.globalAlpha *= .55;
+    function put(g, p, alpha, S, glow=true){
+      if (alpha <= .01) return; const tk = p.tk; g.save(); g.globalAlpha *= Math.min(1, alpha);
+      if (tk.frac){                                   // a real fraction: d over dt
+        const fs = S*.6, mid = p.y - S*.33, wd = p.w - S*.08;
+        g.font = `italic ${fs}px ${SERIF}`; g.fillStyle = '#B8B8B8'; g.textAlign = 'center';
+        g.fillText('d', p.x + wd/2, mid - fs*.22); g.fillText('d' + V, p.x + wd/2, mid + fs*.86);
+        g.strokeStyle = '#B8B8B8'; g.lineWidth = Math.max(1.2, S*.03); g.beginPath(); g.moveTo(p.x, mid); g.lineTo(p.x + wd, mid); g.stroke();
+        g.restore(); return;
+      }
+      g.font = tk.it ? `italic ${p.size}px ${SERIF}` : `700 ${p.size}px ${SANS}`;
+      if (tk.red && glow){ g.shadowColor = C.red; g.shadowBlur = 16; }
+      g.fillStyle = tk.red ? C.red : tk.muted ? GREY : C.ink; if (tk.dim) g.globalAlpha *= .3;
       g.textAlign = 'left'; g.fillText(tk.s, p.x, p.y); g.restore();
     }
     return function draw(T){
@@ -1029,31 +1067,34 @@
       let acc = 0, seg = SEG[0], u = 0;
       for (const S of SEG){ if (t < acc + S.d){ seg = S; u = (t-acc)/S.d; break; } acc += S.d; }
       g.fillStyle = C.bg2; g.fillRect(0,0,w,h);
-      const S = Math.min(w*(narrow ? .11 : .085), h*.22, 66), cx = w*.54, by = h*(narrow ? .76 : .66);
+      // faint baseline guide
+      const S = Math.min(w*(narrow ? .13 : .085), h*.21, 68), cx = w*.5, by = h*(narrow ? .8 : .72);
+      g.strokeStyle = C.faint; g.lineWidth = 1; g.beginPath(); g.moveTo(w*.12, by + S*.22); g.lineTo(w*.88, by + S*.22); g.stroke();
       g.globalAlpha = seg.k === 'fade' ? 1-u : 1;
-      let left;
       if (seg.k === 'move'){
-        const e = ease(u), a = layout(g, seg.A, cx, by, S), b = layout(g, seg.B, cx, by, S); left = a.left + (b.left-a.left)*e;
-        new Set([...Object.keys(a.P), ...Object.keys(b.P)]).forEach(id => {
-          const p = a.P[id], q = b.P[id];
-          if (p && q){ const m = {x:p.x+(q.x-p.x)*e, y:p.y+(q.y-p.y)*e, size:p.size+(q.size-p.size)*e};
-            if (seg.arc && id === 'e') m.y += Math.sin(Math.PI*e)*S*.95;      // the power drops DOWN and round to the front
-            if (p.tk.s === q.tk.s) put(g, Object.assign(m,{tk:q.tk}), 1, true);
-            else { put(g, Object.assign({},m,{tk:p.tk}), 1-e, true); put(g, Object.assign({},m,{tk:q.tk}), e, true); } }
-          else if (p) put(g, p, 1-e*1.4, false); else put(g, q, e*1.4-.4, true);
+        const e = ease(u), a = layout(g, seg.A, cx, by, S), b = layout(g, seg.B, cx, by, S);
+        new Set([...Object.keys(a), ...Object.keys(b)]).forEach(id => {
+          const p = a[id], q = b[id];
+          if (p && q){
+            const at = k => ({x:p.x+(q.x-p.x)*k, y:p.y+(q.y-p.y)*k, size:p.size+(q.size-p.size)*k, w:p.w+(q.w-p.w)*k});
+            if (seg.slide && id === 'e'){                // the power slides in a straight line, past the t, to the front
+              [.16,.1,.05].forEach((lag,i) => { if (e > lag) put(g, Object.assign(at(e-lag),{tk:q.tk}), .12+.08*i, S); });
+            }
+            if (p.tk.s === q.tk.s && !!p.tk.dim === !!q.tk.dim) put(g, Object.assign(at(e),{tk:q.tk}), 1, S);
+            else { put(g, Object.assign(at(e),{tk:p.tk}), 1-2*e, S); put(g, Object.assign(at(e),{tk:q.tk}), 2*e-1, S); }   // old text out, then new text in (no overlap)
+          }
+          else if (p) put(g, p, 1-e*(seg.slide ? 3.5 : 1.6), S, false);
+          else put(g, q, seg.slide ? (e-.45)*2.2 : e*1.5-.5, S);   // with a slide, the new power (n−1) appears as the old one lands
         });
-      } else { const a = layout(g, seg.L, cx, by, S); left = a.left; Object.values(a.P).forEach(p => put(g, p, 1, true)); }
-      const dA = seg.start ? 1 : seg.arc ? 1 - Math.min(1, u*2) : 0;   // "d/dt" only until the power starts to come down
-      if (dA > 0){ g.save(); g.globalAlpha *= dA; txt(g, `d/d${V}`, left - S*.3, by - S*.12, '#6e727b', Math.max(13, S*.42), 'right', false, MONO); g.restore(); }
-      if (!narrow) txt(g, `rule:  d/d${V} ${V}ⁿ = n·${V}ⁿ⁻¹`, 26, h-30, '#55595f', 12, 'left', false, MONO);
+      } else { const a = layout(g, seg.L, cx, by, S); Object.values(a).forEach(p => put(g, p, 1, S)); }
       g.globalAlpha = 1;
       const stops = SEG.filter(x => x.card), si = stops.indexOf(seg);
       frame(g, w, h, 'power rule', si >= 0 ? `${String(si+1).padStart(2,'0')} / ${String(stops.length).padStart(2,'0')}` : '', t/TOTAL, '');
-      if (seg.card){ g.globalAlpha = Math.min(1, u*6); keyCard(g, w, seg.card, 24, 34); g.globalAlpha = 1; }
+      if (seg.card){ g.globalAlpha = Math.min(1, u*6); keyCard(g, w, seg.card, narrow ? 18 : 28, narrow ? 44 : 48); g.globalAlpha = 1; }
     };
   };
 
-  const MINH = { powerRule:210, constantAcceleration:330, treeDiagram:320, vennOps:290, functionMachine:300, clickToScreen:340 };
+  const MINH = { powerRule:260, constantAcceleration:330, treeDiagram:320, vennOps:290, functionMachine:300, clickToScreen:340 };
   Anim.mount = function(box, name, opts, extra){
     const cv = document.createElement('canvas'); cv.width = 1280; cv.height = 620; cv.dataset.minh = MINH[name] || 230; box.appendChild(cv);
     const hint = document.createElement('div'); hint.className = 'hint'; box.appendChild(hint);
