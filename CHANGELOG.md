@@ -2,6 +2,17 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · Physics 1 Lecture 3 (Motion in Two Dimensions) (2026-12-11)
+**Why:** Lecture 3 was the next Physics lecture. Projectile motion is its heart, so it got its own clear animation and a hands-on practical.
+- **New page `physics/lecture-03/`** (Ch. 4), course layout: 5 topics (position, velocity & acceleration in 2D · the kinematic equations in 2D · projectile motion: two motions, one clock · max height, range & time of flight · other projectile types & worked examples) + **"Tutorial 3 · step by step"** with all 9 problems solved. Final answers match the official sheet. 12 quick-check questions in 5 quick checks, 6 tips.
+- **Tutorial learning support** (`physics/lecture-03/tutorial-data.js`): difficulty badges, Arabic translations, 5 "Solve it with me" cards (Q2, Q4, Q6, Q7, Q9) and 9 "Your turn" generators (each run 2000 times, no NaN; the official numbers reproduce the official answers). About 45 new words in `physics/glossary.js` (التسارع rule kept; "range" → المدى الأفقي as on the handwritten slide).
+- **New in `assets/labs.js`:** animation `projectile` (v<sub>xi</sub> = 10, v<sub>yi</sub> = 19.6 m/s; stops every second: the x-shadow moves 10 m each second, the y-shadow rises, stops at the top (v<sub>y</sub> = 0, h = 19.6 m) and falls, both on one clock; lands at 4 s, R = 40 m) and practical `projectile` (speed, angle, launch height; old paths stay faint, e.g. 30° vs 60°; the caption says whether R/h may be used).
+- **Shared fix (all subjects):** the caption bar under every animation now shows real subscripts (`v_i`, `v_{xi}`), like the canvas text; text is escaped first.
+- `physics/course.js`: Lecture 3 page, topics, the slides (with notes) and the "Extra problems" video from the lecture folder. `assets/catalog.js`: home page. Skills updated (L3 decisions, Drive text cut-off at slide 28, generator name clash, caption subscripts).
+- Notes: **corrections** — slides 18/22 write V<sub>yf</sub> = V<sub>i</sub> − gt; slide 29 "tan 5°" and 0.7 + 1.8 = 2.53; Q6's official intermediate numbers (final answer right). **Review notes** (13) — slide 8/9 results worked out here, slide 27 rounding, slide 29/30 handwriting, Q2 labels, Q3/Q5 rounding, Q4 sign convention, Q7 reasoning, Q9 notation, Arabic terms, redrawn figures.
+
+**What to check:** https://fcis-ultimate.github.io/physics/lecture-03/?review=1 — watch the projectile animation in topic 3, open Practical 1 and launch at 30° then 60° (then add a launch height), answer a quick check, turn on عربي, try "Your turn" on Q4, and look at it on a phone.
+
 ## `main` · Physics 1 Lecture 2 (Vectors) + quick checks and tips for every subject (2026-12-11)
 **Why:** Lecture 2 was the next Physics lecture, and the user asked for pages that are more alive and engaging (quick checks, tips) without being crowded.
 - **New page `physics/lecture-02/`** (Vectors, Ch. 3), course layout: 5 topics (coordinate systems · quadrants & directions · components & equality · adding & subtracting · multiplying) + **"Tutorial 2 · step by step"** with all 12 problems solved. Final answers match the official sheet.

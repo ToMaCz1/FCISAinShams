@@ -23,7 +23,7 @@ Always use this together with **`skills/fcis-lesson/SKILL.md`**, which has the b
 - **Recordings:** this year's folder has **no videos**. The doctor's previous-year folder (`171JrYz1g929R58stafTYD6w9jXT-Q4ff`) and shared files have 2024/2025 recordings. Match them **by chapter**, not by lecture number (last year's numbering is shifted), and label them with their year.
 - **Past exams:** none found in the Drive yet (2026-12-08). Ask the user where they are; never invent them.
 - Lecture slides are **typed**, so extract their text. Tutorial sheets are typed too. Answer sheets are handwritten (transcribed in `fcis-notes/physics/tutorial-NN-answers.md`; handwritten slide notes in `lecture-NN-notes.md`).
-- The Drive connector's text of a deck stops at about slide 42 and garbles math symbols; read the remaining slides in the built-in browser's Drive viewer (see `fcis-lesson` §1).
+- The Drive connector's text of a deck is cut off (about slide 42 in L2, slide 28 in L3: it depends on the amount of text) and garbles math symbols; read the remaining slides in the built-in browser's Drive viewer (see `fcis-lesson` §1).
 
 ## Lecture ↔ chapter map (2026–27)
 | Lecture | Chapter | Topic | Test bank |
@@ -45,10 +45,10 @@ Always use this together with **`skills/fcis-lesson/SKILL.md`**, which has the b
 - Colour meaning in visuals: x / v_x white, v / v_y red, a amber, full vector grey.
 
 ## Practicals and animations that fit Physics
-- Existing: `pathDistance`, `tangentSlope`, `equationPicker`, `freeFall`, `vectorComponents` (drag a vector: x/y parts, r, the calculator's tan⁻¹ and the quadrant fix), `vectorAdd` (drag A and B head-to-tail, A + B or A − B, presets) and the shared `sorter` (labs); `distanceDisplacement`, `constantAcceleration`, `quadrantAngle` (a vector visits the 4 quadrants with the slide-11 numbers), `headToTail` (the dog example), `dotAngle` (A·B = AB cos θ as B turns) (animations).
-- The vector helpers in `labs.js` (`plane`, `gvec`, `vlab`, `compLines`, `thetaArc`, `ptLabel`, `angleStory`) are ready for L3 (2-D motion): reuse them for velocity components and projectiles.
+- Existing: `pathDistance`, `tangentSlope`, `equationPicker`, `freeFall`, `vectorComponents` (drag a vector: x/y parts, r, the calculator's tan⁻¹ and the quadrant fix), `vectorAdd` (drag A and B head-to-tail, A + B or A − B, presets), `projectile` (sliders v<sub>i</sub>, θ<sub>i</sub>, launch height; old paths stay faint; the caption says which formulas are allowed: symmetric / not symmetric / horizontal) and the shared `sorter` (labs); `distanceDisplacement`, `constantAcceleration`, `quadrantAngle` (a vector visits the 4 quadrants with the slide-11 numbers), `headToTail` (the dog example), `dotAngle` (A·B = AB cos θ as B turns), `projectile` (v<sub>xi</sub> = 10, v<sub>yi</sub> = 19.6 m/s: stops every second, the ball's white x-shadow and red y-shadow share one clock, top at 2 s, lands at 4 s, R = 40 m) (animations).
+- The vector helpers in `labs.js` (`plane`, `gvec`, `vlab`, `compLines`, `thetaArc`, `ptLabel`, `angleStory`, `gridStep`) work for any 2-D drawing.
 - Likely next (build once, reuse):
-  - L3/L5: projectile ($v_x$ constant, $v_y$ goes to 0 then negative, $a$ = −g) and uniform circular motion ($a_c$ toward the centre).
+  - L5: uniform circular motion ($a_c$ toward the centre). The projectile animation/practical can be reused for the L5 revision.
   - L4: forces and free-body diagrams, an incline with friction.
   - L6: banked curves and tension in circles.
 - Pause at the key moments; the caption bar under the drawing states the fact (e.g. "At max height: v_y = 0 and y = max"). Use numbers (the lecture's, or simple ones) and show the working in the caption.
@@ -61,11 +61,13 @@ Always use this together with **`skills/fcis-lesson/SKILL.md`**, which has the b
   - **⏱ Long:** about 4 or more separate calculations.
 - **Question types** (L1, extend per lecture): `direct` Direct kinematics · `freefall` Free fall up/down · `twostage` Two stages · `meeting` Meeting problem · `xt` x(t) → differentiate.
   L2 (vectors): `polar` Polar ↔ Cartesian · `distdisp` Distance vs displacement · `resultant` Add vectors by components · `compops` Component algebra · `magangle` |A ± B| and the angle · `dot` Dot product. For vectors, "Hard" also means several vectors with quadrant fixes or trig algebra.
+  L3 (2-D motion): `rt` r(t) → differentiate · `kin2d` 2-D constant acceleration · `proj` Projectile landing below the launch · `target` Projectile through a given point (incl. two objects meeting) · `range` Range & max-height formulas · `twostage` Two stages.
   Angle answers in "Your turn" are always θ CCW from +x, 0°–360° (say so in the question text) and get `abs: 0.1`. Thinking-card key words come from the lecture's slide-45 phrases ("starts from rest" → $v_i = 0$, "stops" → $v_f = 0$, "freely falls" → $a = -g$, "max/min velocity" → $a = 0$).
 - **Arabic wording:** acceleration is always **التسارع** (تسارع ثابت, تسارع الجاذبية, تسارعه/تسارعها), **never العجلة**. It is masculine, so write "التسارع ثابت" and "الثابت".
 - **Glossary:** `physics/glossary.js` (one file for the whole course). Add the new terms of each lecture to it; don't make a new file. Use g = 9.8 in generators, like the lecture.
 - **L1 data:** `physics/lecture-01/tutorial-data.js`. It has 15 generators and 5 cards (Q6 direct, Q12 free fall, Q8 two stages, Q9 meeting, Q3 x(t)).
 - **L2 data:** `physics/lecture-02/tutorial-data.js`. 12 generators and 5 cards (Q1 polar, Q8 resultant, Q6 component algebra, Q7 |A ± B|, Q12 dot product). Vector Arabic terms: الضرب القياسي (dot, from the handwritten slide 39), الضرب الاتجاهي (cross, slide 44), المحصلة (resultant), عكس عقارب الساعة (CCW, slide 7).
+- **L3 data:** `physics/lecture-03/tutorial-data.js`. 9 generators and 5 cards (Q2 kin2d, Q4 proj, Q6 target, Q7 range, Q9 two stages). 2-D Arabic terms: المقذوف (projectile), المدى الأفقي (range; the handwritten slide 13 writes "range المدى"), زمن الطيران (time of flight), زاوية القذف (angle of projection), معادلة المسار (path equation).
 
 ## Lecture 1 decisions (keep the same style)
 - 5 topics: Position, displacement & distance · Velocity & speed · Acceleration · Constant acceleration & the 4 equations · Free fall.
@@ -80,3 +82,11 @@ Always use this together with **`skills/fcis-lesson/SKILL.md`**, which has the b
 - Tutorial 2: 12 problems. Q7 = the slide-28 example; Q10 = the slide-49 example. The sheet's textbook figures (Q5, Q8, Q9, Q10) are redrawn as small SVGs from the answer-sheet sketches (`figure.qfig`).
 - Notes left: fix — slide 45 calls A×B = −B×A "commutative"; fix — Q12's official answer stops at C = 2î − 3ĵ (|C| = 3.61). Review — slide 8 drawings, slide 13 answers (worked out here), slide 41 θ ≈ 114° (added), Q3/Q8/Q9 rounding slips, Q7 method (half-angle) and notation, Q11 "(1)/(2)", Arabic terms, redrawn figures.
 - Board answers: slide 12 → r = 4.30 m, θ = 216°; slide 25 → |R| = 4.5, θ = 333°; slide 26 → A = −î + 8ĵ; slide 28 → 1.15°; dog example → R = −7.9î + 0.6ĵ, 7.9 m, 175.7°; slide 41 → A·B = −12.
+
+## Lecture 3 decisions (Motion in Two Dimensions, Ch. 4)
+- Slide numbers are those of **"Slides (with notes)"** (32 slides, `1euI-rOcTASTEajT_tE9_pAVisWzadZM_`, now in `course.js`). The "without notes" deck (`13vivwBIQiZ5ZNuTVVRyWiR4J9oZtHsul`) has fewer pages: don't quote its numbers. The lecture folder also has "Lecture 3 extra Problems.mp4" (`video2`, "Extra problems (video)"); its recording shortcut points to the same 2024 video.
+- The Drive connector's text stops at slide 28 here. Slides 13–16 are **board** slides (the derivations are only in the handwriting, `fcis-notes/physics/lecture-03-notes.md`).
+- 5 topics: Position, velocity & acceleration in 2D (2–6) · The kinematic equations in 2D (7–10: fish example, slide-10 max-x example) · Projectile motion: two motions, one clock (11–14, 17–18 + path equation) · Max height, range & time of flight (15–16, 19–20, 26) · Other projectile types & worked examples (21–31: cliff stone, netball, ski jump in folded boxes).
+- Tutorial 3: 9 problems. Figures for Q4, Q5, Q6 (P4.54), Q9 redrawn as small SVGs.
+- Notes left: **fix** — slides 18/22 write V<sub>yf</sub> = V<sub>i</sub> − gt (should be v<sub>yi</sub> − gt); slide 29 "tan 5°" and 0.7 + 1.8 = 2.53 (y is 0.73); Q6's official intermediates (10 tan 40° = 7.27, cos² 40° = 0.65; really 8.39 and 0.587; the final 10.7 m/s is right). **Review** — slide 8 angle 339.4° and slide 9 r<sub>f</sub> = 360î − 72.8ĵ m (worked out here), slide 27 "42 × 0.86", slide 29/30 handwriting roundings, Q2's mislabelled parts on the answer sheet, Q3/Q5 rounding (11.27 m, 2.09 s), Q4 down = + on the sheet, Q7 "why the smaller angle", Q9 notation slips, Arabic terms, redrawn figures.
+- Board answers: slide 4 → Δr = 3î + 6ĵ m; slide 8 → a = 0.8î − 0.3ĵ m/s²; slide 9 → v = 24î − 6.5ĵ m/s, 344.8°; slide 10 → 20.1 m; slide 26 → 53.1°; slides 27–28 → h ≈ 51.8 m, H ≈ 67.5 m, |v<sub>A</sub>| ≈ 27.4 m/s; slide 29 → 2.53 m &lt; 3 m; slides 30–31 → d = 43.2 m, 27.4 m/s at 290.7°.

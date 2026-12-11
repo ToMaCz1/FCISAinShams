@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics 1 · Lecture 3 · Motion in Two Dimensions — FCIS Study Hub</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="../../assets/course.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../course.js"></script>
+<script defer src="../../assets/mathbasics.js"></script>
+<script defer src="../../assets/labs.js"></script>
+<script defer src="../../assets/lesson.js"></script>
+<script defer src="../../assets/course.js"></script>
+<link rel="stylesheet" href="../../assets/learn.css">
+<script defer src="../glossary.js"></script>
+<script defer src="tutorial-data.js"></script>
+<script defer src="../../assets/difficulty.js"></script>
+<script defer src="../../assets/glossary-ui.js"></script>
+<script defer src="../../assets/thinkcard.js"></script>
+<script defer src="../../assets/practice.js"></script>
+</head>
+<body data-lecture="3">
+
+<header class="top">
+  <a class="brand" href="../../" style="text-decoration:none">FCIS <b>/</b> Study Hub</a>
+  <div class="crumbs">Year 1 · <span>Physics 1</span> · Lecture 3</div>
+  <div class="ctools" style="margin-left:auto;display:flex;gap:8px"></div>
+</header>
+
+<div class="cwrap">
+<nav class="cside" aria-label="Course"></nav>
+
+<main class="cmain">
+
+  <div class="lhead">
+    <div><div class="kicker">Lecture 3 · Chapter 4</div><h1>Motion in Two Dimensions</h1></div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="notes-intro"><h2>Key notes</h2><span>Only from the lecture slides · 5 topics + solved tutorial</span></div>
+
+  <!-- 1 ─────────────────────────────── -->
+  <section class="topic" id="t-motion2d">
+    <h2><span class="tn">01</span>Position, velocity &amp; acceleration in 2D</h2>
+    <span class="src">Slides 2–6</span>
+    <ul class="pts">
+      <li>In 2D (or 3D) <b>everything is the same as in 1D</b> (Lecture 1), except that we now use full <b>vector notation</b>.</li>
+      <li>A + or − sign is <b>no longer enough</b> to give the direction. The direction is an angle (Lecture 2).</li>
+      <li>Reminder (slide 3): the <b>slope</b> of a curve at one point is its instantaneous rate of change. So $v$ is the slope of $r$, and $a$ is the slope of $v$. Board example: $r = 2t^2 \Rightarrow v = 4t \Rightarrow a = 4$.</li>
+    </ul>
+    <div class="pair">
+      <div>
+        <div class="eq"><div class="lbl">Position vector</div>$$\vec r = x\,\hat{\imath} + y\,\hat{\jmath}$$</div>
+        <div class="eq"><div class="lbl">Displacement = change in position</div>$$\Delta\vec r = \vec r_f - \vec r_i = (x_f - x_i)\,\hat{\imath} + (y_f - y_i)\,\hat{\jmath}$$</div>
+        <p class="muted">Board example (slide 4): $\vec r_i = 2\hat{\imath} + 4\hat{\jmath}$, $\vec r_f = 5\hat{\imath} + 10\hat{\jmath}$, so $\Delta x = 3$ m, $\Delta y = 6$ m: <span class="ans">$\Delta\vec r = (3\hat{\imath} + 6\hat{\jmath})$ m</span></p>
+      </div>
+      <figure class="qfig"><svg viewBox="0 0 250 205" role="img" aria-label="Position vectors r_i to (2,4) and r_f to (5,10); the displacement goes from the tip of r_i to the tip of r_f" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" stroke="currentColor"><defs><marker id="m1a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="currentColor" stroke="none"/></marker><marker id="m1b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#E7776F" stroke="none"/></marker></defs><line x1="20" y1="185" x2="200" y2="185" stroke-width=".8" opacity=".5"/><line x1="30" y1="195" x2="30" y2="10" stroke-width=".8" opacity=".5"/><text x="203" y="189" stroke="none">x</text><text x="27" y="8" stroke="none">y</text><line x1="30" y1="185" x2="62" y2="122" stroke-width="1.6" marker-end="url(#m1a)" opacity=".75"/><text x="12" y="150" stroke="none">r<tspan font-size="8" dy="3">i</tspan></text><line x1="30" y1="185" x2="108" y2="34" stroke-width="1.6" marker-end="url(#m1a)" opacity=".75"/><text x="58" y="80" stroke="none">r<tspan font-size="8" dy="3">f</tspan></text><line x1="61" y1="124" x2="106" y2="37" stroke="#E7776F" stroke-width="2" marker-end="url(#m1b)"/><text x="92" y="92" stroke="none" fill="#E7776F">Δr = 3î + 6ĵ</text><text x="56" y="118" stroke="none" font-size="10" text-anchor="end">(2, 4)</text><text x="114" y="36" stroke="none" font-size="10">(5, 10)</text></svg><figcaption>Slide 4 (redrawn): Δr goes from the tip of r<sub>i</sub> to the tip of r<sub>f</sub></figcaption></figure>
+    </div>
+    <div class="eqrow">
+      <div class="eq"><div class="lbl">Velocity (slide 5)</div>$$\vec v = \frac{\Delta\vec r}{\Delta t} = v_x\,\hat{\imath} + v_y\,\hat{\jmath} \qquad \text{speed} = |\vec v| = \sqrt{v_x^2 + v_y^2} \qquad \tan\theta = \frac{v_y}{v_x}$$</div>
+      <div class="eq"><div class="lbl">Acceleration (slide 6)</div>$$\vec a = \frac{\Delta\vec v}{\Delta t} = a_x\,\hat{\imath} + a_y\,\hat{\jmath} \qquad |\vec a| = \sqrt{a_x^2 + a_y^2} \qquad \tan\theta = \frac{a_y}{a_x}$$</div>
+    </div>
+    <div class="key"><span class="tag">KEY POINT</span><div>The direction of the <b>velocity</b> is the direction of motion. The direction of the <b>acceleration</b> is not related to the direction of motion (slides 5–6).</div></div>
+    <div class="tip">The angle θ of $\vec v$ or $\vec a$ follows Lecture 2's rule: take $\tan^{-1}$, then fix it with the quadrant (the lecture writes "4th quarter → +360°" on slide 8).</div>
+    <div class="qc" data-title="Topic 1">
+      <div class="qc-q"><p>$\vec r_i = 2\hat{\imath} + 4\hat{\jmath}$ and $\vec r_f = 5\hat{\imath} + 10\hat{\jmath}$ (m). What is $\Delta\vec r$?</p><ol>
+        <li data-why="Displacement is final − initial, not their sum.">$7\hat{\imath} + 14\hat{\jmath}$</li>
+        <li data-ok data-why="$\Delta\vec r = \vec r_f - \vec r_i = (5 - 2)\hat{\imath} + (10 - 4)\hat{\jmath}$ (slide 4).">$3\hat{\imath} + 6\hat{\jmath}$</li>
+        <li data-why="That is $\vec r_i - \vec r_f$: the order is the wrong way round.">$-3\hat{\imath} - 6\hat{\jmath}$</li></ol></div>
+      <div class="qc-q"><p>Which vector always points in the direction the object is moving?</p><ol>
+        <li data-why="Position points from the origin to the object, not along the motion.">the position $\vec r$</li>
+        <li data-ok data-why="Slide 5: the velocity's direction is the motion direction.">the velocity $\vec v$</li>
+        <li data-why="Slide 6: the acceleration's direction is not related to the motion direction.">the acceleration $\vec a$</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 2 ─────────────────────────────── -->
+  <section class="topic" id="t-kinematics">
+    <h2><span class="tn">02</span>The kinematic equations in 2D</h2>
+    <span class="src">Slides 7–10</span>
+    <ul class="pts">
+      <li>With <b>constant acceleration</b>, 2D motion can be handled as <b>one vector equation</b>, or as <b>two independent motions</b>: one along x and one along y.</li>
+    </ul>
+    <div class="eq"><div class="lbl">Vector form (slide 7)</div>$$1.\ \vec v_f = \vec v_i + \vec a\,t \qquad 2.\ \vec r_f - \vec r_i = \vec v_i\,t + \tfrac12\vec a\,t^2 \qquad 3.\ v_f^2 = v_i^2 + 2\,\vec a\,(\vec r_f - \vec r_i)$$</div>
+    <div class="tablewrap"><table class="cmp">
+      <tr><th></th><th>x direction</th><th>y direction</th></tr>
+      <tr><td>1</td><td>$v_{xf} = v_{xi} + a_x t$</td><td>$v_{yf} = v_{yi} + a_y t$</td></tr>
+      <tr><td>2</td><td>$x_f - x_i = v_{xi} t + \tfrac12 a_x t^2$</td><td>$y_f - y_i = v_{yi} t + \tfrac12 a_y t^2$</td></tr>
+      <tr><td>3</td><td>$v_{xf}^2 = v_{xi}^2 + 2a_x(x_f - x_i)$</td><td>$v_{yf}^2 = v_{yi}^2 + 2a_y(y_f - y_i)$</td></tr>
+    </table></div>
+    <div class="key"><span class="tag">KEY POINT</span><div>What is common between the x and y equations? <b>Time!</b> The same $t$ goes into both sets (slide 7). Solve one direction for $t$, then use it in the other.</div></div>
+    <details class="more"><summary>Example 1 (slides 8–9): the fish</summary><div class="in">
+      <p>A fish has $\vec v_i = 4\hat{\imath} + \hat{\jmath}$ m/s at $\vec r_i = 10\hat{\imath} - 4\hat{\jmath}$ m. After 20 s of constant acceleration, $\vec v_f = 20\hat{\imath} - 5\hat{\jmath}$ m/s. (a) Find $\vec a$ and its direction. (b) Where is it at $t = 25.0$ s, and in what direction is it moving?</p>
+      <ol class="steps">
+        <li>(a) Equation 1: $20\hat{\imath} - 5\hat{\jmath} = 4\hat{\imath} + \hat{\jmath} + 20\,\vec a$ → $16\hat{\imath} - 6\hat{\jmath} = 20\,\vec a$ → <span class="ans">$\vec a = 0.8\hat{\imath} - 0.3\hat{\jmath}$ m/s²</span></li>
+        <li>Direction: $\tan^{-1}\!\left(\frac{-0.3}{0.8}\right) = -20.6^\circ$. x &gt; 0, y &lt; 0 → 4th quadrant → add 360°: <span class="ans">θ = 339.4°</span>
+          <div class="note rev" data-kind="Answer missing steps" data-where="Slide 8 · direction of a">The slide stops at "tan θ = −0.3/0.8, in 4th quarter, +360°". The value 339.4° was worked out here.</div></li>
+        <li>(b) Equation 2 with $t = 25$: $$\vec r_f = (10\hat{\imath} - 4\hat{\jmath}) + (4\hat{\imath} + \hat{\jmath})(25) + \tfrac12(0.8\hat{\imath} - 0.3\hat{\jmath})(25)^2 = (10 + 100 + 250)\hat{\imath} + (-4 + 25 - 93.75)\hat{\jmath}$$ <span class="ans">$\vec r_f \approx (360\hat{\imath} - 72.8\hat{\jmath})$ m</span>
+          <div class="note rev" data-kind="Answer missing steps" data-where="Slide 9 · position at 25 s">The slide sets up this equation ("get r<sub>f</sub> by direct substitution") but does not show the result. 360î − 72.8ĵ m was worked out here.</div></li>
+        <li>Equation 1: $\vec v_f = 4\hat{\imath} + \hat{\jmath} + 25(0.8\hat{\imath} - 0.3\hat{\jmath})$ = <span class="ans">$24\hat{\imath} - 6.5\hat{\jmath}$ m/s</span></li>
+        <li>$\tan^{-1}\!\left(\frac{-6.5}{24}\right) = -15.15^\circ$, 4th quadrant → +360°: <span class="ans">θ = 344.8° from +x</span></li>
+      </ol>
+    </div></details>
+    <details class="more"><summary>Example 2 (slide 10): how far from the origin at the maximum x?</summary><div class="in">
+      <p>A particle starts from the origin with $\vec v_i = 6\hat{\imath}$ m/s and $\vec a = -2\hat{\imath} + 4\hat{\jmath}$ m/s². When it reaches its maximum positive x-coordinate, how far is it from the origin?</p>
+      <ol class="steps">
+        <li>Maximum x → it stops moving in x: $v_{xf} = 0$. $$0 = 6 + (-2)t \;\Rightarrow\; t = 3\ \text{s}$$</li>
+        <li>x: $x_f = 6(3) + \tfrac12(-2)(3)^2 = 18 - 9 = 9$ m. &nbsp; y ($v_{yi} = 0$): $y_f = 0 + \tfrac12(4)(3)^2 = 18$ m.</li>
+        <li>Distance from the origin: $$d = \sqrt{x^2 + y^2} = \sqrt{9^2 + 18^2}$$ <span class="ans">d = 20.1 m</span> <div class="mb" data-mb="squareRoot"></div></li>
+      </ol>
+    </div></details>
+    <div class="tip">"Maximum x-coordinate" means $v_{xf} = 0$ (slide 10). In the same way, "maximum y-coordinate" means $v_{yf} = 0$ (Tutorial Q3).</div>
+    <div class="qc" data-title="Topic 2">
+      <div class="qc-q"><p>What is common between the x equations and the y equations?</p><ol>
+        <li data-why="$a_x$ and $a_y$ are usually different (in the fish example, 0.8 and −0.3).">the acceleration</li>
+        <li data-ok data-why="Slide 7: &quot;Time!&quot; Both motions happen at the same time.">the time $t$</li>
+        <li data-why="$v_{xi}$ and $v_{yi}$ are different components.">the initial velocity</li></ol></div>
+      <div class="qc-q"><p>Slide 10: the particle reaches its maximum positive x-coordinate. At that instant…</p><ol>
+        <li data-ok data-why="It has stopped moving in x, so $v_{xf} = 0$, giving t = 3 s.">$v_x = 0$</li>
+        <li data-why="It is still moving in y ($v_y = 12$ m/s at t = 3 s), so $\vec v \ne 0$.">$\vec v = 0$</li>
+        <li data-why="$a_x = -2$ m/s² is constant; it is not 0.">$a_x = 0$</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 3 ─────────────────────────────── -->
+  <section class="topic" id="t-projectile">
+    <h2><span class="tn">03</span>Projectile motion: two motions, one clock</h2>
+    <span class="src">Slides 11–14, 17–18</span>
+    <ul class="pts">
+      <li>A <b>projectile</b> is an object thrown into the air that feels <b>only the acceleration due to gravity</b>. Its path is a <b>parabola</b> (its parabolic trajectory).</li>
+      <li>Given (slide 17): the initial speed $v_i$, the angle of projection $\theta_i$ (between $\vec v_i$ and the horizontal), a start at the origin $(0, 0)$ at $t = 0$, and no air resistance.</li>
+      <li>The x and y motions happen <b>at the same time</b>, so we treat them <b>separately</b> (slide 18).</li>
+    </ul>
+    <div class="qa">
+      <div><h4>x direction · steady</h4>
+        $$v_{xi} = v_i\cos\theta_i \qquad a_x = 0$$
+        $$v_x = v_{xi}\ \text{(constant)} \qquad \Delta x = v_{xi}\,t$$</div>
+      <div><h4>y direction · free fall</h4>
+        $$v_{yi} = v_i\sin\theta_i \qquad a_y = -g$$
+        $$v_{yf} = v_{yi} - g\,t \qquad y = v_{yi}\,t - \tfrac12 g t^2$$
+        $$v_{yf}^2 = v_{yi}^2 - 2g\,(y_f - y_i)$$</div>
+    </div>
+    <div class="note fix" data-kind="Possible error in source" data-where="Slides 18 and 22 · y velocity">The slides write $V_{yf} = V_i - gt$. It should be $v_{yf} = v_{yi} - gt = v_i\sin\theta_i - gt$ (the board on slide 13 and the summary on slide 23 have it right). Using the full $v_i$ instead of its y part gives a wrong number.</div>
+    <div class="pair">
+      <div>
+        <ul class="pts">
+          <li>Going <b>up</b>: $v_y$ is positive and gets smaller (board, slide 13).</li>
+          <li>At the <b>top</b>: $v_y = 0$. Only $v_{xi}$ is left, so the velocity is horizontal, not zero.</li>
+          <li>Coming <b>down</b>: $v_y$ is negative and gets bigger in size. Back at the launch level, $v_y = -v_{yi}$.</li>
+          <li>All the time: $v_x$ stays the same and $a = -g$ (down).</li>
+        </ul>
+        <div class="tip">Solve in two columns, x and y. The only thing that passes from one column to the other is the time $t$ (the brace on slide 7).</div>
+      </div>
+      <figure><div data-anim="projectile" data-title="One ball, two motions, one clock" data-what="The ball's white shadow on the x axis moves the same 10 m every second; its red shadow on the y axis goes up, stops and comes back down, like free fall. Both use the same t. White = v<sub>x</sub> (it never changes), red = v<sub>y</sub>."></div><figcaption>white = x part · red = y part · amber = a = −g</figcaption></figure>
+    </div>
+    <h3>The path equation (board, slide 14)</h3>
+    <ul class="pts">
+      <li>From x: $t = \dfrac{x}{v_i\cos\theta_i}$. Put this $t$ into the y equation, and $t$ disappears:</li>
+    </ul>
+    <div class="eq"><div class="lbl">Path equation (for any point on the path)</div>$$y = x\tan\theta_i - \frac12 g\left(\frac{x}{v_i\cos\theta_i}\right)^2$$</div>
+    <p class="muted">It has the form $y = Ax - Bx^2$: a parabola. Use it when you know a point $(x, y)$ but not the time (Examples 3–4, Tutorial Q6).</p>
+    <div class="mb" data-mb="substitute"></div>
+    <div class="qc" data-title="Topic 3">
+      <div class="qc-q"><p>At the top of the path, the velocity is…</p><ol>
+        <li data-why="Only $v_y$ is 0. The ball is still moving sideways with $v_{xi}$.">zero</li>
+        <li data-ok data-why="$v_y = 0$ and $v_x = v_{xi}$, so the velocity points horizontally (slide 13).">horizontal, equal to $v_{xi}$</li>
+        <li data-why="Vertical would need $v_x = 0$, but $v_x$ never changes.">vertical</li></ol></div>
+      <div class="qc-q"><p>At the top of the path, the acceleration is…</p><ol>
+        <li data-why="$v_y = 0$ for an instant, but gravity is still acting.">zero</li>
+        <li data-ok data-why="A projectile feels only gravity: $a = -g$ at every moment (slide 12).">$g$ downward ($a_y = -g$)</li></ol></div>
+      <div class="qc-q"><p>During the flight, $v_x$…</p><ol>
+        <li data-ok data-why="$a_x = 0$, so $v_x = v_{xi}$ the whole time (slide 18).">stays constant</li>
+        <li data-why="Nothing pulls sideways: $a_x = 0$.">decreases</li>
+        <li data-why="It is $v_y$ that becomes 0 at the top.">becomes 0 at the top</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 4 ─────────────────────────────── -->
+  <section class="topic" id="t-range">
+    <h2><span class="tn">04</span>Max height, range &amp; time of flight</h2>
+    <span class="src">Slides 15–16, 19–20, 26</span>
+    <ul class="pts">
+      <li><b>Top:</b> $v_y = 0$. From $0 = v_i\sin\theta_i - g\,t_h$ we get the time to the top, and from $0 = v_{yi}^2 - 2gh$ the maximum height (board, slides 15–16).</li>
+      <li><b>Range</b> $R$: the horizontal distance when it comes back to the launch level. Going up takes as long as coming down, so $t_R = 2t_h$, then $R = v_{xi}\,t_R$. When it lands at y = 0, $t_R$ is also called the <b>time of flight</b>.</li>
+    </ul>
+    <div class="eqrow">
+      <div class="eq"><div class="lbl">Times (slide 15)</div>$$t_h = \frac{v_i\sin\theta_i}{g} \qquad t_R = 2t_h = \frac{2v_i\sin\theta_i}{g}$$</div>
+      <div class="eq"><div class="lbl">Max height &amp; range (slide 16)</div>$$h = \frac{v_i^2\sin^2\theta_i}{2g} \qquad R = \frac{v_i^2\sin 2\theta_i}{g}$$</div>
+    </div>
+    <div class="key"><span class="tag">KEY POINT</span><div>$R$ and $t_R$ are valid only for <b>symmetric</b> motion (it lands at the launch level). $h$ is valid only when the maximum height is <b>above</b> the launch point (slide 19).</div></div>
+    <ul class="pts">
+      <li><b>Maximum range</b> (slide 20): $R$ is largest when $\sin 2\theta_i = 1$, so $2\theta_i = 90^\circ$, <b>$\theta_i = 45^\circ$</b> and $R_{max} = \dfrac{v_i^2}{g}$.</li>
+      <li>The graph on slide 20: angles that add up to 90° (15° and 75°, 30° and 60°) land at the <b>same place</b>.</li>
+    </ul>
+    <div data-lab="projectile" data-num="1" data-title="Launch a projectile" data-what="Pick the launch speed, the angle and the launch height, then press Launch. White = v_x, red = v_y. Old paths stay faint so you can compare them. The box under the drawing says which formulas are allowed." data-predict="with the same speed, launch at 30°, then at 60°. Which one lands farther?" data-reveal="Neither: they land at the same place, because 30° + 60° = 90° (slide 20). 45° goes the farthest." data-opts='{"v":20,"a":30,"h":0}'></div>
+    <details class="more"><summary>Example 1 (slide 26): the range is 3 times the max height. Find the angle.</summary><div class="in">
+      <ol class="steps">
+        <li>$$R = 3h \;\Rightarrow\; \frac{v_i^2\sin 2\theta_i}{g} = 3\,\frac{v_i^2\sin^2\theta_i}{2g}$$ $v_i^2$ and $g$ cancel. <div class="mb" data-mb="cancelSame"></div></li>
+        <li>Write $\sin 2\theta = 2\sin\theta\cos\theta$: $$2\sin\theta_i\cos\theta_i = \tfrac32\sin^2\theta_i \;\Rightarrow\; 4\cos\theta_i = 3\sin\theta_i$$</li>
+        <li>$$\tan\theta_i = \frac43$$ <span class="ans">θ<sub>i</sub> = 53.1°</span></li>
+      </ol>
+    </div></details>
+    <div class="tip ai">Check your calculator is in degrees before $\sin 2\theta_i$: for 30°, $\sin 60^\circ = 0.866$.</div>
+    <div class="qc" data-title="Topic 4">
+      <div class="qc-q"><p>Same launch speed. Which angle gives the largest range?</p><ol>
+        <li data-why="30° goes as far as 60°, but less than 45°.">30°</li>
+        <li data-ok data-why="$\sin 2\theta_i$ is largest (= 1) at $2\theta_i = 90^\circ$ (slide 20).">45°</li>
+        <li data-why="60° goes higher, but not farther. It lands where 30° does.">60°</li></ol></div>
+      <div class="qc-q"><p>A ball launched at 30° lands 35 m away on level ground. With the same speed at 60°, it lands…</p><ol>
+        <li data-why="It goes higher, but not nearer.">nearer</li>
+        <li data-ok data-why="$\sin 60^\circ = \sin 120^\circ$: 30° and 60° add up to 90° (slide 20 graph).">at the same 35 m</li>
+        <li data-why="Only 45° gives more than both.">farther</li></ol></div>
+      <div class="qc-q"><p>A stone is thrown from the top of a cliff and lands at the bottom. Can you use $R = \dfrac{v_i^2\sin 2\theta_i}{g}$ to find where it lands?</p><ol>
+        <li data-why="R gives where it comes back to the launch level, which is above the landing point.">yes</li>
+        <li data-ok data-why="The motion is not symmetric: use $\Delta x = v_{xi}t$ and the y equation instead (slides 19, 24).">no</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 5 ─────────────────────────────── -->
+  <section class="topic" id="t-types">
+    <h2><span class="tn">05</span>Other projectile types &amp; worked examples</h2>
+    <span class="src">Slides 21–31</span>
+    <div class="qa">
+      <div><h4>Above the horizontal (oblique), not symmetric</h4>
+        $\theta_i > 0$: $v_{xi} = v_i\cos\theta_i$, $v_{yi} = v_i\sin\theta_i$.<br>It lands below the launch point, so <b>y is negative there</b>. Follow the general rules, or break the y motion into parts: up and back to the launch height, then the rest of the height.</div>
+      <div><h4>Horizontal (fall only)</h4>
+        $\theta_i = 0$: $v_{xi} = v_i$, $v_{yi} = 0$.<br><b>y is always negative</b> (it only falls). There is no "up" part.</div>
+    </div>
+    <h3>The laws in one table (slides 22–23)</h3>
+    <div class="tablewrap"><table class="cmp">
+      <tr><th></th><th>x direction</th><th>y direction</th></tr>
+      <tr><td>Initial velocity</td><td>$v_{xi} = v_i\cos\theta_i$</td><td>$v_{yi} = v_i\sin\theta_i$</td></tr>
+      <tr><td>Acceleration</td><td>$a_x = 0$</td><td>$a_y = -g$</td></tr>
+      <tr><td>Velocity (1st)</td><td>$v_{xf} = v_{xi}$</td><td>$v_{yf} = v_{yi} - gt$</td></tr>
+      <tr><td>Position (2nd)</td><td>$\Delta x = v_{xi}t$</td><td>$\Delta y = v_{yi}t - \tfrac12 gt^2$</td></tr>
+      <tr><td>No $t$? (3rd)</td><td>$v_{xf}^2 = v_{xi}^2$</td><td>$v_{yf}^2 = v_{yi}^2 - 2g(y_f - y_i)$</td></tr>
+      <tr><td>Path equation</td><td colspan="2">$y = x\tan\theta_i - \tfrac12 g\left(\frac{x}{v_i\cos\theta_i}\right)^2$ (any point on the path)</td></tr>
+      <tr><td>Max height, range</td><td colspan="2">$h = \frac{v_i^2\sin^2\theta_i}{2g}$, $R = \frac{v_i^2\sin 2\theta_i}{g}$, $t_h = \frac{v_i\sin\theta_i}{g}$, $t_R = 2t_h$</td></tr>
+    </table></div>
+    <div class="key"><span class="tag">KEY POINT</span><div><b>Warnings (slide 24):</b> use $R$ and $t_R$ ONLY if the landing level = the launch level; otherwise use $\Delta x = v_i\cos\theta_i\,t$. Use $h$ and $t_h$ ONLY when the max height is above the launch point (not for a horizontal projectile); otherwise use $\Delta y = v_i\sin\theta_i\,t - \tfrac12 gt^2$ and solve for y or t.</div></div>
+    <ul class="pts">
+      <li>"How far is it from the origin?" or "What is the distance from the origin?" → get x and y from the kinematic equations, then $d = \sqrt{x^2 + y^2}$ (slide 25).</li>
+    </ul>
+    <div class="tip">Put the origin at the launch point with up = +. Then any point below the launch point has a negative y (slide 21), e.g. a cliff 30 m deep is $\Delta y = -30$ m.</div>
+    <details class="more"><summary>Example 2 (slides 27–28): a stone thrown at a cliff</summary><div class="in">
+      <p>A stone is launched at 42.0 m/s at 60.0° above the horizontal toward a cliff of height h. It hits point A on the cliff top 5.50 s later. Find (a) h, (b) the maximum height H above the ground, (c) the speed just before impact at A.</p>
+      <ol class="steps">
+        <li>$v_{xi} = 42\cos 60^\circ = 21$ m/s, $v_{yi} = 42\sin 60^\circ = 36.37$ m/s</li>
+        <li>(a) $$h = y(5.5) = 36.37(5.5) - \tfrac12(9.8)(5.5)^2 = 200.05 - 148.23$$ <span class="ans">h ≈ 51.8 m</span></li>
+        <li>(b) At the top $v_y = 0$: $$H = \frac{v_{yi}^2}{2g} = \frac{36.37^2}{2(9.8)} = \frac{1323.0}{19.6}$$ <span class="ans">H ≈ 67.5 m</span></li>
+        <li>(c) $v_{xA} = 21$ m/s (constant), $v_{yA} = 36.37 - 9.8(5.5) = -17.53$ m/s (going down). $$|\vec v_A| = \sqrt{21^2 + (-17.53)^2} = \sqrt{441 + 307.2}$$ <span class="ans">|v<sub>A</sub>| ≈ 27.4 m/s</span></li>
+      </ol>
+      <div class="note rev" data-kind="Unsure transcription" data-where="Slide 27 · v_yi">The slide writes "42 × 0.86 = 36.37". With sin 60° = 0.866 it is 36.37; with 0.86 it would be 36.12. The answers use 36.37.</div>
+    </div></details>
+    <details class="more"><summary>Example 3 (slide 29): does the netball go under the top of the net?</summary><div class="in">
+      <p>Thrown at 6.50 m/s at 50.0°, from 1.80 m above the ground and 3.50 m (horizontally) from the net, whose top is 3.00 m high.</p>
+      <ol class="steps">
+        <li>Origin at her hands: $v_{xi} = 6.5\cos 50^\circ = 4.18$ m/s, $v_{yi} = 6.5\sin 50^\circ = 4.98$ m/s</li>
+        <li>Time to reach the net: $t = \dfrac{\Delta x}{v_{xi}} = \dfrac{3.5}{4.18} = 0.84$ s</li>
+        <li>$y = 4.98(0.84) - \tfrac12(9.8)(0.84)^2 = 0.73$ m above her hands (or use the path equation directly).</li>
+        <li>Ball height at the net $= 0.73 + 1.80$ = <span class="ans">2.53 m &lt; 3.00 m</span>: it goes under the top of the net.</li>
+      </ol>
+      <div class="note fix" data-kind="Possible error in source" data-where="Slide 29 · typed solution">The typed line reads "3.5 tan 5°"; it should be tan 50°. It also writes y = 0.7 m, then 0.7 + 1.8 = 2.53: the unrounded y is 0.73 m, and 0.73 + 1.80 = 2.53 m.</div>
+      <div class="note rev" data-kind="Unsure transcription" data-where="Slide 29 · handwritten notes">The handwriting gives v<sub>xi</sub> = 4.17 m/s and t = 0.8 s (more exactly 4.18 m/s and 0.84 s). The final 2.53 m is the same.</div>
+    </div></details>
+    <details class="more"><summary>Example 4 (slides 30–31): the ski jumper lands on a slope</summary><div class="in">
+      <p>A skier leaves the ramp at 10.0 m/s, 15.0° above the horizontal. The slope below is inclined at 50.0°. Find (a) the distance from the ramp to where the jumper lands and (b) the speed and direction just before landing.</p>
+      <ol class="steps">
+        <li>Origin at the ramp. The path: $y = x\tan 15^\circ - \tfrac12 g\left(\frac{x}{10\cos 15^\circ}\right)^2$ (1). The landing point is on the slope, below the launch: $\tan 50^\circ = \frac{-y}{x}$, so $y = -x\tan 50^\circ$ (2).</li>
+        <li>(2) in (1): $$-x\tan 50^\circ = x\tan 15^\circ - 4.9\,\frac{x^2}{(10\cos 15^\circ)^2}$$ Divide by x: $x = 27.8$ m, so $y = -27.8\tan 50^\circ = -33.1$ m.</li>
+        <li>(a) $$d = \sqrt{x^2 + y^2} = \sqrt{27.8^2 + 33.1^2}$$ <span class="ans">d = 43.2 m</span></li>
+        <li>(b) $v_{xi} = 10\cos 15^\circ = 9.66$ m/s $= v_{xf}$, $v_{yi} = 10\sin 15^\circ = 2.6$ m/s. $$v_{yf}^2 = v_{yi}^2 - 2gy = 2.6^2 - 2(9.8)(-33) \;\Rightarrow\; v_{yf} = -25.6\ \text{m/s}$$ (negative: going down)</li>
+        <li>$$\text{speed} = \sqrt{9.66^2 + 25.6^2}$$ <span class="ans">27.4 m/s</span> · $\tan^{-1}\!\left(\frac{-25.6}{9.66}\right) = -69.3^\circ$, 4th quadrant → +360°: <span class="ans">θ = 290.7° from +x</span></li>
+      </ol>
+      <div class="note rev" data-kind="Unsure transcription" data-where="Slide 30 · handwritten solution">The handwriting drops the minus sign in "−x tan 50°" on the left side, and writes x = 27 m (it is 27.8 m). With 27.8 m and −33.1 m, d = 43.2 m, as on the slide.</div>
+    </div></details>
+    <div class="qc" data-title="Topic 5">
+      <div class="qc-q"><p>A ball is thrown <b>horizontally</b> off a table. Its $v_{yi}$ is…</p><ol>
+        <li data-ok data-why="θ<sub>i</sub> = 0, so $v_{yi} = v_i\sin 0^\circ = 0$ and $v_{xi} = v_i$ (slide 21).">0</li>
+        <li data-why="All of $v_i$ is in x: that is $v_{xi}$.">$v_i$</li>
+        <li data-why="sin 0° = 0, so this is just 0.">$v_i\sin\theta_i$, a positive number</li></ol></div>
+      <div class="qc-q"><p>The ski jumper (Example 4) lands on a slope 33 m below the ramp. Which formula can find where he lands?</p><ol>
+        <li data-why="R needs the landing level = the launch level (slide 24).">$R = \dfrac{v_i^2\sin 2\theta_i}{g}$</li>
+        <li data-ok data-why="The path equation works for any point; together with the slope line y = −x tan 50° it gives x and y (slide 30).">the path equation + the slope line</li>
+        <li data-why="h is the max height, not the landing point.">$h = \dfrac{v_i^2\sin^2\theta_i}{2g}$</li></ol></div>
+    </div>
+  </section>
+
+  <section class="topic" id="t-tutorial">
+  <h2><span class="tn">06</span>Tutorial 3 · step by step</h2>
+  <span class="src">Tutorial 3 · 9 problems</span>
+  <p class="muted">Try each one before opening its solution. The sheet and the official answers open in the viewer from the course list (left). Final answers match the official answer sheet.</p>
+  <p class="muted">Each question shows how hard it is. <b>🧠 Solve it with me</b> walks through one question of each type step by step, and <b>✎ دورك · Your turn</b> gives you the same question with new numbers to try alone.</p>
+  <div class="tip">In every projectile question: origin at the launch point, up = +, $g = 9.8$ m/s². Split $\vec v_i$ into $v_{xi}$ and $v_{yi}$ first, then work in two columns.</div>
+  <div class="note rev" data-kind="Unsure transcription" data-where="Tutorial 3 · Arabic help">The Arabic words (physics/glossary.js) and the question translations are AI-assisted. Please check: "projectile" → المقذوف, "range" → المدى الأفقي (the handwritten slide 13 writes "range المدى"), "trajectory" → المسار, "time of flight" → زمن الطيران, "angle of projection" → زاوية القذف, "tee" → قاعدة كرة الجولف, "backboard" → اللوح الخلفي, "in neutral" → على وضع المحايد, "parking brakes" → فرامل اليد.</div>
+  <div class="note rev" data-kind="Unsure transcription" data-where="Tutorial 3 · figures (Q4, Q5, Q6, Q9)">The sheet's figures come from the textbook and are not in the typed text. The small figures here were redrawn from the question text and the sketches on the answer sheet. Please compare them with the sheet.</div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">1</span><div>
+    <p>A golf ball is hit off a tee at the edge of a cliff. Its x and y coordinates as functions of time are given by $x = (18.0\ \text{m/s})t$ and $y = (4.00\ \text{m/s})t - (4.90\ \text{m/s}^2)t^2$. (a) Write a vector expression for the ball's position as a function of time, using the unit vectors $\hat{\imath}$ and $\hat{\jmath}$. By taking derivatives, obtain expressions for (b) the velocity vector $\vec v$ as a function of time and (c) the acceleration vector $\vec a$ as a function of time, and find them at t = 3.00 s.</p>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li>(a) $\vec r = x\,\hat{\imath} + y\,\hat{\jmath}$: <span class="ans">$\vec r = [18t\,\hat{\imath} + (4t - 4.9t^2)\,\hat{\jmath}]$ m</span></li>
+      <li>(b) $\vec v = \dfrac{d\vec r}{dt}$: differentiate each part ($18t \to 18$, $4t \to 4$, $4.9t^2 \to 9.8t$): <span class="ans">$\vec v = [18\,\hat{\imath} + (4 - 9.8t)\,\hat{\jmath}]$ m/s</span> <div class="mb" data-mb="powerRule"></div></li>
+      <li>(c) $\vec a = \dfrac{d\vec v}{dt}$: the 18 and the 4 are constants → 0: <span class="ans">$\vec a = -9.8\,\hat{\jmath}$ m/s²</span> (only gravity, the same at every t)</li>
+      <li>At t = 3.00 s: $$\vec r = 18(3)\,\hat{\imath} + (4(3) - 4.9(3)^2)\,\hat{\jmath} = 54\,\hat{\imath} + (12 - 44.1)\,\hat{\jmath}$$ <span class="ans">$\vec r = (54\hat{\imath} - 32.1\hat{\jmath})$ m</span></li>
+      <li>$$\vec v = 18\,\hat{\imath} + (4 - 9.8(3))\,\hat{\jmath}$$ <span class="ans">$\vec v = (18\hat{\imath} - 25.4\hat{\jmath})$ m/s</span> · <span class="ans">$\vec a = -9.8\hat{\jmath}$ m/s²</span></li>
+    </ol></details></div></div></div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">2</span><div>
+    <p>At t = 0, a particle moving in the xy plane with constant acceleration has a velocity of $\vec v_i = (3.00\hat{\imath} - 2.00\hat{\jmath})$ m/s and is at the origin. At t = 3.00 s, the particle's velocity is $\vec v = (9.00\hat{\imath} + 7.00\hat{\jmath})$ m/s. Find (a) the acceleration, (b) the vector position and velocity at any time t, and (c) the coordinates and speed of the particle at t = 2.00 s.</p>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li>(a) Equation 1 in each direction with t = 3: $$x:\ 9 = 3 + a_x(3) \Rightarrow a_x = 2\ \text{m/s}^2 \qquad y:\ 7 = -2 + a_y(3) \Rightarrow a_y = 3\ \text{m/s}^2$$ <span class="ans">$\vec a = (2\hat{\imath} + 3\hat{\jmath})$ m/s²</span> <div class="mb" data-mb="moveAcross"></div></li>
+      <li>Its magnitude: $|\vec a| = \sqrt{2^2 + 3^2} = \sqrt{13}$ = <span class="ans">3.6 m/s²</span></li>
+      <li>(b) Equation 2 from the origin: $$x = 3t + \tfrac12(2)t^2 = 3t + t^2 \qquad y = -2t + \tfrac12(3)t^2 = -2t + 1.5t^2$$ <span class="ans">$\vec r = [(3t + t^2)\hat{\imath} + (-2t + 1.5t^2)\hat{\jmath}]$ m</span></li>
+      <li>Equation 1: <span class="ans">$\vec v = [(3 + 2t)\hat{\imath} + (-2 + 3t)\hat{\jmath}]$ m/s</span></li>
+      <li>(c) t = 2: $x = 3(2) + 2^2 = 10$ m, $y = -2(2) + 1.5(2)^2 = 2$ m: <span class="ans">(10, 2) m</span>, i.e. $\vec r = 10\hat{\imath} + 2\hat{\jmath}$ m</li>
+      <li>$\vec v = (3 + 4)\hat{\imath} + (-2 + 6)\hat{\jmath} = 7\hat{\imath} + 4\hat{\jmath}$ m/s → speed $= \sqrt{7^2 + 4^2}$ = <span class="ans">8.06 m/s</span></li>
+    </ol>
+    <div class="note rev" data-kind="Question unclear" data-where="Tutorial 3 · Q2 (official answer)">The answer sheet copies an older version of the question with its parts listed twice ("(a) acceleration, (b) coordinates at any time t", then "(a) position and velocity at any time t, (b) coordinates and speed at t = 2"). Its labels don't match the sheet's (a), (b), (c), so the same answers are placed under the sheet's labels here.</div>
+    </div></div></div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">3</span><div>
+    <p>At t = 0, a particle leaves the origin with a velocity of 5.0 m/s in the positive y direction. Its acceleration is given by $\vec a = (3.0\hat{\imath} - 2.0\hat{\jmath})$ m/s². At the instant the particle reaches its maximum y coordinate, how far is the particle from the origin?</p>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li>Givens: $v_{xi} = 0$, $v_{yi} = 5$ m/s, $a_x = 3$, $a_y = -2$ m/s². "Maximum y coordinate" → $v_{yf} = 0$: $$0 = 5 + (-2)t \;\Rightarrow\; t = 2.5\ \text{s}$$</li>
+      <li>y: $$y = 5(2.5) + \tfrac12(-2)(2.5)^2 = 12.5 - 6.25 = 6.25\ \text{m}$$</li>
+      <li>x (starts with $v_{xi} = 0$): $$x = 0 + \tfrac12(3)(2.5)^2 = 9.37\ \text{m}$$</li>
+      <li>"How far from the origin" → $d = \sqrt{x^2 + y^2}$ (slide 25): $$d = \sqrt{6.25^2 + 9.37^2}$$ <span class="ans">d = 11.26 m</span></li>
+    </ol>
+    <div class="note rev" data-kind="Our answer differs" data-where="Tutorial 3 · Q3">Rounding only: x = 9.375 m exactly; with 9.375 the distance is 11.27 m. The sheet uses x = 9.37 m and gets 11.26 m.</div>
+    </div></div></div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">4</span><div>
+    <p>A ball is tossed from an upper-story window of a building. The ball is given an initial velocity of $v_0$ = 8.00 m/s at an angle of θ = 20.0° below the horizontal. It strikes the ground t = 3.00 s later. (a) How far horizontally from the base of the building does the ball strike the ground? (b) Find the height from which the ball was thrown. (c) How long does it take the ball to reach a point 10.0 m below the level of launching?</p>
+    <figure class="qfig"><svg viewBox="0 0 270 200" role="img" aria-label="A ball thrown from a window at 8.00 m/s, 20 degrees below the horizontal, landing on the ground" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" stroke="currentColor"><defs><marker id="q4m" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="currentColor" stroke="none"/></marker></defs><rect x="20" y="40" width="45" height="145" fill="none" stroke-width="1.2"/><line x1="10" y1="185" x2="260" y2="185" stroke-width="1"/><line x1="65" y1="40" x2="140" y2="40" stroke-dasharray="3 3" stroke-width=".8" opacity=".7"/><line x1="65" y1="40" x2="120" y2="60" stroke-width="1.8" marker-end="url(#q4m)"/><text x="124" y="70" stroke="none">v₀ = 8.00 m/s</text><path d="M95,40 A30,30 0 0 1 93.2,50.3" fill="none" stroke-width="1"/><text x="99" y="35" stroke="none">20.0°</text><path d="M65,40 Q145,69 205,185" fill="none" stroke-dasharray="4 3" stroke-width="1.2"/><line x1="10" y1="40" x2="10" y2="185" stroke-width=".8" opacity=".6"/><text x="13" y="115" stroke="none" font-size="10" transform="rotate(-90 13 115)">h = ?</text><text x="135" y="198" stroke="none" text-anchor="middle">x = ? (t = 3.00 s)</text></svg><figcaption>Redrawn from the question</figcaption></figure>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li>Origin at the window, up = +. Below the horizontal → $v_{yi}$ is negative: $$v_{xi} = 8\cos 20^\circ = 7.52\ \text{m/s} \qquad v_{yi} = -8\sin 20^\circ = -2.74\ \text{m/s}$$</li>
+      <li>(a) $a_x = 0$: $$x = v_{xi}\,t = 8\cos 20^\circ \times 3$$ <span class="ans">x = 22.6 m</span></li>
+      <li>(b) $$\Delta y = v_{yi}t - \tfrac12 gt^2 = (-2.74)(3) - \tfrac12(9.8)(3)^2 = -8.21 - 44.1 = -52.3\ \text{m}$$ The ground is 52.3 m below the window: <span class="ans">height = 52.3 m</span></li>
+      <li>(c) 10.0 m below the launch → $\Delta y = -10$: $$-10 = -2.74\,t - 4.9\,t^2 \;\Rightarrow\; 4.9t^2 + 2.74t - 10 = 0$$</li>
+      <li>$$t = \frac{-2.74 + \sqrt{2.74^2 + 4(4.9)(10)}}{2(4.9)} = \frac{-2.74 + 14.27}{9.8}$$ Take the positive root: <span class="ans">t = 1.18 s</span> <div class="mb" data-mb="quadratic"></div></li>
+    </ol>
+    <div class="note rev" data-kind="Our answer differs" data-where="Tutorial 3 · Q4">Same answers, different sign convention: the official sheet takes down as + ($y_f = v_{iy}t + \tfrac12 gt^2$), so its numbers come out positive. Here up = +, as in the lecture, so Δy = −52.3 m and −10 m.</div>
+    </div></div></div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">5</span><div>
+    <p>An archer shoots an arrow with a velocity of 45.0 m/s at an angle of 50.0° with the horizontal. An assistant standing on the level ground 150 m downrange from the launch point throws an apple straight up with the minimum initial speed necessary to meet the path of the arrow. (a) What is the initial speed of the apple? (b) At what time after the arrow launch should the apple be thrown so that the arrow hits the apple?</p>
+    <figure class="qfig"><svg viewBox="0 0 280 170" role="img" aria-label="An arrow fired at 45.0 m/s and 50 degrees; 150 m away an apple is thrown straight up to meet its path" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" stroke="currentColor"><defs><marker id="q5m" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="currentColor" stroke="none"/></marker></defs><line x1="10" y1="150" x2="270" y2="150" stroke-width="1"/><circle cx="24" cy="118" r="5" fill="none" stroke-width="1.2"/><line x1="24" y1="123" x2="24" y2="138" stroke-width="1.2"/><line x1="24" y1="138" x2="19" y2="150" stroke-width="1.2"/><line x1="24" y1="138" x2="29" y2="150" stroke-width="1.2"/><line x1="30" y1="128" x2="62" y2="90" stroke-width="1.8" marker-end="url(#q5m)"/><text x="4" y="84" stroke="none">45.0 m/s</text><line x1="30" y1="128" x2="62" y2="128" stroke-dasharray="3 3" stroke-width=".8" opacity=".7"/><path d="M50,128 A20,20 0 0 0 42.9,112.7" fill="none" stroke-width="1"/><text x="52" y="122" stroke="none" font-size="10">50.0°</text><path d="M30,128 Q140,-10 250,150" fill="none" stroke-dasharray="4 3" stroke-width="1.2"/><circle cx="222" cy="118" r="5" fill="none" stroke-width="1.2"/><line x1="222" y1="123" x2="222" y2="138" stroke-width="1.2"/><line x1="222" y1="138" x2="217" y2="150" stroke-width="1.2"/><line x1="222" y1="138" x2="227" y2="150" stroke-width="1.2"/><line x1="232" y1="112" x2="232" y2="78" stroke-width="1.6" marker-end="url(#q5m)"/><circle cx="232" cy="72" r="4" fill="#E7776F" stroke="none"/><text x="238" y="98" stroke="none" font-size="10">apple</text><line x1="30" y1="162" x2="225" y2="162" stroke-width=".8"/><text x="128" y="160" stroke="none" text-anchor="middle" font-size="10">150 m</text></svg><figcaption>Redrawn from the answer sheet's sketch</figcaption></figure>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li>When does the arrow reach x = 150 m? $$150 = 45\cos 50^\circ\ t_{hit} \;\Rightarrow\; t_{hit} = \frac{150}{28.93} \approx 5.2\ \text{s}$$</li>
+      <li>How high is the arrow there? $$y = 45\sin 50^\circ(5.2) - \tfrac12(9.8)(5.2)^2 \approx 47\ \text{m}$$</li>
+      <li>(a) The <b>minimum</b> speed for the apple: it just reaches 47 m, where its velocity is 0. $$0 = v_i^2 - 2g\,y \;\Rightarrow\; v_i = \sqrt{2(9.8)(47)}$$ <span class="ans">v<sub>i</sub> = 30.3 m/s</span> <div class="mb" data-mb="sqrtBothSides"></div></li>
+      <li>(b) The apple's time to its top: $0 = 30.3 - 9.8\,t$ → $t = 3.09$ s. It must be thrown 3.09 s before the hit: $$5.2 - 3.09$$ <span class="ans">t = 2.11 s</span> after the arrow is launched</li>
+    </ol>
+    <div class="note rev" data-kind="Our answer differs" data-where="Tutorial 3 · Q5 (b)">Rounding: the sheet rounds t<sub>hit</sub> = 5.186 s to 5.2 s. Without rounding, 5.19 − 3.10 = 2.09 s. The answer 2.11 s follows the sheet.</div>
+    </div></div></div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">6</span><div>
+    <p>A basketball player who is 2.00 m tall is standing on the floor 10.0 m from the basket, as in Figure P4.54. If he shoots the ball at a 40.0° angle with the horizontal, at what initial speed must he throw so that it goes through the hoop without striking the backboard? The basket height is 3.05 m.</p>
+    <figure class="qfig"><svg viewBox="0 0 280 175" role="img" aria-label="A 2.00 m tall player shoots at 40 degrees toward a hoop 3.05 m high and 10.0 m away" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" stroke="currentColor"><defs><marker id="q6m" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="currentColor" stroke="none"/></marker></defs><line x1="10" y1="160" x2="270" y2="160" stroke-width="1"/><circle cx="40" cy="104" r="6" fill="none" stroke-width="1.2"/><line x1="40" y1="110" x2="40" y2="140" stroke-width="1.2"/><line x1="40" y1="140" x2="34" y2="160" stroke-width="1.2"/><line x1="40" y1="140" x2="46" y2="160" stroke-width="1.2"/><line x1="40" y1="118" x2="48" y2="98" stroke-width="1.2"/><line x1="50" y1="98" x2="80" y2="73" stroke-width="1.8" marker-end="url(#q6m)"/><line x1="50" y1="98" x2="82" y2="98" stroke-dasharray="3 3" stroke-width=".8" opacity=".7"/><path d="M70,98 A20,20 0 0 0 65.3,85.1" fill="none" stroke-width="1"/><text x="72" y="94" stroke="none" font-size="10">40.0°</text><path d="M50,98 Q150,10 232,74" fill="none" stroke-dasharray="4 3" stroke-width="1.2"/><line x1="250" y1="40" x2="250" y2="160" stroke-width="1.6"/><line x1="224" y1="76" x2="250" y2="76" stroke-width="2.2" stroke="#E7776F"/><line x1="20" y1="98" x2="20" y2="160" stroke-width=".8"/><text x="16" y="133" stroke="none" font-size="10" text-anchor="end" transform="rotate(-90 16 133)">2.00 m</text><line x1="262" y1="76" x2="262" y2="160" stroke-width=".8"/><text x="258" y="122" stroke="none" font-size="10" transform="rotate(90 258 122)">3.05 m</text><line x1="40" y1="170" x2="250" y2="170" stroke-width=".8"/><text x="145" y="168" stroke="none" text-anchor="middle" font-size="10">10.0 m</text></svg><figcaption>Figure P4.54 (redrawn)</figcaption></figure>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li>Origin where the ball leaves his hands, at 2.00 m. The hoop is $\Delta x = 10$ m away and $\Delta y = 3.05 - 2.00 = 1.05$ m higher.</li>
+      <li>x: $10 = v_i\cos 40^\circ\ t$ → $t = \dfrac{10}{v_i\cos 40^\circ}$</li>
+      <li>y: $1.05 = v_i\sin 40^\circ\ t - \tfrac12(9.8)t^2$. Put t in ($v_i$ cancels in the first term): $$1.05 = 10\tan 40^\circ - 4.9\left(\frac{10}{v_i\cos 40^\circ}\right)^2$$ This is the path equation (slide 14). <div class="mb" data-mb="substitute"></div></li>
+      <li>$10\tan 40^\circ = 8.39$ and $\cos^2 40^\circ = 0.587$: $$1.05 = 8.39 - \frac{490}{0.587\,v_i^2} \;\Rightarrow\; \frac{490}{0.587\,v_i^2} = 7.34 \;\Rightarrow\; v_i^2 = 113.7$$ <span class="ans">v<sub>i</sub> = 10.7 m/s</span> <div class="mb" data-mb="moveAcross"></div></li>
+    </ol>
+    <div class="note fix" data-kind="Possible error in source" data-where="Tutorial 3 · Q6 (official answer)">The sheet writes $10\tan 40^\circ = 7.27$ and $\cos^2 40^\circ = 0.65$; they are 8.39 and 0.587. With the sheet's two numbers you would get about 11.0 m/s. Its final answer, 10.7 m/s, is the right one.</div>
+    </div></div></div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">7</span><div>
+    <p>The initial speed of a cannon ball is 0.20 km/s. If the ball is to strike a target that is at a horizontal distance of 3.0 km from the cannon, what is the minimum time of flight for the ball?</p>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li>Units first: $v_i = 0.20$ km/s $= 200$ m/s, $R = 3.0$ km $= 3000$ m. <div class="mb" data-mb="unitConvert"></div></li>
+      <li>The target is on the same level → symmetric, so the range formula works: $$\sin 2\theta = \frac{gR}{v_i^2} = \frac{9.8(3000)}{200^2} = 0.735 \;\Rightarrow\; 2\theta = 47.3^\circ \;\Rightarrow\; \theta = 23.7^\circ$$</li>
+      <li>Two angles give this range: 23.7° and $90^\circ - 23.7^\circ = 66.3^\circ$ (slide 20). The lower one has the smaller $v_{yi}$, so it spends <b>less</b> time in the air: take θ = 23.7°.</li>
+      <li>$$T = t_R = \frac{2v_i\sin\theta}{g} = \frac{2(200)\sin 23.7^\circ}{9.8}$$ <span class="ans">T = 16.4 s</span></li>
+    </ol>
+    <div class="note rev" data-kind="Answer missing steps" data-where="Tutorial 3 · Q7">The sheet takes θ = 23.7° without saying why it gives the minimum time. The reason (the other angle, 66.3°, gives the same range but a longer flight) was added here from slide 20.</div>
+    </div></div></div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">8</span><div>
+    <p>An astronaut on a strange planet finds that she can jump a maximum horizontal distance of 15.0 m if her initial speed is 3.00 m/s. What is the free-fall acceleration on the planet?</p>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li>"Maximum horizontal distance" → the maximum range, at 45°: $R_{max} = \dfrac{v_i^2}{g}$ (slide 20).</li>
+      <li>$$g = \frac{v_i^2}{R_{max}} = \frac{3^2}{15}$$ <span class="ans">g = 0.6 m/s²</span> <div class="mb" data-mb="moveAcross"></div></li>
+    </ol></details></div></div></div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">9</span><div>
+    <p>A car is parked on a steep incline overlooking the ocean, where the incline makes an angle of 37.0° below the horizontal. The negligent driver leaves the car in neutral, and the parking brakes are defective. Starting from rest at t = 0, the car rolls down the incline with a constant acceleration of 4.00 m/s², traveling 50.0 m to the edge of a vertical cliff. The cliff is 30.0 m above the ocean. Find (a) the speed of the car when it reaches the edge of the cliff and the time at which it arrives there, (b) the velocity of the car when it lands in the ocean, (c) the total time interval that the car is in motion, and (d) the position of the car when it lands in the ocean, relative to the base of the cliff.</p>
+    <figure class="qfig"><svg viewBox="0 0 280 190" role="img" aria-label="A car rolls 50.0 m down a 37 degree incline to the edge of a 30.0 m cliff, then flies into the ocean" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" stroke="currentColor"><path d="M10,20 L130,110 L130,175" fill="none" stroke-width="1.4"/><line x1="130" y1="175" x2="275" y2="175" stroke-width="1" stroke-dasharray="6 4" opacity=".7"/><text x="230" y="170" stroke="none" font-size="10">ocean</text><rect x="22" y="17" width="20" height="10" transform="rotate(37 32 22)" fill="none" stroke-width="1.2"/><text x="60" y="52" stroke="none" font-size="10" transform="rotate(37 60 52)">50.0 m</text><line x1="130" y1="110" x2="80" y2="110" stroke-dasharray="3 3" stroke-width=".8" opacity=".7"/><path d="M100,110 A30,30 0 0 1 106,92" fill="none" stroke-width="1"/><text x="74" y="104" stroke="none" font-size="10">37.0°</text><path d="M130,110 Q170,135 200,175" fill="none" stroke-dasharray="4 3" stroke-width="1.2"/><line x1="118" y1="110" x2="118" y2="175" stroke-width=".8"/><text x="114" y="150" stroke="none" font-size="10" text-anchor="end">30.0 m</text><line x1="130" y1="184" x2="200" y2="184" stroke-width=".8"/><text x="165" y="182" stroke="none" font-size="10" text-anchor="middle">Δx = ?</text></svg><figcaption>Redrawn from the answer sheet's sketch</figcaption></figure>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li><b>Stage 1, on the incline</b> (a straight line, from rest): $$v_f^2 = 0 + 2(4)(50) = 400 \;\Rightarrow\; v_f = 20\ \text{m/s} \qquad 20 = 0 + 4t \;\Rightarrow\; t = 5\ \text{s}$$ <span class="ans">(a) 20 m/s at t = 5 s</span></li>
+      <li><b>Stage 2, a projectile</b> leaving the edge at 20 m/s, 37° below the horizontal (origin at the edge, up = +): $$v_{xi} = 20\cos 37^\circ = 16\ \text{m/s} \qquad v_{yi} = -20\sin 37^\circ = -12\ \text{m/s}$$</li>
+      <li>$v_x$ stays 16 m/s ($a_x = 0$). The ocean is $\Delta y = -30$ m: $$v_{yf}^2 = v_{yi}^2 - 2g\,\Delta y = (-12)^2 - 2(9.8)(-30) = 144 + 588 \;\Rightarrow\; v_{yf} = -27.1\ \text{m/s}$$ (negative: moving down) <div class="mb" data-mb="squareNeg"></div></li>
+      <li>(b) $$v_f = \sqrt{16^2 + 27.1^2} \qquad \tan^{-1}\!\left(\frac{-27.1}{16}\right) = -59.4^\circ$$ <span class="ans">(b) 31.5 m/s at 59.4° below the horizontal</span></li>
+      <li>(c) Time in the air: $v_{yf} = v_{yi} - g\,t_2$ → $t_2 = \dfrac{-27.1 - (-12)}{-9.8} = 1.53$ s. Total: $5 + 1.53$ = <span class="ans">(c) 6.53 s</span></li>
+      <li>(d) $$\Delta x = v_{xi}\,t_2 = 16 \times 1.53$$ <span class="ans">(d) 24.5 m from the base of the cliff</span></li>
+    </ol>
+    <div class="note rev" data-kind="Unsure transcription" data-where="Tutorial 3 · Q9 (official answer)">Notation slips on the sheet: it writes "$v_{fy}^2 = \sqrt{\ldots}$" (the left side should be $v_{fy}$) and "$\Delta x = v_{ix}t_1$" while using $t_2 = 1.53$ s. The numbers are right.</div>
+    </div></div></div>
+
+  <details class="ai" style="margin-top:24px"><summary>Further details · Generated by AI <em>not from the lecture</em></summary><div class="body">
+    <p><b>Patterns in this sheet:</b> Q1 gives $x(t)$ and $y(t)$: differentiate each part. Q2 and Q3 are "constant acceleration in 2D": one column for x and one for y, joined by t. Q4–Q6 and Q9 are projectiles that do <b>not</b> land at the launch level, so use $\Delta x = v_{xi}t$ and $\Delta y = v_{yi}t - \tfrac12gt^2$ (or the path equation when t is not asked). Only Q7 and Q8 are symmetric, so only they use $R = v_i^2\sin 2\theta_i / g$.</p>
+  </div></details>
+</section>
+
+</main>
+</div>
+</body>
+</html>

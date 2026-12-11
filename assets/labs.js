@@ -608,6 +608,114 @@
     addEventListener('resize', draw); draw();
   };
 
+  /* ================= Physics 1 · Motion in two dimensions (Lecture 3) ================= */
+  const gridStep = s => [1, 2, 5, 10, 20, 50].find(k => k*s >= 18) || 50;   // grid step (m) so lines are ≥ 18 px apart
+  /* projectile: one ball; its x part (white, along the x axis) and its y part (red, along the y axis) share ONE clock.
+     Simple numbers: v_xi = 10 m/s, v_yi = 19.6 m/s, g = 9.8 m/s² → top at 2 s (h = 19.6 m), lands at 4 s (R = 40 m). */
+  Anim.projectile = function(cv, o){
+    const VX = 10, VY = 19.6, G = 9.8, TT = 4, K = .45;   // K: metres of arrow per m/s
+    const X = t => VX*t, Y = t => VY*t - .5*G*t*t, VYt = t => VY - G*t;
+    const CAP = [
+      'Launch: v_i is split into v_{xi} = 10 m/s (white) and v_{yi} = 19.6 m/s (red). Across: a_x = 0. Up/down: a_y = −g = −9.8 m/s²',
+      'After 1 s (the same t for x and y): x = 10 × 1 = 10 m and v_x is still 10 m/s, but v_y = 19.6 − 9.8 = 9.8 m/s',
+      'The top, t_h = 2 s: v_y = 19.6 − 9.8 × 2 = 0. Only v_x = 10 m/s is left, and y = h = 19.6 m',
+      'After 3 s: v_y = 19.6 − 9.8 × 3 = −9.8 m/s, so it goes down. v_x is still 10 m/s, and x = 30 m',
+      'Lands at t_R = 2 t_h = 4 s: v_y = −19.6 m/s (the same size as at launch). R = 10 × 4 = 40 m' ];
+    const SEG = []; for (let s = 0; s <= TT; s++){ SEG.push({k:'stop', d:s ? 4.8 : 4.4, at:s, card:CAP[s]}); if (s < TT) SEG.push({k:'move', d:1.8, from:s, to:s+1}); }
+    SEG.push({k:'fade', d:.7, at:TT});
+    const TOTAL = SEG.reduce((a, s) => a + s.d, 0), sgn = n => (n > .05 ? '+' : '') + f1(n);
+    return function draw(T){
+      const [g, w, h] = fit(cv), t0 = T % TOTAL, [seg, u] = findSeg(SEG, t0), narrow = w < 560;
+      const t = seg.k === 'move' ? seg.from + (seg.to - seg.from)*u : seg.at, x = X(t), y = Y(t), vy = VYt(t);
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h); g.globalAlpha = seg.k === 'fade' ? 1 - u : 1;
+      const rh = narrow ? 44 : 50, pl = plane(g, w, h, [-7, 50, -3.5, 26], {pad:narrow ? 22 : 26, top:30, bot:rh + 40, step:5}), O = pl.P(0, 0);
+      // the path so far (grey), with a dot at every whole second
+      g.save(); g.strokeStyle = VGREY; g.lineWidth = 2; g.globalAlpha *= .8; g.beginPath();
+      for (let s = 0; s <= t + 1e-9; s += TT/200){ const p = pl.P(X(s), Y(s)); s ? g.lineTo(...p) : g.moveTo(...p); } g.stroke(); g.restore();
+      const done = Math.floor(t + 1e-6);
+      for (let s = 1; s <= done && s < TT && s < t - .05; s++){ const p = pl.P(X(s), Y(s)); g.fillStyle = VGREY; g.beginPath(); g.arc(p[0], p[1], 3, 0, 7); g.fill();
+        txt(g, s + ' s', p[0], p[1] - 9, C.muted, 10, 'center', false, MONO); }
+      // the two "shadows": x part on the x axis (equal steps each second), y part on the y axis (up, stop, down)
+      for (let s = 0; s <= done; s++){ const px = pl.P(X(s), 0), py = pl.P(0, Y(s));
+        g.fillStyle = C.ink; g.fillRect(px[0] - 1, px[1] - 6, 2, 12); if (s) txt(g, String(X(s)), px[0], px[1] + 17, C.ink, 10, 'center', false, MONO);
+        g.fillStyle = C.red; g.fillRect(py[0] - 6, py[1] - 1, 12, 2); }
+      if (t >= 2 - 1e-6){ const a = pl.P(0, VY*VY/(2*G)), b = pl.P(X(2), VY*VY/(2*G)); g.setLineDash([3, 4]); g.strokeStyle = 'rgba(231,119,111,.55)'; g.lineWidth = 1; g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke(); g.setLineDash([]);
+        txt(g, 'h = 19.6 m', a[0] + 6, a[1] - 7, C.red, 11, 'left', true, MONO); }
+      if (t >= TT - 1e-6){ const a = pl.P(0, 0), b = pl.P(40, 0), yy = a[1] + 40; g.strokeStyle = C.ink; g.lineWidth = 1; g.beginPath(); g.moveTo(a[0], yy - 4); g.lineTo(a[0], yy + 4); g.moveTo(a[0], yy); g.lineTo(b[0], yy); g.moveTo(b[0], yy - 4); g.lineTo(b[0], yy + 4); g.stroke();
+        txt(g, 'R = 40 m', (a[0] + b[0])/2, yy - 4, C.ink, 11, 'center', true, MONO); }
+      const B = pl.P(x, y), Sx = pl.P(x, 0), Sy = pl.P(0, y);
+      g.setLineDash([2, 4]); g.strokeStyle = '#5E6A79'; g.lineWidth = 1; g.beginPath(); g.moveTo(...B); g.lineTo(...Sx); g.moveTo(...B); g.lineTo(...Sy); g.stroke(); g.setLineDash([]);
+      [[Sx, C.ink], [Sy, C.red]].forEach(([p, col]) => { g.save(); g.shadowColor = col; g.shadowBlur = 10; g.fillStyle = col; g.beginPath(); g.arc(p[0], p[1], 5, 0, 7); g.fill(); g.restore(); });
+      // velocity arrows on the ball: full v (faint grey), v_x (white), v_y (red)
+      const tipX = pl.P(x + VX*K, y), tipY = pl.P(x, y + vy*K), tipV = pl.P(x + VX*K, y + vy*K);
+      g.save(); g.globalAlpha *= .45; arrow(g, B[0], B[1], tipV[0], tipV[1], VGREY, 2); g.restore();
+      gvec(g, B, tipX, C.ink, 3, 8); txt(g, 'v_x', tipX[0] + 5, tipX[1] + 5, C.ink, 13, 'left', true, MONO);
+      if (Math.abs(vy) > .3){ gvec(g, B, tipY, C.red, 3, 10); txt(g, 'v_y', tipY[0] - 6, tipY[1] + (vy > 0 ? 4 : 10), C.red, 13, 'right', true, MONO); }
+      else txt(g, 'v_y = 0', B[0], B[1] - 14, C.red, 13, 'center', true, MONO);
+      g.save(); g.shadowColor = '#D5DCE4'; g.shadowBlur = 14; g.fillStyle = C.ink; g.beginPath(); g.arc(B[0], B[1], 6.5, 0, 7); g.fill(); g.restore();
+      // a = −g: the same at every moment (amber, top right)
+      const ga = pl.P(47, 24), gb = pl.P(47, 19); arrow(g, ga[0], ga[1], gb[0], gb[1], C.amber, 2.5); txt(g, 'a = −g', ga[0] - 8, (ga[1] + gb[1])/2 + 4, C.amber, 12, 'right', true, MONO);
+      // live readout
+      const ry = h - rh - 30, cells = [['t', f1(t) + ' s', C.ink], ['x', f1(x) + ' m', C.ink], ['y', f1(y) + ' m', C.ink], ['v_x', '10.0 m/s', C.ink], ['v_y', sgn(vy) + ' m/s', C.red]];
+      const cw = (w - 28)/cells.length;
+      cells.forEach(([k, val, col], i) => { const cx = 14 + i*cw; g.strokeStyle = '#2D3642'; g.lineWidth = 1; g.strokeRect(cx + 2, ry, cw - 4, rh);
+        txt(g, k, cx + 8, ry + 13, '#687483', 10, 'left', false, MONO); txt(g, narrow ? val.replace(' m/s', '') : val, cx + 8, ry + rh - 9, col, narrow ? 12 : 16, 'left', true, MONO); });
+      g.globalAlpha = 1;
+      const stops = SEG.filter(s => s.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, 'projectile', si >= 0 ? `0${si + 1} / 0${stops.length}` : '', t0/TOTAL, '');
+      if (seg.k === 'stop') keyCard(g, w, seg.card);
+    };
+  };
+
+  /* projectile practical: pick v_i, θ_i and a launch height; launch; old paths stay faint (compare 30° and 60°) */
+  Lab.projectile = function(el, o){
+    const G = 9.8, V0 = o.v ?? 20, A0 = o.a ?? 30, H0 = o.h ?? 0;
+    const q = shell(el, `<canvas width="900" height="430" data-minh="280"></canvas><div class="ctrls">
+      ${slider('v', 'launch speed v<sub>i</sub>', 5, 30, 1, V0)}${slider('a', 'angle θ<sub>i</sub> above the horizontal', 0, 85, 5, A0)}${slider('h', 'launch height above the ground', 0, 40, 5, H0)}
+      <label class="btns"><button class="btn" data-play type="button">▶ Launch</button><button class="ghost" data-clear type="button">Clear old paths</button></label></div>
+      <div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>`);
+    const cv = q('canvas'), S = {t:0, run:false, last:0, cur:null, launched:false, old:[]};
+    const solve = () => { const v = +q('[data-k=v]').value, a = +q('[data-k=a]').value, H = +q('[data-k=h]').value, vx = v*Math.cos(a*D2R), vy = v*Math.sin(a*D2R), tg = (vy + Math.sqrt(vy*vy + 2*G*H))/G;
+      return {v, a, H, vx, vy, th: vy/G, hh: vy*vy/(2*G), tg, xg: vx*tg, R: v*v*Math.sin(2*a*D2R)/G, X: t => vx*t, Y: t => H + vy*t - .5*G*t*t}; };
+    function path(g, pl, p, upto, col, wd, dash){ g.save(); g.strokeStyle = col; g.lineWidth = wd; if (dash) g.setLineDash(dash); g.beginPath();
+      for (let k = 0; k <= 120; k++){ const s = upto*k/120, P = pl.P(p.X(s), Math.max(0, p.Y(s))); k ? g.lineTo(...P) : g.moveTo(...P); } g.stroke(); g.restore(); }
+    function draw(){
+      const p = S.cur; q('[data-o=v]').textContent = p.v + ' m/s'; q('[data-o=a]').textContent = p.a + '°'; q('[data-o=h]').textContent = p.H + ' m';
+      const all = [p, ...S.old], xm = Math.max(20, ...all.map(r => r.xg))*1.08, ym = Math.max(10, ...all.map(r => r.H + r.hh))*1.12;
+      const [g, w, h] = fit(cv); g.clearRect(0, 0, w, h);
+      const s0 = Math.min((w - 40)/(xm*1.1), (h - 60)/(ym*1.1)), pl = plane(g, w, h, [-xm*.1, xm, -ym*.1, ym], {pad:20, step:gridStep(s0)});
+      if (p.H > 0){ const a = pl.P(-xm*.1, p.H), b = pl.P(0, 0); g.fillStyle = 'rgba(141,153,167,.18)'; g.fillRect(a[0], a[1], b[0] - a[0], b[1] - a[1]); g.strokeStyle = VGREY; g.lineWidth = 1; g.strokeRect(a[0], a[1], b[0] - a[0], b[1] - a[1]); }
+      S.old.forEach(r => path(g, pl, r, r.tg, 'rgba(141,153,167,.45)', 1.6));
+      if (!S.launched) path(g, pl, p, p.tg, '#5E6A79', 1.2, [4, 5]);
+      const t = S.launched ? Math.min(S.t, p.tg) : 0;
+      if (S.launched && t > 0) path(g, pl, p, t, VINK, 2.4);
+      if (S.launched && p.a > 0 && t >= p.th){ const T = pl.P(p.X(p.th), p.Y(p.th)); g.fillStyle = C.red; g.beginPath(); g.arc(T[0], T[1], 4, 0, 7); g.fill(); txt(g, 'v_y = 0', T[0], T[1] - 10, C.red, 11, 'center', true, MONO); }
+      const bx = p.X(t), by = p.Y(t), Bp = pl.P(bx, by), vyt = p.vy - G*t, k = Math.min(pl.s*.5, 4), sc = 1/pl.s*k;   // arrows: ~k px per m/s
+      gvec(g, Bp, pl.P(bx + p.vx*sc, by), C.ink, 2.5); if (Math.abs(vyt) > .2) gvec(g, Bp, pl.P(bx, by + vyt*sc), C.red, 2.5);
+      g.save(); g.shadowColor = '#D5DCE4'; g.shadowBlur = 12; g.fillStyle = C.ink; g.beginPath(); g.arc(Bp[0], Bp[1], 6, 0, 7); g.fill(); g.restore();
+      if (S.launched && t >= p.tg){ const L = pl.P(p.xg, 0); txt(g, 'lands at x = ' + f1(p.xg) + ' m', Math.min(L[0], w - 8), L[1] + 18, C.ink, 11, L[0] > w*.7 ? 'right' : 'center', true, MONO); }
+      txt(g, 'white = v_x · red = v_y', 10, 18, C.muted, 11, 'left', false, MONO);
+      q('.readout').innerHTML = `<div><b>v<sub>xi</sub> = v<sub>i</sub> cos θ<sub>i</sub></b>${f1(p.vx, 2)} m/s</div><div><b>v<sub>yi</sub> = v<sub>i</sub> sin θ<sub>i</sub></b><span style="color:${C.red}">${f1(p.vy, 2)} m/s</span></div>`
+        + (p.a > 0 ? `<div><b>t<sub>h</sub> = v<sub>yi</sub>/g</b>${f1(p.th, 2)} s</div><div><b>h = v<sub>yi</sub>²/2g</b>${f1(p.hh, 2)} m above launch</div>` : '')
+        + `<div><b>time in the air</b>${f1(p.tg, 2)} s</div><div><b>lands at x</b>${f1(p.xg, 2)} m</div>`;
+      let msg;
+      if (p.H === 0 && p.a === 0) msg = 'θ<sub>i</sub> = 0 from the ground: v<sub>yi</sub> = 0, so it never takes off. Raise the launch height to see a horizontal projectile.';
+      else if (p.H === 0) msg = `<b>Symmetric</b> (lands at the launch level): t<sub>R</sub> = 2t<sub>h</sub> = ${f1(2*p.th, 2)} s and R = v<sub>i</sub>² sin 2θ<sub>i</sub> / g = ${f1(p.R, 2)} m. `
+        + (p.a === 45 ? '45° gives the largest range: R<sub>max</sub> = v<sub>i</sub>²/g.' : `${90 - p.a}° gives the same range, because ${p.a}° + ${90 - p.a}° = 90° (slide 20). 45° goes farthest.`);
+      else if (p.a === 0) msg = `<b>Horizontal projectile:</b> v<sub>xi</sub> = v<sub>i</sub>, v<sub>yi</sub> = 0, and y is always negative (below the launch point). There is no "up" part, so the h and t<sub>h</sub> rules don't apply. Use Δy = −½gt²: it falls ${p.H} m in ${f1(p.tg, 2)} s.`;
+      else msg = `<b>Not symmetric:</b> it lands ${p.H} m below the launch level. R = v<sub>i</sub>² sin 2θ<sub>i</sub> / g = ${f1(p.R, 2)} m only tells where it comes back to the launch level; it really lands at x = ${f1(p.xg, 2)} m. Use Δy = v<sub>yi</sub>t − ½gt² with Δy = −${p.H} m (slide 24).`;
+      q('[data-verdict]').innerHTML = `<span class="tag">WHAT HAPPENS</span><div>${msg}</div>`;
+    }
+    function step(now){ if (!S.run) return; S.t += Math.min(.05, (now - S.last)/1000)*1.3; S.last = now;
+      if (S.t >= S.cur.tg){ S.t = S.cur.tg; S.run = false; q('[data-play]').textContent = '▶ Launch'; } draw(); if (S.run) requestAnimationFrame(step); }
+    q('[data-play]').onclick = () => { if (S.launched){ S.old.push(S.cur); if (S.old.length > 5) S.old.shift(); }
+      S.cur = solve(); S.launched = true; S.t = 0; S.run = true; S.last = performance.now(); q('[data-play]').textContent = '… flying'; requestAnimationFrame(step); };
+    q('[data-clear]').onclick = () => { S.old = []; draw(); };
+    el.addEventListener('input', () => { if (S.launched){ S.old.push(S.cur); if (S.old.length > 5) S.old.shift(); }
+      S.run = false; S.launched = false; S.cur = solve(); q('[data-play]').textContent = '▶ Launch'; draw(); });
+    addEventListener('resize', draw); S.cur = solve(); draw();
+  };
+
   /* ================= Probability & Statistics ================= */
   function die(g, cx, cy, s, n, col){ // small die face with n pips
     const r = s*.18, x = cx-s/2, y = cy-s/2; g.save(); g.strokeStyle = col; g.lineWidth = 1.4; g.fillStyle = '#1F2630';
@@ -1354,7 +1462,7 @@
     };
   };
 
-  const MINH = { quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, functionMachine:300, clickToScreen:340 };
+  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, functionMachine:300, clickToScreen:340 };
   Anim.mount = function(box, name, opts, extra){
     const hd = document.createElement('div'); hd.className = 'anim-head';
     hd.innerHTML = (box.dataset.title ? '<b>' + box.dataset.title + '</b>' : '') + (box.dataset.what ? '<span>' + box.dataset.what + '</span>' : '');
@@ -1371,7 +1479,7 @@
     cv.style.cursor = 'pointer';
     cv.addEventListener('click', e => { e.stopPropagation(); playing = !playing; hint.textContent = playing ? '' : '❚❚ paused · click to play'; });
     if ('IntersectionObserver' in window){ new IntersectionObserver(es => es.forEach(en => visible = en.isIntersecting)).observe(box); }
-    (function loop(now){ if (!alive) return; const dt = Math.min(.25,(now-last)/1000); last = now; if (playing && visible) T += dt; cv._capNext = ''; draw(T); if (cv._capNext !== cv._capCur){ cv._capCur = cv._capNext; if (cv._capNext) cap.firstChild.textContent = cv._capNext; cap.classList.toggle('on', !!cv._capNext); } requestAnimationFrame(loop); })(last);
+    (function loop(now){ if (!alive) return; const dt = Math.min(.25,(now-last)/1000); last = now; if (playing && visible) T += dt; cv._capNext = ''; draw(T); if (cv._capNext !== cv._capCur){ cv._capCur = cv._capNext; if (cv._capNext) cap.firstChild.innerHTML = sub(cv._capNext.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')); cap.classList.toggle('on', !!cv._capNext); } requestAnimationFrame(loop); })(last);
     return () => { alive = false; };
   };
 
