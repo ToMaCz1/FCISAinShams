@@ -239,3 +239,40 @@ button.ghost.on{border-color:var(--red);color:var(--red)}
   .what{display:flex;gap:14px;background:var(--bg);border:1px solid var(--rule);border-left:3px solid var(--ink);padding:10px 14px;margin:0 0 12px;font-size:14.5px;line-height:1.55}
   .what>b{font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap;padding-top:3px}
   @media (max-width:600px){ .what{flex-direction:column;gap:4px} .anim-head{padding-right:14px;padding-top:40px} }
+
+/* ---------- Tip box (any subject): <div class="tip">…</div> · own (AI) idea: <div class="tip ai">…</div> ---------- */
+.tip{display:flex;gap:12px;align-items:baseline;margin:14px 0;padding:9px 14px;max-width:820px;background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--ink);font-size:14.5px;line-height:1.55}
+.tip::before{content:"💡 Tip";flex:none;font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.tip.ai{border-style:dashed;border-left:3px solid var(--amber)}
+.tip.ai::before{content:"💡 Tip · AI, not from the lecture";color:var(--amber)}
+@media (max-width:600px){ .tip{flex-direction:column;gap:2px} }
+
+/* ---------- Quick check (any subject): built by assets/lesson.js from <div class="qc"> ---------- */
+.qc{margin:20px 0;max-width:860px;background:var(--surface);border:1px solid var(--rule);border-top:2px solid var(--ink);padding:10px 16px 8px}
+.qc-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-bottom:2px}
+.qc-tag{font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.qc-t{font-size:13px;color:var(--muted)}
+.qc-score{margin-left:auto;font:12px var(--mono);color:var(--muted)}
+.qc-q{padding:8px 0 10px;border-top:1px dashed #3D4755}
+.qc-h+.qc-q{border-top:0}
+.qc-q>p{margin:2px 0 8px;font-weight:600}
+.qc-opts{display:flex;flex-wrap:wrap;gap:8px}
+.qc-opt{display:inline-flex;gap:8px;align-items:baseline;font:14.5px var(--sans);color:var(--ink);background:#29323E;border:1px solid #4C5866;padding:7px 12px;cursor:pointer;text-align:left;max-width:100%;transition:border-color .15s,background .15s}
+.qc-opt:hover:not(:disabled){border-color:#8F9BA9;background:#2E3744}
+.qc-l{font:11px var(--mono);color:var(--muted)}
+.qc-opt:disabled{cursor:default}
+.qc-opt.right{border-color:#B7C1CC;background:#343E4B;animation:qcpop .35s ease}
+.qc-opt.right .qc-l::after{content:" ✓";color:var(--ink)}
+.qc-opt.wrong{border-style:dashed;color:var(--muted)}
+.qc-opt.wrong .qc-l::after{content:" ✗";color:var(--red)}
+.qc-done .qc-opt:not(.right):not(.wrong){opacity:.55}
+.qc-fb{margin-top:8px;font-size:14px;color:#A2ACB9}
+.qc-fb:empty{display:none}
+.qc-fb b{color:var(--ink)}
+@keyframes qcpop{50%{transform:scale(1.03)}}
+@media (max-width:600px){ .qc-opt{flex:1 1 100%} .qc{padding:10px 12px 8px} }
+
+/* ---------- small figure for a tutorial question (inline SVG drawn in currentColor) ---------- */
+.qfig{margin:6px 0 10px;color:#9FAAB6;max-width:340px}
+.qfig svg{display:block;width:100%;height:auto}
+.qfig figcaption{font:11px var(--mono);color:var(--muted);margin-top:2px}

@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics 1 · Lecture 2 · Vectors — FCIS Study Hub</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="../../assets/course.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../course.js"></script>
+<script defer src="../../assets/mathbasics.js"></script>
+<script defer src="../../assets/labs.js"></script>
+<script defer src="../../assets/lesson.js"></script>
+<script defer src="../../assets/course.js"></script>
+<link rel="stylesheet" href="../../assets/learn.css">
+<script defer src="../glossary.js"></script>
+<script defer src="tutorial-data.js"></script>
+<script defer src="../../assets/difficulty.js"></script>
+<script defer src="../../assets/glossary-ui.js"></script>
+<script defer src="../../assets/thinkcard.js"></script>
+<script defer src="../../assets/practice.js"></script>
+</head>
+<body data-lecture="2">
+
+<header class="top">
+  <a class="brand" href="../../" style="text-decoration:none">FCIS <b>/</b> Study Hub</a>
+  <div class="crumbs">Year 1 · <span>Physics 1</span> · Lecture 2</div>
+  <div class="ctools" style="margin-left:auto;display:flex;gap:8px"></div>
+</header>
+
+<div class="cwrap">
+<nav class="cside" aria-label="Course"></nav>
+
+<main class="cmain">
+
+  <div class="lhead">
+    <div><div class="kicker">Lecture 2 · Chapter 3</div><h1>Vectors</h1></div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="notes-intro"><h2>Key notes</h2><span>Only from the lecture slides · 5 topics + solved tutorial</span></div>
+
+  <!-- 1 ─────────────────────────────── -->
+  <section class="topic" id="t-coords">
+    <h2><span class="tn">01</span>Vectors &amp; coordinate systems</h2>
+    <span class="src">Slides 3–9</span>
+    <div class="qa">
+      <div><h4>Scalar</h4>Size (magnitude) + unit only, no direction.<br><span class="muted">mass, distance, speed, temperature, density, work</span></div>
+      <div><h4>Vector</h4>Size (magnitude) + unit <b>and a direction</b>.<br><span class="muted">displacement, velocity, acceleration, weight, force, momentum</span></div>
+    </div>
+    <ul class="pts">
+      <li>A vector is drawn as an <b>arrow</b>: its length = the magnitude, its arrowhead = the direction. It is written $\vec A$ or <b>A</b>.</li>
+      <li><b>Cartesian</b> coordinates $(x, y)$: two perpendicular distances from the origin. The distance from the origin comes from Pythagoras.</li>
+      <li><b>Polar</b> coordinates $(r, \theta)$: the distance $r$ from the origin and the angle $\theta$, measured <b>counter-clockwise (CCW) from the +x axis</b>.</li>
+    </ul>
+    <div class="eqrow">
+      <div class="eq"><div class="lbl">Polar → Cartesian</div>$$x = r\cos\theta \qquad y = r\sin\theta$$</div>
+      <div class="eq"><div class="lbl">Cartesian → Polar</div>$$r = \sqrt{x^2 + y^2} \qquad \theta = \tan^{-1}\!\left(\frac{y}{x}\right)$$</div>
+    </div>
+    <div class="mb" data-mb="trigBasics"></div>
+    <div class="tip ai">Set your calculator to degrees (a small <b>D</b> or <b>DEG</b> on the screen) before any vector question. In radians, cos 30 gives a wrong number.</div>
+    <details class="more"><summary>Board example (slide 8): what is the angle θ?</summary><div class="in">
+      <p class="muted">Always start at +x and turn counter-clockwise until you reach the vector.</p>
+      <div class="tablewrap"><table class="cmp">
+        <tr><th>Where the vector is</th><th>θ from +x (CCW)</th></tr>
+        <tr><td>10° to the left of the −y axis</td><td>$270^\circ - 10^\circ$ = <span class="ans">260°</span></td></tr>
+        <tr><td>40° below the −x axis</td><td>$180^\circ + 40^\circ$ = <span class="ans">220°</span></td></tr>
+        <tr><td>30° above the −x axis</td><td>$180^\circ - 30^\circ$ = <span class="ans">150°</span></td></tr>
+        <tr><td>30° to the right of the −y axis</td><td>$270^\circ + 30^\circ$ = <span class="ans">300°</span></td></tr>
+        <tr><td>20° below the +x axis</td><td>$360^\circ - 20^\circ$ = <span class="ans">340°</span> (not 20°: that would be clockwise)</td></tr>
+      </table></div>
+      <div class="note rev" data-kind="Unsure transcription" data-where="Slide 8 · board example">The five drawings are described from the handwritten board notes (fcis-notes). Please check each position against the slide.</div>
+    </div></details>
+    <div data-lab="sorter" data-num="1" data-title="Scalar or vector?" data-what="A quantity from slide 3 is shown on the card. Ask yourself: does it need a direction? Then pick scalar or vector." data-opts='{"presets":[{"label":"Slide 3 quantities","how":"Does it need a direction to be complete? Yes → vector. No → scalar.","bins":["Scalar","Vector"],"items":[
+      ["mass",0],["distance",0,"Distance is the total path length: a size only (Lecture 1)."],["speed",0,"Speed is the size of the velocity, with no direction."],["temperature",0],["density",0],["work",0,"Work is a scalar (slide 3). Later you get it from a dot product, which gives a scalar."],
+      ["displacement",1],["velocity",1],["acceleration",1],["weight",1,"Weight is a force, and it points down: a vector."],["force",1],["momentum",1]]}]}'></div>
+    <div class="qc" data-title="Topic 1">
+      <div class="qc-q"><p>Which one is a vector?</p><ol>
+        <li data-why="Speed has a size only. Its vector partner is velocity.">speed</li>
+        <li data-ok data-why="Displacement has a size and a direction (slide 3).">displacement</li>
+        <li data-why="Temperature has no direction: it is a scalar.">temperature</li></ol></div>
+      <div class="qc-q"><p>In polar coordinates $(r, \theta)$, the angle $\theta$ is measured…</p><ol>
+        <li data-why="Not from +y, and not clockwise.">clockwise from the +y axis</li>
+        <li data-ok data-why="Slide 7: CCW from the reference line, the +x axis.">counter-clockwise from the +x axis</li>
+        <li data-why="Then 20° below +x and 20° above +x would look the same. Always start at +x.">from the nearest axis</li></ol></div>
+      <div class="qc-q"><p>A point is at $(r, \theta) = (10, 30^\circ)$. What is $x$?</p><ol>
+        <li data-why="That is y: $10\sin 30^\circ = 5$.">5</li>
+        <li data-ok data-why="$x = r\cos\theta = 10\cos 30^\circ = 8.66$ (slide 13, a).">8.66</li>
+        <li data-why="10 is r, the full length, not the x part.">10</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 2 ─────────────────────────────── -->
+  <section class="topic" id="t-angle">
+    <h2><span class="tn">02</span>The right angle: quadrants &amp; directions</h2>
+    <span class="src">Slides 10–16</span>
+    <div class="pair">
+      <div>
+        <ul class="pts">
+          <li>The calculator's $\tan^{-1}(y/x)$ only gives angles between −90° and +90°. It can't see which quadrant the point is in.</li>
+          <li>So <b>use the signs of x and y</b> to find the quadrant, then fix the angle. The final θ must be CCW from +x, from 0° to 360°.</li>
+        </ul>
+        <div class="tablewrap"><table class="cmp">
+          <tr><th>Quadrant</th><th>x</th><th>y</th><th>tan θ</th><th>Action</th></tr>
+          <tr><td>1st</td><td>+</td><td>+</td><td>+</td><td>no change</td></tr>
+          <tr><td>2nd</td><td>−</td><td>+</td><td>−</td><td class="red">add 180°</td></tr>
+          <tr><td>3rd</td><td>−</td><td>−</td><td>+</td><td class="red">add 180°</td></tr>
+          <tr><td>4th</td><td>+</td><td>−</td><td>−</td><td class="red">add 360°</td></tr>
+        </table></div>
+      </div>
+      <figure><div data-anim="quadrantAngle" data-title="Fixing the calculator's angle in each quadrant" data-what="A vector of length 5 visits the four quadrants (the lecture's slide-11 points). White = the x part, red = the y part. At each stop, read what the calculator says and how the angle is fixed."></div><figcaption>white = x part · red = y part · θ always from +x, CCW</figcaption></figure>
+    </div>
+    <div class="tip">Quadrants 1 and 3 both give a positive tan θ, so the sign of tan θ alone can't tell them apart. Look at the signs of x and y (slide 10).</div>
+    <div class="tip">Slide 10's reminder: <b>All, Sin, Tan, Cos</b> (ASTC) are the ones that are positive in quadrants 1, 2, 3, 4.</div>
+    <details class="more"><summary>Example (slide 12): the point (−3.50, −2.50) m in polar coordinates</summary><div class="in">
+      <ol class="steps">
+        <li>$$r = \sqrt{(-3.50)^2 + (-2.50)^2} = \sqrt{18.5}$$ <span class="ans">r = 4.30 m</span></li>
+        <li>$$\tan^{-1}\!\left(\frac{-2.50}{-3.50}\right) = 35.5^\circ$$ x and y are both negative → 3rd quadrant → add 180°: <span class="ans">θ = 216°</span></li>
+      </ol>
+    </div></details>
+    <details class="more"><summary>Exercise (slide 13, solve at home): convert each point</summary><div class="in">
+      <div class="tablewrap"><table class="cmp">
+        <tr><th>Given</th><th>Working</th><th>Answer</th></tr>
+        <tr><td>(a) $(10, 30^\circ)$</td><td>$10\cos 30^\circ,\ 10\sin 30^\circ$</td><td>$(8.66,\ 5.00)$</td></tr>
+        <tr><td>(b) $(8, 120^\circ)$</td><td>$8\cos 120^\circ,\ 8\sin 120^\circ$</td><td>$(-4.00,\ 6.93)$</td></tr>
+        <tr><td>(c) $(6, 225^\circ)$</td><td>$6\cos 225^\circ,\ 6\sin 225^\circ$</td><td>$(-4.24,\ -4.24)$</td></tr>
+        <tr><td>(d) $(12, 315^\circ)$</td><td>$12\cos 315^\circ,\ 12\sin 315^\circ$</td><td>$(8.49,\ -8.49)$</td></tr>
+        <tr><td>(e) $(3, 4)$</td><td>1st quadrant: $\tan^{-1}(4/3)$</td><td>$(5,\ 53.1^\circ)$</td></tr>
+        <tr><td>(f) $(-3, 4)$</td><td>2nd: $-53.1^\circ + 180^\circ$</td><td>$(5,\ 126.9^\circ)$</td></tr>
+        <tr><td>(g) $(-5, -5)$</td><td>3rd: $45^\circ + 180^\circ$</td><td>$(7.07,\ 225^\circ)$</td></tr>
+        <tr><td>(h) $(4, -4)$</td><td>4th: $-45^\circ + 360^\circ$</td><td>$(5.66,\ 315^\circ)$</td></tr>
+      </table></div>
+      <div class="note rev" data-kind="Answer missing steps" data-where="Slide 13 · exercise">The slide says the answers are in the "with notes" version, but no answers for slide 13 were found in the handwritten notes. These answers were worked out here with the lecture's own rules. Please check them.</div>
+    </div></details>
+    <h3>Compass directions (slides 14–16)</h3>
+    <ul class="pts">
+      <li>"30° north of east" means: <b>start pointing east, then turn 30° toward north</b>. The second word is where you start.</li>
+    </ul>
+    <div class="tablewrap"><table class="cmp">
+      <tr><th>Direction</th><th>Start at</th><th>Turn toward</th><th>θ from +x (east)</th></tr>
+      <tr><td>30° north of east</td><td>east</td><td>north</td><td>30°</td></tr>
+      <tr><td>20° south of east</td><td>east</td><td>south</td><td>$360^\circ - 20^\circ = 340^\circ$</td></tr>
+      <tr><td>20° east of north</td><td>north</td><td>east</td><td>$90^\circ - 20^\circ = 70^\circ$</td></tr>
+      <tr><td>30° north of west</td><td>west</td><td>north</td><td>$180^\circ - 30^\circ = 150^\circ$</td></tr>
+      <tr><td>south-west</td><td colspan="2">exactly halfway between south and west (45°)</td><td>$180^\circ + 45^\circ = 225^\circ$</td></tr>
+    </table></div>
+    <div data-lab="vectorComponents" data-num="2" data-title="Drag a vector: its parts and its angle" data-what="Drag the dot (or use the r and θ sliders). The white line is the x part and the red line is the y part. Under the drawing, see what the calculator gives for tan⁻¹(y/x) and how the quadrant fixes it." data-predict="drag the dot into the 3rd quadrant. Will the calculator's angle be right?" data-reveal="No. In the 3rd quadrant you must add 180°."></div>
+    <div data-lab="sorter" data-num="3" data-title="Which quadrant?" data-what="A point or a direction is shown on the card. Decide which quadrant it is in, using the signs of x and y, or by turning from the starting direction." data-opts='{"presets":[{"label":"Points and directions","how":"x &gt; 0 is right (east), y &gt; 0 is up (north).","bins":["1st","2nd","3rd","4th"],"items":[
+      ["(3, 4)",0],["(−3, 4)",1],["(−3.50, −2.50) m",2,"Both negative → 3rd quadrant (slide 12), so θ = 35.5° + 180° = 216°."],["(4, −4)",3],
+      ["θ = 150°",1,"Between 90° and 180° → 2nd quadrant."],["θ = 260°",2,"Between 180° and 270° → 3rd quadrant."],["θ = 340°",3],
+      ["30° north of east",0],["20° south of east",3,"Start east, turn toward south: below the +x axis → 4th quadrant."],["30° north of west",1,"Start west, turn toward north: above the −x axis → 2nd quadrant."],["south-west",2],["20° east of north",0,"Start north, turn toward east: still in the 1st quadrant (θ = 70°)."]]}]}'></div>
+    <div class="qc" data-title="Topic 2">
+      <div class="qc-q"><p>Point $(-3, -4)$. The calculator gives $\tan^{-1}\!\left(\frac{-4}{-3}\right) = 53.13^\circ$. What is θ?</p><ol>
+        <li data-why="53.13° points into the 1st quadrant, but x and y are both negative.">53.13°</li>
+        <li data-ok data-why="3rd quadrant → add 180°: 53.13° + 180° = 233.13° (slide 11).">233.13°</li>
+        <li data-why="Adding 360° is for the 4th quadrant (x &gt; 0, y &lt; 0).">413.13°</li></ol></div>
+      <div class="qc-q"><p>"20° south of east" is θ = …</p><ol>
+        <li data-why="20° is north of east. South of east is below the +x axis.">20°</li>
+        <li data-why="200° is 20° below the −x axis (south of west).">200°</li>
+        <li data-ok data-why="Below +x by 20°: 360° − 20° = 340° (slide 8 has the same angle).">340°</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 3 ─────────────────────────────── -->
+  <section class="topic" id="t-components">
+    <h2><span class="tn">03</span>Components, unit vectors &amp; equal vectors</h2>
+    <span class="src">Slides 17–22</span>
+    <ul class="pts">
+      <li>A <b>component</b> is the projection (shadow) of a vector on an axis. $\vec A = \vec A_x + \vec A_y$, and the three vectors make a right triangle.</li>
+      <li>Example: $\vec A = (3, 2)$ has $A_x = 3$, $A_y = 2$.</li>
+      <li>The <b>magnitude</b> has units and is always positive.</li>
+    </ul>
+    <div class="eqrow">
+      <div class="eq"><div class="lbl">Components from size + angle</div>$$A_x = A\cos\theta \qquad A_y = A\sin\theta$$</div>
+      <div class="eq"><div class="lbl">Magnitude</div>$$|\vec A| = A = \sqrt{A_x^2 + A_y^2}$$</div>
+    </div>
+    <ul class="pts">
+      <li><b>Unit vectors</b> $\hat{\imath}, \hat{\jmath}, \hat{k}$ point along x, y, z. Their magnitude is exactly 1, and they only show a direction.</li>
+    </ul>
+    <div class="eq"><div class="lbl">Unit-vector notation</div>$$\vec A = A_x\,\hat{\imath} + A_y\,\hat{\jmath} + A_z\,\hat{k}$$</div>
+    <div class="key"><span class="tag">KEY POINT</span><div>Two vectors are <b>equal</b> only if they have the same magnitude <b>and</b> the same direction, which means every component is equal. Same magnitude alone is not enough.</div></div>
+    <details class="more"><summary>Examples (slides 20–22): are they equal?</summary><div class="in">
+      <ul class="pts">
+        <li>$\vec A = 3\hat{\imath} + 4\hat{\jmath}$, $\vec B = 4\hat{\imath} + 3\hat{\jmath}$: both have magnitude 5, but $\tan\theta_A = 4/3$ and $\tan\theta_B = 3/4$. Different directions: <span class="ans">$\vec A \ne \vec B$</span></li>
+        <li>$\vec A = 6\hat{\imath} + 8\hat{\jmath}$, $\vec B = 8\hat{\imath} + 6\hat{\jmath}$: both 10, $\tan\theta$ = 4/3 vs 3/4: <span class="ans">not equal</span></li>
+        <li>$\vec A = 6\hat{\imath} + 8\hat{\jmath}$, $\vec B = 6\hat{\imath} + 8\hat{\jmath}$: same components: <span class="ans">equal</span></li>
+        <li>$3\hat{\imath} + 5\hat{\jmath} + 4\hat{k}$ and $3\hat{\imath} + 5\hat{\jmath} - 4\hat{k}$: same magnitude, but the z parts have opposite signs: <span class="ans">not equal</span></li>
+      </ul>
+    </div></details>
+    <div class="tip">Check vectors for equality component by component: $A_x = B_x$, $A_y = B_y$, $A_z = B_z$ (slide 20).</div>
+    <div class="qc" data-title="Topic 3">
+      <div class="qc-q"><p>$\vec A = 3\hat{\imath} + 4\hat{\jmath}$ and $\vec B = 4\hat{\imath} + 3\hat{\jmath}$ both have magnitude 5. Are they equal?</p><ol>
+        <li data-why="Equal magnitudes are not enough: the directions differ.">Yes</li>
+        <li data-ok data-why="Their components differ, so their directions differ: tan θ = 4/3 vs 3/4 (slide 21).">No</li></ol></div>
+      <div class="qc-q"><p>What is the magnitude of $\hat{\jmath}$?</p><ol>
+        <li data-why="A unit vector has length 1, not 0.">0</li>
+        <li data-ok data-why="Every unit vector has magnitude exactly 1 (slide 19).">1</li>
+        <li data-why="It is always 1: unit vectors only show a direction.">it depends on the vector</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 4 ─────────────────────────────── -->
+  <section class="topic" id="t-adding">
+    <h2><span class="tn">04</span>Adding &amp; subtracting vectors</h2>
+    <span class="src">Slides 23–36</span>
+    <ul class="pts">
+      <li>When adding vectors, their directions count. Two ways: <b>algebraic</b> (by components, more convenient) or <b>graphical</b> (scale drawings).</li>
+      <li><b>Algebraic:</b> add the x parts together and the y parts together.</li>
+    </ul>
+    <div class="eq"><div class="lbl">Sum by components</div>$$\vec R = \vec A + \vec B = (A_x + B_x)\,\hat{\imath} + (A_y + B_y)\,\hat{\jmath} + (A_z + B_z)\,\hat{k}$$ $$R = \sqrt{(A_x + B_x)^2 + (A_y + B_y)^2 + (A_z + B_z)^2}$$</div>
+    <details class="more"><summary>Example 1 (slide 25): A = 2î + 2ĵ, B = 2î − 4ĵ</summary><div class="in">
+      $\vec R = (2 + 2)\hat{\imath} + (2 - 4)\hat{\jmath} = 4\hat{\imath} - 2\hat{\jmath}$ · $|\vec R| = \sqrt{4^2 + (-2)^2} = $ <span class="ans">4.5</span> ·
+      $\tan^{-1}(-2/4) = -27^\circ$, 4th quadrant → add 360°: <span class="ans">θ = 333°</span>
+    </div></details>
+    <details class="more"><summary>Example 2 (slide 26, bonus): A + B has magnitude 5 in the +x direction, B = 6î − 8ĵ. Find A.</summary><div class="in">
+      $\vec A + \vec B = 5\hat{\imath} + 0\hat{\jmath}$, so $(A_x + 6)\hat{\imath} + (A_y - 8)\hat{\jmath} = 5\hat{\imath} + 0\hat{\jmath}$.
+      Match the parts: $A_x + 6 = 5$ → <span class="ans">$A_x = -1$</span> · $A_y - 8 = 0$ → <span class="ans">$A_y = 8$</span>
+      <div class="mb" data-mb="moveAcross"></div>
+    </div></details>
+    <div class="eq"><div class="lbl">Magnitude from the angle θ between A and B (slide 27)</div>$$|\vec A \pm \vec B| = \sqrt{A^2 + B^2 \pm 2AB\cos\theta}$$</div>
+    <details class="more"><summary>Example (slide 28): |A + B| = 100 |A − B| and |A| = |B|. Find θ.</summary><div class="in">
+      <ol class="steps">
+        <li>Square both sides: $$A^2 + B^2 + 2AB\cos\theta = 10000\,(A^2 + B^2 - 2AB\cos\theta)$$</li>
+        <li>Replace B by A, then divide by $2A^2$: $$1 + \cos\theta = 10000\,(1 - \cos\theta)$$</li>
+        <li>$$10001\cos\theta = 9999$$ <span class="ans">θ = 1.15°</span> (the same question is Tutorial Q7) <div class="mb" data-mb="moveAcross"></div></li>
+      </ol>
+    </div></details>
+    <h3>Graphical methods (slides 29–33)</h3>
+    <div class="pair">
+      <div>
+        <ul class="pts">
+          <li><b>Head-to-tail</b> (polygon, for 2 or more vectors): draw the first vector, start the next one at its head, and so on.</li>
+          <li>The <b>resultant</b> goes from the <b>tail of the first</b> to the <b>head of the last</b>.</li>
+          <li><b>Parallelogram:</b> start both vectors at the same point, complete the parallelogram; its diagonal from that point is the resultant.</li>
+        </ul>
+        <div class="tip">The graphical way needs a scale drawing. The algebraic way (components) is more convenient (slide 23), and it is what the tutorial uses.</div>
+      </div>
+      <figure><div data-anim="headToTail" data-title="Head-to-tail: the dog searching for a bone" data-what="The lecture's example (slides 31–33): the dog walks 3.50 m south, then 8.20 m at 30° north of east, then 15.0 m west. One arrow is drawn at a time, each starting at the head of the last; then the red resultant R."></div><figcaption>grey = each walk · red = the resultant R</figcaption></figure>
+    </div>
+    <details class="more"><summary>The dog example by components (slides 31–33)</summary><div class="in">
+      <ol class="steps">
+        <li>$\vec A = (3.50,\ 270^\circ)$: $A_x = 3.5\cos 270^\circ = 0$, $A_y = 3.5\sin 270^\circ = -3.5$ m</li>
+        <li>$\vec B = (8.20,\ 30^\circ)$: $B_x = 8.2\cos 30^\circ = 7.1$ m, $B_y = 8.2\sin 30^\circ = 4.1$ m</li>
+        <li>$\vec C = (15.0,\ 180^\circ)$: $C_x = -15$ m, $C_y = 0$</li>
+        <li>$R_x = 0 + 7.1 - 15 = -7.9$ m, $R_y = -3.5 + 4.1 + 0 = 0.6$ m: <span class="ans">$\vec R = -7.9\hat{\imath} + 0.6\hat{\jmath}$ m</span></li>
+        <li>$|\vec R| = \sqrt{(-7.9)^2 + 0.6^2}$ = <span class="ans">7.9 m ≈ 8 m</span> · $\tan^{-1}\!\left(\frac{0.6}{-7.9}\right) = -4.3^\circ$, 2nd quadrant → add 180°: <span class="ans">θ = 175.7°</span></li>
+      </ol>
+    </div></details>
+    <h3>Negative of a vector &amp; subtraction (slides 34–36)</h3>
+    <ul class="pts">
+      <li>$-\vec A$ has the <b>same magnitude</b> as $\vec A$ but points in the <b>opposite direction</b>, so $\vec A + (-\vec A) = 0$. Example: $\vec A = 5\hat{\imath} - 3\hat{\jmath}$ → $-\vec A = -5\hat{\imath} + 3\hat{\jmath}$.</li>
+      <li>Subtracting = adding the negative: $\vec A - \vec B = \vec A + (-\vec B)$.</li>
+    </ul>
+    <div class="eq"><div class="lbl">Subtraction by components</div>$$\vec C = \vec A - \vec B = (A_x - B_x)\,\hat{\imath} + (A_y - B_y)\,\hat{\jmath}$$</div>
+    <div data-lab="vectorAdd" data-num="4" data-title="Add and subtract by dragging" data-what="Drag the head of A and the head of the second arrow. The second arrow always starts at the head of A (head-to-tail). The red R goes from the start to the last head. Switch to A − B to see −B: the same arrow, pointing the other way." data-predict="pick 'B = −A' and press A + B. Where does R end?" data-reveal="At the origin: R = 0, because A + (−A) = 0."></div>
+    <div class="qc" data-title="Topic 4">
+      <div class="qc-q"><p>Slide 33, "It is your turn": the dog's $\vec R$ points 4.3° north of west. Its direction is…</p><ol>
+        <li data-why="4.3° is measured from west, not from north.">4.3° west of north</li>
+        <li data-why="85.7° north of west would point almost straight north.">85.7° north of west</li>
+        <li data-ok data-why="Start at north and turn 85.7° toward west: that is the same as 4.3° north of west (90° − 4.3° = 85.7°).">85.7° west of north</li></ol></div>
+      <div class="qc-q"><p>In the head-to-tail method, the resultant goes from…</p><ol>
+        <li data-why="It is the other way round.">the head of the first vector to the tail of the last</li>
+        <li data-ok data-why="Slide 29: from the tail of the first to the head of the last.">the tail of the first vector to the head of the last</li>
+        <li data-why="That is just the first vector.">the tail of the first vector to its own head</li></ol></div>
+      <div class="qc-q"><p>$\vec A = 5\hat{\imath} - 3\hat{\jmath}$. What is $-\vec A$?</p><ol>
+        <li data-why="Every component changes sign, including the y part.">$-5\hat{\imath} - 3\hat{\jmath}$</li>
+        <li data-ok data-why="Same size, opposite direction: both signs change (slide 34).">$-5\hat{\imath} + 3\hat{\jmath}$</li>
+        <li data-why="The x part must change sign too.">$5\hat{\imath} + 3\hat{\jmath}$</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 5 ─────────────────────────────── -->
+  <section class="topic" id="t-products">
+    <h2><span class="tn">05</span>Multiplying vectors</h2>
+    <span class="src">Slides 37–49</span>
+    <h3>1 · A scalar times a vector (slides 37–38)</h3>
+    <ul class="pts">
+      <li>The result is a <b>vector</b>. Its magnitude is multiplied (or divided) by the number.</li>
+      <li>Positive number → <b>same direction</b>. Negative number → <b>opposite direction</b>. ($2\vec A$ is twice as long, $\tfrac12\vec A$ half as long, $-2\vec A$ twice as long and reversed.)</li>
+      <li>Example: $\vec A = 2\hat{\imath} + 3\hat{\jmath} - 4\hat{k}$ → $5\vec A = $ <span class="ans">$10\hat{\imath} + 15\hat{\jmath} - 20\hat{k}$</span>, in the same direction as $\vec A$.</li>
+    </ul>
+    <h3>2 · The dot (scalar) product (slides 39–43)</h3>
+    <div class="eqrow">
+      <div class="eq"><div class="lbl">Method 1 · components</div>$$\vec A\cdot\vec B = A_xB_x + A_yB_y + A_zB_z$$</div>
+      <div class="eq"><div class="lbl">Method 2 · magnitudes + angle</div>$$\vec A\cdot\vec B = AB\cos\theta \qquad \cos\theta = \frac{\vec A\cdot\vec B}{|\vec A||\vec B|}$$</div>
+    </div>
+    <div class="pair">
+      <div>
+        <ul class="pts">
+          <li>The result is a <b>scalar</b> (a number, no direction). The order doesn't matter: $\vec A\cdot\vec B = \vec B\cdot\vec A$.</li>
+          <li>θ is the angle <b>between</b> the two vectors.</li>
+        </ul>
+        <div class="tablewrap"><table class="cmp">
+          <tr><th>Words in the question (slide 42)</th><th>θ</th><th>cos θ</th></tr>
+          <tr><td>parallel: "both in the +x direction"</td><td>0°</td><td>1</td></tr>
+          <tr><td>anti-parallel: "in the +x and −x directions"</td><td>180°</td><td>−1</td></tr>
+          <tr><td>perpendicular / normal: "+x and +y"</td><td>90°</td><td>0</td></tr>
+        </table></div>
+      </div>
+      <figure><div data-anim="dotAngle" data-title="How the angle changes the dot product" data-what="A stays still and B turns away from it. The red bar is the part of B along A (B cos θ). The number line shows A·B = AB cos θ with A = 4 and B = 3."></div><figcaption>red = B cos θ, the part of B along A</figcaption></figure>
+    </div>
+    <details class="more"><summary>Example (slide 41): A = 2î + 3ĵ − 4k̂, B = î + 2ĵ + 5k̂. Find A·B and θ.</summary><div class="in">
+      <ol class="steps">
+        <li>$$\vec A\cdot\vec B = (2)(1) + (3)(2) + (-4)(5) = 2 + 6 - 20$$ <span class="ans">A·B = −12</span></li>
+        <li>$|\vec A| = \sqrt{2^2 + 3^2 + (-4)^2} = \sqrt{29}$, $|\vec B| = \sqrt{1^2 + 2^2 + 5^2} = \sqrt{30}$</li>
+        <li>$$\cos\theta = \frac{-12}{\sqrt{29}\,\sqrt{30}} = -0.407$$ <span class="ans">θ ≈ 114°</span></li>
+      </ol>
+      <div class="note rev" data-kind="Answer missing steps" data-where="Slide 41 · dot product example">The slide stops at cos θ = −12 / (√29 · √30). The last step (θ ≈ 114°) was worked out here.</div>
+    </div></details>
+    <details class="more"><summary>Example (slide 49): force 32.8 N and velocity 17.3 cm/s, 20° apart</summary><div class="in">
+      $\theta = 360^\circ - 118^\circ - 132^\circ - 90^\circ = 20^\circ$ and $v = 17.3 \times 10^{-2}$ m/s (cm → m first!).
+      $\vec F\cdot\vec v = 32.8 \times 17.3\times10^{-2} \times \cos 20^\circ = $ <span class="ans">5.33 N·m/s</span>. This is Tutorial Q10, solved step by step below.
+      <div class="mb" data-mb="unitConvert"></div>
+    </div></details>
+    <details class="more"><summary>Uses of the dot product in physics (slide 43 · read only)</summary><div class="in">
+      <div class="tablewrap"><table class="cmp">
+        <tr><th>Quantity</th><th>Formula</th><th>Meaning</th></tr>
+        <tr><td>Work</td><td>$W = \vec F\cdot\vec d$</td><td>work is done along the direction of motion</td></tr>
+        <tr><td>Electric flux</td><td>$\Phi_E = \vec E\cdot\vec A$</td><td>how much electric field passes through a surface</td></tr>
+        <tr><td>Magnetic flux</td><td>$\Phi_B = \vec B\cdot\vec A$</td><td>the same for magnetic field lines</td></tr>
+        <tr><td>Power</td><td>$P = \vec F\cdot\vec v$</td><td>power when a force acts on a moving object</td></tr>
+      </table></div>
+    </div></details>
+    <h3>3 · The cross (vector) product (slides 44–48)</h3>
+    <ul class="pts">
+      <li>$\vec C = \vec A \times \vec B$ is a <b>vector</b> (unlike the dot product), <b>perpendicular to both</b> $\vec A$ and $\vec B$.</li>
+      <li>Its magnitude: $|\vec A \times \vec B| = AB\sin\theta$. It is 0 when the vectors are parallel (θ = 0° or 180°).</li>
+      <li>$|\vec A\times\vec B| = \vec A\cdot\vec B$ when $AB\sin\theta = AB\cos\theta$, so $\tan\theta = 1$: <span class="ans">θ = 45°</span></li>
+    </ul>
+    <details class="more"><summary>More on the cross product (slides 45–48 · marked "Read only")</summary><div class="in">
+      <ul class="pts">
+        <li>Order matters: $\vec A\times\vec B = -\vec B\times\vec A$. Distributive: $\vec A\times(\vec B + \vec C) = \vec A\times\vec B + \vec A\times\vec C$.</li>
+      </ul>
+      <div class="note fix" data-kind="Possible error in source" data-where="Slide 45 · cross product properties">The slide labels $\vec A\times\vec B = -\vec B\times\vec A$ as "Commutative". The formula is right, but it shows the cross product is <b>not</b> commutative: swapping the order reverses the direction (this is called anti-commutative).</div>
+      <div class="eq"><div class="lbl">In components (3D)</div>$$\vec A\times\vec B = (A_yB_z - A_zB_y)\,\hat{\imath} - (A_xB_z - A_zB_x)\,\hat{\jmath} + (A_xB_y - A_yB_x)\,\hat{k}$$</div>
+      <div class="tablewrap"><table class="cmp">
+        <tr><th>Quantity</th><th>Formula</th><th>Where it is used</th></tr>
+        <tr><td>Angular momentum</td><td>$\vec L = \vec r\times\vec p$</td><td>orbital and rotational motion</td></tr>
+        <tr><td>Magnetic force on a wire</td><td>$\vec F = I(\vec L\times\vec B)$</td><td>motors and generators</td></tr>
+        <tr><td>Magnetic force on a moving charge</td><td>$\vec F = q(\vec v\times\vec B)$</td><td>force on a charged particle</td></tr>
+        <tr><td>Torque</td><td>$\vec\tau = \vec r\times\vec F$</td><td>rotation about a pivot</td></tr>
+      </table></div>
+    </div></details>
+    <div class="tip">Units first: in slide 49 the velocity is in cm/s, so it is changed to m/s ($17.3\times10^{-2}$ m/s) before multiplying.</div>
+    <div class="qc" data-title="Topic 5">
+      <div class="qc-q"><p>The result of $\vec A\cdot\vec B$ is…</p><ol>
+        <li data-why="That is the cross product, A × B.">a vector perpendicular to both</li>
+        <li data-ok data-why="Dot = scalar product: just a number (slide 39).">a scalar</li></ol></div>
+      <div class="qc-q"><p>$\vec A$ points in +x and $\vec B$ points in +y. What is $\vec A\cdot\vec B$?</p><ol>
+        <li data-why="AB is for parallel vectors (θ = 0°).">$AB$</li>
+        <li data-ok data-why="Perpendicular: θ = 90°, cos 90° = 0 (slide 42).">0</li>
+        <li data-why="−AB is for anti-parallel vectors (θ = 180°).">$-AB$</li></ol></div>
+      <div class="qc-q"><p>When is $|\vec A\times\vec B|$ equal to $\vec A\cdot\vec B$?</p><ol>
+        <li data-why="At 0°, A × B = 0 but A·B = AB.">θ = 0°</li>
+        <li data-ok data-why="AB sin θ = AB cos θ → tan θ = 1 → θ = 45° (slide 44).">θ = 45°</li>
+        <li data-why="At 90°, A·B = 0 but |A × B| = AB.">θ = 90°</li></ol></div>
+    </div>
+  </section>
+
+  <section class="topic" id="t-tutorial">
+  <h2><span class="tn">06</span>Tutorial 2 · step by step</h2>
+  <span class="src">Tutorial 2 · 12 problems</span>
+  <p class="muted">Try each one before opening its solution. The sheet and the official answers open in the viewer from the course list (left). Final answers match the official answer sheet.</p>
+  <p class="muted">Each question shows how hard it is. <b>🧠 Solve it with me</b> walks through one question of each type step by step, and <b>✎ دورك · Your turn</b> gives you the same question with new numbers to try alone.</p>
+  <div class="tip">Angles in this sheet: always give θ counter-clockwise from +x, and fix the calculator's angle with the quadrant table (topic 2).</div>
+  <div class="note rev" data-kind="Unsure transcription" data-where="Tutorial 2 · Arabic help">The Arabic words (physics/glossary.js) and the question translations are AI-assisted. Please check: "resultant" → المحصلة, "dot / scalar product" → الضرب القياسي (handwritten slide 39) and الضرب النقطي, "cross / vector product" → الضرب الاتجاهي (handwritten slide 44), "rectangular components" → المركبات المتعامدة, "roller coaster" → قطار الملاهي, "croquet ball" → كرة الكروكيه.</div>
+  <div class="note rev" data-kind="Unsure transcription" data-where="Tutorial 2 · figures (Q5, Q8, Q9, Q10)">The sheet's figures come from the textbook and are not in the typed text. The small figures here were redrawn from the sketches on the handwritten answer sheet. Please compare them with the sheet.</div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">1</span><div>
+    <p>Two points in a plane have polar coordinates (2.50 m, 30.0°) and (3.80 m, 120.0°). Determine (a) the Cartesian coordinates of these points and (b) the distance between them.</p>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li>Polar → Cartesian: $x = r\cos\theta$, $y = r\sin\theta$. First point: $$x = 2.50\cos 30.0^\circ = 2.17\ \text{m} \qquad y = 2.50\sin 30.0^\circ = 1.25\ \text{m}$$ <span class="ans">(a) (2.17î + 1.25ĵ) m</span> <div class="mb" data-mb="trigBasics"></div></li>
+      <li>Second point: $$x = 3.80\cos 120^\circ = -1.90\ \text{m} \qquad y = 3.80\sin 120^\circ = 3.29\ \text{m}$$ <span class="ans">(a) (−1.90î + 3.29ĵ) m</span></li>
+      <li>Distance = the length of the vector between them: $$d = \sqrt{(\Delta x)^2 + (\Delta y)^2} = \sqrt{(2.17 - (-1.90))^2 + (1.25 - 3.29)^2} = \sqrt{4.07^2 + 2.04^2}$$ <span class="ans">(b) d = 4.55 m</span> <div class="mb" data-mb="subtractNeg"></div></li>
+    </ol></details></div></div></div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">2</span><div>
+    <p>A skater glides along a circular path of radius 5.00 m. If he coasts around one half of the circle, find (a) the magnitude of the displacement vector and (b) how far the person skated. (c) What is the magnitude of the displacement if he skates all the way around the circle?</p>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li>Half a circle: he ends at the opposite end of a diameter. Displacement = straight line from start to end: $$|\Delta\vec r| = 2r = 2(5.00)$$ <span class="ans">(a) 10.0 m</span></li>
+      <li>Distance = the path along the circle, half of the circumference: $$\tfrac12(2\pi r) = \pi(5.00)$$ <span class="ans">(b) 15.7 m</span></li>
+      <li>All the way round: he ends where he started. <span class="ans">(c) Δr = 0</span></li>
+    </ol></details></div></div></div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">3</span><div>
+    <p>A roller coaster car moves 200 ft horizontally, and then rises 135 ft at an angle of 30.0° above the horizontal. It then travels 135 ft at an angle of 40.0° downward. What is its displacement from its starting point?</p>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li>Put +x along the horizontal motion and up = +. Components of each part: $$(200,\ 0) \qquad (135\cos 30^\circ,\ 135\sin 30^\circ) = (116.9,\ 67.5) \qquad (135\cos 40^\circ,\ -135\sin 40^\circ) = (103.4,\ -86.8)$$</li>
+      <li>Add the x parts and the y parts: $$R_x = 200 + 116.9 + 103.4 = 420.3\ \text{ft} \qquad R_y = 0 + 67.5 - 86.8 = -19.3\ \text{ft}$$</li>
+      <li>$$R = \sqrt{420.3^2 + (-19.3)^2}$$ <span class="ans">R ≈ 421 ft</span></li>
+      <li>$\tan^{-1}\!\left(\frac{-19.3}{420.3}\right) \approx -3^\circ$. x &gt; 0, y &lt; 0 → 4th quadrant → add 360°: <span class="ans">θ ≈ 357° (3° below +x)</span></li>
+    </ol>
+    <div class="note rev" data-kind="Possible error in source" data-where="Tutorial 2 · Q3">The official sheet writes $135\cos 40^\circ = 103.5$ (it is 103.4) and so $R_x = 420.4$. The final answer (421 ft, −3° → 357°) does not change. The exact angle is −2.6°, which the sheet rounds to −3°.</div>
+    </div></div></div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">4</span><div>
+    <p>Given the displacement vectors $\vec A = (3\hat{\imath} - 4\hat{\jmath} + \hat{k})$ m and $\vec B = (2\hat{\imath} + 3\hat{\jmath} - 7\hat{k})$ m, find the magnitudes of the vectors (a) $\vec C = \vec A + \vec B$ and (b) $\vec D = 2\vec A - \vec B$, also expressing each in terms of its rectangular components.</p>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li>(a) Add part by part: $$\vec C = (3 + 2)\hat{\imath} + (-4 + 3)\hat{\jmath} + (1 - 7)\hat{k}$$ <span class="ans">$\vec C = (5\hat{\imath} - \hat{\jmath} - 6\hat{k})$ m</span></li>
+      <li>$$|\vec C| = \sqrt{5^2 + (-1)^2 + (-6)^2} = \sqrt{62}$$ <span class="ans">|C| = 7.87 m</span> <div class="mb" data-mb="squareNeg"></div></li>
+      <li>(b) $2\vec A = 6\hat{\imath} - 8\hat{\jmath} + 2\hat{k}$, then subtract $\vec B$ part by part: $$\vec D = (6 - 2)\hat{\imath} + (-8 - 3)\hat{\jmath} + (2 - (-7))\hat{k}$$ <span class="ans">$\vec D = (4\hat{\imath} - 11\hat{\jmath} + 9\hat{k})$ m</span></li>
+      <li>$$|\vec D| = \sqrt{4^2 + (-11)^2 + 9^2} = \sqrt{218}$$ <span class="ans">|D| = 14.8 m</span></li>
+    </ol></details></div></div></div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">5</span><div>
+    <p>Three displacement vectors of a croquet ball are shown in Figure P3.49, where |A| = 20.0 units, |B| = 40.0 units, and |C| = 30.0 units. Find (a) the resultant in unit-vector notation and (b) the magnitude and direction of the resultant displacement.</p>
+    <figure class="qfig"><svg viewBox="0 0 260 210" role="img" aria-label="A points up along +y; B is 45 degrees above +x; C is 45 degrees below +x" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" stroke="currentColor"><defs><marker id="q5" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker></defs><line x1="20" y1="110" x2="250" y2="110" stroke-width=".8" opacity=".5"/><line x1="60" y1="200" x2="60" y2="15" stroke-width=".8" opacity=".5"/><text x="253" y="114" stroke="none">x</text><text x="57" y="11" stroke="none">y</text><line x1="60" y1="110" x2="60" y2="70" stroke-width="1.8" marker-end="url(#q5)"/><text x="66" y="78" stroke="none">A = 20.0</text><line x1="60" y1="110" x2="116.6" y2="53.4" stroke-width="1.8" marker-end="url(#q5)"/><text x="121.6" y="57.4" stroke="none">B = 40.0</text><line x1="60" y1="110" x2="102.4" y2="152.4" stroke-width="1.8" marker-end="url(#q5)"/><text x="107.4" y="160.4" stroke="none">C = 30.0</text><path d="M88,110 A28,28 0 0 0 79.8,90.2" fill="none" stroke-width="1" opacity=".8"/><text x="91" y="100" stroke="none">45.0°</text><path d="M88,110 A28,28 0 0 1 79.8,129.8" fill="none" stroke-width="1" opacity=".8"/><text x="91" y="128" stroke="none">45.0°</text><text x="48" y="124" stroke="none">O</text></svg><figcaption>Figure P3.49 (redrawn)</figcaption></figure>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li>Components from the figure: $\vec A$ is along +y: $(0,\ 20)$. $\vec B$ is 45° above +x: $(40\cos 45^\circ,\ 40\sin 45^\circ) = (28.3,\ 28.3)$. $\vec C$ is 45° <b>below</b> +x: $(30\cos 45^\circ,\ -30\sin 45^\circ) = (21.2,\ -21.2)$.</li>
+      <li>$$\Sigma x = 0 + 28.3 + 21.2 = 49.5 \qquad \Sigma y = 20 + 28.3 - 21.2 = 27.1$$ <span class="ans">(a) R = 49.5î + 27.1ĵ</span></li>
+      <li>$$|\vec R| = \sqrt{49.5^2 + 27.1^2}$$ <span class="ans">(b) 56.4 units</span></li>
+      <li>$\tan^{-1}\!\left(\frac{27.1}{49.5}\right)$, 1st quadrant, no change: <span class="ans">θ = 28.7° from +x</span></li>
+    </ol></details></div></div></div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">6</span><div>
+    <p>If $\vec A = (6.00\hat{\imath} - 8.00\hat{\jmath})$ units, $\vec B = (-8.00\hat{\imath} + 3.00\hat{\jmath})$ units, and $\vec C = (26.0\hat{\imath} + 19.0\hat{\jmath})$ units, determine $a$ and $b$ such that $a\vec A + b\vec B + \vec C = 0$.</p>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li>Write it part by part: $$6a\hat{\imath} - 8a\hat{\jmath} - 8b\hat{\imath} + 3b\hat{\jmath} + 26\hat{\imath} + 19\hat{\jmath} = 0$$</li>
+      <li>A vector is zero only if <b>every</b> component is zero: $$\hat{\imath}:\ 6a - 8b + 26 = 0 \quad (1) \qquad \hat{\jmath}:\ -8a + 3b + 19 = 0 \quad (2)$$</li>
+      <li>Solve (1) and (2) together: <span class="ans">a = 5, b = 7</span> <div class="mb" data-mb="simultaneous"></div></li>
+      <li>Check: $6(5) - 8(7) + 26 = 0$ ✓ and $-8(5) + 3(7) + 19 = 0$ ✓</li>
+    </ol></details></div></div></div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">7</span><div>
+    <p>Two vectors $\vec A$ and $\vec B$ have precisely equal magnitudes. In order for the magnitude of $\vec A + \vec B$ to be one hundred times larger than the magnitude of $\vec A - \vec B$, what must be the angle between them?</p>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li>This is the lecture's slide-28 example. Use $|\vec A \pm \vec B| = \sqrt{A^2 + B^2 \pm 2AB\cos\theta}$ and square both sides of $|\vec A + \vec B| = 100\,|\vec A - \vec B|$: $$A^2 + B^2 + 2AB\cos\theta = 10000\,(A^2 + B^2 - 2AB\cos\theta)$$</li>
+      <li>Equal magnitudes, $B = A$: $$2A^2(1 + \cos\theta) = 10000 \times 2A^2(1 - \cos\theta) \;\Rightarrow\; 1 + \cos\theta = 10000 - 10000\cos\theta$$ <div class="mb" data-mb="cancelSame">Here $2A^2$ is on both sides, so dividing both sides by it removes it.</div></li>
+      <li>$$10001\cos\theta = 9999 \;\Rightarrow\; \cos\theta = 0.99980$$ <span class="ans">θ = 1.15°</span> <div class="mb" data-mb="moveAcross"></div></li>
+    </ol>
+    <div class="note rev" data-kind="Our answer differs" data-where="Tutorial 2 · Q7">Same final answer (1.15°), different method: the official sheet uses half-angle identities ($1 + \cos\theta = 2\cos^2\tfrac{\theta}{2}$, $1 - \cos\theta = 2\sin^2\tfrac{\theta}{2}$) to get $\tan\tfrac{\theta}{2} = \tfrac{1}{100}$. Here it follows the lecture's slide 28 instead. The sheet also writes "$\tan^{-1}\tfrac{\theta}{2} = \tfrac{1}{100}$", which should read $\tfrac{\theta}{2} = \tan^{-1}\tfrac{1}{100}$.</div>
+    </div></div></div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">8</span><div>
+    <p>A person going for a walk follows the path shown in Fig. P3.59. The total trip consists of four straight-line paths. At the end of the walk, what is the person's resultant displacement measured from the starting point?</p>
+    <figure class="qfig"><svg viewBox="0 0 300 215" role="img" aria-label="Path: 100 m east, 300 m south, 150 m at 30 degrees south of west, 200 m at 60 degrees north of west" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" stroke="currentColor"><defs><marker id="q8" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker></defs><line x1="100" y1="26" x2="260" y2="26" stroke-width=".8" opacity=".5"/><line x1="190" y1="206" x2="190" y2="12" stroke-width=".8" opacity=".5"/><text x="263" y="30" stroke="none">x</text><text x="187" y="8" stroke="none">y</text><line x1="190" y1="26" x2="232" y2="26" stroke-width="1.8" marker-end="url(#q8)"/><line x1="232" y1="26" x2="232" y2="152" stroke-width="1.8" marker-end="url(#q8)"/><line x1="232" y1="152" x2="177.4" y2="183.5" stroke-width="1.8" marker-end="url(#q8)"/><line x1="177.4" y1="183.5" x2="135.4" y2="110.8" stroke-width="1.8" marker-end="url(#q8)"/><text x="230" y="20" stroke="none" text-anchor="middle">100 m</text><text x="238" y="89" stroke="none">300 m</text><text x="222.7" y="183.8" stroke="none" text-anchor="middle">150 m</text><text x="148.4" y="151.1" stroke="none" text-anchor="end">200 m</text><line x1="232" y1="152" x2="192" y2="152" stroke-dasharray="3 3" stroke-width=".8"/><path d="M206,152 A26,26 0 0 0 209.5,165" fill="none" stroke-width="1" opacity=".8"/><text x="202" y="148" stroke="none" text-anchor="end">30.0°</text><line x1="177.4" y1="183.5" x2="137.4" y2="183.5" stroke-dasharray="3 3" stroke-width=".8"/><path d="M166.4,164.4 A22,22 0 0 0 155.4,183.5" fill="none" stroke-width="1" opacity=".8"/><text x="151.4" y="197.5" stroke="none" text-anchor="end">60.0°</text><line x1="190" y1="26" x2="135.4" y2="110.8" stroke-dasharray="5 4" stroke-width="1" opacity=".6"/><text x="194" y="20" stroke="none">Start</text><text x="131.4" y="104.8" stroke="none" text-anchor="end">End</text></svg><figcaption>Figure P3.59 (redrawn) · dashed = the resultant</figcaption></figure>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li>East = +x, north = +y. Components of the four parts: $$(100,\ 0) \quad (0,\ -300) \quad (-150\cos 30^\circ,\ -150\sin 30^\circ) = (-129.9,\ -75) \quad (-200\cos 60^\circ,\ 200\sin 60^\circ) = (-100,\ 173.2)$$</li>
+      <li>$$\Sigma x = 100 - 200\cos 60^\circ - 150\cos 30^\circ = -129.9\ \text{m} \qquad \Sigma y = -300 - 150\sin 30^\circ + 200\sin 60^\circ = -201.8\ \text{m}$$ <span class="ans">R = (−130î − 202ĵ) m</span></li>
+      <li>$$|\vec R| = \sqrt{130^2 + 202^2}$$ <span class="ans">|R| = 240 m</span></li>
+      <li>$\tan^{-1}\!\left(\frac{-202}{-130}\right) = 57.2^\circ$. Both parts negative → 3rd quadrant → add 180°: <span class="ans">θ = 237° from +x</span></li>
+    </ol>
+    <div class="note rev" data-kind="Unsure transcription" data-where="Tutorial 2 · Q8">The official sheet writes Σy = −201.7; the exact value is −201.8. Both round to −202, so the answer does not change.</div>
+    </div></div></div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">9</span><div>
+    <p>The rectangle shown in Figure P3.57 has sides parallel to the x and y axes. The position vectors of two corners are A = 10.0 m at 50.0° and B = 12.0 m at 30.0°. (a) Find the perimeter of the rectangle. (b) Find the magnitude and direction of the vector from the origin to the upper right corner of the rectangle.</p>
+    <figure class="qfig"><svg viewBox="0 0 260 195" role="img" aria-label="A rectangle; A points to its upper-left corner at 50 degrees, B to its lower-right corner at 30 degrees" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" stroke="currentColor"><defs><marker id="q9" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker></defs><line x1="20" y1="175" x2="210" y2="175" stroke-width=".8" opacity=".5"/><line x1="30" y1="185" x2="30" y2="25" stroke-width=".8" opacity=".5"/><text x="213" y="179" stroke="none">x</text><text x="27" y="21" stroke="none">y</text><rect x="113.6" y="75.4" width="51.5" height="21.6" fill="none" stroke-width="1.2"/><line x1="30" y1="175" x2="113.6" y2="75.4" stroke-width="1.8" marker-end="url(#q9)"/><line x1="30" y1="175" x2="165.1" y2="97" stroke-width="1.8" marker-end="url(#q9)"/><text x="107.6" y="69.4" stroke="none" text-anchor="end">A = 10.0 m</text><text x="171.1" y="109" stroke="none">B = 12.0 m</text><path d="M70,175 A40,40 0 0 0 64.6,155" fill="none" stroke-width="1" opacity=".8"/><text x="74" y="169" stroke="none">30.0°</text><path d="M83.7,144 A62,62 0 0 0 69.9,127.5" fill="none" stroke-width="1" opacity=".8"/><text x="76" y="127" stroke="none">50.0°</text></svg><figcaption>Figure P3.57 (redrawn)</figcaption></figure>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li>Components: $$\vec A = (10\cos 50^\circ,\ 10\sin 50^\circ) = (6.43,\ 7.66)\ \text{m} \qquad \vec B = (12\cos 30^\circ,\ 12\sin 30^\circ) = (10.39,\ 6.00)\ \text{m}$$</li>
+      <li>The sides are parallel to the axes, so $\vec A$ ends at the upper-left corner and $\vec B$ at the lower-right one. Width $= |B_x - A_x| = 10.39 - 6.43 = 3.96$ m, height $= |B_y - A_y| = 7.66 - 6.00 = 1.66$ m. <div class="mb" data-mb="absValue"></div></li>
+      <li>$$P = 2(w + h) = 2(3.96 + 1.66)$$ <span class="ans">(a) P = 11.2 m</span></li>
+      <li>The upper-right corner has the larger x and the larger y: $(B_x, A_y) = (10.39,\ 7.66)$ m. $$R = \sqrt{10.39^2 + 7.66^2}$$ <span class="ans">(b) R = 12.9 m</span></li>
+      <li>$\tan^{-1}\!\left(\frac{7.66}{10.39}\right)$, 1st quadrant: <span class="ans">θ = 36.4° from +x</span></li>
+    </ol>
+    <div class="note rev" data-kind="Unsure transcription" data-where="Tutorial 2 · Q9">The official sheet writes $10\cos 50^\circ = 6.42$ (it is 6.428 ≈ 6.43), and then $|10.4 - 6.42| = 3.96$ (with those rounded numbers it would be 3.98). With unrounded values the width really is 3.96 m, so the final answers (11.2 m, 12.9 m, 36.4°) stand.</div>
+    </div></div></div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">10</span><div>
+    <p>Find the scalar product of the vectors in the following figure.</p>
+    <figure class="qfig"><svg viewBox="0 0 280 200" role="img" aria-label="A 32.8 N vector at 118 degrees counter-clockwise from +y, and a 17.3 cm/s vector at 132 degrees clockwise from +x" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" stroke="currentColor"><defs><marker id="q10" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="currentColor"/></marker></defs><line x1="10" y1="40" x2="240" y2="40" stroke-width=".8" opacity=".5"/><line x1="170" y1="190" x2="170" y2="10" stroke-width=".8" opacity=".5"/><text x="243" y="44" stroke="none">x</text><text x="167" y="6" stroke="none">y</text><line x1="170" y1="40" x2="64" y2="96.3" stroke-width="1.8" marker-end="url(#q10)"/><text x="62" y="112.3" stroke="none">32.8 N</text><line x1="170" y1="40" x2="106.4" y2="110.6" stroke-width="1.8" marker-end="url(#q10)"/><text x="112.4" y="120.6" stroke="none">17.3 cm/s</text><path d="M170,16 A24,24 0 0 0 148.8,51.3" fill="none" stroke-width="1" opacity=".8"/><text x="144" y="24" stroke="none" text-anchor="end">118°</text><path d="M214,40 A44,44 0 0 1 140.6,72.7" fill="none" stroke-width="1" opacity=".8"/><text x="210" y="82" stroke="none">132°</text></svg><figcaption>The figure (redrawn): 118° from +y (CCW) and 132° from +x (clockwise)</figcaption></figure>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li>Angle between them. The force is $90^\circ + 118^\circ = 208^\circ$ from +x; the velocity is $360^\circ - 132^\circ = 228^\circ$ from +x. So $\theta = 228^\circ - 208^\circ = 20^\circ$ (slide 49: $360 - 118 - 132 - 90 = 20^\circ$).</li>
+      <li>Units first: $v = 17.3$ cm/s $= 17.3\times10^{-2}$ m/s. <div class="mb" data-mb="unitConvert"></div></li>
+      <li>$$\vec F\cdot\vec v = Fv\cos\theta = 32.8 \times 17.3\times10^{-2} \times \cos 20^\circ$$ <span class="ans">5.33 N·m/s (watt)</span></li>
+    </ol></details></div></div></div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">11</span><div>
+    <p>Let $\vec B$ = 5.00 m at 60.0°. Let the vector $\vec C$ have the same magnitude as $\vec A$ and a direction angle greater than that of $\vec A$ by 25.0°. Let $\vec A\cdot\vec B = 30.0\ \text{m}^2$ and $\vec B\cdot\vec C = 35.0\ \text{m}^2$. Find the magnitude and direction of $\vec A$.</p>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li>What we know: $|\vec C| = |\vec A| = A$ and $\theta_C = \theta_A + 25^\circ$. The angle between $\vec A$ and $\vec B$ is $\theta_A - 60^\circ$; between $\vec B$ and $\vec C$ it is $\theta_C - 60^\circ = \theta_A - 35^\circ$.</li>
+      <li>Method 2 for each dot product: $$5A\cos(\theta_A - 60^\circ) = 30 \quad (1) \qquad 5A\cos(\theta_A - 35^\circ) = 35 \quad (2)$$</li>
+      <li>Divide (2) by (1); $5A$ cancels: $$\frac{\cos(\theta_A - 35^\circ)}{\cos(\theta_A - 60^\circ)} = \frac{35}{30} = \frac{7}{6}$$</li>
+      <li>Expand both cosines: $$\cos\theta_A\cos 35^\circ + \sin\theta_A\sin 35^\circ = \tfrac{7}{6}\left(\cos\theta_A\cos 60^\circ + \sin\theta_A\sin 60^\circ\right)$$ $$0.2358\cos\theta_A = 0.4368\sin\theta_A \;\Rightarrow\; \tan\theta_A = 0.540$$ <span class="ans">θ<sub>A</sub> = 28.4°</span> <div class="mb" data-mb="cosDiff"></div></li>
+      <li>Put it back into (1): $$5A\cos(28.4^\circ - 60^\circ) = 30 \;\Rightarrow\; A = \frac{6}{\cos(-31.6^\circ)}$$ <span class="ans">A = 7.05 m</span></li>
+    </ol>
+    <div class="note rev" data-kind="Question unclear" data-where="Tutorial 2 · Q11 (official answer)">The official sheet says "Divide (1)/(2)", but then evaluates (2)/(1) = 7/6, as done here. It also writes 0.4364 where 0.4368 is closer; θ<sub>A</sub> = 28.4° either way. The identity $\cos(\alpha - \beta) = \cos\alpha\cos\beta + \sin\alpha\sin\beta$ is not on the lecture slides.</div>
+    </div></div></div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">12</span><div>
+    <p>Two vectors $\vec A$ and $\vec B$ are given by $\vec A = 4\hat{\imath} + 8\hat{\jmath}$ and $\vec B = 6\hat{\imath} - 2\hat{\jmath}$. The scalar product of $\vec A$ and a third vector $\vec C$ is −16. The scalar product of $\vec B$ and $\vec C$ is +18. The z component of $\vec C$ is 0. What is the magnitude of $\vec C$?</p>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li>Let $\vec C = x\hat{\imath} + y\hat{\jmath}$ (its z part is 0). Method 1 for each dot product: $$4x + 8y = -16 \quad (1) \qquad 6x - 2y = 18 \quad (2)$$</li>
+      <li>(1) × 6 and (2) × 4: $24x + 48y = -96$ and $24x - 8y = 72$. Subtract: $56y = -168$, so $y = -3$. <div class="mb" data-mb="simultaneous"></div></li>
+      <li>Into (1): $4x + 8(-3) = -16$ → $4x = 8$ → $x = 2$. <span class="ans">$\vec C = 2\hat{\imath} - 3\hat{\jmath}$</span></li>
+      <li>$$|\vec C| = \sqrt{2^2 + (-3)^2} = \sqrt{13}$$ <span class="ans">|C| ≈ 3.61</span></li>
+    </ol>
+    <div class="note fix" data-kind="Possible error in source" data-where="Tutorial 2 · Q12">The official answer stops at $\vec C = 2\hat{\imath} - 3\hat{\jmath}$, but the question asks for the <b>magnitude</b> of $\vec C$: $\sqrt{2^2 + 3^2} = \sqrt{13} \approx 3.61$.</div>
+    </div></div></div>
+
+  <details class="ai" style="margin-top:24px"><summary>Further details · Generated by AI <em>not from the lecture</em></summary><div class="body">
+    <p><b>Patterns in this sheet:</b> Q3, Q5 and Q8 are "add many vectors": make one row per vector with its x and y parts (watch the signs), add each column, then get the size with Pythagoras and the angle with the quadrant table. Q1 and Q9 are polar ↔ Cartesian conversions. Q4 and Q6 are pure component algebra: a vector equation is really one equation per component. Q7 uses $|\vec A \pm \vec B|$ with the angle. Q10–Q12 are dot products: use method 1 (components) when you know the components, and method 2 ($AB\cos\theta$) when you know the sizes and the angle.</p>
+  </div></details>
+</section>
+
+</main>
+</div>
+</body>
+</html>

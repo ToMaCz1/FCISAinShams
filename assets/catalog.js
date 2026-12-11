@@ -30,7 +30,7 @@ window.CATALOG = {
     ]}
   ],
   lessons: {
-    "1:PHY1": [ { n: 1, title: "Motion in One Dimension", href: "physics/lecture-01/" } ],
+    "1:PHY1": [ { n: 1, title: "Motion in One Dimension", href: "physics/lecture-01/" }, { n: 2, title: "Vectors", href: "physics/lecture-02/" } ],
     "1:CAL1": [ { n: 1, title: "Inequalities, Functions, Domain & Range", href: "calc1/lecture-01/" } ],
     "1:ICS":  [ { n: 1, title: "Computer Fundamentals", href: "ics/lecture-01/" } ],
     "1:P&S":  [ { n: 1, title: "Sample Space & Events", href: "ps/lecture-01/" } ]

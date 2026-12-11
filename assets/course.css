@@ -101,3 +101,5 @@ body.review .note-list{display:block}
 .note-list a{color:#cfe2fa}
 .tbtn.rev-btn.on{border-color:#79AEE6;color:#cfe2fa}
 @media (max-width:560px){ .rev-lbl{display:none} .top .crumbs{display:none} }
+/* phones: the top bar must fit without sideways scrolling */
+@media (max-width:440px){ .top{gap:6px;padding:0 8px} .top .brand{font-size:12.5px} .ctools{gap:4px!important} .ctools .tbtn{padding:4px 6px;font-size:12px} }

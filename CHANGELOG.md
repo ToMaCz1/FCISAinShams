@@ -2,6 +2,19 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · Physics 1 Lecture 2 (Vectors) + quick checks and tips for every subject (2026-12-11)
+**Why:** Lecture 2 was the next Physics lecture, and the user asked for pages that are more alive and engaging (quick checks, tips) without being crowded.
+- **New page `physics/lecture-02/`** (Vectors, Ch. 3), course layout: 5 topics (coordinate systems · quadrants & directions · components & equality · adding & subtracting · multiplying) + **"Tutorial 2 · step by step"** with all 12 problems solved. Final answers match the official sheet.
+- **Tutorial learning support** (`physics/lecture-02/tutorial-data.js`): difficulty badges, Arabic translations, 5 "Solve it with me" cards (Q1, Q6, Q7, Q8, Q12) and 12 "Your turn" generators. Each generator was run 2000 times (no NaN), and the official numbers reproduce the official answers. about 40 new words and phrases in `physics/glossary.js` (التسارع rule kept).
+- **New in `assets/labs.js`** (vectors, reusable for 2-D motion): animations `quadrantAngle`, `headToTail` (the lecture's dog example), `dotAngle`; practicals `vectorComponents` (drag a vector) and `vectorAdd` (drag A and B, A + B or A − B). Few words on the canvas, captions under the drawing, numbers from the lecture.
+- **New reusable blocks (any subject):** **quick check** `<div class="qc">` (1–3 MCQs, instant feedback, a "why" for each wrong pick; built by `assets/lesson.js`) and **tip box** `<div class="tip">` / `<div class="tip ai">` (amber, AI-labelled) in `assets/lesson.css`; `.qfig` for small tutorial figures. Rule + snippets in `AGENTS.md` §4 and `skills/fcis-lesson` (rule 9).
+- **Math basics keys:** `trigBasics`, `simultaneous`, `cosDiff`.
+- **Phone fixes (all pages):** the top bar fits at 375 px (`course.css`), and with عربي on the glossary no longer underlines headings, which split the flex topic titles and caused sideways scrolling (Lecture 1 had it too).
+- `physics/course.js` (page, topics, Tutorial 2 answers), `assets/catalog.js` (home page), skills updated (Drive text cut-off, with/without-notes slide numbers, browser-cache tip, L2 decisions).
+- Notes: **corrections** — slide 45 calls A × B = −B × A "commutative"; Q12's official answer stops before |C| = 3.61. **Review notes** (10) — slide 8 drawings, slide 13 answers (worked out here), slide 41 θ ≈ 114° (added), rounding slips in Q3/Q8/Q9, Q7's method and notation, Q11's "(1)/(2)", the Arabic terms, redrawn figures.
+
+**What to check:** https://fcis-ultimate.github.io/physics/lecture-02/?review=1 — open Practicals 2 and 4 and drag, watch the three animations, answer a quick check, turn on عربي, try "Your turn" on Q6, and look at it on a phone.
+
 ## `main` · Animation titles + captions, Arabic underlines once (2026-12-11)
 - From the `preview/animation-captions` mockup, approved and moved into the real `assets/labs.js` and `assets/lesson.css` (in the new colours):
   - every animation has a **title + "what you're watching" line**; the KEY POINT card no longer covers the drawing, its sentence appears in a **caption bar under it**;

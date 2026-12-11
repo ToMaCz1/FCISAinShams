@@ -10,7 +10,8 @@
   const store = { get:(k,d)=>{ try{ const v = localStorage.getItem('fsh.'+k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
                   set:(k,v)=>{ try{ localStorage.setItem('fsh.'+k, JSON.stringify(v)); }catch(e){} } };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const SKIP = '.katex, script, style, button, input, textarea, svg, canvas, .gl, .gl-pop, .dif, .ar-tr, .learn-bar';
+  // headings are skipped: an underline splits a flex heading (section.topic h2) into pieces that can't wrap on phones
+  const SKIP = '.katex, script, style, button, input, textarea, svg, canvas, h1, h2, .gl, .gl-pop, .dif, .ar-tr, .learn-bar';
 
   /* ---------- one regex for every English variant (longest first) ---------- */
   const lookup = {}, variants = [];

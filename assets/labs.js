@@ -367,6 +367,247 @@
     };
   };
 
+  /* ================= Physics 1 · Vectors (Lecture 2; reused in 2-D motion) ================= */
+  const D2R = Math.PI/180, VGREY = '#8D99A7', VINK = '#B7C1CC';
+  const angCCW = (x, y) => { let a = Math.atan2(y, x)/D2R; if (a < 0) a += 360; return a >= 359.995 ? 0 : a; };   // 0 ≤ θ < 360
+  const quadOf = (x, y) => x > 1e-9 && y > 1e-9 ? 1 : x < -1e-9 && y > 1e-9 ? 2 : x < -1e-9 && y < -1e-9 ? 3 : x > 1e-9 && y < -1e-9 ? 4 : 0;
+  const nf = (n, d=2) => { const v = +(+n).toFixed(d); return String(Math.abs(v) < 1e-12 ? 0 : v).replace('-', '−'); };   // 2.50 → "2.5", −3 → "−3"
+  /* the lecture's rule (slide 10): take the calculator's tan⁻¹(y/x), then fix it with the signs of x and y */
+  function angleStory(x, y){
+    const qd = quadOf(x, y), z = v => Math.abs(v) < 1e-9;
+    if (!qd){
+      if (z(x) && z(y)) return {th:null, calc:null, txt:'The vector has length 0, so it has no direction.'};
+      if (z(x)) return {th: y > 0 ? 90 : 270, calc:null, txt:`On the ${y > 0 ? '+' : '−'}y axis: θ = ${y > 0 ? 90 : 270}°. Here x = 0, so tan⁻¹(y/x) can't be used: read the angle from the drawing.`};
+      return {th: x > 0 ? 0 : 180, calc:0, txt: x > 0 ? 'On the +x axis: θ = 0°.' : 'On the −x axis: the calculator gives 0°. Add 180° → θ = 180°.'};
+    }
+    const c = Math.atan(y/x)/D2R, add = [0, 0, 180, 180, 360][qd], th = c + add, ord = ['', '1st', '2nd', '3rd', '4th'][qd];
+    return {th, calc:c, q:qd, txt: `${ord} quadrant (x ${x > 0 ? '&gt;' : '&lt;'} 0, y ${y > 0 ? '&gt;' : '&lt;'} 0): the calculator gives tan⁻¹(y/x) = ${nf(c)}°. `
+      + (qd === 1 ? `No change → θ = ${nf(th)}°.` : `Add ${add}° → <b>θ = ${nf(th)}°</b>.`)};
+  }
+  /* square grid in a box b = [xmin, xmax, ymin, ymax]; returns P(x,y) → pixels, U(px,py) → units, s = pixels per unit */
+  function plane(g, w, h, b, o={}){
+    const pad = o.pad ?? 28, top = o.top || 0, bot = o.bot || 0;
+    const s = Math.min((w - 2*pad)/(b[1] - b[0]), (h - top - bot - 2*pad)/(b[3] - b[2]));
+    const ox = (w - (b[1] - b[0])*s)/2, oy = top + (h - top - bot - (b[3] - b[2])*s)/2;
+    const P = (x, y) => [ox + (x - b[0])*s, oy + (b[3] - y)*s], U = (px, py) => [b[0] + (px - ox)/s, b[3] - (py - oy)/s];
+    const st = o.step || (s < 14 ? 5 : 1);
+    g.lineWidth = 1; g.strokeStyle = C.faint; g.beginPath();
+    for (let x = Math.ceil(b[0]/st)*st; x <= b[1] + 1e-9; x += st){ const px = P(x, 0)[0]; g.moveTo(px, P(0, b[2])[1]); g.lineTo(px, P(0, b[3])[1]); }
+    for (let y = Math.ceil(b[2]/st)*st; y <= b[3] + 1e-9; y += st){ const py = P(0, y)[1]; g.moveTo(P(b[0], 0)[0], py); g.lineTo(P(b[1], 0)[0], py); }
+    g.stroke();
+    const [x0, y0] = P(0, 0), L = P(b[0], 0)[0], R = P(b[1], 0)[0], T = P(0, b[3])[1], B = P(0, b[2])[1];
+    g.strokeStyle = '#5A6675'; g.lineWidth = 1.3; g.beginPath(); g.moveTo(L, y0); g.lineTo(R, y0); g.moveTo(x0, B); g.lineTo(x0, T); g.stroke();
+    const lab = o.compass ? ['E', 'N', 'W', 'S'] : ['+x', '+y', '', ''];
+    txt(g, lab[0], R + 5, y0 + 4, C.muted, 12, 'left', true, MONO); txt(g, lab[1], x0, T - 7, C.muted, 12, 'center', true, MONO);
+    if (lab[2]) txt(g, lab[2], L - 5, y0 + 4, C.muted, 12, 'right', true, MONO);
+    if (lab[3]) txt(g, lab[3], x0, B + 15, C.muted, 12, 'center', true, MONO);
+    return {P, U, s};
+  }
+  function gvec(g, a, b, col, w=3, glow=0){ g.save(); if (glow){ g.shadowColor = col; g.shadowBlur = glow; } arrow(g, a[0], a[1], b[0], b[1], col, w); g.restore(); }
+  function vlab(g, a, b, s, col, side=1, size=14){ // a label beside the middle of a vector
+    const L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1])/L*side, ny = (b[0] - a[0])/L*side;
+    txt(g, s, (a[0] + b[0])/2 + nx*16, (a[1] + b[1])/2 + ny*16 + 5, col, size, 'center', true); }
+  function arcDeg(g, c, r, a0, a1, col, w=1.6){ if (Math.abs(a1 - a0) < .5) return; g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.arc(c[0], c[1], r, -a0*D2R, -a1*D2R, a1 > a0); g.stroke(); }
+  function compLines(g, pl, X, Y){ // x part along the axis (white), y part up/down (red)
+    const O = pl.P(0, 0), Xp = pl.P(X, 0), Tp = pl.P(X, Y);
+    [[O, Xp, C.ink], [Xp, Tp, C.red]].forEach(([a, b, col]) => { g.save(); g.shadowColor = col; g.shadowBlur = 6; g.strokeStyle = col; g.lineWidth = 3; g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke(); g.restore(); });
+    if (Math.abs(X) > .05) txt(g, 'x = ' + nf(X), (O[0] + Xp[0])/2, O[1] + (Y >= 0 ? 19 : -28), C.ink, 13, 'center', true, MONO);   // −28: above the θ arc
+    if (Math.abs(Y) > .05) txt(g, 'y = ' + nf(Y), Xp[0] + (X >= 0 ? 9 : -9), (Xp[1] + Tp[1])/2 + 4, C.red, 13, X >= 0 ? 'left' : 'right', true, MONO);
+  }
+  function thetaArc(g, pl, a, rad, val){ // θ measured from +x, counter-clockwise (only "θ" by the arc unless val)
+    const O = pl.P(0, 0), r = rad || 20; arcDeg(g, O, r, 0, a, VINK);
+    const m = (a <= 180 ? a/2 : Math.cos(a*D2R) < 0 ? 45 : 135)*D2R, lr = r + 9;   // past 180°, keep "θ" away from the x label
+    txt(g, val ? 'θ = ' + nf(a, 1) + '°' : 'θ', O[0] + Math.cos(m)*lr, O[1] - Math.sin(m)*lr + 5, VINK, 14, Math.abs(Math.cos(m)) < .3 ? 'center' : Math.cos(m) > 0 ? 'left' : 'right', true, MONO);
+  }
+  const cornerVal = (g, s) => txt(g, s, 26, 52, VINK, 14, 'left', true, MONO);
+  function ptLabel(g, w, X, Y, Tp){ // "(x, y)" beside the tip, kept inside the canvas
+    const s = `(${nf(X)}, ${nf(Y)})`, wd = measure(g, s, 13, MONO) + 6; let x = Tp[0] + (X >= 0 ? 12 : -12), al = X >= 0 ? 'left' : 'right';
+    if (al === 'right' && x - wd < 4){ x = 4; al = 'left'; } else if (al === 'left' && x + wd > w - 4){ x = w - 4; al = 'right'; }
+    txt(g, s, x, Tp[1] + (Y >= 0 ? -12 : 22), C.ink, 13, al, true, MONO);
+  }
+  const findSeg = (SEG, t) => { let acc = 0; for (const S of SEG){ if (t < acc + S.d) return [S, (t - acc)/S.d]; acc += S.d; } return [SEG[SEG.length - 1], 1]; };
+
+  /* quadrantAngle: a vector of length 5 visits the 4 quadrants (the lecture's slide-11 table) */
+  Anim.quadrantAngle = function(cv, o){
+    const PT = [[3,4], [-3,4], [-3,-4], [3,-4]], ANG = PT.map(([x, y]) => angCCW(x, y));
+    const CAP = [ '1st quadrant (3, 4): tan⁻¹(4/3) = 53.13°. It is already measured CCW from +x, so no change',
+      '2nd quadrant (−3, 4): the calculator gives tan⁻¹(4/−3) = −53.13°. Add 180° → θ = 126.87°',
+      '3rd quadrant (−3, −4): the calculator gives tan⁻¹(−4/−3) = +53.13°. Add 180° → θ = 233.13°',
+      '4th quadrant (3, −4): the calculator gives tan⁻¹(−4/3) = −53.13°. Add 360° → θ = 306.87°' ];
+    const SEG = []; ANG.forEach((a, i) => { SEG.push({k:'stop', d:4.4, i, card:CAP[i]}); if (i < 3) SEG.push({k:'move', d:1.8, from:a, to:ANG[i+1]}); });
+    SEG.push({k:'fade', d:.7, i:3});
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0);
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg, u] = findSeg(SEG, t);
+      const a = seg.k === 'move' ? seg.from + (seg.to - seg.from)*ease(u) : ANG[seg.i];
+      const X = seg.k === 'move' ? 5*Math.cos(a*D2R) : PT[seg.i][0], Y = seg.k === 'move' ? 5*Math.sin(a*D2R) : PT[seg.i][1];
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h); g.globalAlpha = seg.k === 'fade' ? 1 - u : 1;
+      const pl = plane(g, w, h, [-6.6, 6.6, -6, 6], {pad:30, top:34}), O = pl.P(0, 0), qd = quadOf(X, Y);
+      if (qd){ const sx = qd === 1 || qd === 4 ? 1 : -1, sy = qd <= 2 ? 1 : -1, c2 = pl.P(sx*6.6, sy*6);
+        g.fillStyle = 'rgba(197,206,216,.05)'; g.fillRect(Math.min(O[0], c2[0]), Math.min(O[1], c2[1]), Math.abs(c2[0] - O[0]), Math.abs(c2[1] - O[1])); }
+      if (qd){ const sx = qd === 1 || qd === 4 ? 1 : -1, sy = qd <= 2 ? 1 : -1, p = pl.P(sx*5.9, sy*5.75);   // only the current quadrant is named
+        txt(g, ['', '1st', '2nd', '3rd', '4th'][qd] + ' quadrant', p[0], p[1] + 4, C.ink, 12, sx > 0 ? 'right' : 'left', true, MONO); }
+      compLines(g, pl, X, Y); thetaArc(g, pl, a); cornerVal(g, 'θ = ' + nf(a) + '°');
+      const Tp = pl.P(X, Y); gvec(g, O, Tp, VGREY, 3.5, 14);
+      g.fillStyle = C.ink; g.beginPath(); g.arc(Tp[0], Tp[1], 4, 0, 7); g.fill();
+      ptLabel(g, w, X, Y, Tp);
+      g.globalAlpha = 1;
+      const stops = SEG.filter(s => s.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, 'angle from +x', si >= 0 ? `0${si + 1} / 04` : '', t/TOTAL, '');
+      if (seg.k === 'stop') keyCard(g, w, seg.card);
+    };
+  };
+
+  /* headToTail: the lecture's dog example (slides 31–33), one vector drawn at a time, then the resultant */
+  Anim.headToTail = function(cv, o){
+    const V = [['A', [0, -3.5]], ['B', [8.2*Math.cos(30*D2R), 8.2*Math.sin(30*D2R)]], ['C', [-15, 0]]], H = [[0, 0]];
+    V.forEach(([, d], i) => H.push([H[i][0] + d[0], H[i][1] + d[1]]));
+    const CAP = [ 'The dog starts at the origin. Up = north, right = east',
+      'A = 3.50 m south → A = (0, −3.50) m',
+      'B starts at the head of A: 8.20 m at 30° north of east → (8.2 cos 30°, 8.2 sin 30°) = (7.10, 4.10) m',
+      'C starts at the head of B: 15.0 m west → C = (−15.0, 0) m',
+      'R goes from the tail of the first vector to the head of the last: R = (0 + 7.10 − 15.0, −3.50 + 4.10 + 0) = (−7.90, 0.60) m',
+      '|R| = √(7.90² + 0.60²) ≈ 7.9 m. tan⁻¹(0.60 / −7.90) = −4.3°, add 180° → θ = 175.7° (4.3° north of west)' ];
+    const SEG = [{k:'stop', d:3, n:0, card:CAP[0]}];
+    for (let i = 0; i < 4; i++){ SEG.push({k:'move', d:i === 3 ? 2 : 1.6, n:i}); SEG.push({k:'stop', d:i >= 2 ? 5.2 : 4, n:i + 1, card:CAP[i + 1]}); }
+    SEG.push({k:'stop', d:5.6, n:4, card:CAP[5], ang:true}, {k:'fade', d:.7, n:4, ang:true});
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0);
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg, u] = findSeg(SEG, t), mv = seg.k === 'move', grow = mv ? ease(u) : 0, n = seg.n;
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h); g.globalAlpha = seg.k === 'fade' ? 1 - u : 1;
+      const pl = plane(g, w, h, [-9.2, 8.6, -4.6, 2.4], {pad:26, top:30, compass:true}), O = pl.P(0, 0);
+      for (let i = 0; i < 3; i++){
+        const f = i < n ? 1 : mv && i === n ? grow : 0; if (!f) continue;
+        const a = pl.P(...H[i]), b = pl.P(H[i][0] + V[i][1][0]*f, H[i][1] + V[i][1][1]*f), fresh = mv ? i === n : i === n - 1;
+        gvec(g, a, b, fresh ? VINK : VGREY, 3, fresh ? 12 : 0);
+        if (f === 1) vlab(g, a, b, V[i][0], fresh ? VINK : VGREY, 1, 15);
+        if (i === 1){ arcDeg(g, a, Math.max(18, pl.s*1.4), 0, 30, '#6F7B8A', 1.2); txt(g, '30°', a[0] + Math.max(18, pl.s*1.4) + 4, a[1] - 3, C.muted, 11, 'left', false, MONO); }
+      }
+      const fR = n >= 4 ? 1 : mv && n === 3 ? grow : 0;
+      if (fR){ const b = pl.P(H[3][0]*fR, H[3][1]*fR); gvec(g, O, b, C.red, 3.5, 14); if (fR === 1) vlab(g, O, b, 'R', C.red, -1, 15); }
+      if (seg.ang) cornerVal(g, '|R| ≈ 7.9 m · θ = 175.7°');
+      g.fillStyle = C.ink; g.beginPath(); g.arc(O[0], O[1], 4, 0, 7); g.fill(); txt(g, 'start', O[0] + 7, O[1] + 16, C.muted, 11, 'left', false, MONO);
+      g.globalAlpha = 1;
+      const stops = SEG.filter(s => s.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, 'head-to-tail', si >= 0 ? `0${si + 1} / 0${stops.length}` : '', t/TOTAL, '');
+      if (seg.k === 'stop') keyCard(g, w, seg.card);
+    };
+  };
+
+  /* dotAngle: B turns away from A; A·B = AB cos θ goes 12 → 0 → −12 (projection of B on A shown in red) */
+  Anim.dotAngle = function(cv, o){
+    const A = 4, Bm = 3, ST = [0, 60, 90, 120, 180];
+    const CAP = { 0:'θ = 0° (parallel): A·B = AB cos 0° = 4 × 3 × 1 = 12, the largest value',
+      60:'θ = 60°: A·B = 4 × 3 × cos 60° = 12 × 0.5 = 6',
+      90:'θ = 90° (perpendicular): cos 90° = 0, so A·B = 0',
+      120:'θ = 120°: cos 120° = −0.5, so A·B = 12 × (−0.5) = −6. Now it is negative',
+      180:'θ = 180° (anti-parallel): cos 180° = −1, so A·B = −12, the smallest value' };
+    const SEG = []; ST.forEach((a, i) => { SEG.push({k:'stop', d:4, a, card:CAP[a]}); if (i < ST.length - 1) SEG.push({k:'move', d:1.6, from:a, to:ST[i + 1]}); });
+    SEG.push({k:'fade', d:.7, a:180});
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0);
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg, u] = findSeg(SEG, t);
+      const th = seg.k === 'move' ? seg.from + (seg.to - seg.from)*ease(u) : seg.a, c = Math.cos(th*D2R), val = A*Bm*c;
+      const bx = Bm*c, by = Bm*Math.sin(th*D2R);
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h); g.globalAlpha = seg.k === 'fade' ? 1 - u : 1;
+      const pl = plane(g, w, h, [-3.8, 4.9, -.6, 3.5], {pad:26, top:20, bot:70}), O = pl.P(0, 0), Bp = pl.P(bx, by), Fp = pl.P(bx, 0);
+      g.setLineDash([3, 4]); g.strokeStyle = '#6F7B8A'; g.lineWidth = 1; g.beginPath(); g.moveTo(...Bp); g.lineTo(...Fp); g.stroke(); g.setLineDash([]);
+      if (Math.abs(bx) > .03){ g.save(); g.shadowColor = C.red; g.shadowBlur = 8; g.strokeStyle = C.red; g.lineWidth = 5; g.beginPath(); g.moveTo(O[0], O[1] + 6); g.lineTo(Fp[0], O[1] + 6); g.stroke(); g.restore();
+        txt(g, 'B cos θ', (O[0] + Fp[0])/2, O[1] + 36, C.red, 12, 'center', true, MONO); }
+      gvec(g, O, pl.P(A, 0), VINK, 3.5); txt(g, 'A = 4', pl.P(A, 0)[0], O[1] + 20, VINK, 13, 'right', true, MONO);
+      gvec(g, O, Bp, VGREY, 3.5, 12); txt(g, 'B = 3', Bp[0] + (bx >= 0 ? 8 : -8), Bp[1] - 9, VGREY, 13, bx >= 0 ? 'left' : 'right', true, MONO);
+      arcDeg(g, O, Math.max(20, pl.s*.8), 0, th, '#6F7B8A'); if (th > 4) txt(g, 'θ = ' + Math.round(th) + '°', O[0] + Math.max(20, pl.s*.8)*Math.cos(th/2*D2R) + 6, O[1] - Math.max(20, pl.s*.8)*Math.sin(th/2*D2R) - 4, C.muted, 12, 'left', true, MONO);
+      // the value of A·B on a number line from −12 to 12
+      const my = h - 40, L = w*.16, R = w*.86, X = v => L + (R - L)*(v + 12)/24;
+      g.strokeStyle = '#5A6675'; g.lineWidth = 1.3; g.beginPath(); g.moveTo(L, my); g.lineTo(R, my); g.stroke();
+      [-12, -6, 0, 6, 12].forEach(k => { g.beginPath(); g.moveTo(X(k), my - 5); g.lineTo(X(k), my + 5); g.stroke(); txt(g, nf(k), X(k), my + 19, '#687483', 11, 'center', false, MONO); });
+      txt(g, 'A·B', L - 12, my + 4, C.muted, 13, 'right', true, MONO);
+      g.save(); g.shadowColor = val < 0 ? C.red : C.ink; g.shadowBlur = 8; g.fillStyle = val < 0 ? C.red : C.ink; g.fillRect(Math.min(X(0), X(val)), my - 4, Math.abs(X(val) - X(0)), 8);
+      g.beginPath(); g.arc(X(val), my, 5.5, 0, 7); g.fill(); g.restore();
+      txt(g, nf(val, 1), X(val), my - 12, val < 0 ? C.red : C.ink, 14, 'center', true, MONO);
+      g.globalAlpha = 1;
+      const stops = SEG.filter(s => s.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, 'dot product', si >= 0 ? `0${si + 1} / 0${stops.length}` : '', t/TOTAL, '');
+      if (seg.k === 'stop') keyCard(g, w, seg.card);
+    };
+  };
+
+  /* vectorComponents: drag the tip (or use r and θ). Shows x = r cos θ, y = r sin θ, r, and the quadrant fix for θ */
+  Lab.vectorComponents = function(el, o){
+    const PRE = o.presets || [[3, 4], [-3, 4], [-3, -4], [3, -4], [-3.5, -2.5]];
+    const q = shell(el, `<div class="choices">${PRE.map((p, i) => `<button class="ghost" type="button" data-p="${i}">(${nf(p[0])}, ${nf(p[1])})</button>`).join('')}</div>
+      <canvas width="900" height="470" data-minh="300" style="touch-action:none;cursor:grab"></canvas>
+      <div class="ctrls">${slider('r', 'length r', 0, 6, 0.1, 5)}${slider('a', 'angle θ, CCW from +x', 0, 359, 1, 53)}</div>
+      <div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>`);
+    const cv = q('canvas'); let X = PRE[0][0], Y = PRE[0][1], pl = null, drag = false;
+    const sync = () => { q('[data-k=r]').value = Math.hypot(X, Y); q('[data-k=a]').value = angCCW(X, Y); };
+    function draw(){
+      const r = Math.hypot(X, Y), st = angleStory(X, Y);
+      q('[data-o=r]').textContent = nf(r); q('[data-o=a]').textContent = st.th === null ? '—' : nf(st.th) + '°';
+      const [g, w, h] = fit(cv); g.clearRect(0, 0, w, h);
+      pl = plane(g, w, h, [-6.6, 6.6, -6, 6], {pad:30});
+      const O = pl.P(0, 0), Tp = pl.P(X, Y);
+      compLines(g, pl, X, Y); if (st.th) thetaArc(g, pl, st.th);
+      if (r > .01) gvec(g, O, Tp, VGREY, 3.5, 10);
+      g.strokeStyle = C.ink; g.lineWidth = 2; g.beginPath(); g.arc(Tp[0], Tp[1], 8, 0, 7); g.stroke(); g.fillStyle = C.ink; g.beginPath(); g.arc(Tp[0], Tp[1], 3.5, 0, 7); g.fill();
+      ptLabel(g, w, X, Y, Tp);
+      txt(g, 'drag the dot', 10, 18, C.muted, 11, 'left', false, MONO);
+      q('.readout').innerHTML = `<div><b>x = r cos θ</b>${nf(X)}</div><div><b>y = r sin θ</b><span style="color:${C.red}">${nf(Y)}</span></div><div><b>r = √(x² + y²)</b>${nf(r)}</div>`
+        + `<div><b>calculator tan⁻¹(y/x)</b>${st.calc === null ? '—' : nf(st.calc) + '°'}</div><div><b>θ from +x (CCW)</b>${st.th === null ? '—' : nf(st.th) + '°'}</div>`;
+      q('[data-verdict]').innerHTML = `<span class="tag">ANGLE</span><div>${st.txt}</div>`;
+    }
+    const at = e => { const b = cv.getBoundingClientRect(); return pl.U(e.clientX - b.left, e.clientY - b.top); };
+    const put = e => { const [ux, uy] = at(e); X = Math.max(-6, Math.min(6, Math.round(ux*2)/2)); Y = Math.max(-5.5, Math.min(5.5, Math.round(uy*2)/2)); sync(); draw(); };
+    cv.addEventListener('pointerdown', e => { drag = true; cv.setPointerCapture && cv.setPointerCapture(e.pointerId); put(e); });
+    cv.addEventListener('pointermove', e => { if (drag) put(e); });
+    ['pointerup', 'pointercancel'].forEach(k => cv.addEventListener(k, () => drag = false));
+    el.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { [X, Y] = PRE[b.dataset.p]; sync(); draw(); });
+    el.addEventListener('input', e => { const k = e.target.dataset.k; if (k !== 'r' && k !== 'a') return;
+      const r = +q('[data-k=r]').value, a = +q('[data-k=a]').value; X = +(r*Math.cos(a*D2R)).toFixed(2); Y = +(r*Math.sin(a*D2R)).toFixed(2); draw(); });
+    addEventListener('resize', draw); sync(); draw();
+  };
+
+  /* vectorAdd: drag the head of A and the head of the second arrow. Head-to-tail; R = A + B or A − B by components */
+  Lab.vectorAdd = function(el, o){
+    const PRE = o.presets || [['Slide 25', [2, 2], [2, -4]], ['Slide 26', [-1, 8], [6, -8]], ['B = −A', [4, 3], [-4, -3]]];
+    const q = shell(el, `<div class="choices">${PRE.map((p, i) => `<button class="ghost" type="button" data-p="${i}">${p[0]}</button>`).join('')}
+        <span style="flex:1"></span><button class="ghost on" type="button" data-m="1">A + B</button><button class="ghost" type="button" data-m="-1">A − B</button></div>
+      <canvas width="900" height="470" data-minh="320" style="touch-action:none;cursor:grab"></canvas>
+      <div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>`);
+    const cv = q('canvas'); let A = [...PRE[0][1]], B = [...PRE[0][2]], m = 1, pl = null, drag = null, S = 10, BND = [];
+    const head = () => [A[0] + m*B[0], A[1] + m*B[1]], sg = v => v < 0 ? '−' : '+', pn = v => v < 0 ? `(${nf(v)})` : nf(v);
+    const zoom = () => { S = Math.min(12, Math.max(5, Math.ceil(Math.max(...A.map(Math.abs), ...head().map(Math.abs)) + 1.5))); BND = [-S - .5, S + .5, -S - .5, S + .5]; };   // fit the grid when a preset or mode is picked (not while dragging)
+    zoom();
+    function draw(){
+      const H = head(), st = angleStory(...H), mag = Math.hypot(...H), op = m > 0 ? '+' : '−';
+      const [g, w, h] = fit(cv); g.clearRect(0, 0, w, h); pl = plane(g, w, h, BND, {pad:28, step:1});
+      const O = pl.P(0, 0), Ah = pl.P(...A), Hp = pl.P(...H);
+      if (m < 0){ const Bp = pl.P(A[0] + B[0], A[1] + B[1]); g.save(); g.globalAlpha = .4; g.setLineDash([5, 5]); arrow(g, Ah[0], Ah[1], Bp[0], Bp[1], VGREY, 2); g.restore(); vlab(g, Ah, Bp, 'B', '#5E6A79', -1, 13); }
+      // each label goes on the side of its arrow that is away from the third corner of the triangle
+      const away = (a, b, c) => { const dx = b[0] - a[0], dy = b[1] - a[1], mx = (a[0] + b[0])/2, my = (a[1] + b[1])/2; return (-dy*(c[0] - mx) + dx*(c[1] - my)) > 0 ? -1 : 1; };
+      gvec(g, O, Ah, VINK, 3); vlab(g, O, Ah, 'A', VINK, away(O, Ah, Hp));
+      gvec(g, Ah, Hp, VGREY, 3); vlab(g, Ah, Hp, m > 0 ? 'B' : '−B', VGREY, away(Ah, Hp, O));
+      if (mag > 1e-9){ gvec(g, O, Hp, C.red, 3.5, 12); vlab(g, O, Hp, 'R', C.red, away(O, Hp, Ah), 15); }
+      [Ah, Hp].forEach(p => { g.strokeStyle = C.ink; g.lineWidth = 2; g.beginPath(); g.arc(p[0], p[1], 8, 0, 7); g.stroke(); });
+      txt(g, 'drag the dots', 10, 18, C.muted, 11, 'left', false, MONO);
+      q('.readout').innerHTML = `<div><b>A</b>(${nf(A[0])}, ${nf(A[1])})</div><div><b>B</b>(${nf(B[0])}, ${nf(B[1])})</div>`
+        + `<div><b>R = A ${op} B</b><span style="color:${C.red}">(${nf(A[0])} ${op} ${pn(B[0])}, ${nf(A[1])} ${op} ${pn(B[1])}) = (${nf(H[0])}, ${nf(H[1])})</span></div>`
+        + `<div><b>|R|</b>${nf(mag)}</div><div><b>θ</b>${st.th === null ? '—' : nf(st.th) + '°'}</div>`;
+      q('[data-verdict]').innerHTML = `<span class="tag">RESULT</span><div>` + (mag < 1e-9 ? 'R = 0: B is the negative of A, so they cancel: A + (−A) = 0.'
+        : `R = ${nf(H[0])} î ${sg(H[1])} ${nf(Math.abs(H[1]))} ĵ, so |R| = √(${pn(H[0])}² + ${pn(H[1])}²) = ${nf(mag)}. ${st.txt}`) + `</div>`;
+    }
+    const at = e => { const b = cv.getBoundingClientRect(); const [x, y] = pl.U(e.clientX - b.left, e.clientY - b.top);
+      return [Math.max(-S, Math.min(S, Math.round(x*2)/2)), Math.max(-S, Math.min(S, Math.round(y*2)/2))]; };
+    cv.addEventListener('pointerdown', e => { const b = cv.getBoundingClientRect(), p = [e.clientX - b.left, e.clientY - b.top], d = v => Math.hypot(v[0] - p[0], v[1] - p[1]);
+      drag = d(pl.P(...A)) <= d(pl.P(...head())) ? 'A' : 'H'; cv.setPointerCapture && cv.setPointerCapture(e.pointerId); move(e); });
+    const move = e => { const p = at(e); if (drag === 'A') A = p; else B = [m*(p[0] - A[0]), m*(p[1] - A[1])]; draw(); };
+    cv.addEventListener('pointermove', e => { if (drag) move(e); });
+    ['pointerup', 'pointercancel'].forEach(k => cv.addEventListener(k, () => drag = null));
+    el.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { A = [...PRE[b.dataset.p][1]]; B = [...PRE[b.dataset.p][2]]; zoom(); draw(); });
+    el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { m = +b.dataset.m; el.querySelectorAll('[data-m]').forEach(x => x.classList.toggle('on', x === b)); zoom(); draw(); });
+    addEventListener('resize', draw); draw();
+  };
+
   /* ================= Probability & Statistics ================= */
   function die(g, cx, cy, s, n, col){ // small die face with n pips
     const r = s*.18, x = cx-s/2, y = cy-s/2; g.save(); g.strokeStyle = col; g.lineWidth = 1.4; g.fillStyle = '#1F2630';
@@ -1113,7 +1354,7 @@
     };
   };
 
-  const MINH = { powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, functionMachine:300, clickToScreen:340 };
+  const MINH = { quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, functionMachine:300, clickToScreen:340 };
   Anim.mount = function(box, name, opts, extra){
     const hd = document.createElement('div'); hd.className = 'anim-head';
     hd.innerHTML = (box.dataset.title ? '<b>' + box.dataset.title + '</b>' : '') + (box.dataset.what ? '<span>' + box.dataset.what + '</span>' : '');

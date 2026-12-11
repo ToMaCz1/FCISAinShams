@@ -69,11 +69,22 @@ assets/home.css/.js    home page look and logic (reads catalog.js)
    - **Correction note** (always visible): `<div class="note fix" data-kind="Possible error in source" data-where="Q5">official says …; should be … because …</div>`
    - **Review note** (only in Review mode, 🔍 button or `?review=1`): `<div class="note rev" data-kind="Answer missing steps" data-where="Q3">…</div>`. Kinds: Possible error in source · Question unclear · Answer missing steps · Our answer differs · Unsure transcription. **Never silently fix a source mistake; always leave a note** (see `skills/fcis-lesson`, rule 8).
    - Math basics: `<div class="mb" data-mb="moveAcross">optional lesson-specific line</div>`
-     Keys: moveAcross, divideBoth, multiplyBoth, substitute, subtractNeg, squareNeg, squareRoot, sqrtBothSides, cancelSame, quadratic, powerRule, unitConvert, absValue, average
+     Keys: moveAcross, divideBoth, multiplyBoth, substitute, subtractNeg, squareNeg, squareRoot, sqrtBothSides, cancelSame, quadratic, powerRule, unitConvert, absValue, average, trigBasics (sin/cos/tan, degree mode), simultaneous (two equations together), cosDiff (cos(α − β))
      `powerRule` plays a live visual inside the box (`Anim.powerRule`: the power comes down, then −1). For x instead of t: `<div class="mb" data-mb="powerRule" data-anim-opts='{"v":"x"}'></div>`. The animation can also be used on its own: `<div data-anim="powerRule" data-opts='{"v":"x"}'></div>`.
    - Text beside a visual (the visual drops below the text on phones): `<div class="pair"><div>text</div><figure>visual</figure></div>`
    - Tutorial problem: `<div class="tq"><div class="tq-h"><span class="tq-n">1</span><div><p>question</p><details class="sol"><summary>Solution</summary><ol class="steps">…</ol></details></div></div></div>`
    - Links to sheets: `<a class="src" data-drive="tutorial" href="#">Tutorial sheet ↗</a>` (also `data-drive="answers"`)
+   - **Quick check** (any subject, built by `assets/lesson.js`, styled in `lesson.css`): 1–3 multiple-choice questions with instant feedback. A wrong pick shows its one-line "why" and can be retried; the score counts first tries. Questions come **only from the lecture's own content** (its examples, slide MCQs, rules).
+     ```html
+     <div class="qc" data-title="Topic 2">
+       <div class="qc-q"><p>Question with $math$?</p><ol>
+         <li data-why="why this one is wrong">option A</li>
+         <li data-ok data-why="why this one is right (slide 11)">option B</li></ol></div>
+     </div>
+     ```
+   - **Tip** (one or two lines: a common mistake, or how to remember a rule): `<div class="tip">…</div>` when it comes from the lecture or tutorial; `<div class="tip ai">…</div>` (amber, labelled "AI, not from the lecture") when it is your own idea.
+   - Small figure for a tutorial question (inline SVG in `currentColor`, e.g. a redrawn textbook figure): `<figure class="qfig"><svg …>…</svg><figcaption>Figure P3.49 (redrawn)</figcaption></figure>`. Give each SVG `<marker>` a unique id. Add a review note if you redrew it from a sketch.
+   - **Alive, not crowded:** about **1 quick check per topic** (1–3 questions), a tip only where it helps (0–2 per topic), short bullets, space between blocks, no walls of text.
    - **Tutorial learning support** (no HTML needed; it is built from data):
      - The difficulty badge + filter (`assets/difficulty.js`), the "عربي" Arabic help + question translations (`assets/glossary-ui.js`), the "🧠 Solve it with me" cards (`assets/thinkcard.js`) and "✎ دورك · Your turn" with new numbers, hints and progress (`assets/practice.js`). They are styled by `assets/learn.css`.
      - The lecture adds `tutorial-data.js` (`window.TUTORIAL`) next to its page, and the subject has one `glossary.js` (`window.GLOSSARY`).
@@ -112,5 +123,6 @@ GitHub Pages publishes `main`, so the live site updates about a minute after a m
 ## 7. Status / next steps
 
 - Lecture 1 (Physics 1) is done in the **course layout** and is the template (`physics/demo/` now forwards to it).
-- Visuals are **live canvas animations only** (no GIFs, no video files). Available: `distanceDisplacement`, `constantAcceleration`, `treeDiagram`, `vennOps`, `powerRule` (any subject) (labs for P&S: `diceGrid`, `vennDie`). Style: thin faint lines, glow on the moving thing, small mono corner labels, corner brackets, a timeline, and KEY POINT stops.
+- Lecture 2 (Physics 1, Vectors) is done (`physics/lecture-02/`): the first page with quick checks and tips.
+- Visuals are **live canvas animations only** (no GIFs, no video files). Available: `distanceDisplacement`, `constantAcceleration`, `quadrantAngle`, `headToTail`, `dotAngle`, `treeDiagram`, `vennOps`, `powerRule` (any subject) (labs: physics `vectorComponents`, `vectorAdd`; P&S `diceGrid`, `vennDie`; any subject `sorter`). Style: thin faint lines, glow on the moving thing, small mono corner labels, corner brackets, a timeline, and KEY POINT stops.
 - Next: turn this guide into a reusable skill and do Physics lectures 2+, then the other courses.

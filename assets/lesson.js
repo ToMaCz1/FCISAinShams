@@ -184,6 +184,46 @@
   }
   addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
+  /* ----- Quick checks (any subject): short multiple-choice questions with instant feedback -----
+     <div class="qc" data-title="optional subtitle">
+       <div class="qc-q"><p>Question?</p><ol>
+         <li data-why="why this is wrong">option</li><li data-ok data-why="why it is right">right option</li></ol></div>
+       …1–3 .qc-q blocks…
+     </div>
+     Each wrong pick shows its one-line "why" and can be retried; the first try is what counts in the score. */
+  $$('.qc').forEach(box => {
+    const qs = $$('.qc-q').filter(x => box.contains(x)); let right = 0, done = 0;
+    const head = document.createElement('div'); head.className = 'qc-h';
+    head.innerHTML = `<span class="qc-tag">✓ Quick check</span>${box.dataset.title ? `<span class="qc-t">${esc(box.dataset.title)}</span>` : ''}<span class="qc-score"></span>`;
+    box.prepend(head);
+    const score = head.querySelector('.qc-score');
+    const showScore = () => { score.textContent = done === qs.length ? `${right} / ${qs.length} right first time` : qs.length > 1 ? `${done} / ${qs.length} done` : ''; };
+    qs.forEach(qq => {
+      const list = qq.querySelector('ol, ul'); if (!list) return;
+      const opts = document.createElement('div'); opts.className = 'qc-opts';
+      [...list.children].forEach((li, i) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'qc-opt';
+        b.innerHTML = `<span class="qc-l">${'ABCDEF'[i] || ''}</span><span class="qc-x"></span>`;
+        b.querySelector('.qc-x').append(...li.childNodes);
+        b.dataset.ok = li.hasAttribute('data-ok') ? '1' : ''; b.dataset.why = li.dataset.why || '';
+        opts.appendChild(b);
+      });
+      list.replaceWith(opts);
+      const fb = document.createElement('div'); fb.className = 'qc-fb'; fb.setAttribute('aria-live', 'polite'); opts.after(fb);
+      let first = true;
+      opts.addEventListener('click', e => {
+        const b = e.target.closest('.qc-opt'); if (!b || b.disabled) return;
+        const ok = b.dataset.ok === '1';
+        if (first){ first = false; if (ok) right++; }
+        if (ok){ b.classList.add('right'); opts.querySelectorAll('.qc-opt').forEach(x => x.disabled = true); done++; qq.classList.add('qc-done');
+          fb.innerHTML = '<b>✓ Right.</b> ' + b.dataset.why; }
+        else { b.classList.add('wrong'); b.disabled = true; fb.innerHTML = '<b>✗ Not this one.</b> ' + (b.dataset.why || 'Try another option.'); }
+        window.renderMath && window.renderMath(fb); showScore();
+      });
+    });
+    showScore();
+  });
+
   /* ----- formulas (KaTeX) ----- */
   window.renderMath = el => window.renderMathInElement && renderMathInElement(el || document.body,
     {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError:false});

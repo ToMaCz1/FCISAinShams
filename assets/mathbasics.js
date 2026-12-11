@@ -30,5 +30,11 @@ window.MathBasics = {
   absValue: {t: "Absolute value |…|",
     h: "The bars $|\\ |$ mean \"remove the sign\": the result is always positive or zero.<br>Examples: $|10 - 14| = |-4| = 4$ and $|6| = 6$."},
   average: {t: "Average of two values",
-    h: "Add them, then divide by 2: the average of $v_i$ and $v_f$ is $\\dfrac{v_i + v_f}{2}$."}
+    h: "Add them, then divide by 2: the average of $v_i$ and $v_f$ is $\\dfrac{v_i + v_f}{2}$."},
+  trigBasics: {t: "sin, cos, tan in a right triangle",
+    h: "In a right triangle with angle $\\theta$: the side <b>next to</b> $\\theta$ = hypotenuse × $\\cos\\theta$, the side <b>opposite</b> $\\theta$ = hypotenuse × $\\sin\\theta$, and $\\tan\\theta = \\dfrac{\\text{opposite}}{\\text{next to}}$. The longest side is $\\sqrt{a^2 + b^2}$ (Pythagoras).<br>Put the calculator in <b>degree</b> mode (D or DEG on the screen). Example: $5\\cos 30^\\circ = 5 \\times 0.866 = 4.33$."},
+  simultaneous: {t: "Solving two equations together",
+    h: "Two unknowns need two equations. Multiply one (or both) so that one unknown has the same number in front, then subtract to remove it. Put the answer back into either equation to get the other unknown.<br>Example: $6a - 8b = -26$ and $-8a + 3b = -19$. Multiply the first by 4 and the second by 3: $24a - 32b = -104$ and $-24a + 9b = -57$. Add them: $-23b = -161$, so $b = 7$, then $6a = -26 + 56$, so $a = 5$."},
+  cosDiff: {t: "cos of a difference of two angles",
+    h: "$\\cos(\\alpha - \\beta) = \\cos\\alpha\\cos\\beta + \\sin\\alpha\\sin\\beta$. It splits one unknown angle away from the known one.<br>Example: $\\cos(\\theta - 60^\\circ) = 0.5\\cos\\theta + 0.866\\sin\\theta$."}
 };

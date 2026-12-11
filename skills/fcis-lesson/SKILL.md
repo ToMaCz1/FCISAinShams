@@ -21,12 +21,14 @@ Read this skill, then the subject skill (`skills/fcis-<subject>/SKILL.md`). The 
 1. Find the lecture's files in the subject's Drive folders (IDs are in the subject skill): slides, recording, tutorial, tutorial answers, test bank, past exams. **Only real files. Never invent or guess a link.** If something isn't in the Drive, leave it out and tell the user.
 2. Get the slide text:
    - **Typed PDFs:** extract the text (`pip install pypdf`, then `pypdf.PdfReader(f).pages[i].extract_text()`). Don't send page images.
+   - **With the Google Drive connector:** `read_file_content` gives the text, but it is **cut off after about 40 slides** and math symbols come out garbled. For the rest, open the file in the built-in browser (`https://drive.google.com/file/d/<id>/view`), scroll the viewer and read `document.body.innerText` page by page ("صفحة N من M" / "Page N of M" separates the pages). Don't download big PDFs as base64.
+   - "With notes" and "without notes" decks can have **different slide numbers** (extra annotated copies of a slide). Quote the numbers of the deck that `course.js` shows in the viewer.
    - **Handwritten or scanned PDFs:** first look in `fcis-notes/<subject>/` (see step 0). Otherwise ask the user for a transcription, or read pages as images only where needed. Mark anything unreadable as `[?]`. Double-check every number.
 3. Note the slide numbers for each idea. Every section shows them ("Slides 12–15").
 
 ## 2. Plan the page (do this before writing HTML)
 - Group the lecture into **4–6 topics**, never 14 small ones. Merge ideas that are taught together. Don't drop any lecture content.
-- For each topic, decide: 3–5 short bullets, the formula boxes, the KEY POINT(s), which worked examples go in a folded "＋" box, and whether a practical or animation helps.
+- For each topic, decide: 3–5 short bullets, the formula boxes, the KEY POINT(s), which worked examples go in a folded "＋" box, whether a practical or animation helps, its quick check (1–3 questions) and any tip (rule 9).
 - For the tutorial, plan step-by-step solutions whose final answers match the official answer sheet.
 
 ## 3. Content rules (never break these)
@@ -47,6 +49,10 @@ Read this skill, then the subject skill (`skills/fcis-<subject>/SKILL.md`). The 
    - `data-kind` is one of: `Possible error in source` · `Question unclear` · `Answer missing steps` · `Our answer differs` · `Unsure transcription`. `data-where` = slide / page / question.
    - Every `[note: …]` in the `fcis-notes` transcriptions must be checked and turned into a fix or rev note at that spot.
    - Put the note right next to the step or answer it is about. Each note automatically gets a "Reply on GitHub" link for checkers.
+9. **Make the page alive, fun and engaging, never crowded or boring** (the goal is that the student understands as well as possible):
+   - **Quick checks:** about one per topic (`<div class="qc">`, 1–3 multiple-choice questions, AGENTS.md §4). Instant feedback, and every wrong option gets a one-line `data-why`. Questions come **only from the lecture's own content** (its examples, its own "your turn" slides, its rules). A slide that is already an MCQ makes a perfect quick check.
+   - **Tips:** short tip boxes where they help (0–2 per topic): a common mistake to avoid, or how to remember a rule. From the lecture/tutorial → `<div class="tip">`; your own idea → `<div class="tip ai">` (amber, labelled AI).
+   - Keep it light: short bullets, space between blocks, examples folded in "＋" boxes, no walls of text. Animations should be clear and inviting.
 
 ## 4. Build
 1. **Course data:** add the lecture to `<subject-folder>/course.js`, with title, chapter, `page`, `files` (video, slides, tutorial, answers, bank, bankAns, each as `[driveId, label]`) and `topics` (`[sectionId, title]`). Label recordings from other years with their year, e.g. "Recording (2025)".
@@ -69,7 +75,10 @@ Built for students who understand the lecture but get lost when solving, and for
 
 ## 5. Check (once, at the end)
 - Run `python -m http.server` in the repo folder, then open `http://localhost:8000/<subject-folder>/lecture-NN/`.
-- Check for no console errors. The sidebar shows the lecture with its topics and files, every Drive file opens in the centre viewer, formulas render, practicals open, and it works at phone width.
+- Check for no console errors. The sidebar shows the lecture with its topics and files, every Drive file opens in the centre viewer, formulas render, practicals open, quick checks answer, and it works at phone width.
+- **Browser cache:** the preview keeps old copies of `assets/*.js`. After editing an asset, refresh it with `fetch(url, {cache:'reload'})` and then reload the page, or you will test the old code.
+- **Phone width (375 px):** `document.documentElement.scrollWidth` must equal the window width, with every `<details>` and practical open **and عربي on** (the glossary underline changes the layout). Also look at each canvas at 375 px: labels must not overlap or be cut off at the edge.
+- To see an animation's stop without waiting (a hidden preview pane runs animations very slowly): make a canvas, set `cv._capOn = true`, call `Anim.name(cv, {})(T)` for a time T inside the stop, and read `cv._capNext` (the caption).
 - Re-check: every final answer matches the answer sheet (or has a correction note), nothing in the explanations is outside the lecture, and open `?review=1` to see that every doubt has a note.
 
 ## 6. Publish
