@@ -2,6 +2,13 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · Fix: colours back to the chosen Soft slate + quadratics by factorising (2026-12-11)
+- **Bug fix:** the recolouring was run twice by mistake on 11 Dec, so every page was one shade lighter than the chosen "Soft slate" (background `#262E3A` instead of `#171C23`). All colours are back to the values in `AGENTS.md` §2.
+- **Math basics box** now uses the page background (with a thin border) instead of a lighter blue-grey.
+- **Quadratics:** the "quadratic" Math basics box now teaches **factorising into two brackets** (two numbers that multiply to c and add to b), which is how students here solve them; the formula is only a fallback. New rule in `skills/fcis-lesson`.
+
+**What to check:** any page is darker again; turn on Math help and open a box.
+
 ## `main` · Physics 1 Lecture 3 (Motion in Two Dimensions) (2026-12-11)
 **Why:** Lecture 3 was the next Physics lecture. Projectile motion is its heart, so it got its own clear animation and a hands-on practical.
 - **New page `physics/lecture-03/`** (Ch. 4), course layout: 5 topics (position, velocity & acceleration in 2D · the kinematic equations in 2D · projectile motion: two motions, one clock · max height, range & time of flight · other projectile types & worked examples) + **"Tutorial 3 · step by step"** with all 9 problems solved. Final answers match the official sheet. 12 quick-check questions in 5 quick checks, 6 tips.

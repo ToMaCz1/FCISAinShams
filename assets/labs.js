@@ -3,7 +3,7 @@
    Anims: <div class="anim" data-anim="distanceDisplacement" data-opts='{}'></div>
    Text in canvases understands subscripts: "x_D", "v_i", "t_{AB}". */
 (function(){
-  const C = {bg:'#262E3A', bg2:'#242C37', ink:'#AEB8C5', muted:'#737F8E', soft:'#3D4755', faint:'#343E4C', red:'#E7776F', amber:'#D6A55C'};
+  const C = {bg:'#171C23', bg2:'#151920', ink:'#C4CDD7', muted:'#788492', soft:'#313B48', faint:'#28313C', red:'#E7776F', amber:'#D6A55C'};
   const MONO = '"JetBrains Mono",Consolas,monospace', SANS = 'Helvetica,Arial,sans-serif';
   const sub = s => s.replace(/([A-Za-zΔ])_\{([^}]*)\}/g,'$1<sub>$2</sub>').replace(/([A-Za-zΔ])_([A-Za-z0-9])/g,'$1<sub>$2</sub>');
   const f1 = (n,d=1) => (Math.abs(n) < 1e-9 ? 0 : n).toFixed(d);
@@ -50,7 +50,7 @@
     if (y + hh > H - 18) y = Math.max(8, H - hh - 18);
     const r = 6, path = () => { g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+tw,y,x+tw,y+hh,r); g.arcTo(x+tw,y+hh,x,y+hh,r); g.arcTo(x,y+hh,x,y,r); g.arcTo(x,y,x+tw,y,r); g.closePath(); };
     g.save();
-    path(); g.fillStyle = 'rgba(40,49,60,.93)'; g.fill();                                   // dark, slightly red-tinted glass
+    path(); g.fillStyle = 'rgba(26,31,39,.93)'; g.fill();                                   // dark, slightly red-tinted glass
     g.shadowColor = C.red; g.shadowBlur = 20; g.strokeStyle = C.red; g.lineWidth = 1.6; path(); g.stroke();   // glow
     g.shadowBlur = 0; const gr = g.createLinearGradient(x, y, x, y+hh); gr.addColorStop(0, 'rgba(231,119,111,.16)'); gr.addColorStop(1, 'rgba(231,119,111,0)');
     path(); g.fillStyle = gr; g.fill();
@@ -87,7 +87,7 @@
     const pts = o.points || presets[2][1];
     const q = shell(el, `<div class="choices">${presets.map((p,i) => `<button class="ghost" type="button" data-p="${i}">${p[0]}</button>`).join('')}</div>
       <canvas width="900" height="250" data-minh="250"></canvas><div class="ctrls">`
-      + names.map((n,i) => slider('x'+i, `<b style="color:#C5CED8">${n}</b>${i==0?' start':i==3?' end':''}`, 0, max, 1, pts[i])).join('')
+      + names.map((n,i) => slider('x'+i, `<b style="color:#D5DCE4">${n}</b>${i==0?' start':i==3?' end':''}`, 0, max, 1, pts[i])).join('')
       + `</div><div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>`);
     const cv = q('canvas');
     el.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { presets[b.dataset.p][1].forEach((v,i) => q(`[data-k=x${i}]`).value = v); draw(); });
@@ -97,13 +97,13 @@
       const L = 30, R = w-30, X = v => L + (R-L)*v/max, base = h-92, rowH = 30;
       // number line
       g.strokeStyle = C.soft; g.lineWidth = 2; g.beginPath(); g.moveTo(L,base); g.lineTo(R,base); g.stroke();
-      for (let v = 0; v <= max; v += 2){ g.beginPath(); g.moveTo(X(v),base-4); g.lineTo(X(v),base+4); g.stroke(); txt(g,v,X(v),base+18,'#566271',11,'center'); }
+      for (let v = 0; v <= max; v += 2){ g.beginPath(); g.moveTo(X(v),base-4); g.lineTo(X(v),base+4); g.stroke(); txt(g,v,X(v),base+18,'#4E5A69',11,'center'); }
       // the path: one red arrow per leg, each on its own row
       const legs = []; let dist = 0;
       for (let i = 1; i < 4; i++){
         const d = Math.abs(xs[i]-xs[i-1]); dist += d; legs.push(d);
         const y = base - 22 - (3-i)*rowH;
-        g.setLineDash([2,4]); g.strokeStyle = '#45505E'; g.lineWidth = 1;
+        g.setLineDash([2,4]); g.strokeStyle = '#3B4553'; g.lineWidth = 1;
         g.beginPath(); g.moveTo(X(xs[i-1]),base); g.lineTo(X(xs[i-1]),y); g.stroke(); g.setLineDash([]);
         if (d > 0) arrow(g, X(xs[i-1]), y, X(xs[i]), y, C.red, 3);
         else { g.fillStyle = C.red; g.beginPath(); g.arc(X(xs[i]),y,3,0,7); g.fill(); }
@@ -113,9 +113,9 @@
       // points + letters (stagger letters that are too close)
       const used = [];
       names.forEach((n,i) => { const x = X(xs[i]), end = i==0||i==3;
-        g.fillStyle = end ? C.ink : '#798594'; g.beginPath(); g.arc(x,base,end?6:4.5,0,7); g.fill();
+        g.fillStyle = end ? C.ink : '#818D9B'; g.beginPath(); g.arc(x,base,end?6:4.5,0,7); g.fill();
         let ly = base + 36; while (used.some(u => Math.abs(u[0]-x) < 16 && u[1] === ly)) ly += 15; used.push([x,ly]);
-        txt(g, n, x, ly, end ? C.ink : '#798594', 13, 'center', true); });
+        txt(g, n, x, ly, end ? C.ink : '#818D9B', 13, 'center', true); });
       // displacement: one white arrow from start to end
       const dx = xs[3]-xs[0], yd = h - 18;
       if (dx !== 0) arrow(g, X(xs[0]), yd, X(xs[3]), yd, C.ink, 3.5);
@@ -152,7 +152,7 @@
       const [g,w,h] = fit(cv); g.clearRect(0,0,w,h);
       const L = 50, R = w-20, T = 20, B = h-34, PX = s => L+(R-L)*(s-t0)/(t1-t0), PY = v => B-(B-T)*(v-ymin)/(ymax-ymin);
       g.strokeStyle = C.soft; g.lineWidth = 1.5; g.beginPath(); g.moveTo(L,T); g.lineTo(L,B); g.lineTo(R,B); g.stroke();
-      for (let s = Math.ceil(t0); s <= t1; s++) txt(g,s+' s',PX(s),B+18,'#566271',11,'center');
+      for (let s = Math.ceil(t0); s <= t1; s++) txt(g,s+' s',PX(s),B+18,'#4E5A69',11,'center');
       txt(g,'x',L+6,T+6,C.muted,13,'left',true); txt(g,'t',R-6,B-8,C.muted,13,'right',true);
       g.strokeStyle = C.ink; g.lineWidth = 2.5; g.beginPath(); for (let s = t0; s <= t1+1e-9; s += (t1-t0)/250){ const p = [PX(s),PY(f(s))]; s===t0 ? g.moveTo(...p) : g.lineTo(...p); } g.stroke();
       let vavg = null;
@@ -238,11 +238,11 @@
   /* ================= live animations (calm "showreel" style) ================= */
   const Anim = {};
   function frame(g, w, h, title, stage, progress, clock){ // corner brackets, labels, timeline
-    const m = 14, k = 14; g.strokeStyle = '#485362'; g.lineWidth = 1;
+    const m = 14, k = 14; g.strokeStyle = '#3E4957'; g.lineWidth = 1;
     [[m,m,1,1],[w-m,m,-1,1],[m,h-m,1,-1],[w-m,h-m,-1,-1]].forEach(([x,y,sx,sy]) => { g.beginPath(); g.moveTo(x,y+sy*k); g.lineTo(x,y); g.lineTo(x+sx*k,y); g.stroke(); });
-    g.save(); g.font = '10px '+MONO; g.fillStyle = '#7B8796'; g.textAlign = 'left'; g.fillText(title.toUpperCase().split('').join(' '), m+12, m+16);
-    g.textAlign = 'right'; g.fillText(stage, w-m-12, m+16); g.fillStyle = '#5A6675'; g.fillText(clock, w-m-12, h-m-14); g.restore();
-    const tx0 = m+12, tx1 = w-m-12, ty = h-m-4; g.strokeStyle = '#384350'; g.beginPath(); g.moveTo(tx0,ty); g.lineTo(tx1,ty); g.stroke();
+    g.save(); g.font = '10px '+MONO; g.fillStyle = '#84909E'; g.textAlign = 'left'; g.fillText(title.toUpperCase().split('').join(' '), m+12, m+16);
+    g.textAlign = 'right'; g.fillText(stage, w-m-12, m+16); g.fillStyle = '#54606F'; g.fillText(clock, w-m-12, h-m-14); g.restore();
+    const tx0 = m+12, tx1 = w-m-12, ty = h-m-4; g.strokeStyle = '#2D3642'; g.beginPath(); g.moveTo(tx0,ty); g.lineTo(tx1,ty); g.stroke();
     g.strokeStyle = C.red; g.globalAlpha = .7; g.beginPath(); g.moveTo(tx0,ty); g.lineTo(tx0+(tx1-tx0)*progress,ty); g.stroke(); g.globalAlpha = 1;
   }
   const ease = x => x < .5 ? 2*x*x : 1 - Math.pow(-2*x+2,2)/2;
@@ -281,9 +281,9 @@
       if (Math.abs(disp) > 4) arrow(g, X0, ty, x, ty, C.ink, 2.5);
       // trail + dot
       trail.push([x,ty]); if (trail.length > 26) trail.shift();
-      trail.forEach(([px,py],i) => { g.fillStyle = `rgba(174,184,197,${(i/trail.length)*.25})`; g.beginPath(); g.arc(px,py,2+i/trail.length*3,0,7); g.fill(); });
-      g.save(); g.shadowColor = '#B7C1CC'; g.shadowBlur = 14; g.fillStyle = C.ink; g.beginPath(); g.arc(x,ty,6,0,7); g.fill(); g.restore();
-      txt(g,'x_i',X0,ty+24,'#717D8C',13,'center',false,MONO); if (seg !== SEG[0] && s >= 2) txt(g,'x_f',x,ty+24,C.ink,13,'center',false,MONO);
+      trail.forEach(([px,py],i) => { g.fillStyle = `rgba(196,205,215,${(i/trail.length)*.25})`; g.beginPath(); g.arc(px,py,2+i/trail.length*3,0,7); g.fill(); });
+      g.save(); g.shadowColor = '#D4DBE3'; g.shadowBlur = 14; g.fillStyle = C.ink; g.beginPath(); g.arc(x,ty,6,0,7); g.fill(); g.restore();
+      txt(g,'x_i',X0,ty+24,'#75818F',13,'center',false,MONO); if (seg !== SEG[0] && s >= 2) txt(g,'x_f',x,ty+24,C.ink,13,'center',false,MONO);
       // bars
       const bx = w*.14, bw = (XT-X0)*.6/((XT-X0)+(XT-XE)), by1 = h*.68, by2 = h*.78;
       txt(g,'distance',bx-10,by1+4,C.red,11,'right',false,MONO); txt(g,'|Δx|',bx-10,by2+4,C.ink,11,'right',false,MONO);
@@ -291,7 +291,7 @@
       g.fillStyle = C.ink; g.fillRect(bx,by2-4,Math.abs(disp)*bw,8);
       // quiet formula
       txt(g,'Δx = x_f − x_i',w-26,h*.73,'#687483',15,'right',false,MONO);
-      txt(g,'distance = sum of |every piece|',w-26,h*.73+22,'#556170',11,'right',false,MONO);
+      txt(g,'distance = sum of |every piece|',w-26,h*.73+22,'#4D5967',11,'right',false,MONO);
       g.globalAlpha = 1;
       const stageIdx = SEG.filter(x => x.k === 'stop').indexOf(seg);
       frame(g, w, h, 'distance vs displacement', stageIdx >= 0 ? `0${stageIdx+1} / 03` : '', t/TOTAL, 't = ' + t.toFixed(2) + ' s');
@@ -323,12 +323,12 @@
 
       // ---- track with metre ticks and a mark at every whole second ----
       const L = w*.14, R = w*.9, ty = narrow ? 128 : 120, PXm = m => L + (R-L)*m/XMAX, cx = PXm(X(t));
-      g.strokeStyle = '#313B48'; g.lineWidth = 1; g.beginPath(); g.moveTo(w*.06,ty+12); g.lineTo(w*.94,ty+12); g.stroke();
+      g.strokeStyle = '#252D38'; g.lineWidth = 1; g.beginPath(); g.moveTo(w*.06,ty+12); g.lineTo(w*.94,ty+12); g.stroke();
       for (let k = 0; k <= 10; k++){ const gx = PXm(k); g.beginPath(); g.moveTo(gx,ty+8); g.lineTo(gx,ty+16); g.stroke();
         if (k % (narrow ? 5 : 2) === 0) txt(g, k + ' m', gx, ty+30, '#687483', 10, 'center', false, MONO); }
       const marks = {}; for (let s = 0; s <= Math.floor(t+1e-6); s++){ const k = X(s).toFixed(2); (marks[k] = marks[k] || []).push(s + ' s'); } // where it was at each second
-      Object.entries(marks).forEach(([m, ls]) => { const mx = PXm(+m); g.fillStyle = 'rgba(197,206,216,.4)'; g.beginPath(); g.arc(mx, ty+12, 3.5, 0, 7); g.fill();
-        txt(g, ls.join(' · '), mx, ty+44, '#7B8796', 10, 'center', true, MONO); });
+      Object.entries(marks).forEach(([m, ls]) => { const mx = PXm(+m); g.fillStyle = 'rgba(213,220,228,.4)'; g.beginPath(); g.arc(mx, ty+12, 3.5, 0, 7); g.fill();
+        txt(g, ls.join(' · '), mx, ty+44, '#84909E', 10, 'center', true, MONO); });
       g.save(); g.shadowColor = '#D5DCE4'; g.shadowBlur = 12; g.fillStyle = C.ink; g.fillRect(cx-14,ty-4,28,14); g.restore();
       // v arrow: length = speed, labelled with its value
       const vk = Math.min((R-L)*.02, (L - 8)/10), lx = Math.max(70, Math.min(w-70, cx)); // labels stay inside the canvas
@@ -339,7 +339,7 @@
       // ---- live readout ----
       const ry = ty + 58, cells = [['t', f1(t) + ' s', C.ink], ['x', f1(X(t)) + ' m', C.ink], ['v', sgn(v) + ' m/s', C.red], ['speed', f1(Math.abs(v)) + ' m/s', C.red], ['a', '−5 m/s²', C.amber]];
       const cw = (w*.88)/cells.length, rx0 = w*.06;
-      cells.forEach(([k,val,col],i) => { const x = rx0 + i*cw; g.strokeStyle = '#2D3642'; g.strokeRect(x+2, ry, cw-4, narrow ? 40 : 44);
+      cells.forEach(([k,val,col],i) => { const x = rx0 + i*cw; g.strokeStyle = '#1F2630'; g.strokeRect(x+2, ry, cw-4, narrow ? 40 : 44);
         txt(g, k, x+10, ry+14, '#687483', 10, 'left', false, MONO); txt(g, val, x+10, ry+(narrow ? 33 : 36), col, narrow ? 12 : 17, 'left', true, MONO); });
 
       // ---- graphs: v–t with a −5 m/s step every second, and x–t ----
@@ -348,10 +348,10 @@
                   {lab:'x (m)', f:X, lo:0, hi:11, col:C.ink, ticks:[0,5,10]} ];
       P.forEach((p,i) => {
         const x0 = gx[i] + (narrow ? 22 : 30), W = gw - (narrow ? 22 : 30), PX = s => x0 + W*s/TT, PY = val => gy0 + gh - gh*(val-p.lo)/(p.hi-p.lo);
-        g.strokeStyle = '#313B48'; g.lineWidth = 1; g.beginPath(); g.moveTo(x0,gy0); g.lineTo(x0,gy0+gh); g.lineTo(x0+W,gy0+gh); g.stroke();
+        g.strokeStyle = '#252D38'; g.lineWidth = 1; g.beginPath(); g.moveTo(x0,gy0); g.lineTo(x0,gy0+gh); g.lineTo(x0+W,gy0+gh); g.stroke();
         p.ticks.forEach(k => { txt(g, k, x0-6, PY(k)+4, '#687483', 10, 'right', false, MONO); if (k === 0 && p.lo < 0){ g.setLineDash([3,4]); g.beginPath(); g.moveTo(x0,PY(0)); g.lineTo(x0+W,PY(0)); g.stroke(); g.setLineDash([]); } });
-        for (let s = 1; s <= TT; s++) txt(g, s, PX(s), gy0+gh+14, '#5A6675', 10, 'center', false, MONO);
-        txt(g, p.lab, x0, gy0-10, p.col, 12, 'left', true, MONO); if (i === 0 && !narrow) txt(g, '· goes down 5 every second', x0+66, gy0-10, C.amber, 11, 'left', false, MONO); txt(g, 't (s)', x0+W, gy0+gh+28, '#5A6675', 10, 'right', false, MONO);
+        for (let s = 1; s <= TT; s++) txt(g, s, PX(s), gy0+gh+14, '#54606F', 10, 'center', false, MONO);
+        txt(g, p.lab, x0, gy0-10, p.col, 12, 'left', true, MONO); if (i === 0 && !narrow) txt(g, '· goes down 5 every second', x0+66, gy0-10, C.amber, 11, 'left', false, MONO); txt(g, 't (s)', x0+W, gy0+gh+28, '#54606F', 10, 'right', false, MONO);
         if (t > .01){ g.save(); g.shadowColor = p.col; g.shadowBlur = 8; g.strokeStyle = p.col; g.lineWidth = 2; g.beginPath();
           for (let s = 0; s <= t+1e-9; s += TT/160){ const c = [PX(s),PY(p.f(s))]; s ? g.lineTo(...c) : g.moveTo(...c); } g.stroke(); g.restore(); }
         for (let s = 0; s <= Math.floor(t+1e-6); s++){ g.fillStyle = p.col; g.beginPath(); g.arc(PX(s),PY(p.f(s)),3,0,7); g.fill();
@@ -368,7 +368,7 @@
   };
 
   /* ================= Physics 1 · Vectors (Lecture 2; reused in 2-D motion) ================= */
-  const D2R = Math.PI/180, VGREY = '#8D99A7', VINK = '#B7C1CC';
+  const D2R = Math.PI/180, VGREY = '#9DA8B5', VINK = '#D4DBE3';
   const angCCW = (x, y) => { let a = Math.atan2(y, x)/D2R; if (a < 0) a += 360; return a >= 359.995 ? 0 : a; };   // 0 ≤ θ < 360
   const quadOf = (x, y) => x > 1e-9 && y > 1e-9 ? 1 : x < -1e-9 && y > 1e-9 ? 2 : x < -1e-9 && y < -1e-9 ? 3 : x > 1e-9 && y < -1e-9 ? 4 : 0;
   const nf = (n, d=2) => { const v = +(+n).toFixed(d); return String(Math.abs(v) < 1e-12 ? 0 : v).replace('-', '−'); };   // 2.50 → "2.5", −3 → "−3"
@@ -396,7 +396,7 @@
     for (let y = Math.ceil(b[2]/st)*st; y <= b[3] + 1e-9; y += st){ const py = P(0, y)[1]; g.moveTo(P(b[0], 0)[0], py); g.lineTo(P(b[1], 0)[0], py); }
     g.stroke();
     const [x0, y0] = P(0, 0), L = P(b[0], 0)[0], R = P(b[1], 0)[0], T = P(0, b[3])[1], B = P(0, b[2])[1];
-    g.strokeStyle = '#5A6675'; g.lineWidth = 1.3; g.beginPath(); g.moveTo(L, y0); g.lineTo(R, y0); g.moveTo(x0, B); g.lineTo(x0, T); g.stroke();
+    g.strokeStyle = '#54606F'; g.lineWidth = 1.3; g.beginPath(); g.moveTo(L, y0); g.lineTo(R, y0); g.moveTo(x0, B); g.lineTo(x0, T); g.stroke();
     const lab = o.compass ? ['E', 'N', 'W', 'S'] : ['+x', '+y', '', ''];
     txt(g, lab[0], R + 5, y0 + 4, C.muted, 12, 'left', true, MONO); txt(g, lab[1], x0, T - 7, C.muted, 12, 'center', true, MONO);
     if (lab[2]) txt(g, lab[2], L - 5, y0 + 4, C.muted, 12, 'right', true, MONO);
@@ -444,7 +444,7 @@
       g.fillStyle = C.bg2; g.fillRect(0, 0, w, h); g.globalAlpha = seg.k === 'fade' ? 1 - u : 1;
       const pl = plane(g, w, h, [-6.6, 6.6, -6, 6], {pad:30, top:34}), O = pl.P(0, 0), qd = quadOf(X, Y);
       if (qd){ const sx = qd === 1 || qd === 4 ? 1 : -1, sy = qd <= 2 ? 1 : -1, c2 = pl.P(sx*6.6, sy*6);
-        g.fillStyle = 'rgba(197,206,216,.05)'; g.fillRect(Math.min(O[0], c2[0]), Math.min(O[1], c2[1]), Math.abs(c2[0] - O[0]), Math.abs(c2[1] - O[1])); }
+        g.fillStyle = 'rgba(213,220,228,.05)'; g.fillRect(Math.min(O[0], c2[0]), Math.min(O[1], c2[1]), Math.abs(c2[0] - O[0]), Math.abs(c2[1] - O[1])); }
       if (qd){ const sx = qd === 1 || qd === 4 ? 1 : -1, sy = qd <= 2 ? 1 : -1, p = pl.P(sx*5.9, sy*5.75);   // only the current quadrant is named
         txt(g, ['', '1st', '2nd', '3rd', '4th'][qd] + ' quadrant', p[0], p[1] + 4, C.ink, 12, sx > 0 ? 'right' : 'left', true, MONO); }
       compLines(g, pl, X, Y); thetaArc(g, pl, a); cornerVal(g, 'θ = ' + nf(a) + '°');
@@ -481,7 +481,7 @@
         const a = pl.P(...H[i]), b = pl.P(H[i][0] + V[i][1][0]*f, H[i][1] + V[i][1][1]*f), fresh = mv ? i === n : i === n - 1;
         gvec(g, a, b, fresh ? VINK : VGREY, 3, fresh ? 12 : 0);
         if (f === 1) vlab(g, a, b, V[i][0], fresh ? VINK : VGREY, 1, 15);
-        if (i === 1){ arcDeg(g, a, Math.max(18, pl.s*1.4), 0, 30, '#6F7B8A', 1.2); txt(g, '30°', a[0] + Math.max(18, pl.s*1.4) + 4, a[1] - 3, C.muted, 11, 'left', false, MONO); }
+        if (i === 1){ arcDeg(g, a, Math.max(18, pl.s*1.4), 0, 30, '#727E8D', 1.2); txt(g, '30°', a[0] + Math.max(18, pl.s*1.4) + 4, a[1] - 3, C.muted, 11, 'left', false, MONO); }
       }
       const fR = n >= 4 ? 1 : mv && n === 3 ? grow : 0;
       if (fR){ const b = pl.P(H[3][0]*fR, H[3][1]*fR); gvec(g, O, b, C.red, 3.5, 14); if (fR === 1) vlab(g, O, b, 'R', C.red, -1, 15); }
@@ -511,15 +511,15 @@
       const bx = Bm*c, by = Bm*Math.sin(th*D2R);
       g.fillStyle = C.bg2; g.fillRect(0, 0, w, h); g.globalAlpha = seg.k === 'fade' ? 1 - u : 1;
       const pl = plane(g, w, h, [-3.8, 4.9, -.6, 3.5], {pad:26, top:20, bot:70}), O = pl.P(0, 0), Bp = pl.P(bx, by), Fp = pl.P(bx, 0);
-      g.setLineDash([3, 4]); g.strokeStyle = '#6F7B8A'; g.lineWidth = 1; g.beginPath(); g.moveTo(...Bp); g.lineTo(...Fp); g.stroke(); g.setLineDash([]);
+      g.setLineDash([3, 4]); g.strokeStyle = '#727E8D'; g.lineWidth = 1; g.beginPath(); g.moveTo(...Bp); g.lineTo(...Fp); g.stroke(); g.setLineDash([]);
       if (Math.abs(bx) > .03){ g.save(); g.shadowColor = C.red; g.shadowBlur = 8; g.strokeStyle = C.red; g.lineWidth = 5; g.beginPath(); g.moveTo(O[0], O[1] + 6); g.lineTo(Fp[0], O[1] + 6); g.stroke(); g.restore();
         txt(g, 'B cos θ', (O[0] + Fp[0])/2, O[1] + 36, C.red, 12, 'center', true, MONO); }
       gvec(g, O, pl.P(A, 0), VINK, 3.5); txt(g, 'A = 4', pl.P(A, 0)[0], O[1] + 20, VINK, 13, 'right', true, MONO);
       gvec(g, O, Bp, VGREY, 3.5, 12); txt(g, 'B = 3', Bp[0] + (bx >= 0 ? 8 : -8), Bp[1] - 9, VGREY, 13, bx >= 0 ? 'left' : 'right', true, MONO);
-      arcDeg(g, O, Math.max(20, pl.s*.8), 0, th, '#6F7B8A'); if (th > 4) txt(g, 'θ = ' + Math.round(th) + '°', O[0] + Math.max(20, pl.s*.8)*Math.cos(th/2*D2R) + 6, O[1] - Math.max(20, pl.s*.8)*Math.sin(th/2*D2R) - 4, C.muted, 12, 'left', true, MONO);
+      arcDeg(g, O, Math.max(20, pl.s*.8), 0, th, '#727E8D'); if (th > 4) txt(g, 'θ = ' + Math.round(th) + '°', O[0] + Math.max(20, pl.s*.8)*Math.cos(th/2*D2R) + 6, O[1] - Math.max(20, pl.s*.8)*Math.sin(th/2*D2R) - 4, C.muted, 12, 'left', true, MONO);
       // the value of A·B on a number line from −12 to 12
       const my = h - 40, L = w*.16, R = w*.86, X = v => L + (R - L)*(v + 12)/24;
-      g.strokeStyle = '#5A6675'; g.lineWidth = 1.3; g.beginPath(); g.moveTo(L, my); g.lineTo(R, my); g.stroke();
+      g.strokeStyle = '#54606F'; g.lineWidth = 1.3; g.beginPath(); g.moveTo(L, my); g.lineTo(R, my); g.stroke();
       [-12, -6, 0, 6, 12].forEach(k => { g.beginPath(); g.moveTo(X(k), my - 5); g.lineTo(X(k), my + 5); g.stroke(); txt(g, nf(k), X(k), my + 19, '#687483', 11, 'center', false, MONO); });
       txt(g, 'A·B', L - 12, my + 4, C.muted, 13, 'right', true, MONO);
       g.save(); g.shadowColor = val < 0 ? C.red : C.ink; g.shadowBlur = 8; g.fillStyle = val < 0 ? C.red : C.ink; g.fillRect(Math.min(X(0), X(val)), my - 4, Math.abs(X(val) - X(0)), 8);
@@ -582,7 +582,7 @@
       const H = head(), st = angleStory(...H), mag = Math.hypot(...H), op = m > 0 ? '+' : '−';
       const [g, w, h] = fit(cv); g.clearRect(0, 0, w, h); pl = plane(g, w, h, BND, {pad:28, step:1});
       const O = pl.P(0, 0), Ah = pl.P(...A), Hp = pl.P(...H);
-      if (m < 0){ const Bp = pl.P(A[0] + B[0], A[1] + B[1]); g.save(); g.globalAlpha = .4; g.setLineDash([5, 5]); arrow(g, Ah[0], Ah[1], Bp[0], Bp[1], VGREY, 2); g.restore(); vlab(g, Ah, Bp, 'B', '#5E6A79', -1, 13); }
+      if (m < 0){ const Bp = pl.P(A[0] + B[0], A[1] + B[1]); g.save(); g.globalAlpha = .4; g.setLineDash([5, 5]); arrow(g, Ah[0], Ah[1], Bp[0], Bp[1], VGREY, 2); g.restore(); vlab(g, Ah, Bp, 'B', '#596574', -1, 13); }
       // each label goes on the side of its arrow that is away from the third corner of the triangle
       const away = (a, b, c) => { const dx = b[0] - a[0], dy = b[1] - a[1], mx = (a[0] + b[0])/2, my = (a[1] + b[1])/2; return (-dy*(c[0] - mx) + dx*(c[1] - my)) > 0 ? -1 : 1; };
       gvec(g, O, Ah, VINK, 3); vlab(g, O, Ah, 'A', VINK, away(O, Ah, Hp));
@@ -644,7 +644,7 @@
       if (t >= TT - 1e-6){ const a = pl.P(0, 0), b = pl.P(40, 0), yy = a[1] + 40; g.strokeStyle = C.ink; g.lineWidth = 1; g.beginPath(); g.moveTo(a[0], yy - 4); g.lineTo(a[0], yy + 4); g.moveTo(a[0], yy); g.lineTo(b[0], yy); g.moveTo(b[0], yy - 4); g.lineTo(b[0], yy + 4); g.stroke();
         txt(g, 'R = 40 m', (a[0] + b[0])/2, yy - 4, C.ink, 11, 'center', true, MONO); }
       const B = pl.P(x, y), Sx = pl.P(x, 0), Sy = pl.P(0, y);
-      g.setLineDash([2, 4]); g.strokeStyle = '#5E6A79'; g.lineWidth = 1; g.beginPath(); g.moveTo(...B); g.lineTo(...Sx); g.moveTo(...B); g.lineTo(...Sy); g.stroke(); g.setLineDash([]);
+      g.setLineDash([2, 4]); g.strokeStyle = '#596574'; g.lineWidth = 1; g.beginPath(); g.moveTo(...B); g.lineTo(...Sx); g.moveTo(...B); g.lineTo(...Sy); g.stroke(); g.setLineDash([]);
       [[Sx, C.ink], [Sy, C.red]].forEach(([p, col]) => { g.save(); g.shadowColor = col; g.shadowBlur = 10; g.fillStyle = col; g.beginPath(); g.arc(p[0], p[1], 5, 0, 7); g.fill(); g.restore(); });
       // velocity arrows on the ball: full v (faint grey), v_x (white), v_y (red)
       const tipX = pl.P(x + VX*K, y), tipY = pl.P(x, y + vy*K), tipV = pl.P(x + VX*K, y + vy*K);
@@ -658,7 +658,7 @@
       // live readout
       const ry = h - rh - 30, cells = [['t', f1(t) + ' s', C.ink], ['x', f1(x) + ' m', C.ink], ['y', f1(y) + ' m', C.ink], ['v_x', '10.0 m/s', C.ink], ['v_y', sgn(vy) + ' m/s', C.red]];
       const cw = (w - 28)/cells.length;
-      cells.forEach(([k, val, col], i) => { const cx = 14 + i*cw; g.strokeStyle = '#2D3642'; g.lineWidth = 1; g.strokeRect(cx + 2, ry, cw - 4, rh);
+      cells.forEach(([k, val, col], i) => { const cx = 14 + i*cw; g.strokeStyle = '#1F2630'; g.lineWidth = 1; g.strokeRect(cx + 2, ry, cw - 4, rh);
         txt(g, k, cx + 8, ry + 13, '#687483', 10, 'left', false, MONO); txt(g, narrow ? val.replace(' m/s', '') : val, cx + 8, ry + rh - 9, col, narrow ? 12 : 16, 'left', true, MONO); });
       g.globalAlpha = 1;
       const stops = SEG.filter(s => s.k === 'stop'), si = stops.indexOf(seg);
@@ -684,9 +684,9 @@
       const all = [p, ...S.old], xm = Math.max(20, ...all.map(r => r.xg))*1.08, ym = Math.max(10, ...all.map(r => r.H + r.hh))*1.12;
       const [g, w, h] = fit(cv); g.clearRect(0, 0, w, h);
       const s0 = Math.min((w - 40)/(xm*1.1), (h - 60)/(ym*1.1)), pl = plane(g, w, h, [-xm*.1, xm, -ym*.1, ym], {pad:20, step:gridStep(s0)});
-      if (p.H > 0){ const a = pl.P(-xm*.1, p.H), b = pl.P(0, 0); g.fillStyle = 'rgba(141,153,167,.18)'; g.fillRect(a[0], a[1], b[0] - a[0], b[1] - a[1]); g.strokeStyle = VGREY; g.lineWidth = 1; g.strokeRect(a[0], a[1], b[0] - a[0], b[1] - a[1]); }
-      S.old.forEach(r => path(g, pl, r, r.tg, 'rgba(141,153,167,.45)', 1.6));
-      if (!S.launched) path(g, pl, p, p.tg, '#5E6A79', 1.2, [4, 5]);
+      if (p.H > 0){ const a = pl.P(-xm*.1, p.H), b = pl.P(0, 0); g.fillStyle = 'rgba(157,168,181,.18)'; g.fillRect(a[0], a[1], b[0] - a[0], b[1] - a[1]); g.strokeStyle = VGREY; g.lineWidth = 1; g.strokeRect(a[0], a[1], b[0] - a[0], b[1] - a[1]); }
+      S.old.forEach(r => path(g, pl, r, r.tg, 'rgba(157,168,181,.45)', 1.6));
+      if (!S.launched) path(g, pl, p, p.tg, '#596574', 1.2, [4, 5]);
       const t = S.launched ? Math.min(S.t, p.tg) : 0;
       if (S.launched && t > 0) path(g, pl, p, t, VINK, 2.4);
       if (S.launched && p.a > 0 && t >= p.th){ const T = pl.P(p.X(p.th), p.Y(p.th)); g.fillStyle = C.red; g.beginPath(); g.arc(T[0], T[1], 4, 0, 7); g.fill(); txt(g, 'v_y = 0', T[0], T[1] - 10, C.red, 11, 'center', true, MONO); }
@@ -718,7 +718,7 @@
 
   /* ================= Probability & Statistics ================= */
   function die(g, cx, cy, s, n, col){ // small die face with n pips
-    const r = s*.18, x = cx-s/2, y = cy-s/2; g.save(); g.strokeStyle = col; g.lineWidth = 1.4; g.fillStyle = '#1F2630';
+    const r = s*.18, x = cx-s/2, y = cy-s/2; g.save(); g.strokeStyle = col; g.lineWidth = 1.4; g.fillStyle = '#101419';
     g.beginPath(); g.roundRect ? g.roundRect(x,y,s,s,r) : g.rect(x,y,s,s); g.fill(); g.stroke();
     const P = {1:[[1,1]],2:[[0,0],[2,2]],3:[[0,0],[1,1],[2,2]],4:[[0,0],[2,0],[0,2],[2,2]],5:[[0,0],[2,0],[1,1],[0,2],[2,2]],6:[[0,0],[2,0],[0,1],[2,1],[0,2],[2,2]]}[n];
     g.fillStyle = col; P.forEach(([i,j]) => { g.beginPath(); g.arc(x+s*(.25+i*.25), y+s*(.25+j*.25), s*.085, 0, 7); g.fill(); }); g.restore();
@@ -748,15 +748,15 @@
         const inE = !!f(x,y); if (inE) n++; const on = comp ? !inE : inE; if (on) shown.push(`(${x},${y})`);
         const cx = X0+(y-1)*cs, cy = Y0+(x-1)*cs;
         if (on){ g.save(); g.shadowColor = C.red; g.shadowBlur = 8; g.fillStyle = RED_FILL; g.fillRect(cx+2,cy+2,cs-4,cs-4); g.restore(); }
-        else { g.fillStyle = '#2D3642'; g.fillRect(cx+2,cy+2,cs-4,cs-4); }
+        else { g.fillStyle = '#1F2630'; g.fillRect(cx+2,cy+2,cs-4,cs-4); }
         g.strokeStyle = on ? C.red : C.soft; g.lineWidth = 1; g.strokeRect(cx+2.5,cy+2.5,cs-5,cs-5);
-        txt(g,`${x},${y}`,cx+cs/2,cy+cs/2+4,on ? C.ink : '#566271',Math.max(10,cs*.24),'center',false,MONO);
+        txt(g,`${x},${y}`,cx+cs/2,cy+cs/2+4,on ? C.ink : '#4E5A69',Math.max(10,cs*.24),'center',false,MONO);
       }
       const name = comp ? 'E′' : 'E', cnt = comp ? 36-n : n;
       if (w >= 560){ const rx = X0 + 6*cs + 40;
         txt(g,'n(S) = 36',rx,Y0+20,C.muted,14,'left',false,MONO);
-        txt(g,`n(E) = ${n}`,rx,Y0+56,comp ? '#737F8E' : C.ink,22,'left',true,MONO);
-        txt(g,`n(E′) = ${36-n}`,rx,Y0+92,comp ? C.ink : '#737F8E',22,'left',true,MONO);
+        txt(g,`n(E) = ${n}`,rx,Y0+56,comp ? '#788492' : C.ink,22,'left',true,MONO);
+        txt(g,`n(E′) = ${36-n}`,rx,Y0+92,comp ? C.ink : '#788492',22,'left',true,MONO);
         if (comp) txt(g,`${n} + ${36-n} = 36`,rx,Y0+130,C.red,16,'left',true,MONO); }
       q('.readout').innerHTML = `<div><b>${name} = ${comp ? 'not (' + R[ri][0] + ')' : R[ri][0]}</b>${cnt} of 36 outcomes</div><div style="flex-basis:100%"><b>${name}</b><span style="font-family:var(--mono);font-size:12.5px">${setStr(shown)}</span></div>`;
       q('[data-verdict]').innerHTML = `<div>` + (comp
@@ -779,7 +779,7 @@
     g.restore();
   }
   function vennLines(g, A, B, rect){
-    g.strokeStyle = '#566271'; g.lineWidth = 1; g.strokeRect(...rect); txt(g,'S',rect[0]+10,rect[1]+18,'#737F8E',14,'left',true,MONO);
+    g.strokeStyle = '#4E5A69'; g.lineWidth = 1; g.strokeRect(...rect); txt(g,'S',rect[0]+10,rect[1]+18,'#788492',14,'left',true,MONO);
     g.lineWidth = 2; g.strokeStyle = C.ink; g.beginPath(); g.arc(A[0],A[1],A[2],0,7); g.stroke();
     g.strokeStyle = C.red; g.beginPath(); g.arc(B[0],B[1],B[2],0,7); g.stroke();
     txt(g,'A',A[0]-A[2]*.72,A[1]-A[2]*.72,C.ink,15,'center',true,MONO); txt(g,'B',B[0]+B[2]*.72,B[1]-B[2]*.72,C.red,15,'center',true,MONO);
@@ -806,12 +806,12 @@
       const rect = [16,16,w-32,h-32], cy = h/2 + 6, r = Math.min(h*.33, w*.18), apart = !both.length;
       const A = [w/2 - r*(apart ? 1.18 : .6), cy, r], B = [w/2 + r*(apart ? 1.18 : .6), cy, r];
       vennFill(g, op, A, B, rect); vennLines(g, A, B, rect);
-      const place = (list, x) => list.forEach((n,k) => txt(g, n, x, cy + (k-(list.length-1)/2)*24 + 6, res.includes(n) ? C.ink : '#616D7C', 18, 'center', true, MONO));
+      const place = (list, x) => list.forEach((n,k) => txt(g, n, x, cy + (k-(list.length-1)/2)*24 + 6, res.includes(n) ? C.ink : '#5E6A79', 18, 'center', true, MONO));
       place(S.filter(n => inA(n) && !inB(n)), apart ? A[0] : A[0] - r*.45);
       place(both, w/2);
       place(S.filter(n => inB(n) && !inA(n)), apart ? B[0] : B[0] + r*.45);
       const spots = [[w/2, 40], [44, h-30], [w-44, h-30], [w/2, h-26], [w-44, 40], [70, 40]];
-      S.filter(n => !inA(n) && !inB(n)).forEach((n,k) => txt(g, n, spots[k][0], spots[k][1], res.includes(n) ? C.ink : '#616D7C', 18, 'center', true, MONO));
+      S.filter(n => !inA(n) && !inB(n)).forEach((n,k) => txt(g, n, spots[k][0], spots[k][1], res.includes(n) ? C.ink : '#5E6A79', 18, 'center', true, MONO));
       const opName = OPS.find(x => x[0] === op)[1];
       q('.readout').innerHTML = `<div><b>A (${EV[a][0]})</b>${setStr(SA)}</div><div><b>B (${EV[b][0]})</b>${setStr(SB)}</div><div><b>${opName}</b><span style="color:${C.red}">${setStr(res)}</span></div>`;
       q('[data-verdict]').innerHTML = `<div>` + (apart
@@ -846,17 +846,17 @@
       const x0 = w*.08, x1 = w*(narrow ? .3 : .26), x2 = w*(narrow ? .56 : .46), xl = x2 + 14;
       const ly = leaves.map((_,i) => top + (bot-top)*i/7), ny = [ (ly[0]+ly[1])/2, (ly[2]+ly[7])/2 ], y0 = (ny[0]+ny[1])/2;
       g.fillStyle = C.bg2; g.fillRect(0,0,w,h); g.globalAlpha = alpha;
-      txt(g,'stage 1',x1,top-14,'#5A6675',10,'center',false,MONO); txt(g,'stage 2',x2,top-14,'#5A6675',10,'center',false,MONO);
-      if (!narrow) txt(g,'outcomes',xl+40,top-14,'#5A6675',10,'center',false,MONO);
+      txt(g,'stage 1',x1,top-14,'#54606F',10,'center',false,MONO); txt(g,'stage 2',x2,top-14,'#54606F',10,'center',false,MONO);
+      if (!narrow) txt(g,'outcomes',xl+40,top-14,'#54606F',10,'center',false,MONO);
       KIDS.forEach(([p], i) => edge(g,x0,y0,x1,ny[i],p1,'#687483',1.5));
       leaves.forEach(([p], i) => edge(g,x1,ny[p === 'H' ? 0 : 1],x2,ly[i],p2,'#687483',1.5));
       const cur = Math.floor(traced);
       if (idx === 4 && cur < 8){ const i = cur, pi = leaves[i][0] === 'H' ? 0 : 1;
         g.save(); g.shadowColor = C.red; g.shadowBlur = 10; edge(g,x0,y0,x1,ny[pi],1,C.red,2.5); edge(g,x1,ny[pi],x2,ly[i],1,C.red,2.5); g.restore(); }
       const dot = (x,y,col,r=4) => { g.fillStyle = col; g.beginPath(); g.arc(x,y,r,0,7); g.fill(); };
-      g.save(); g.shadowColor = '#B7C1CC'; g.shadowBlur = 10; dot(x0,y0,C.ink,6); g.restore(); txt(g,'start',x0,y0+20,'#717D8C',11,'center',false,MONO);
+      g.save(); g.shadowColor = '#D4DBE3'; g.shadowBlur = 10; dot(x0,y0,C.ink,6); g.restore(); txt(g,'start',x0,y0+20,'#75818F',11,'center',false,MONO);
       if (p1 >= 1) KIDS.forEach(([p], i) => { dot(x1,ny[i],C.ink); txt(g,p,x1,ny[i]-9,C.ink,14,'center',true,MONO); });
-      if (p2 >= 1) leaves.forEach(([p,k], i) => { dot(x2,ly[i],'#798594',3); txt(g,k,x2-10,ly[i]+4,'#798594',12,'right',false,MONO); });
+      if (p2 >= 1) leaves.forEach(([p,k], i) => { dot(x2,ly[i],'#818D9B',3); txt(g,k,x2-10,ly[i]+4,'#818D9B',12,'right',false,MONO); });
       leaves.forEach(([p,k], i) => { if (i < traced) txt(g,p+k,xl,ly[i]+5,i === cur && idx === 4 ? C.red : C.ink,14,'left',true,MONO); });
       if (!narrow && traced > 0) txt(g,'n = ' + Math.min(8, Math.ceil(traced)),w*.8,h*.42,C.ink,28,'center',true,MONO);
       g.globalAlpha = 1;
@@ -924,7 +924,7 @@
       // axis + integer ticks
       g.strokeStyle = C.soft; g.lineWidth = 2; g.beginPath(); g.moveTo(L,base); g.lineTo(R,base); g.stroke();
       const st = niceStep(x1-x0);
-      for (let v = Math.ceil(x0/st)*st; v <= x1+1e-9; v += st){ g.lineWidth = 1.5; g.beginPath(); g.moveTo(X(v),base-4); g.lineTo(X(v),base+4); g.stroke(); txt(g,v,X(v),base+20,'#566271',11,'center',false,MONO); }
+      for (let v = Math.ceil(x0/st)*st; v <= x1+1e-9; v += st){ g.lineWidth = 1.5; g.beginPath(); g.moveTo(X(v),base-4); g.lineTo(X(v),base+4); g.stroke(); txt(g,v,X(v),base+20,'#4E5A69',11,'center',false,MONO); }
       // intervals: sign + shading
       for (let i = 0; i < bounds.length-1; i++){
         const a = bounds[i], b = bounds[i+1]; if (b - a < 1e-9) continue;
@@ -944,8 +944,8 @@
       });
       // test point
       const fx = F(x), ok = isFinite(fx), mx = X(x);
-      g.strokeStyle = 'rgba(174,184,197,.55)'; g.lineWidth = 1; g.beginPath(); g.moveTo(mx,base-8); g.lineTo(mx,base-70); g.stroke();
-      g.save(); g.shadowColor = '#B7C1CC'; g.shadowBlur = 12; g.fillStyle = C.ink; g.beginPath(); g.arc(mx,base-70,6,0,7); g.fill(); g.restore();
+      g.strokeStyle = 'rgba(196,205,215,.55)'; g.lineWidth = 1; g.beginPath(); g.moveTo(mx,base-8); g.lineTo(mx,base-70); g.stroke();
+      g.save(); g.shadowColor = '#D4DBE3'; g.shadowBlur = 12; g.fillStyle = C.ink; g.beginPath(); g.arc(mx,base-70,6,0,7); g.fill(); g.restore();
       const lab = 'f(x) = ' + (ok ? num2(fx) : 'undefined'); txt(g, lab, Math.max(L+50, Math.min(R-50, mx)), base-86, C.ink, 13, 'center', true, MONO);
       const nearRoot = roots.some(r => Math.abs(x-r) <= .08), nearHole = holes.some(r => Math.abs(x-r) <= .08);
       if (nearHole) keyCard(g, w, 'Denominator = 0 here: this x is never included');
@@ -993,8 +993,8 @@
       const ax = xa <= 0 && xb >= 0 ? PX(0) : L, ay = ya <= 0 && yb >= 0 ? PY(0) : B;
       g.strokeStyle = C.soft; g.lineWidth = 1.5; g.beginPath(); g.moveTo(L,ay); g.lineTo(R,ay); g.moveTo(ax,T); g.lineTo(ax,B); g.stroke();
       const sx = niceStep(xb-xa), sy = niceStep(yb-ya);
-      for (let v = Math.ceil(xa/sx)*sx; v <= xb+1e-9; v += sx){ if (Math.abs(v) < 1e-9) continue; g.beginPath(); g.moveTo(PX(v),ay-3); g.lineTo(PX(v),ay+3); g.stroke(); txt(g,v,PX(v),Math.min(ay+16,h-10),'#566271',11,'center',false,MONO); }
-      for (let v = Math.ceil(ya/sy)*sy; v <= yb+1e-9; v += sy){ if (Math.abs(v) < 1e-9) continue; g.beginPath(); g.moveTo(ax-3,PY(v)); g.lineTo(ax+3,PY(v)); g.stroke(); txt(g,v,Math.max(ax-8,22),PY(v)+4,'#566271',11,'right',false,MONO); }
+      for (let v = Math.ceil(xa/sx)*sx; v <= xb+1e-9; v += sx){ if (Math.abs(v) < 1e-9) continue; g.beginPath(); g.moveTo(PX(v),ay-3); g.lineTo(PX(v),ay+3); g.stroke(); txt(g,v,PX(v),Math.min(ay+16,h-10),'#4E5A69',11,'center',false,MONO); }
+      for (let v = Math.ceil(ya/sy)*sy; v <= yb+1e-9; v += sy){ if (Math.abs(v) < 1e-9) continue; g.beginPath(); g.moveTo(ax-3,PY(v)); g.lineTo(ax+3,PY(v)); g.stroke(); txt(g,v,Math.max(ax-8,22),PY(v)+4,'#4E5A69',11,'right',false,MONO); }
       txt(g,'x',R-4,ay-8,C.muted,13,'right',true); txt(g,'y',ax+8,T+10,C.muted,13,'left',true);
       // the curve (white)
       g.strokeStyle = C.ink; g.lineWidth = 2.5; g.lineJoin = 'round'; g.beginPath();
@@ -1056,8 +1056,8 @@
       for (let v = Math.ceil(xa/sx)*sx; v <= xb+1e-9; v += sx){ g.beginPath(); g.moveTo(PX(v),T); g.lineTo(PX(v),B); g.stroke(); }
       for (let v = Math.ceil(ya/sy)*sy; v <= yb+1e-9; v += sy){ g.beginPath(); g.moveTo(L,PY(v)); g.lineTo(R,PY(v)); g.stroke(); }
       g.strokeStyle = C.soft; g.lineWidth = 1.5; g.beginPath(); g.moveTo(L,ay); g.lineTo(R,ay); g.moveTo(ax,T); g.lineTo(ax,B); g.stroke();
-      for (let v = Math.ceil(xa/sx)*sx; v <= xb+1e-9; v += sx){ if (Math.abs(v) < 1e-9) continue; txt(g,v,PX(v),ay === B ? B+14 : Math.min(ay+15,B-3),'#566271',10,'center',false,MONO); }
-      for (let v = Math.ceil(ya/sy)*sy; v <= yb+1e-9; v += sy){ if (Math.abs(v) < 1e-9) continue; txt(g,v,ax === L ? L-6 : ax-6,PY(v)+4,'#566271',10,'right',false,MONO); }
+      for (let v = Math.ceil(xa/sx)*sx; v <= xb+1e-9; v += sx){ if (Math.abs(v) < 1e-9) continue; txt(g,v,PX(v),ay === B ? B+14 : Math.min(ay+15,B-3),'#4E5A69',10,'center',false,MONO); }
+      for (let v = Math.ceil(ya/sy)*sy; v <= yb+1e-9; v += sy){ if (Math.abs(v) < 1e-9) continue; txt(g,v,ax === L ? L-6 : ax-6,PY(v)+4,'#4E5A69',10,'right',false,MONO); }
       // vertical asymptotes
       g.save(); g.beginPath(); g.rect(L,T,R-L,B-T); g.clip();
       g.strokeStyle = 'rgba(231,119,111,.55)'; g.lineWidth = 1.3; g.setLineDash([6,5]);
@@ -1069,7 +1069,7 @@
       // domain bar (white) under the plot
       const dy = B + 24;
       g.strokeStyle = C.faint; g.lineWidth = 1; g.beginPath(); g.moveTo(L,dy); g.lineTo(R,dy); g.stroke();
-      g.fillStyle = 'rgba(174,184,197,.4)'; dom.forEach(([a,b]) => g.fillRect(PX(a),dy-4,Math.max(2,PX(b)-PX(a)),8));
+      g.fillStyle = 'rgba(196,205,215,.4)'; dom.forEach(([a,b]) => g.fillRect(PX(a),dy-4,Math.max(2,PX(b)-PX(a)),8));
       asym.forEach(a => { if (a < xa || a > xb) return; g.beginPath(); g.arc(PX(a),dy,4.5,0,7); g.fillStyle = C.bg; g.fill(); g.strokeStyle = C.ink; g.lineWidth = 1.5; g.stroke(); });
       txt(g,'Domain',L-8,dy+4,C.ink,10,'right',false,MONO);
       // range bar (red) left of the plot
@@ -1080,9 +1080,9 @@
       // moving point
       const fx = F(x), ok = isFinite(fx), inWin = ok && fx >= ya && fx <= yb;
       if (ok && inWin){
-        g.strokeStyle = 'rgba(174,184,197,.5)'; g.lineWidth = 1; g.setLineDash([4,4]);
+        g.strokeStyle = 'rgba(196,205,215,.5)'; g.lineWidth = 1; g.setLineDash([4,4]);
         g.beginPath(); g.moveTo(PX(x),PY(fx)); g.lineTo(PX(x),ay); g.moveTo(PX(x),PY(fx)); g.lineTo(ax,PY(fx)); g.stroke(); g.setLineDash([]);
-        g.save(); g.shadowColor = '#B7C1CC'; g.shadowBlur = 12; g.fillStyle = C.ink; g.beginPath(); g.arc(PX(x),PY(fx),6,0,7); g.fill(); g.restore();
+        g.save(); g.shadowColor = '#D4DBE3'; g.shadowBlur = 12; g.fillStyle = C.ink; g.beginPath(); g.arc(PX(x),PY(fx),6,0,7); g.fill(); g.restore();
       } else if (!ok){ g.strokeStyle = 'rgba(231,119,111,.7)'; g.lineWidth = 1.3; g.setLineDash([3,4]); g.beginPath(); g.moveTo(PX(x),T); g.lineTo(PX(x),B); g.stroke(); g.setLineDash([]); }
       if (!ok) keyCard(g, w, 'f(x) is undefined here: this x is not in the domain');
       q('.readout').innerHTML = `<div><b>x</b>${num2(x)}</div><div><b>f(x)</b>${ok ? num2(fx) : 'undefined'}</div><div><b>Domain</b>${p.dom}</div><div><b>Range</b><span style="color:${C.red}">${p.ran}</span></div>`;
@@ -1122,30 +1122,30 @@
       txt(g,'Domain',dx,cy-ry+18,C.ink,11,'center',false,MONO); txt(g,'Range',rxc,cy-ry+18,C.red,11,'center',false,MONO);
       // machine box
       g.save(); if (inBox){ g.shadowColor = C.red; g.shadowBlur = 22; }
-      g.fillStyle = inBox ? 'rgba(147,64,74,.22)' : '#2B3440'; g.fillRect(bl,cy-bh/2,bw,bh); g.strokeStyle = inBox ? C.red : C.ink; g.lineWidth = 2; g.strokeRect(bl,cy-bh/2,bw,bh); g.restore();
+      g.fillStyle = inBox ? 'rgba(147,64,74,.22)' : '#1D242D'; g.fillRect(bl,cy-bh/2,bw,bh); g.strokeStyle = inBox ? C.red : C.ink; g.lineWidth = 2; g.strokeRect(bl,cy-bh/2,bw,bh); g.restore();
       txt(g,'f(x) = x²',w/2,cy+6,C.ink,narrow ? 12 : 19,'center',true,MONO);
       // faint rails
       g.strokeStyle = C.faint; g.lineWidth = 1; g.beginPath(); g.moveTo(dx+rx,cy); g.lineTo(bl,cy); g.moveTo(br,cy); g.lineTo(rxc-rx,cy); g.stroke();
       // static input dots
       Object.keys(IN).forEach(id => { const q = inP(IN[id].o); g.fillStyle = C.ink; g.beginPath(); g.arc(q[0],q[1],5,0,7); g.fill(); txt(g,IN[id].v,q[0]-14,q[1]+5,C.ink,14,'right',true,MONO); });
-      { const q = inP(GI); g.fillStyle = '#6C7887'; g.beginPath(); g.arc(q[0],q[1],5,0,7); g.fill(); txt(g,'x',q[0]-14,q[1]+5,'#6C7887',14,'right',true,MONO); }
+      { const q = inP(GI); g.fillStyle = '#6D7988'; g.beginPath(); g.arc(q[0],q[1],5,0,7); g.fill(); txt(g,'x',q[0]-14,q[1]+5,'#6D7988',14,'right',true,MONO); }
       // finished arrows + landed outputs
       const landed = {}; doneIds.forEach(id => { const a = inP(IN[id].o), b = outP(IN[id].oo);
-        arrow(g,a[0]+8,a[1],b[0]-8,b[1],'#485362',1.2); landed[IN[id].oo] = IN[id].out; });
+        arrow(g,a[0]+8,a[1],b[0]-8,b[1],'#3E4957',1.2); landed[IN[id].oo] = IN[id].out; });
       if (trav && trav !== 'ghost' && p >= .98) landed[IN[trav].oo] = IN[trav].out;
       Object.keys(landed).forEach(k => { const q = outP(+k); g.save(); g.shadowColor = C.red; g.shadowBlur = 8; g.fillStyle = C.red; g.beginPath(); g.arc(q[0],q[1],5,0,7); g.fill(); g.restore(); txt(g,landed[k],q[0]+14,q[1]+5,C.red,14,'left',true,MONO); });
       // ghost: one input, two outputs
       const gi = inP(GI), ga = outP(2), gb = outP(3);
       if (ghostDone || seg.k === 'ghost'){ const a = ghostDone ? 1 : (p < .55 ? 0 : (p-.55)/.45);
         if (a > 0){ [ga,gb].forEach((q,i) => { const e = ghostDone ? 1 : a;
-            arrow(g,gi[0]+8,gi[1],gi[0]+8+(q[0]-8-gi[0]-8)*e,gi[1]+(q[1]-gi[1])*e,'#545F6E',1.4);
-            if (e > .95){ g.fillStyle = '#798594'; g.beginPath(); g.arc(q[0],q[1],5,0,7); g.fill(); txt(g,i ? 'b' : 'a',q[0]+14,q[1]+5,'#798594',14,'left',true,MONO); } });
+            arrow(g,gi[0]+8,gi[1],gi[0]+8+(q[0]-8-gi[0]-8)*e,gi[1]+(q[1]-gi[1])*e,'#4B5765',1.4);
+            if (e > .95){ g.fillStyle = '#818D9B'; g.beginPath(); g.arc(q[0],q[1],5,0,7); g.fill(); txt(g,i ? 'b' : 'a',q[0]+14,q[1]+5,'#818D9B',14,'left',true,MONO); } });
           if (ghostDone || u > .9){ const mx = rxc - rx*.62, my = (ga[1]+gb[1])/2, s = 13, fa = ghostDone ? 1 : Math.min(1,(u-.9)*10);
             g.save(); g.globalAlpha *= fa; g.strokeStyle = C.red; g.lineWidth = 4; g.lineCap = 'round'; g.shadowColor = C.red; g.shadowBlur = 10;
             g.beginPath(); g.moveTo(mx-s,my-s); g.lineTo(mx+s,my+s); g.moveTo(mx+s,my-s); g.lineTo(mx-s,my+s); g.stroke(); g.restore(); } } }
       // travelling dot
       if (trav){
-        let a, b, pts, lab1, lab2, col = trav === 'ghost' ? '#798594' : C.ink;
+        let a, b, pts, lab1, lab2, col = trav === 'ghost' ? '#818D9B' : C.ink;
         if (trav === 'ghost'){ a = gi; b = null; lab1 = lab2 = 'x'; } else { a = inP(IN[trav].o); b = outP(IN[trav].oo); lab1 = IN[trav].v; lab2 = IN[trav].out; }
         const bx = trav === 'ghost' ? br : br;
         const path = [a, [bl,cy], [br,cy], b || [br,cy]], lens = [0,1,2].map(i => Math.hypot(path[i+1][0]-path[i][0], path[i+1][1]-path[i][1]));
@@ -1153,7 +1153,7 @@
         for (let i = 0; i < 3; i++){ if (dd <= lens[i] || i === 2){ const f = lens[i] ? Math.min(1, dd/lens[i]) : 1; pos = [path[i][0]+(path[i+1][0]-path[i][0])*f, path[i][1]+(path[i+1][1]-path[i][1])*f]; break; } dd -= lens[i]; }
         const draws = [pos];
         if (trav === 'ghost' && p > .55){ const e = (p-.55)/.45; draws.length = 0; [ga,gb].forEach(q => draws.push([br+(q[0]-br)*e, cy+(q[1]-cy)*e])); }
-        draws.forEach((q,i) => { g.save(); g.shadowColor = '#B7C1CC'; g.shadowBlur = 12; g.fillStyle = col; g.beginPath(); g.arc(q[0],q[1],6.5,0,7); g.fill(); g.restore();
+        draws.forEach((q,i) => { g.save(); g.shadowColor = '#D4DBE3'; g.shadowBlur = 12; g.fillStyle = col; g.beginPath(); g.arc(q[0],q[1],6.5,0,7); g.fill(); g.restore();
           txt(g, trav === 'ghost' ? (p > .55 ? (i ? 'b' : 'a') : 'x') : (p < .5 ? lab1 : lab2), q[0], q[1]-14, C.ink, 14, 'center', true, MONO); });
       }
       g.globalAlpha = 1;
@@ -1166,14 +1166,14 @@
   /* ================= Intro to Computer Science ================= */
   function box(g, x, y, w, h, label, on, col){ // rounded-ish node with 1–2 line label
     g.save(); if (on){ g.shadowColor = col || C.red; g.shadowBlur = 18; }
-    g.fillStyle = on ? 'rgba(147,64,74,.2)' : '#2B3440'; g.fillRect(x,y,w,h);
-    g.strokeStyle = on ? (col || C.red) : '#485362'; g.lineWidth = on ? 2 : 1.2; g.strokeRect(x,y,w,h); g.restore();
+    g.fillStyle = on ? 'rgba(147,64,74,.2)' : '#1D242D'; g.fillRect(x,y,w,h);
+    g.strokeStyle = on ? (col || C.red) : '#3E4957'; g.lineWidth = on ? 2 : 1.2; g.strokeRect(x,y,w,h); g.restore();
     const fs = w < 70 ? 9.5 : w < 100 ? 11 : 13, lines = String(label).split('\n');
-    lines.forEach((l,i) => txt(g, l, x+w/2, y+h/2 + (i - (lines.length-1)/2)*(fs+3) + fs*.35, on ? C.ink : '#7D8998', fs, 'center', on, SANS));
+    lines.forEach((l,i) => txt(g, l, x+w/2, y+h/2 + (i - (lines.length-1)/2)*(fs+3) + fs*.35, on ? C.ink : '#8793A1', fs, 'center', on, SANS));
   }
   function chip(g, x, y, s, col, alpha=1){ // small labelled pill, centred at x,y; returns width
     g.save(); g.globalAlpha *= alpha; g.font = '11px '+MONO; const w = g.measureText(s).width + 14;
-    g.fillStyle = '#303A46'; g.fillRect(x-w/2, y-9, w, 18); g.strokeStyle = col; g.lineWidth = 1; g.strokeRect(x-w/2, y-9, w, 18);
+    g.fillStyle = '#232B36'; g.fillRect(x-w/2, y-9, w, 18); g.strokeStyle = col; g.lineWidth = 1; g.strokeRect(x-w/2, y-9, w, 18);
     g.fillStyle = col; g.textAlign = 'center'; g.fillText(s, x, y+4); g.restore(); return w;
   }
 
@@ -1214,22 +1214,22 @@
       g.fillStyle = C.bg2; g.fillRect(0,0,w,h); g.globalAlpha = alpha;
       // links
       for (let i = 0; i < 8; i++){ const a = pos(i), b = pos(i+1);
-        if (i === 4) arrow(g, a[0], a[1]+bh/2+2, b[0], b[1]-bh/2-4, '#485362', 1.2);
-        else { const dir = i < 4 ? 1 : -1; arrow(g, a[0]+dir*(bw/2+2), a[1], b[0]-dir*(bw/2+4), b[1], '#485362', 1.2); } }
+        if (i === 4) arrow(g, a[0], a[1]+bh/2+2, b[0], b[1]-bh/2-4, '#3E4957', 1.2);
+        else { const dir = i < 4 ? 1 : -1; arrow(g, a[0]+dir*(bw/2+2), a[1], b[0]-dir*(bw/2+4), b[1], '#3E4957', 1.2); } }
       // nodes
       const cur = seg.k === 'move' ? -1 : at;
       N.forEach((n,i) => { const p = pos(i); box(g, p[0]-bw/2, p[1]-bh/2, bw, bh, n, i === cur, i === 5 ? C.red : C.ink); });
       // CPU instruction cycle panel
       const py = h*(narrow ? .785 : .70), ph0 = m, pw = w - 2*m, cw = (pw - 3*gap)/4, ch = narrow ? 30 : 36;
       const cpuOn = at === 5 && seg.k !== 'move';
-      txt(g, 'CPU instruction cycle', ph0, py - 8, cpuOn ? C.red : '#5A6675', 10, 'left', false, MONO);
+      txt(g, 'CPU instruction cycle', ph0, py - 8, cpuOn ? C.red : '#54606F', 10, 'left', false, MONO);
       PH.forEach((s,i) => { const x = ph0 + i*(cw+gap), on = cpuOn && ph === i;
-        box(g, x, py, cw, ch, s, on, C.red); if (i < 3) arrow(g, x+cw+1, py+ch/2, x+cw+gap-1, py+ch/2, '#485362', 1); });
+        box(g, x, py, cw, ch, s, on, C.red); if (i < 3) arrow(g, x+cw+1, py+ch/2, x+cw+gap-1, py+ch/2, '#3E4957', 1); });
       if (cpuOn && ph >= 0 && !narrow) txt(g, PHT[ph], ph0 + ph*(cw+gap) + cw/2, py+ch+16, C.muted, 11, 'center', false, SANS);
       // token
       if (seg.k !== 'fade' || u < 1){
         const tx = tp[0], ty = tp[1] - bh/2 - 14;
-        g.save(); g.shadowColor = '#B7C1CC'; g.shadowBlur = 14; g.fillStyle = C.ink; g.beginPath(); g.arc(tp[0], tp[1]-bh/2-2, 4, 0, 7); g.fill(); g.restore();
+        g.save(); g.shadowColor = '#D4DBE3'; g.shadowBlur = 14; g.fillStyle = C.ink; g.beginPath(); g.arc(tp[0], tp[1]-bh/2-2, 4, 0, 7); g.fill(); g.restore();
         txt(g, label, tx, ty, label === '8' ? C.red : C.ink, narrow ? 12 : 15, 'center', true, MONO);
       }
       g.globalAlpha = 1;
@@ -1304,23 +1304,23 @@
       for (let l = 0; l < 4; l++){
         const x = G.x(l), on = hot === l, isCpu = l === 0;
         g.save(); if (on){ g.shadowColor = C.red; g.shadowBlur = 16; }
-        g.fillStyle = on ? 'rgba(147,64,74,.16)' : '#2B3440'; g.fillRect(x, G.top, G.cw, G.ch);
-        g.strokeStyle = on ? C.red : isCpu ? C.ink : '#485362'; g.lineWidth = on ? 2 : 1.2; g.strokeRect(x, G.top, G.cw, G.ch); g.restore();
-        L[l].split('\n').forEach((s,i) => txt(g, s, x + G.cw/2, G.top - 22 + i*13, l && !S.on && l < 3 ? '#5A6675' : C.ink, w < 560 ? 10 : 12, 'center', !i, SANS));
-        if (isCpu){ txt(g, 'registers', x + G.cw/2, G.top + 22, '#717D8C', 10, 'center', false, MONO); txt(g, S.on ? '' : 'off', x + G.cw/2, G.top + G.ch/2, C.muted, 12, 'center', false, MONO); continue; }
-        const items = S.lv[l]; items.forEach((it,i) => chip(g, x + G.cw/2, G.top + 22 + i*24, it, it === (A && A.it) && hot === l ? C.red : '#9AA5B2'));
-        if (!items.length) txt(g, l < 3 && !S.on ? 'empty (power off)' : 'empty', x + G.cw/2, G.top + G.ch/2, '#5A6675', 10, 'center', false, MONO);
+        g.fillStyle = on ? 'rgba(147,64,74,.16)' : '#1D242D'; g.fillRect(x, G.top, G.cw, G.ch);
+        g.strokeStyle = on ? C.red : isCpu ? C.ink : '#3E4957'; g.lineWidth = on ? 2 : 1.2; g.strokeRect(x, G.top, G.cw, G.ch); g.restore();
+        L[l].split('\n').forEach((s,i) => txt(g, s, x + G.cw/2, G.top - 22 + i*13, l && !S.on && l < 3 ? '#54606F' : C.ink, w < 560 ? 10 : 12, 'center', !i, SANS));
+        if (isCpu){ txt(g, 'registers', x + G.cw/2, G.top + 22, '#75818F', 10, 'center', false, MONO); txt(g, S.on ? '' : 'off', x + G.cw/2, G.top + G.ch/2, C.muted, 12, 'center', false, MONO); continue; }
+        const items = S.lv[l]; items.forEach((it,i) => chip(g, x + G.cw/2, G.top + 22 + i*24, it, it === (A && A.it) && hot === l ? C.red : '#AAB4C1'));
+        if (!items.length) txt(g, l < 3 && !S.on ? 'empty (power off)' : 'empty', x + G.cw/2, G.top + G.ch/2, '#54606F', 10, 'center', false, MONO);
       }
       // ROM under RAM/disk gap
       const rx = G.x(2), ry = G.top + G.ch + 14, rw = G.cw, rh = 30, ron = hot === 'rom';
-      g.save(); if (ron){ g.shadowColor = C.red; g.shadowBlur = 16; } g.fillStyle = ron ? 'rgba(147,64,74,.16)' : '#2B3440'; g.fillRect(rx, ry, rw, rh);
-      g.strokeStyle = ron ? C.red : '#485362'; g.strokeRect(rx, ry, rw, rh); g.restore();
-      txt(g, 'ROM', rx - 6, ry + rh/2 + 4, C.ink, 11, 'right', true, SANS); chip(g, rx + rw/2, ry + rh/2, 'BIOS', '#9AA5B2');
+      g.save(); if (ron){ g.shadowColor = C.red; g.shadowBlur = 16; } g.fillStyle = ron ? 'rgba(147,64,74,.16)' : '#1D242D'; g.fillRect(rx, ry, rw, rh);
+      g.strokeStyle = ron ? C.red : '#3E4957'; g.strokeRect(rx, ry, rw, rh); g.restore();
+      txt(g, 'ROM', rx - 6, ry + rh/2 + 4, C.ink, 11, 'right', true, SANS); chip(g, rx + rw/2, ry + rh/2, 'BIOS', '#AAB4C1');
       // speed scale (no numbers, like slide 25)
-      const sy = h - 26; g.strokeStyle = '#485362'; g.lineWidth = 1.2; arrow(g, w/2, sy, G.m + 4, sy, '#485362', 1.2); arrow(g, w/2, sy, w - G.m - 4, sy, '#485362', 1.2);
+      const sy = h - 26; g.strokeStyle = '#3E4957'; g.lineWidth = 1.2; arrow(g, w/2, sy, G.m + 4, sy, '#3E4957', 1.2); arrow(g, w/2, sy, w - G.m - 4, sy, '#3E4957', 1.2);
       txt(g, 'FASTEST', G.m + 18, sy - 7, C.muted, 10, 'left', true, MONO); txt(g, 'SLOWEST', w - G.m - 18, sy - 7, C.muted, 10, 'right', true, MONO);
       // probe dot
-      if (probe){ g.save(); g.shadowColor = '#B7C1CC'; g.shadowBlur = 14; g.fillStyle = C.ink; g.beginPath(); g.arc(probe[0], probe[1], 6, 0, 7); g.fill(); g.restore(); }
+      if (probe){ g.save(); g.shadowColor = '#D4DBE3'; g.shadowBlur = 14; g.fillStyle = C.ink; g.beginPath(); g.arc(probe[0], probe[1], 6, 0, 7); g.fill(); g.restore(); }
       if (S.card) keyCard(g, w, S.card, 12, ry + rh + 12);
       const fl = S.found; q('.readout').innerHTML = `<div><b>power</b>${S.on ? 'on' : '<span style="color:' + C.red + '">off</span>'}</div>`
         + `<div><b>found in</b>${fl ? L[fl].replace('\n', ' ') : '—'}</div><div><b>speed</b>${fl ? ['', 'fastest', 'fast', 'slowest'][fl] : '—'}</div>`;
@@ -1333,7 +1333,7 @@
   Lab.sorter = function(el, o){
     const P = o.presets || []; let pi = 0, order = [], k = 0, score = 0, placed = [], last = null;
     const q = shell(el, `<div class="choices" data-ps>${P.map((p,i) => `<button class="ghost" type="button" data-p="${i}">${p.label}</button>`).join('')}</div>
-      <div data-card style="margin:12px 0;padding:14px 16px;border:1px solid #313B48;background:#1C232C;font:600 18px Helvetica,Arial,sans-serif;text-align:center"></div>
+      <div data-card style="margin:12px 0;padding:14px 16px;border:1px solid #252D38;background:#0F1318;font:600 18px Helvetica,Arial,sans-serif;text-align:center"></div>
       <div class="choices" data-bins></div><div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>
       <div data-done style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:10px"></div>`);
     function start(i){
@@ -1356,7 +1356,7 @@
       const ag = q('[data-again]'); if (ag) ag.onclick = () => start(pi);
       q('.readout').innerHTML = `<div><b>score</b>${score} / ${k}</div>` + (last ? `<div><b>last</b><span style="color:${last.ok ? C.ink : C.red}">${last.ok ? '✓ ' : '✗ '}${last.it[0]} → ${p.bins[last.it[1]]}</span></div>` : '');
       q('[data-verdict]').innerHTML = last ? `<span class="tag">${last.ok ? 'CORRECT' : 'NOT QUITE'}</span><div>${last.it[2] || (last.it[0] + ' belongs to ' + p.bins[last.it[1]])}</div>` : `<span class="tag">HOW</span><div>${p.how || 'Click the group each item belongs to.'}</div>`;
-      q('[data-done]').innerHTML = p.bins.map((b,j) => `<div style="border:1px solid #3D4755;padding:8px 10px;font-size:13px"><b style="font-size:12px">${b}</b><div style="color:${C.muted};margin-top:4px">`
+      q('[data-done]').innerHTML = p.bins.map((b,j) => `<div style="border:1px solid #313B48;padding:8px 10px;font-size:13px"><b style="font-size:12px">${b}</b><div style="color:${C.muted};margin-top:4px">`
         + placed.filter(x => x[0][1] === j).map(x => x[1] === j ? x[0][0] : `<span style="color:${C.red}">${x[0][0]}</span>`).join(' · ') + `</div></div>`).join('');
     }
     start(Math.min(o.preset || 0, P.length-1));
@@ -1370,7 +1370,7 @@
     const V = o.v || 't', EX = o.examples || [[1,3],[5,4],[6,0]];
     const SUP = n => String(n).split('').map(ch => ch === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[+ch]).join('');
     const term = (c,n) => n === 0 ? String(c) : (c === 1 ? '' : c) + V + (n === 1 ? '' : SUP(n));
-    const SERIF = 'Georgia,"Times New Roman",serif', GREY = '#737F8E';
+    const SERIF = 'Georgia,"Times New Roman",serif', GREY = '#788492';
     const D = {id:'D', frac:true}, X = {id:'x', s:'×', muted:true}, EQ = {id:'q', s:'=', muted:true}, tt = {id:'t', s:V, it:true};
     const SEG = [];
     EX.forEach(([c,n]) => {
@@ -1420,9 +1420,9 @@
       if (alpha <= .01) return; const tk = p.tk; g.save(); g.globalAlpha *= Math.min(1, alpha);
       if (tk.frac){                                   // a real fraction: d over dt
         const fs = S*.6, mid = p.y - S*.33, wd = p.w - S*.08;
-        g.font = `italic ${fs}px ${SERIF}`; g.fillStyle = '#8D99A7'; g.textAlign = 'center';
+        g.font = `italic ${fs}px ${SERIF}`; g.fillStyle = '#9DA8B5'; g.textAlign = 'center';
         g.fillText('d', p.x + wd/2, mid - fs*.22); g.fillText('d' + V, p.x + wd/2, mid + fs*.86);
-        g.strokeStyle = '#8D99A7'; g.lineWidth = Math.max(1.2, S*.03); g.beginPath(); g.moveTo(p.x, mid); g.lineTo(p.x + wd, mid); g.stroke();
+        g.strokeStyle = '#9DA8B5'; g.lineWidth = Math.max(1.2, S*.03); g.beginPath(); g.moveTo(p.x, mid); g.lineTo(p.x + wd, mid); g.stroke();
         g.restore(); return;
       }
       g.font = tk.it ? `italic ${p.size}px ${SERIF}` : `700 ${p.size}px ${SANS}`;
@@ -1473,7 +1473,7 @@
     const draw = Anim[name](cv, opts||{}); let T = 0, last = performance.now(), playing = true, visible = true, alive = true;
     if (!(extra && extra.big)){
       const b = document.createElement('button'); b.className = 'ghost'; b.textContent = '⤢ Enlarge'; b.type = 'button';
-      b.style.cssText = 'position:absolute;top:8px;right:8px;padding:2px 8px;font-size:12px;background:rgba(36,44,55,.85)';
+      b.style.cssText = 'position:absolute;top:8px;right:8px;padding:2px 8px;font-size:12px;background:rgba(21,25,32,.85)';
       b.onclick = e => { e.stopPropagation(); window.FSH && FSH.lightboxAnim(name, opts); }; box.appendChild(b);
     }
     cv.style.cursor = 'pointer';
