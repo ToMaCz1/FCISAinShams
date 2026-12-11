@@ -1,0 +1,1141 @@
+/* FCIS Study Hub — reusable labs + live animations.
+   Labs:  <div class="lab" data-lab="freeFall" data-num="4" data-title="…" data-predict="…" data-reveal="…" data-opts='{"v":15,"h":40}'></div>
+   Anims: <div class="anim" data-anim="distanceDisplacement" data-opts='{}'></div>
+   Text in canvases understands subscripts: "x_D", "v_i", "t_{AB}". */
+(function(){
+  const C = {bg:'#0B0B0B', bg2:'#07080A', ink:'#F2F2F2', muted:'#8A8A8A', soft:'#2E2E2E', faint:'#1c1f24', red:'#FF3B30', amber:'#F5A623'};
+  const MONO = '"JetBrains Mono",Consolas,monospace', SANS = 'Helvetica,Arial,sans-serif';
+  const sub = s => s.replace(/([A-Za-zΔ])_\{([^}]*)\}/g,'$1<sub>$2</sub>').replace(/([A-Za-zΔ])_([A-Za-z0-9])/g,'$1<sub>$2</sub>');
+  const f1 = (n,d=1) => (Math.abs(n) < 1e-9 ? 0 : n).toFixed(d);
+
+  /* ---------- canvas helpers ---------- */
+  function fit(cv){
+    if (!cv._ratio){ cv._ratio = cv.height/cv.width; cv._minh = +(cv.dataset.minh||0); }
+    const r = devicePixelRatio||1, w = cv.clientWidth || 600, h = Math.max(w*cv._ratio, cv._minh);
+    if (cv._w !== w || cv._h !== h){ cv._w = w; cv._h = h; cv.width = w*r; cv.height = h*r; cv.style.height = h+'px'; }
+    const g = cv.getContext('2d'); g.setTransform(r,0,0,r,0,0); return [g, w, h];
+  }
+  function parts(s){ // split "v = −v_i" into [{t,sub}]
+    const out = []; let i = 0; const re = /([A-Za-zΔ])_(?:\{([^}]*)\}|([A-Za-z0-9]))/g; let m;
+    while ((m = re.exec(s))){ if (m.index > i) out.push({t:s.slice(i,m.index)}); out.push({t:m[1]}); out.push({t:m[2]||m[3], sub:true}); i = re.lastIndex; }
+    if (i < s.length) out.push({t:s.slice(i)}); return out;
+  }
+  function txt(g, s, x, y, col=C.muted, size=13, align='left', bold=false, font=SANS){
+    const ps = parts(String(s)), fb = (bold?'700 ':'')+size+'px '+font, fs = (bold?'700 ':'')+Math.round(size*.72)+'px '+font;
+    let w = 0; ps.forEach(p => { g.font = p.sub ? fs : fb; p.w = g.measureText(p.t).width; w += p.w; });
+    let cx = align === 'center' ? x - w/2 : align === 'right' ? x - w : x;
+    g.fillStyle = col; g.textAlign = 'left';
+    ps.forEach(p => { g.font = p.sub ? fs : fb; g.fillText(p.t, cx, p.sub ? y + size*.28 : y); cx += p.w; });
+    return w;
+  }
+  function measure(g, s, size, font=SANS){ const c = g.fillStyle; const w = txt(g, s, -9999, -9999, 'transparent', size, 'left', false, font); g.fillStyle = c; return w; }
+  function arrow(g,x1,y1,x2,y2,col,w=3){
+    const a = Math.atan2(y2-y1,x2-x1), L = Math.hypot(x2-x1,y2-y1); if (L < 2) return;
+    const hl = Math.min(12, L*.4); g.strokeStyle = g.fillStyle = col; g.lineWidth = w;
+    g.beginPath(); g.moveTo(x1,y1); g.lineTo(x2-hl*Math.cos(a)*.8, y2-hl*Math.sin(a)*.8); g.stroke();
+    g.beginPath(); g.moveTo(x2,y2); g.lineTo(x2-hl*Math.cos(a-.4),y2-hl*Math.sin(a-.4)); g.lineTo(x2-hl*Math.cos(a+.4),y2-hl*Math.sin(a+.4)); g.fill();
+  }
+  /* KEY POINT card: glowing red frame, "● KEY POINT" label on top, big readable text that wraps.
+     It never runs off the canvas: it is pushed up if it would pass the bottom. */
+  function keyCard(g, w, s, x=12, y=12){
+    if (g.canvas._capOn){ g.canvas._capNext = s; return 0; }
+    const narrow = w < 560, fs = narrow ? 16 : 19, lh = Math.round(fs*1.32), padX = narrow ? 12 : 16, maxW = w - x - 14 - padX*2;
+    const mB = t => { const c = g.fillStyle, wd = txt(g, t, -9999, -9999, 'transparent', fs, 'left', true); g.fillStyle = c; return wd; }; // measured in bold, as drawn
+    const lines = []; // split at ": " first (keeps the two halves of a key point apart), then wrap by words
+    String(s).split(/(?<=:) /).forEach(part => { let cur = '';
+      part.split(' ').forEach(wd => { const t = cur ? cur + ' ' + wd : wd; if (cur && mB(t) > maxW){ lines.push(cur); cur = wd; } else cur = t; });
+      if (cur) lines.push(cur); });
+    const lw = Math.max(...lines.map(mB), narrow ? 90 : 110);
+    const tw = Math.min(w - x - 14, lw + padX*2), hh = 30 + lines.length*lh + (narrow ? 8 : 10), H = g.canvas._h || 1e9;
+    if (y + hh > H - 18) y = Math.max(8, H - hh - 18);
+    const r = 6, path = () => { g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+tw,y,x+tw,y+hh,r); g.arcTo(x+tw,y+hh,x,y+hh,r); g.arcTo(x,y+hh,x,y,r); g.arcTo(x,y,x+tw,y,r); g.closePath(); };
+    g.save();
+    path(); g.fillStyle = 'rgba(16,6,8,.93)'; g.fill();                                   // dark, slightly red-tinted glass
+    g.shadowColor = C.red; g.shadowBlur = 20; g.strokeStyle = C.red; g.lineWidth = 1.6; path(); g.stroke();   // glow
+    g.shadowBlur = 0; const gr = g.createLinearGradient(x, y, x, y+hh); gr.addColorStop(0, 'rgba(255,59,48,.16)'); gr.addColorStop(1, 'rgba(255,59,48,0)');
+    path(); g.fillStyle = gr; g.fill();
+    g.shadowColor = C.red; g.shadowBlur = 8; g.fillStyle = C.red; g.beginPath(); g.arc(x+padX+4, y+17, 3.5, 0, 7); g.fill(); g.shadowBlur = 0;
+    g.font = '700 ' + (narrow ? 11 : 12) + 'px ' + MONO; g.fillStyle = C.red; g.textAlign = 'left';
+    g.fillText('K E Y   P O I N T', x+padX+14, y+21);
+    g.restore();
+    lines.forEach((l,k) => txt(g, l, x+padX, y+30+lh*.78+k*lh, C.ink, fs, 'left', true));
+    return hh;
+  }
+  function shell(el, inner){
+    el.classList.add('lab');
+    el.innerHTML = `<button type="button" class="lab-h" aria-expanded="false"><span class="tag">PRACTICAL ${el.dataset.num||''}</span><h3>${el.dataset.title||''}</h3><span class="lab-toggle">Try it ▾</span></button><div class="lab-b" hidden>`
+      + (el.dataset.what ? `<div class="what"><b>What's going on</b><div>${el.dataset.what}</div></div>` : '')
+      + (el.dataset.predict ? `<div class="predict"><b>Predict first:</b> ${el.dataset.predict}`
+        + (el.dataset.reveal ? ` <button class="ghost" data-r type="button" style="margin-left:6px;padding:3px 9px">Reveal</button> <span data-ra style="display:none">${el.dataset.reveal}</span>` : '') + `</div>` : '')
+      + inner + `</div>`;
+    const rb = el.querySelector('[data-r]'); if (rb) rb.onclick = () => { el.querySelector('[data-ra]').style.display = 'inline'; rb.remove(); };
+    // collapsed by default: open/close from the header; redraw canvases once they're visible
+    const head = el.querySelector('.lab-h'), body = el.querySelector('.lab-b'), tg = el.querySelector('.lab-toggle');
+    head.onclick = () => { const open = body.hidden; body.hidden = !open; el.classList.toggle('open', open);
+      head.setAttribute('aria-expanded', open); tg.textContent = open ? 'Close ▴' : 'Try it ▾';
+      if (open) window.dispatchEvent(new Event('resize')); };
+    const q = s => el.querySelector(s); return q;
+  }
+  const slider = (id, label, min, max, step, val) => `<label><span>${label}</span><output data-o="${id}"></output><input type="range" data-k="${id}" min="${min}" max="${max}" step="${step}" value="${val}"></label>`;
+
+  const Lab = {};
+
+  /* ---------- pathDistance: points on a line, distance vs displacement ---------- */
+  Lab.pathDistance = function(el, o){
+    const max = o.max || 20, names = ['A','B','C','D'];
+    const presets = o.presets || [['Straight trip',[2,6,11,15]], ['There and back',[4,14,9,4]], ['Back and forth',[2,12,6,9]]];
+    const pts = o.points || presets[2][1];
+    const q = shell(el, `<div class="choices">${presets.map((p,i) => `<button class="ghost" type="button" data-p="${i}">${p[0]}</button>`).join('')}</div>
+      <canvas width="900" height="250" data-minh="250"></canvas><div class="ctrls">`
+      + names.map((n,i) => slider('x'+i, `<b style="color:#F2F2F2">${n}</b>${i==0?' start':i==3?' end':''}`, 0, max, 1, pts[i])).join('')
+      + `</div><div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>`);
+    const cv = q('canvas');
+    el.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { presets[b.dataset.p][1].forEach((v,i) => q(`[data-k=x${i}]`).value = v); draw(); });
+    function draw(){
+      const xs = names.map((n,i) => +q(`[data-k=x${i}]`).value); xs.forEach((v,i) => q(`[data-o=x${i}]`).textContent = 'x = ' + v + ' m');
+      const [g,w,h] = fit(cv); g.clearRect(0,0,w,h);
+      const L = 30, R = w-30, X = v => L + (R-L)*v/max, base = h-92, rowH = 30;
+      // number line
+      g.strokeStyle = C.soft; g.lineWidth = 2; g.beginPath(); g.moveTo(L,base); g.lineTo(R,base); g.stroke();
+      for (let v = 0; v <= max; v += 2){ g.beginPath(); g.moveTo(X(v),base-4); g.lineTo(X(v),base+4); g.stroke(); txt(g,v,X(v),base+18,'#5b5b5b',11,'center'); }
+      // the path: one red arrow per leg, each on its own row
+      const legs = []; let dist = 0;
+      for (let i = 1; i < 4; i++){
+        const d = Math.abs(xs[i]-xs[i-1]); dist += d; legs.push(d);
+        const y = base - 22 - (3-i)*rowH;
+        g.setLineDash([2,4]); g.strokeStyle = '#3a3a3a'; g.lineWidth = 1;
+        g.beginPath(); g.moveTo(X(xs[i-1]),base); g.lineTo(X(xs[i-1]),y); g.stroke(); g.setLineDash([]);
+        if (d > 0) arrow(g, X(xs[i-1]), y, X(xs[i]), y, C.red, 3);
+        else { g.fillStyle = C.red; g.beginPath(); g.arc(X(xs[i]),y,3,0,7); g.fill(); }
+        const right = xs[i] >= xs[i-1];
+        txt(g, d + ' m', X(xs[i]) + (right ? 8 : -8), y + 4, C.red, 12, right ? 'left' : 'right', true);
+      }
+      // points + letters (stagger letters that are too close)
+      const used = [];
+      names.forEach((n,i) => { const x = X(xs[i]), end = i==0||i==3;
+        g.fillStyle = end ? C.ink : '#9a9a9a'; g.beginPath(); g.arc(x,base,end?6:4.5,0,7); g.fill();
+        let ly = base + 36; while (used.some(u => Math.abs(u[0]-x) < 16 && u[1] === ly)) ly += 15; used.push([x,ly]);
+        txt(g, n, x, ly, end ? C.ink : '#9a9a9a', 13, 'center', true); });
+      // displacement: one white arrow from start to end
+      const dx = xs[3]-xs[0], yd = h - 18;
+      if (dx !== 0) arrow(g, X(xs[0]), yd, X(xs[3]), yd, C.ink, 3.5);
+      else { g.fillStyle = C.ink; g.beginPath(); g.arc(X(xs[0]),yd,4,0,7); g.fill(); }
+      txt(g, 'Δx = ' + dx + ' m', Math.max(X(xs[0]),X(xs[3])) + 10, yd + 4, C.ink, 12, 'left', true);
+      // readout
+      q('.readout').innerHTML =
+        `<div><b>Distance (red)</b><span style="color:${C.red}">${legs.join(' + ')} = ${dist} m</span></div>`
+      + `<div><b>Displacement Δx (white)</b>${xs[3]} − ${xs[0]} = ${dx} m</div>`;
+      q('[data-verdict]').innerHTML = `<span class="tag">RESULT</span><div>` + (dist === Math.abs(dx)
+        ? `Distance = |Δx|, because the path <b>never turned back</b>.`
+        : dx === 0 ? `Δx = 0: it ended where it started, but the distance is still <b>${dist} m</b>.`
+        : `Distance &gt; |Δx|, because the path <b>turned back</b>. Going back adds to the distance but takes away from the displacement.`) + `</div>`;
+    }
+    el.addEventListener('input', draw); addEventListener('resize', draw); draw();
+  };
+
+  /* ---------- tangentSlope: any x(t), tangent = v, optional secant = v_avg ---------- */
+  Lab.tangentSlope = function(el, o){
+    const f = new Function('t', 'return ' + (o.x || 't*t*t-6*t*t+9*t+2')), [t0,t1] = o.t || [0,4.5];
+    const d1 = t => (f(t+1e-4)-f(t-1e-4))/2e-4, d2 = t => (f(t+1e-3)-2*f(t)+f(t-1e-3))/1e-6;
+    let ymin = Infinity, ymax = -Infinity; for (let t = t0; t <= t1; t += (t1-t0)/200){ const y = f(t); ymin = Math.min(ymin,y); ymax = Math.max(ymax,y); }
+    const pad = (ymax-ymin)*.12 || 1; ymin -= pad; ymax += pad;
+    const st = (t1-t0)/100;
+    const q = shell(el, `<canvas width="900" height="330" data-minh="280"></canvas><div class="ctrls">${slider('t','time t',t0,t1,st,o.start ?? (t0+t1)/2)}
+      <label class="btns"><button class="ghost" data-sec type="button">Average velocity between two times</button></label></div>
+      <div class="ctrls" data-secctrl style="display:none">${slider('a','t<sub>1</sub>',t0,t1,st,t0+(t1-t0)*.15)}${slider('b','t<sub>2</sub>',t0,t1,st,t0+(t1-t0)*.85)}</div>
+      <div class="readout"></div>`);
+    const cv = q('canvas'); let sec = false;
+    q('[data-sec]').onclick = e => { sec = !sec; e.target.classList.toggle('on', sec); q('[data-secctrl]').style.display = sec ? '' : 'none'; draw(); };
+    function draw(){
+      const t = +q('[data-k=t]').value, ta = +q('[data-k=a]').value, tb = +q('[data-k=b]').value;
+      q('[data-o=t]').textContent = t.toFixed(2)+' s'; q('[data-o=a]').textContent = ta.toFixed(2)+' s'; q('[data-o=b]').textContent = tb.toFixed(2)+' s';
+      const [g,w,h] = fit(cv); g.clearRect(0,0,w,h);
+      const L = 50, R = w-20, T = 20, B = h-34, PX = s => L+(R-L)*(s-t0)/(t1-t0), PY = v => B-(B-T)*(v-ymin)/(ymax-ymin);
+      g.strokeStyle = C.soft; g.lineWidth = 1.5; g.beginPath(); g.moveTo(L,T); g.lineTo(L,B); g.lineTo(R,B); g.stroke();
+      for (let s = Math.ceil(t0); s <= t1; s++) txt(g,s+' s',PX(s),B+18,'#5b5b5b',11,'center');
+      txt(g,'x',L+6,T+6,C.muted,13,'left',true); txt(g,'t',R-6,B-8,C.muted,13,'right',true);
+      g.strokeStyle = C.ink; g.lineWidth = 2.5; g.beginPath(); for (let s = t0; s <= t1+1e-9; s += (t1-t0)/250){ const p = [PX(s),PY(f(s))]; s===t0 ? g.moveTo(...p) : g.lineTo(...p); } g.stroke();
+      let vavg = null;
+      if (sec && Math.abs(tb-ta) > 1e-3){ vavg = (f(tb)-f(ta))/(tb-ta);
+        g.strokeStyle = C.red; g.setLineDash([6,5]); g.lineWidth = 2; g.beginPath(); g.moveTo(PX(ta),PY(f(ta))); g.lineTo(PX(tb),PY(f(tb))); g.stroke(); g.setLineDash([]);
+        [ta,tb].forEach((s,i) => { g.fillStyle = C.red; g.beginPath(); g.arc(PX(s),PY(f(s)),4,0,7); g.fill(); txt(g,'t_'+(i+1),PX(s),PY(f(s))+18,C.red,12,'center'); }); }
+      const v = d1(t), x = f(t), dt = (t1-t0)*.12;
+      g.strokeStyle = C.red; g.lineWidth = 2; g.beginPath(); g.moveTo(PX(t-dt),PY(x-v*dt)); g.lineTo(PX(t+dt),PY(x+v*dt)); g.stroke();
+      g.fillStyle = C.ink; g.beginPath(); g.arc(PX(t),PY(x),6,0,7); g.fill();
+      const flat = Math.abs(v) < (ymax-ymin)/(t1-t0)*.06;
+      if (flat) keyCard(g, w, 'Tangent is flat: v = 0, the object turns around here');
+      q('.readout').innerHTML = `<div><b>x</b>${f1(x,2)} m</div><div><b>v = slope of tangent</b><span style="color:${C.red}">${f1(flat?0:v,2)} m/s</span></div><div><b>a</b><span style="color:${C.amber}">${f1(d2(t),2)} m/s²</span></div><div><b>moving</b>${flat ? 'momentarily at rest' : v > 0 ? 'forward (+)' : 'backward (−)'}</div>`
+        + (vavg !== null ? `<div><b>v<sub>avg</sub> = slope of dashed line</b><span style="color:${C.red}">${f1(vavg,2)} m/s</span></div>` : '');
+    }
+    el.addEventListener('input', draw); addEventListener('resize', draw); draw();
+  };
+
+  /* ---------- equationPicker: the "what's missing" kinematic equations ---------- */
+  Lab.equationPicker = function(el){
+    const EQ = {dx:['1','v_f = v_i + at'], vf:['2','x_f - x_i = v_i t + \\tfrac12 a t^2'], t:['3','v_f^2 = v_i^2 + 2a(x_f - x_i)'], a:['4','x_f - x_i = \\tfrac12 (v_i + v_f)\\,t']};
+    const q = shell(el, `<p style="margin-top:0">Each equation leaves out one quantity. Pick the quantity your question <b>doesn't give you and doesn't ask for</b>:</p>
+      <div class="choices">${[['dx','Δx (displacement)'],['vf','v<sub>f</sub>'],['t','t'],['a','a'],['vi','v<sub>i</sub>']].map(([k,l]) => `<button class="ghost" data-m="${k}" type="button">${l}</button>`).join('')}</div>
+      <div class="eq" data-out style="display:none"></div>`);
+    el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => {
+      el.querySelectorAll('[data-m]').forEach(x => x.classList.remove('on')); b.classList.add('on');
+      const o = q('[data-out]'), m = b.dataset.m; o.style.display = 'block';
+      o.innerHTML = m === 'vi' ? `<div class="lbl">Not one of the four</div>None of the four equations leaves out v<sub>i</sub>. Find v<sub>i</sub> first with two of them (like Tutorial Q5), then continue.`
+        : `<div class="lbl">Use equation ${EQ[m][0]}, the one without that quantity</div><div data-k></div>`;
+      if (m !== 'vi'){ const k = o.querySelector('[data-k]'); window.katex ? katex.render(EQ[m][1], k, {displayMode:true}) : k.textContent = EQ[m][1]; }
+    });
+  };
+
+  /* ---------- freeFall: launcher with KEY POINT stops ---------- */
+  Lab.freeFall = function(el, o){
+    const G = 9.8, V0 = o.v ?? 15, H0 = o.h ?? 40;
+    const q = shell(el, `<canvas width="900" height="380" data-minh="340"></canvas><div class="ctrls">
+      ${slider('v','initial velocity v<sub>i</sub> (up = +)',-30,30,1,V0)}${slider('h','starting height above the ground',5,100,5,H0)}
+      <label class="btns"><button class="btn" data-play type="button">▶ Throw</button><button class="ghost" data-reset type="button">Reset</button></label></div><div class="readout"></div>`);
+    const cv = q('canvas'), S = {t:0, run:false, last:0, until:0, card:null};
+    const P = () => ({v:+q('[data-k=v]').value, H:+q('[data-k=h]').value});
+    const times = p => ({top: p.v > 0 ? p.v/G : null, g: (p.v + Math.sqrt(p.v*p.v + 2*G*p.H))/G});
+    function draw(){
+      const p = P(), tm = times(p); q('[data-o=v]').textContent = (p.v > 0 ? '+' : '') + p.v + ' m/s'; q('[data-o=h]').textContent = p.H + ' m';
+      const [g,w,h] = fit(cv); g.clearRect(0,0,w,h);
+      const yTop = p.v > 0 ? p.v*p.v/(2*G) : 0, yMin = -p.H, T = 64, B = h-30, PY = y => B-(B-T)*(y-yMin)/Math.max(1,yTop-yMin);
+      const sx = Math.min(250, w*.3), gx = w*.56, gw = w*.41, gh = (B-T)/2-22, lx = gx-14;
+      g.strokeStyle = C.muted; g.lineWidth = 2; g.beginPath(); g.moveTo(16,B); g.lineTo(w-16,B); g.stroke();
+      g.strokeStyle = C.ink; g.strokeRect(sx-105,PY(0),95,B-PY(0)); txt(g,p.H+' m',sx-57,(PY(0)+B)/2,C.muted,12,'center');
+      g.setLineDash([4,5]); g.strokeStyle = C.soft; g.beginPath(); g.moveTo(16,PY(0)); g.lineTo(lx,PY(0)); g.stroke(); txt(g,'y = 0',18,PY(0)-6,C.muted,12);
+      if (p.v > 0){ g.strokeStyle = C.red; g.beginPath(); g.moveTo(16,PY(yTop)); g.lineTo(lx,PY(yTop)); g.stroke(); txt(g,'max height',18,PY(yTop)-6,C.red,12); }
+      g.setLineDash([]);
+      const t = Math.min(S.t, tm.g), y = p.v*t - .5*G*t*t, v = p.v - G*t, X = sx+20, Y = PY(y);
+      arrow(g,X+18,Y,X+18,Y-v*2.2,C.red,4); txt(g,'v',X+26,Y-v*2.2+(v>0?12:-2),C.red,14,'left',true);
+      arrow(g,X-18,Y,X-18,Y+32,C.amber,3); txt(g,'a = −g',X-26,Y+30,C.amber,12,'right');
+      g.fillStyle = C.ink; g.beginPath(); g.arc(X,Y,8,0,7); g.fill();
+      const vmax = Math.max(Math.abs(p.v), Math.abs(p.v-G*tm.g));
+      [['y (m)', s => p.v*s-.5*G*s*s, C.ink, T-34, Math.max(yTop,1), yMin], ['v (m/s)', s => p.v-G*s, C.red, T+gh, vmax, -vmax]].forEach(([lab,fn,col,top,hi,lo]) => {
+        const PX = s => gx+gw*s/tm.g, QY = val => top+gh-gh*(val-lo)/((hi-lo)||1);
+        g.strokeStyle = C.soft; g.lineWidth = 1; g.strokeRect(gx,top,gw,gh); g.setLineDash([3,4]); g.beginPath(); g.moveTo(gx,QY(0)); g.lineTo(gx+gw,QY(0)); g.stroke(); g.setLineDash([]);
+        txt(g,lab,gx+6,top+14,C.muted,11); g.strokeStyle = col; g.lineWidth = 2; g.beginPath();
+        for (let s = 0; s <= t+1e-9; s += tm.g/200){ const c = [PX(s),QY(fn(s))]; s ? g.lineTo(...c) : g.moveTo(...c); } g.stroke();
+        g.fillStyle = col; g.beginPath(); g.arc(PX(t),QY(fn(t)),4,0,7); g.fill(); });
+      if (S.card) keyCard(g, w, S.card);
+      q('.readout').innerHTML = `<div><b>t</b>${f1(t,2)} s</div><div><b>y</b>${f1(y)} m</div><div><b>v</b><span style="color:${C.red}">${f1(v)} m/s</span></div><div><b>a</b><span style="color:${C.amber}">−9.8 m/s²</span></div>`
+        + (tm.top ? `<div><b>reaches the top at</b>${f1(tm.top,2)} s</div>` : '') + `<div><b>hits the ground at</b>${f1(tm.g,2)} s · ${f1(p.v-G*tm.g)} m/s</div>`;
+    }
+    function step(now){
+      if (!S.run) return; const p = P(), tm = times(p);
+      if (now < S.until){ S.last = now; draw(); return requestAnimationFrame(step); }
+      S.card = null; const nt = S.t + Math.min(.05,(now-S.last)/1000)*.8; S.last = now;
+      if (tm.top && S.t < tm.top && nt >= tm.top){ S.t = tm.top; S.card = 'At max height: v = 0, but a is still −g'; S.until = now+1800; }
+      else if (tm.top && S.t < 2*tm.top && nt >= 2*tm.top && 2*tm.top < tm.g){ S.t = 2*tm.top; S.card = 'Back at y = 0: v = −v_i (same size, opposite sign)'; S.until = now+1800; }
+      else if (nt >= tm.g){ S.t = tm.g; S.card = 'Just before the ground: v < 0 (moving down)'; S.run = false; q('[data-play]').textContent = '▶ Throw'; draw(); return; }
+      else S.t = nt;
+      draw(); requestAnimationFrame(step);
+    }
+    const stopRun = () => { S.run = false; S.t = 0; S.card = null; q('[data-play]').textContent = '▶ Throw'; };
+    q('[data-play]').onclick = () => { const p = P(); S.t = 0; S.card = p.v > 0 ? 'At launch: y = 0, v = v_i > 0 (up)' : p.v < 0 ? 'At launch: y = 0, v = v_i < 0 (thrown down)' : 'Dropped: y = 0, v = 0'; S.run = true; S.last = performance.now(); S.until = S.last+1400; q('[data-play]').textContent = '↻ Again'; requestAnimationFrame(step); };
+    q('[data-reset]').onclick = () => { q('[data-k=v]').value = V0; q('[data-k=h]').value = H0; stopRun(); draw(); };
+    el.addEventListener('input', () => { stopRun(); draw(); }); addEventListener('resize', draw); draw();
+  };
+
+  /* ================= live animations (calm "showreel" style) ================= */
+  const Anim = {};
+  function frame(g, w, h, title, stage, progress, clock){ // corner brackets, labels, timeline
+    const m = 14, k = 14; g.strokeStyle = '#3a3d44'; g.lineWidth = 1;
+    [[m,m,1,1],[w-m,m,-1,1],[m,h-m,1,-1],[w-m,h-m,-1,-1]].forEach(([x,y,sx,sy]) => { g.beginPath(); g.moveTo(x,y+sy*k); g.lineTo(x,y); g.lineTo(x+sx*k,y); g.stroke(); });
+    g.save(); g.font = '10px '+MONO; g.fillStyle = '#8b8f98'; g.textAlign = 'left'; g.fillText(title.toUpperCase().split('').join(' '), m+12, m+16);
+    g.textAlign = 'right'; g.fillText(stage, w-m-12, m+16); g.fillStyle = '#5c6068'; g.fillText(clock, w-m-12, h-m-14); g.restore();
+    const tx0 = m+12, tx1 = w-m-12, ty = h-m-4; g.strokeStyle = '#23262c'; g.beginPath(); g.moveTo(tx0,ty); g.lineTo(tx1,ty); g.stroke();
+    g.strokeStyle = C.red; g.globalAlpha = .7; g.beginPath(); g.moveTo(tx0,ty); g.lineTo(tx0+(tx1-tx0)*progress,ty); g.stroke(); g.globalAlpha = 1;
+  }
+  const ease = x => x < .5 ? 2*x*x : 1 - Math.pow(-2*x+2,2)/2;
+
+  /* distance vs displacement: dot goes right, turns, comes part of the way back */
+  Anim.distanceDisplacement = function(cv, o){
+    const SEG = [ {k:'stop', d:1.5, card:'At the start: distance = 0, Δx = 0'},
+                  {k:'move', d:2.4, from:0, to:1},
+                  {k:'stop', d:2.0, card:'Before turning back: distance = |Δx|'},
+                  {k:'move', d:1.8, from:1, to:2},
+                  {k:'stop', d:2.2, card:'After turning back: distance > |Δx|'},
+                  {k:'fade', d:.6} ];
+    const TOTAL = SEG.reduce((a,s) => a+s.d, 0), trail = [];
+    return function draw(T){
+      const [g,w,h] = fit(cv); const t = T % TOTAL;
+      let acc = 0, seg = SEG[0], u = 0, s = 0;
+      for (const S of SEG){ if (t < acc + S.d){ seg = S; u = (t-acc)/S.d; break; } acc += S.d; if (S.k === 'move') s = S.to; }
+      if (seg.k === 'move') s = seg.from + (seg.to-seg.from)*ease(u);
+      if (t < .02) trail.length = 0;
+      const X0 = w*.14, XT = w*.84, XE = w*.46, ty = h*.46;
+      const x = s <= 1 ? X0 + (XT-X0)*s : XT - (XT-XE)*(s-1);
+      const walked = s <= 1 ? (XT-X0)*s : (XT-X0) + (XT-XE)*(s-1), disp = x - X0;
+      const alpha = seg.k === 'fade' ? 1-u : 1;
+      g.fillStyle = C.bg2; g.fillRect(0,0,w,h);
+      // faint guides
+      g.strokeStyle = C.faint; g.lineWidth = 1; for (let gx = X0; gx <= XT+1; gx += (XT-X0)/10){ g.beginPath(); g.moveTo(gx,ty-6); g.lineTo(gx,ty+6); g.stroke(); }
+      g.beginPath(); g.moveTo(w*.08,ty); g.lineTo(w*.92,ty); g.stroke();
+      g.globalAlpha = alpha;
+      // path travelled = distance (glowing red, two lanes)
+      const l1 = ty-16, l2 = ty-30;
+      g.save(); g.shadowColor = C.red; g.shadowBlur = 10; g.strokeStyle = C.red; g.lineWidth = 2.2; g.lineCap = 'round'; g.beginPath();
+      if (s > 0){ g.moveTo(X0,l1); g.lineTo(Math.min(x,XT) + (s>1 ? XT-Math.min(x,XT) : 0), l1); }
+      if (s > 1){ g.lineTo(XT,l2); g.lineTo(x,l2); }
+      g.stroke(); g.restore();
+      // displacement arrow (white)
+      if (Math.abs(disp) > 4) arrow(g, X0, ty, x, ty, C.ink, 2.5);
+      // trail + dot
+      trail.push([x,ty]); if (trail.length > 26) trail.shift();
+      trail.forEach(([px,py],i) => { g.fillStyle = `rgba(242,242,242,${(i/trail.length)*.25})`; g.beginPath(); g.arc(px,py,2+i/trail.length*3,0,7); g.fill(); });
+      g.save(); g.shadowColor = '#fff'; g.shadowBlur = 14; g.fillStyle = C.ink; g.beginPath(); g.arc(x,ty,6,0,7); g.fill(); g.restore();
+      txt(g,'x_i',X0,ty+24,'#7b7f88',13,'center',false,MONO); if (seg !== SEG[0] && s >= 2) txt(g,'x_f',x,ty+24,C.ink,13,'center',false,MONO);
+      // bars
+      const bx = w*.14, bw = (XT-X0)*.6/((XT-X0)+(XT-XE)), by1 = h*.68, by2 = h*.78;
+      txt(g,'distance',bx-10,by1+4,C.red,11,'right',false,MONO); txt(g,'|Δx|',bx-10,by2+4,C.ink,11,'right',false,MONO);
+      g.save(); g.shadowColor = C.red; g.shadowBlur = 8; g.fillStyle = C.red; g.fillRect(bx,by1-4,walked*bw*1.0,8); g.restore();
+      g.fillStyle = C.ink; g.fillRect(bx,by2-4,Math.abs(disp)*bw,8);
+      // quiet formula
+      txt(g,'Δx = x_f − x_i',w-26,h*.73,'#6e727b',15,'right',false,MONO);
+      txt(g,'distance = sum of |every piece|',w-26,h*.73+22,'#55595f',11,'right',false,MONO);
+      g.globalAlpha = 1;
+      const stageIdx = SEG.filter(x => x.k === 'stop').indexOf(seg);
+      frame(g, w, h, 'distance vs displacement', stageIdx >= 0 ? `0${stageIdx+1} / 03` : '', t/TOTAL, 't = ' + t.toFixed(2) + ' s');
+      if (seg.k === 'stop') { g.globalAlpha = Math.min(1, u*6); keyCard(g, w, seg.card, 24, 34); g.globalAlpha = 1; }
+    };
+  };
+
+  /* constant acceleration: a cart slows down, stops, comes back; x–t, v–t, a–t draw themselves */
+  Anim.constantAcceleration = function(cv, o){
+    // v0 = +10 m/s forward, a = −5 m/s² backward: every second v changes by −5 m/s
+    const V0 = 10, A = -5, TT = 4, XMAX = 10;
+    const CAP = [
+      'Start: v = +10 m/s forward, but a = −5 m/s² points backward',
+      'After 1 s: v = 10 − 5 = 5 m/s. The acceleration took away 5 m/s, so it slows down',
+      'After 2 s: v = 5 − 5 = 0. It stops for an instant, and x is at its largest: 10 m',
+      'After 3 s: v = 0 − 5 = −5 m/s. Now it moves backward and speeds up',
+      'After 4 s: v = −10 m/s. Back at x = 0 with the same speed as the start, in the opposite direction' ];
+    const SEG = []; for (let s = 0; s <= TT; s++){ SEG.push({k:'stop', d:s === 0 ? 2.4 : 2.8, at:s, card:CAP[s]}); if (s < TT) SEG.push({k:'move', d:1.5, from:s, to:s+1}); }
+    SEG.push({k:'fade', d:.6, at:TT});
+    const TOTAL = SEG.reduce((a,s) => a+s.d, 0);
+    const X = t => V0*t + .5*A*t*t, V = t => V0 + A*t, f1 = n => (Math.abs(n) < .005 ? 0 : n).toFixed(1);
+    const sgn = n => n > .005 ? '+' + f1(n) : f1(n);
+    return function draw(T){
+      const [g,w,h] = fit(cv); const t0 = T % TOTAL, narrow = w < 560;
+      let acc = 0, seg = SEG[0], u = 0;
+      for (const S of SEG){ if (t0 < acc + S.d){ seg = S; u = (t0-acc)/S.d; break; } acc += S.d; }
+      const t = seg.k === 'move' ? seg.from + (seg.to-seg.from)*u : seg.at, alpha = seg.k === 'fade' ? 1-u : 1, v = V(t);
+      g.fillStyle = C.bg2; g.fillRect(0,0,w,h); g.globalAlpha = alpha;
+
+      // ---- track with metre ticks and a mark at every whole second ----
+      const L = w*.14, R = w*.9, ty = narrow ? 128 : 120, PXm = m => L + (R-L)*m/XMAX, cx = PXm(X(t));
+      g.strokeStyle = '#2a2d33'; g.lineWidth = 1; g.beginPath(); g.moveTo(w*.06,ty+12); g.lineTo(w*.94,ty+12); g.stroke();
+      for (let k = 0; k <= 10; k++){ const gx = PXm(k); g.beginPath(); g.moveTo(gx,ty+8); g.lineTo(gx,ty+16); g.stroke();
+        if (k % (narrow ? 5 : 2) === 0) txt(g, k + ' m', gx, ty+30, '#6e727b', 10, 'center', false, MONO); }
+      const marks = {}; for (let s = 0; s <= Math.floor(t+1e-6); s++){ const k = X(s).toFixed(2); (marks[k] = marks[k] || []).push(s + ' s'); } // where it was at each second
+      Object.entries(marks).forEach(([m, ls]) => { const mx = PXm(+m); g.fillStyle = 'rgba(242,242,242,.4)'; g.beginPath(); g.arc(mx, ty+12, 3.5, 0, 7); g.fill();
+        txt(g, ls.join(' · '), mx, ty+44, '#8b8f98', 10, 'center', true, MONO); });
+      g.save(); g.shadowColor = '#fff'; g.shadowBlur = 12; g.fillStyle = C.ink; g.fillRect(cx-14,ty-4,28,14); g.restore();
+      // v arrow: length = speed, labelled with its value
+      const vk = Math.min((R-L)*.02, (L - 8)/10), lx = Math.max(70, Math.min(w-70, cx)); // labels stay inside the canvas
+      if (Math.abs(v) > .05) arrow(g,cx,ty-14,cx+v*vk,ty-14,C.red,3);
+      txt(g,'v = ' + sgn(v) + ' m/s',lx,ty-26,C.red,13,'center',true,MONO);
+      const al = 5*vk; arrow(g,cx+al/2,ty-48,cx-al/2,ty-48,C.amber,2.5); txt(g,'a = −5 m/s²',lx,ty-60,C.amber,12,'center',true,MONO);
+
+      // ---- live readout ----
+      const ry = ty + 58, cells = [['t', f1(t) + ' s', C.ink], ['x', f1(X(t)) + ' m', C.ink], ['v', sgn(v) + ' m/s', C.red], ['speed', f1(Math.abs(v)) + ' m/s', C.red], ['a', '−5 m/s²', C.amber]];
+      const cw = (w*.88)/cells.length, rx0 = w*.06;
+      cells.forEach(([k,val,col],i) => { const x = rx0 + i*cw; g.strokeStyle = '#23262c'; g.strokeRect(x+2, ry, cw-4, narrow ? 40 : 44);
+        txt(g, k, x+10, ry+14, '#6e727b', 10, 'left', false, MONO); txt(g, val, x+10, ry+(narrow ? 33 : 36), col, narrow ? 12 : 17, 'left', true, MONO); });
+
+      // ---- graphs: v–t with a −5 m/s step every second, and x–t ----
+      const gy0 = ry + (narrow ? 82 : 92), gh = h - gy0 - 46, gw = w*.4, gx = [w*.07, w*.53];
+      const P = [ {lab:'v (m/s)', f:V, lo:-12, hi:12, col:C.red, ticks:[10,5,0,-5,-10]},
+                  {lab:'x (m)', f:X, lo:0, hi:11, col:C.ink, ticks:[0,5,10]} ];
+      P.forEach((p,i) => {
+        const x0 = gx[i] + (narrow ? 22 : 30), W = gw - (narrow ? 22 : 30), PX = s => x0 + W*s/TT, PY = val => gy0 + gh - gh*(val-p.lo)/(p.hi-p.lo);
+        g.strokeStyle = '#2a2d33'; g.lineWidth = 1; g.beginPath(); g.moveTo(x0,gy0); g.lineTo(x0,gy0+gh); g.lineTo(x0+W,gy0+gh); g.stroke();
+        p.ticks.forEach(k => { txt(g, k, x0-6, PY(k)+4, '#6e727b', 10, 'right', false, MONO); if (k === 0 && p.lo < 0){ g.setLineDash([3,4]); g.beginPath(); g.moveTo(x0,PY(0)); g.lineTo(x0+W,PY(0)); g.stroke(); g.setLineDash([]); } });
+        for (let s = 1; s <= TT; s++) txt(g, s, PX(s), gy0+gh+14, '#5c6068', 10, 'center', false, MONO);
+        txt(g, p.lab, x0, gy0-10, p.col, 12, 'left', true, MONO); if (i === 0 && !narrow) txt(g, '· goes down 5 every second', x0+66, gy0-10, C.amber, 11, 'left', false, MONO); txt(g, 't (s)', x0+W, gy0+gh+28, '#5c6068', 10, 'right', false, MONO);
+        if (t > .01){ g.save(); g.shadowColor = p.col; g.shadowBlur = 8; g.strokeStyle = p.col; g.lineWidth = 2; g.beginPath();
+          for (let s = 0; s <= t+1e-9; s += TT/160){ const c = [PX(s),PY(p.f(s))]; s ? g.lineTo(...c) : g.moveTo(...c); } g.stroke(); g.restore(); }
+        for (let s = 0; s <= Math.floor(t+1e-6); s++){ g.fillStyle = p.col; g.beginPath(); g.arc(PX(s),PY(p.f(s)),3,0,7); g.fill();
+          if (i === 0 && s > 0){ // the "−5" step each second, in amber
+            g.strokeStyle = C.amber; g.globalAlpha = alpha*.8; g.setLineDash([2,3]); g.beginPath(); g.moveTo(PX(s-1),PY(V(s-1))); g.lineTo(PX(s),PY(V(s-1))); g.lineTo(PX(s),PY(V(s))); g.stroke(); g.setLineDash([]); g.globalAlpha = alpha;
+            txt(g, '−5', PX(s)+4, (PY(V(s-1))+PY(V(s)))/2+4, C.amber, 11, 'left', true, MONO); } }
+        g.save(); g.shadowColor = p.col; g.shadowBlur = 10; g.fillStyle = p.col; g.beginPath(); g.arc(PX(t),PY(p.f(t)),4.5,0,7); g.fill(); g.restore();
+      });
+      g.globalAlpha = 1;
+      const stops = SEG.filter(x => x.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, 'constant acceleration', si >= 0 ? `0${si+1} / 0${stops.length}` : '', t0/TOTAL, '');
+      if (seg.k === 'stop') keyCard(g, w, seg.card);
+    };
+  };
+
+  /* ================= Probability & Statistics ================= */
+  function die(g, cx, cy, s, n, col){ // small die face with n pips
+    const r = s*.18, x = cx-s/2, y = cy-s/2; g.save(); g.strokeStyle = col; g.lineWidth = 1.4; g.fillStyle = '#141414';
+    g.beginPath(); g.roundRect ? g.roundRect(x,y,s,s,r) : g.rect(x,y,s,s); g.fill(); g.stroke();
+    const P = {1:[[1,1]],2:[[0,0],[2,2]],3:[[0,0],[1,1],[2,2]],4:[[0,0],[2,0],[0,2],[2,2]],5:[[0,0],[2,0],[1,1],[0,2],[2,2]],6:[[0,0],[2,0],[0,1],[2,1],[0,2],[2,2]]}[n];
+    g.fillStyle = col; P.forEach(([i,j]) => { g.beginPath(); g.arc(x+s*(.25+i*.25), y+s*(.25+j*.25), s*.085, 0, 7); g.fill(); }); g.restore();
+  }
+  const RED_FILL = 'rgba(208,2,27,.55)';
+  const setStr = a => a.length ? '{' + a.join(', ') + '}' : '∅';
+
+  /* ---------- diceGrid: two dice, 36 outcomes (x, y); an event lights up, optional complement ---------- */
+  Lab.diceGrid = function(el, o){
+    const R = (o.rules || [['x + y &lt; 8','x+y<8'], ['x &gt; y','x>y'], ['x + y = 10','x+y==10'], ['x + y &gt; 8','x+y>8'], ['a 2 on either die','x==2||y==2'], ['x &gt; 4','x>4']])
+      .map(([l,e]) => [l, new Function('x','y','return ' + e)]);
+    let ri = o.rule || 0, comp = !!o.complement;
+    const q = shell(el, `<div class="choices">${R.map((r,i) => `<button class="ghost" type="button" data-i="${i}">E: ${r[0]}</button>`).join('')}</div>
+      <div class="choices"><button class="ghost" type="button" data-c>Show the complement E′</button></div>
+      <canvas width="900" height="400" data-minh="330"></canvas><div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>`);
+    const cv = q('canvas');
+    el.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { ri = +b.dataset.i; draw(); });
+    q('[data-c]').onclick = () => { comp = !comp; draw(); };
+    function draw(){
+      el.querySelectorAll('[data-i]').forEach(b => b.classList.toggle('on', +b.dataset.i === ri)); q('[data-c]').classList.toggle('on', comp);
+      const f = R[ri][1], [g,w,h] = fit(cv); g.clearRect(0,0,w,h);
+      const cs = Math.min((w-80)/6, (h-80)/6, 58), X0 = 70, Y0 = 70, shown = [];
+      txt(g,'2nd die (y) →',X0,16,C.red,12,'left',true,MONO); g.save(); g.translate(14,Y0); g.rotate(Math.PI/2); txt(g,'1st die (x) →',0,0,C.ink,12,'left',true,MONO); g.restore();
+      const ds = Math.min(26, cs*.5); for (let k = 1; k <= 6; k++){ die(g,X0+(k-.5)*cs,Y0-ds/2-8,ds,k,C.red); die(g,X0-ds/2-8,Y0+(k-.5)*cs,ds,k,C.ink); }
+      let n = 0;
+      for (let x = 1; x <= 6; x++) for (let y = 1; y <= 6; y++){
+        const inE = !!f(x,y); if (inE) n++; const on = comp ? !inE : inE; if (on) shown.push(`(${x},${y})`);
+        const cx = X0+(y-1)*cs, cy = Y0+(x-1)*cs;
+        if (on){ g.save(); g.shadowColor = C.red; g.shadowBlur = 8; g.fillStyle = RED_FILL; g.fillRect(cx+2,cy+2,cs-4,cs-4); g.restore(); }
+        else { g.fillStyle = '#141414'; g.fillRect(cx+2,cy+2,cs-4,cs-4); }
+        g.strokeStyle = on ? C.red : C.soft; g.lineWidth = 1; g.strokeRect(cx+2.5,cy+2.5,cs-5,cs-5);
+        txt(g,`${x},${y}`,cx+cs/2,cy+cs/2+4,on ? C.ink : '#5b5b5b',Math.max(10,cs*.24),'center',false,MONO);
+      }
+      const name = comp ? 'E′' : 'E', cnt = comp ? 36-n : n;
+      if (w >= 560){ const rx = X0 + 6*cs + 40;
+        txt(g,'n(S) = 36',rx,Y0+20,C.muted,14,'left',false,MONO);
+        txt(g,`n(E) = ${n}`,rx,Y0+56,comp ? '#8a8a8a' : C.ink,22,'left',true,MONO);
+        txt(g,`n(E′) = ${36-n}`,rx,Y0+92,comp ? C.ink : '#8a8a8a',22,'left',true,MONO);
+        if (comp) txt(g,`${n} + ${36-n} = 36`,rx,Y0+130,C.red,16,'left',true,MONO); }
+      q('.readout').innerHTML = `<div><b>${name} = ${comp ? 'not (' + R[ri][0] + ')' : R[ri][0]}</b>${cnt} of 36 outcomes</div><div style="flex-basis:100%"><b>${name}</b><span style="font-family:var(--mono);font-size:12.5px">${setStr(shown)}</span></div>`;
+      q('[data-verdict]').innerHTML = `<div>` + (comp
+        ? `E′ holds every outcome of S that is <b>not</b> in E. E and E′ share nothing and together fill S: ${n} + ${36-n} = 36.`
+        : `An event is a <b>subset</b> of S: here ${n} of the 36 outcomes make "${R[ri][0]}" true.`) + `</div>`;
+    }
+    addEventListener('resize', draw); draw();
+  };
+
+  /* ---------- Venn helpers ---------- */
+  function vennFill(g, op, A, B, rect, alpha=1){
+    const circ = (c) => { g.moveTo(c[0]+c[2],c[1]); g.arc(c[0],c[1],c[2],0,Math.PI*2); };
+    g.save(); g.globalAlpha *= alpha; g.fillStyle = RED_FILL; g.shadowColor = C.red; g.shadowBlur = 12;
+    if (op === 'and' || op === 'minus'){ g.beginPath(); circ(A); g.clip(); }
+    g.beginPath();
+    if (op === 'and') { circ(B); g.fill(); }
+    else if (op === 'or') { circ(A); circ(B); g.fill(); }
+    else if (op === 'notA') { g.rect(...rect); circ(A); g.fill('evenodd'); }
+    else if (op === 'minus') { g.rect(...rect); circ(B); g.fill('evenodd'); }
+    g.restore();
+  }
+  function vennLines(g, A, B, rect){
+    g.strokeStyle = '#5b5b5b'; g.lineWidth = 1; g.strokeRect(...rect); txt(g,'S',rect[0]+10,rect[1]+18,'#8a8a8a',14,'left',true,MONO);
+    g.lineWidth = 2; g.strokeStyle = C.ink; g.beginPath(); g.arc(A[0],A[1],A[2],0,7); g.stroke();
+    g.strokeStyle = C.red; g.beginPath(); g.arc(B[0],B[1],B[2],0,7); g.stroke();
+    txt(g,'A',A[0]-A[2]*.72,A[1]-A[2]*.72,C.ink,15,'center',true,MONO); txt(g,'B',B[0]+B[2]*.72,B[1]-B[2]*.72,C.red,15,'center',true,MONO);
+  }
+
+  /* ---------- vennDie: one die, S = {1..6}; pick A, B and an operation ---------- */
+  Lab.vennDie = function(el, o){
+    const EV = o.events || [['even',[2,4,6]], ['odd',[1,3,5]], ['greater than 3',[4,5,6]], ['divisible by 3',[3,6]], ['less than 3',[1,2]]];
+    const OPS = [['and','A ∩ B'], ['or','A ∪ B'], ['notA','A′'], ['minus','A − B']];
+    let a = o.a ?? 0, b = o.b ?? 2, op = o.op || 'and';
+    const row = (k, lab) => `<div class="choices"><b style="align-self:center;min-width:22px;color:${k === 'a' ? C.ink : C.red}">${lab}</b>${EV.map((e,i) => `<button class="ghost" type="button" data-${k}="${i}">${e[0]}</button>`).join('')}</div>`;
+    const q = shell(el, row('a','A') + row('b','B') + `<div class="choices"><b style="align-self:center;min-width:22px;color:${C.muted}">→</b>${OPS.map(([k,l]) => `<button class="ghost" type="button" data-op="${k}">${l}</button>`).join('')}</div>
+      <canvas width="900" height="360" data-minh="260"></canvas><div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>`);
+    const cv = q('canvas');
+    el.addEventListener('click', e => { const t = e.target.closest('button'); if (!t) return;
+      if (t.dataset.a) a = +t.dataset.a; else if (t.dataset.b) b = +t.dataset.b; else if (t.dataset.op) op = t.dataset.op; else return; draw(); });
+    function draw(){
+      el.querySelectorAll('[data-a]').forEach(x => x.classList.toggle('on', +x.dataset.a === a));
+      el.querySelectorAll('[data-b]').forEach(x => x.classList.toggle('on', +x.dataset.b === b));
+      el.querySelectorAll('[data-op]').forEach(x => x.classList.toggle('on', x.dataset.op === op));
+      const SA = EV[a][1], SB = EV[b][1], inA = n => SA.includes(n), inB = n => SB.includes(n), S = [1,2,3,4,5,6];
+      const both = S.filter(n => inA(n) && inB(n)), res = S.filter(n => op === 'and' ? inA(n) && inB(n) : op === 'or' ? inA(n) || inB(n) : op === 'notA' ? !inA(n) : inA(n) && !inB(n));
+      const [g,w,h] = fit(cv); g.clearRect(0,0,w,h);
+      const rect = [16,16,w-32,h-32], cy = h/2 + 6, r = Math.min(h*.33, w*.18), apart = !both.length;
+      const A = [w/2 - r*(apart ? 1.18 : .6), cy, r], B = [w/2 + r*(apart ? 1.18 : .6), cy, r];
+      vennFill(g, op, A, B, rect); vennLines(g, A, B, rect);
+      const place = (list, x) => list.forEach((n,k) => txt(g, n, x, cy + (k-(list.length-1)/2)*24 + 6, res.includes(n) ? C.ink : '#6b6b6b', 18, 'center', true, MONO));
+      place(S.filter(n => inA(n) && !inB(n)), apart ? A[0] : A[0] - r*.45);
+      place(both, w/2);
+      place(S.filter(n => inB(n) && !inA(n)), apart ? B[0] : B[0] + r*.45);
+      const spots = [[w/2, 40], [44, h-30], [w-44, h-30], [w/2, h-26], [w-44, 40], [70, 40]];
+      S.filter(n => !inA(n) && !inB(n)).forEach((n,k) => txt(g, n, spots[k][0], spots[k][1], res.includes(n) ? C.ink : '#6b6b6b', 18, 'center', true, MONO));
+      const opName = OPS.find(x => x[0] === op)[1];
+      q('.readout').innerHTML = `<div><b>A (${EV[a][0]})</b>${setStr(SA)}</div><div><b>B (${EV[b][0]})</b>${setStr(SB)}</div><div><b>${opName}</b><span style="color:${C.red}">${setStr(res)}</span></div>`;
+      q('[data-verdict]').innerHTML = `<div>` + (apart
+        ? `A ∩ B = ∅: A and B have no outcomes in common, so they are <b>mutually exclusive (disjoint)</b>. They can't happen together.`
+        : { and: `A ∩ B = the outcomes in A <b>and</b> in B (the common ones).`, or: `A ∪ B = everything in A <b>or</b> B or both. A repeated outcome is written only once.`,
+            notA: `A′ = everything in S that is <b>not</b> in A.`, minus: `A − B = the outcomes in A but <b>not</b> in B (A without A ∩ B).` }[op]) + `</div>`;
+    }
+    addEventListener('resize', draw); draw();
+  };
+
+  /* tree diagram: coin, then a 2nd coin (after H) or a die (after T); each path = one outcome */
+  Anim.treeDiagram = function(cv, o){
+    const KIDS = [['H',['H','T']], ['T',['1','2','3','4','5','6']]];
+    const SEG = [ {k:'stop', d:1.6, card:'Draw a tree one stage at a time'},
+                  {k:'grow1', d:1.4},
+                  {k:'stop', d:1.8, card:'Stage 1: the coin gives H or T'},
+                  {k:'grow2', d:1.8},
+                  {k:'trace', d:3.6},
+                  {k:'stop', d:2.2, card:'Each path from start to end = one outcome'},
+                  {k:'stop', d:2.6, card:'8 outcomes: S = {HH, HT, T1, T2, T3, T4, T5, T6}'},
+                  {k:'fade', d:.6} ];
+    const TOTAL = SEG.reduce((a,s) => a+s.d, 0);
+    const leaves = []; KIDS.forEach(([p,ks]) => ks.forEach(k => leaves.push([p,k])));
+    const edge = (g,x1,y1,x2,y2,p,col,lw) => { if (p <= 0) return; g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); g.moveTo(x1,y1); g.lineTo(x1+(x2-x1)*p, y1+(y2-y1)*p); g.stroke(); };
+    return function draw(T){
+      const [g,w,h] = fit(cv); const t = T % TOTAL;
+      let acc = 0, seg = SEG[0], u = 0, idx = 0;
+      for (let i = 0; i < SEG.length; i++){ if (t < acc + SEG[i].d){ seg = SEG[i]; idx = i; u = (t-acc)/SEG[i].d; break; } acc += SEG[i].d; }
+      const p1 = idx > 1 ? 1 : idx === 1 ? ease(u) : 0, p2 = idx > 3 ? 1 : idx === 3 ? ease(u) : 0;
+      const traced = idx > 4 ? 8 : idx === 4 ? Math.min(8, u*8.6) : 0, alpha = seg.k === 'fade' ? 1-u : 1;
+      const narrow = w < 560, top = 68, bot = h - 40;
+      const x0 = w*.08, x1 = w*(narrow ? .3 : .26), x2 = w*(narrow ? .56 : .46), xl = x2 + 14;
+      const ly = leaves.map((_,i) => top + (bot-top)*i/7), ny = [ (ly[0]+ly[1])/2, (ly[2]+ly[7])/2 ], y0 = (ny[0]+ny[1])/2;
+      g.fillStyle = C.bg2; g.fillRect(0,0,w,h); g.globalAlpha = alpha;
+      txt(g,'stage 1',x1,top-14,'#5c6068',10,'center',false,MONO); txt(g,'stage 2',x2,top-14,'#5c6068',10,'center',false,MONO);
+      if (!narrow) txt(g,'outcomes',xl+40,top-14,'#5c6068',10,'center',false,MONO);
+      KIDS.forEach(([p], i) => edge(g,x0,y0,x1,ny[i],p1,'#6e727b',1.5));
+      leaves.forEach(([p], i) => edge(g,x1,ny[p === 'H' ? 0 : 1],x2,ly[i],p2,'#6e727b',1.5));
+      const cur = Math.floor(traced);
+      if (idx === 4 && cur < 8){ const i = cur, pi = leaves[i][0] === 'H' ? 0 : 1;
+        g.save(); g.shadowColor = C.red; g.shadowBlur = 10; edge(g,x0,y0,x1,ny[pi],1,C.red,2.5); edge(g,x1,ny[pi],x2,ly[i],1,C.red,2.5); g.restore(); }
+      const dot = (x,y,col,r=4) => { g.fillStyle = col; g.beginPath(); g.arc(x,y,r,0,7); g.fill(); };
+      g.save(); g.shadowColor = '#fff'; g.shadowBlur = 10; dot(x0,y0,C.ink,6); g.restore(); txt(g,'start',x0,y0+20,'#7b7f88',11,'center',false,MONO);
+      if (p1 >= 1) KIDS.forEach(([p], i) => { dot(x1,ny[i],C.ink); txt(g,p,x1,ny[i]-9,C.ink,14,'center',true,MONO); });
+      if (p2 >= 1) leaves.forEach(([p,k], i) => { dot(x2,ly[i],'#9a9a9a',3); txt(g,k,x2-10,ly[i]+4,'#9a9a9a',12,'right',false,MONO); });
+      leaves.forEach(([p,k], i) => { if (i < traced) txt(g,p+k,xl,ly[i]+5,i === cur && idx === 4 ? C.red : C.ink,14,'left',true,MONO); });
+      if (!narrow && traced > 0) txt(g,'n = ' + Math.min(8, Math.ceil(traced)),w*.8,h*.42,C.ink,28,'center',true,MONO);
+      g.globalAlpha = 1;
+      const stops = SEG.filter(x => x.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, 'tree diagram', si >= 0 ? `0${si+1} / 0${stops.length}` : '', t/TOTAL, 't = ' + t.toFixed(2) + ' s');
+      if (seg.k === 'stop'){ g.globalAlpha = Math.min(1, u*6); keyCard(g, w, seg.card, 24, h - (narrow ? 92 : 74)); g.globalAlpha = 1; }
+    };
+  };
+
+  /* Venn operations: disjoint → overlap (∩) → union (∪) → complement (′) */
+  Anim.vennOps = function(cv, o){
+    const SEG = [ {k:'stop', d:2.2, s:0, card:'No common outcomes: A ∩ B = ∅, so A and B are mutually exclusive'},
+                  {k:'move', d:2.0},
+                  {k:'stop', d:2.2, s:1, op:'and', card:'The overlap is A ∩ B: A and B happen together'},
+                  {k:'stop', d:2.2, s:1, op:'or', card:'A ∪ B: A happens, B happens, or both'},
+                  {k:'stop', d:2.2, s:1, op:'notA', card:'A′: everything in S that is not in A'},
+                  {k:'fade', d:.6, s:1, op:'notA'} ];
+    const TOTAL = SEG.reduce((a,s) => a+s.d, 0);
+    return function draw(T){
+      const [g,w,h] = fit(cv); const t = T % TOTAL;
+      let acc = 0, seg = SEG[0], u = 0;
+      for (const S of SEG){ if (t < acc + S.d){ seg = S; u = (t-acc)/S.d; break; } acc += S.d; }
+      const s = seg.k === 'move' ? ease(u) : seg.s, alpha = seg.k === 'fade' ? 1-u : 1, narrow = w < 560;
+      const top = 40, rect = [w*.08, top, w*.84, h-top-34], cy = top + rect[3]/2;
+      const r = Math.min(rect[3]*.4, w*.17), off = r*(1.3 - .7*s), A = [w/2-off, cy, r], B = [w/2+off, cy, r];
+      g.fillStyle = C.bg2; g.fillRect(0,0,w,h); g.globalAlpha = alpha;
+      if (seg.op) vennFill(g, seg.op, A, B, rect, Math.min(1, u*4) * (seg.k === 'fade' ? 1 : 1));
+      vennLines(g, A, B, rect);
+      if (seg.op) txt(g, {and:'A ∩ B', or:'A ∪ B', notA:'A′'}[seg.op], rect[0]+rect[2]-12, rect[1]+20, C.red, 15, 'right', true, MONO);
+      g.globalAlpha = 1;
+      const stops = SEG.filter(x => x.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, 'operations with events', si >= 0 ? `0${si+1} / 0${stops.length}` : '', t/TOTAL, 't = ' + t.toFixed(2) + ' s');
+      if (seg.k === 'stop'){ g.globalAlpha = Math.min(1, u*6); keyCard(g, w, seg.card, 24, 34); g.globalAlpha = 1; }
+    };
+  };
+
+  /* ================= Calculus 1 ================= */
+  const cfn = (src, arg) => { try { const f = new Function(arg, 'return ' + src); return v => { try { const r = f(v); return typeof r === 'number' ? r : NaN; } catch(e){ return NaN; } }; } catch(e){ return () => NaN; } };
+  const niceStep = span => span > 40 ? 10 : span > 20 ? 5 : span > 10 ? 2 : 1;
+  const num2 = v => f1(v, 2);
+
+  /* ---------- signChart: solve an inequality by testing the intervals ---------- */
+  Lab.signChart = function(el, o){
+    const P = o.presets || []; let pi = Math.min(o.preset || 0, P.length-1);
+    const q = shell(el, `<div class="choices">${P.map((p,i) => `<button class="ghost" type="button" data-p="${i}">${p.label}</button>`).join('')}</div>
+      <canvas width="900" height="260" data-minh="240"></canvas><div class="ctrls">${slider('x','test point x',0,1,.05,0)}</div>
+      <div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>`);
+    const cv = q('canvas'), sl = q('[data-k=x]');
+    function setPreset(i, keep){
+      pi = i; const p = P[i]; sl.min = p.x[0]; sl.max = p.x[1]; sl.step = .05;
+      if (!keep) sl.value = Math.round((p.x[0] + (p.x[1]-p.x[0])*.5)*20)/20;
+    }
+    el.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { setPreset(+b.dataset.p); draw(); });
+    function draw(){
+      const p = P[pi]; if (!p) return;
+      el.querySelectorAll('[data-p]').forEach(b => b.classList.toggle('on', +b.dataset.p === pi));
+      const F = cfn(p.f, 'x'), [x0,x1] = p.x, x = +sl.value, eq = p.op.includes('=');
+      const test = v => p.op[0] === '<' ? v < 0 || (eq && v === 0) : v > 0 || (eq && v === 0);
+      q('[data-o=x]').textContent = 'x = ' + num2(x);
+      const [g,w,h] = fit(cv); g.clearRect(0,0,w,h);
+      const L = 30, R = w-30, base = h*.66, X = v => L + (R-L)*(v-x0)/(x1-x0);
+      const roots = (p.roots || []).filter(r => r >= x0 && r <= x1), holes = (p.holes || []).filter(r => r >= x0 && r <= x1);
+      const crit = roots.concat(holes).sort((a,b) => a-b).filter((v,i,a) => !i || Math.abs(v-a[i-1]) > 1e-9);
+      const bounds = [x0].concat(crit, [x1]);
+      // axis + integer ticks
+      g.strokeStyle = C.soft; g.lineWidth = 2; g.beginPath(); g.moveTo(L,base); g.lineTo(R,base); g.stroke();
+      const st = niceStep(x1-x0);
+      for (let v = Math.ceil(x0/st)*st; v <= x1+1e-9; v += st){ g.lineWidth = 1.5; g.beginPath(); g.moveTo(X(v),base-4); g.lineTo(X(v),base+4); g.stroke(); txt(g,v,X(v),base+20,'#5b5b5b',11,'center',false,MONO); }
+      // intervals: sign + shading
+      for (let i = 0; i < bounds.length-1; i++){
+        const a = bounds[i], b = bounds[i+1]; if (b - a < 1e-9) continue;
+        const v = F((a+b)/2); if (!isFinite(v)) continue;
+        const ok = test(v), cx = (X(a)+X(b))/2;
+        if (ok){ g.save(); g.shadowColor = C.red; g.shadowBlur = 12; g.strokeStyle = C.red; g.globalAlpha = .9; g.lineWidth = 6; g.lineCap = 'butt';
+          g.beginPath(); g.moveTo(X(a),base); g.lineTo(X(b),base); g.stroke(); g.restore(); }
+        txt(g, v > 0 ? '+' : v < 0 ? '−' : '0', cx, base-24, ok ? C.red : C.muted, 22, 'center', true, MONO);
+      }
+      // critical points
+      const isRoot = r => roots.some(v => Math.abs(v-r) < 1e-9), isHole = r => holes.some(v => Math.abs(v-r) < 1e-9);
+      crit.forEach(r => {
+        const incl = eq && isRoot(r) && !isHole(r);
+        g.beginPath(); g.arc(X(r),base,6.5,0,7);
+        if (incl){ g.fillStyle = C.ink; g.fill(); } else { g.fillStyle = C.bg; g.fill(); g.strokeStyle = C.ink; g.lineWidth = 2; g.stroke(); }
+        txt(g, +r.toFixed(2), X(r), base+40, isHole(r) ? C.muted : C.red, 12, 'center', true, MONO);
+      });
+      // test point
+      const fx = F(x), ok = isFinite(fx), mx = X(x);
+      g.strokeStyle = 'rgba(242,242,242,.55)'; g.lineWidth = 1; g.beginPath(); g.moveTo(mx,base-8); g.lineTo(mx,base-70); g.stroke();
+      g.save(); g.shadowColor = '#fff'; g.shadowBlur = 12; g.fillStyle = C.ink; g.beginPath(); g.arc(mx,base-70,6,0,7); g.fill(); g.restore();
+      const lab = 'f(x) = ' + (ok ? num2(fx) : 'undefined'); txt(g, lab, Math.max(L+50, Math.min(R-50, mx)), base-86, C.ink, 13, 'center', true, MONO);
+      const nearRoot = roots.some(r => Math.abs(x-r) <= .08), nearHole = holes.some(r => Math.abs(x-r) <= .08);
+      if (nearHole) keyCard(g, w, 'Denominator = 0 here: this x is never included');
+      else if (nearRoot) keyCard(g, w, 'f(x) = 0 here: the sign can change at a root');
+      const sgn = !ok ? '—' : fx > 1e-9 ? '+' : fx < -1e-9 ? '−' : '0', t = ok && test(Math.abs(fx) < 1e-9 ? 0 : fx);
+      q('.readout').innerHTML = `<div><b>x</b>${num2(x)}</div><div><b>f(x)</b>${ok ? num2(fx) : 'undefined'}</div><div><b>sign</b>${sgn}</div>`
+        + `<div><b>f(x) ${p.op.replace('<=','≤').replace('>=','≥')} 0 ?</b>${ok ? `<span style="color:${t ? C.red : C.muted}">${t ? 'true' : 'false'}</span>` : '<span style="color:' + C.muted + '">not defined</span>'}</div>`;
+      q('[data-verdict]').innerHTML = `<span class="tag">ANSWER</span><div>x ∈ ${p.ans}</div>`;
+    }
+    setPreset(pi); el.addEventListener('input', draw); addEventListener('resize', draw); draw();
+  };
+
+  /* ---------- verticalLine: the vertical line test on parametric curves ---------- */
+  Lab.verticalLine = function(el, o){
+    const P = o.presets || [
+      {label:'y = x²', x:'t', y:'t*t', t:[-2.2,2.2], win:[-3,3,-1,5]},
+      {label:'Sideways parabola x = y²', x:'t*t', y:'t', t:[-2.2,2.2], win:[-1,5,-3,3]},
+      {label:'Circle x² + y² = 4', x:'2*Math.cos(t)', y:'2*Math.sin(t)', t:[0,2*Math.PI], win:[-3,3,-3,3]},
+      {label:'Temperature over time (Fig. 1.2)', x:'t', y:'2+Math.sin(t)', t:[0,6], win:[0,6.5,0,4]}];
+    let pi = Math.min(o.preset || 0, P.length-1), cur = null;
+    const q = shell(el, `<div class="choices">${P.map((p,i) => `<button class="ghost" type="button" data-p="${i}">${p.label}</button>`).join('')}</div>
+      <canvas width="900" height="320" data-minh="280"></canvas><div class="ctrls">${slider('c','vertical line x = ',0,1,.05,0)}</div>
+      <div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>`);
+    const cv = q('canvas'), sl = q('[data-k=c]'), N = 600;
+    function build(){ // sample the curve, scan 200 lines for the overall verdict
+      const p = P[pi], fx = cfn(p.x,'t'), fy = cfn(p.y,'t'), [t0,t1] = p.t, [xa,xb,ya,yb] = p.win, xs = [], ys = [], brk = [];
+      for (let i = 0; i < N; i++){ const t = t0 + (t1-t0)*i/(N-1); xs.push(fx(t)); ys.push(fy(t)); }
+      for (let i = 1; i < N; i++) brk[i] = !isFinite(xs[i]) || !isFinite(ys[i]) || !isFinite(xs[i-1]) || !isFinite(ys[i-1]) || Math.abs(xs[i]-xs[i-1]) > (xb-xa)/4 || Math.abs(ys[i]-ys[i-1]) > (yb-ya)/4;
+      cur = {p, xs, ys, brk, hits(c){ const out = [];
+        if (xs[0] === c) out.push([xs[0], ys[0]]);
+        for (let i = 1; i < N; i++){ if (brk[i]) continue; const d0 = xs[i-1]-c, d1 = xs[i]-c;
+          if (d1 === 0) out.push([xs[i], ys[i]]); else if (d0*d1 < 0){ const u = d0/(d0-d1); out.push([c, ys[i-1] + (ys[i]-ys[i-1])*u]); } }
+        return out; }};
+      let bad = false; for (let k = 0; k < 200 && !bad; k++) if (cur.hits(xa + (xb-xa)*(k+.5)/200).length >= 2) bad = true;
+      cur.bad = bad;
+    }
+    function setPreset(i){ pi = i; const p = P[i]; sl.min = p.win[0]; sl.max = p.win[1]; sl.step = .05; sl.value = Math.round((p.win[0] + (p.win[1]-p.win[0])*.4)*20)/20; build(); }
+    el.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { setPreset(+b.dataset.p); draw(); });
+    function draw(){
+      if (!cur) return; const {p, xs, ys, brk} = cur, [xa,xb,ya,yb] = p.win, c = +sl.value;
+      el.querySelectorAll('[data-p]').forEach(b => b.classList.toggle('on', +b.dataset.p === pi));
+      q('[data-o=c]').textContent = num2(c);
+      const [g,w,h] = fit(cv); g.clearRect(0,0,w,h);
+      const L = 40, R = w-20, T = 16, B = h-30, PX = v => L + (R-L)*(v-xa)/(xb-xa), PY = v => B - (B-T)*(v-ya)/(yb-ya);
+      const ax = xa <= 0 && xb >= 0 ? PX(0) : L, ay = ya <= 0 && yb >= 0 ? PY(0) : B;
+      g.strokeStyle = C.soft; g.lineWidth = 1.5; g.beginPath(); g.moveTo(L,ay); g.lineTo(R,ay); g.moveTo(ax,T); g.lineTo(ax,B); g.stroke();
+      const sx = niceStep(xb-xa), sy = niceStep(yb-ya);
+      for (let v = Math.ceil(xa/sx)*sx; v <= xb+1e-9; v += sx){ if (Math.abs(v) < 1e-9) continue; g.beginPath(); g.moveTo(PX(v),ay-3); g.lineTo(PX(v),ay+3); g.stroke(); txt(g,v,PX(v),Math.min(ay+16,h-10),'#5b5b5b',11,'center',false,MONO); }
+      for (let v = Math.ceil(ya/sy)*sy; v <= yb+1e-9; v += sy){ if (Math.abs(v) < 1e-9) continue; g.beginPath(); g.moveTo(ax-3,PY(v)); g.lineTo(ax+3,PY(v)); g.stroke(); txt(g,v,Math.max(ax-8,22),PY(v)+4,'#5b5b5b',11,'right',false,MONO); }
+      txt(g,'x',R-4,ay-8,C.muted,13,'right',true); txt(g,'y',ax+8,T+10,C.muted,13,'left',true);
+      // the curve (white)
+      g.strokeStyle = C.ink; g.lineWidth = 2.5; g.lineJoin = 'round'; g.beginPath();
+      for (let i = 0; i < N; i++){ if (!isFinite(xs[i]) || !isFinite(ys[i])) continue; i === 0 || brk[i] ? g.moveTo(PX(xs[i]),PY(ys[i])) : g.lineTo(PX(xs[i]),PY(ys[i])); } g.stroke();
+      // the vertical line (red, dashed) + hits
+      g.strokeStyle = C.red; g.lineWidth = 1.8; g.setLineDash([6,5]); g.beginPath(); g.moveTo(PX(c),T); g.lineTo(PX(c),B); g.stroke(); g.setLineDash([]);
+      const hits = cur.hits(c), n = hits.length;
+      hits.forEach(pt => { g.save(); g.shadowColor = C.red; g.shadowBlur = 10; g.fillStyle = C.red; g.beginPath(); g.arc(PX(pt[0]),PY(pt[1]),6,0,7); g.fill(); g.restore(); });
+      if (n >= 2) keyCard(g, w, `${n} hits on one vertical line: NOT a function`);
+      q('.readout').innerHTML = `<div><b>hits</b><span style="color:${n >= 2 ? C.red : C.ink}">${n}</span></div>`;
+      q('[data-verdict]').innerHTML = `<span class="tag">RESULT</span><div>` + (cur.bad
+        ? `<b>Not a function</b>: some vertical line hits the graph more than once.`
+        : `<b>Function</b>: every vertical line hits the graph at most once.`) + `</div>`;
+    }
+    setPreset(pi); el.addEventListener('input', draw); addEventListener('resize', draw); draw();
+  };
+
+  /* ---------- domainRange: read the domain (x-values) and range (y-values) off a graph ---------- */
+  Lab.domainRange = function(el, o){
+    const P = o.presets || []; let pi = Math.min(o.preset || 0, P.length-1), cur = null;
+    const q = shell(el, `<div class="choices">${P.map((p,i) => `<button class="ghost" type="button" data-p="${i}">${p.label}</button>`).join('')}</div>
+      <canvas width="900" height="340" data-minh="290"></canvas><div class="ctrls">${slider('x','x',0,1,.05,0)}</div>
+      <div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>`);
+    const cv = q('canvas'), sl = q('[data-k=x]'), N = 800, NB = 300;
+    function build(){
+      const p = P[pi], F = cfn(p.f,'x'), [xa,xb,ya,yb] = p.win, asym = p.asym || [], xs = [], ys = [], brk = [], def = [];
+      for (let i = 0; i <= N; i++){ const x = xa + (xb-xa)*i/N; xs.push(x); const y = F(x); ys.push(y); def.push(isFinite(y)); }
+      const cutAt = (i) => asym.some(a => a >= xs[i-1] && a <= xs[i]);
+      for (let i = 1; i <= N; i++) brk[i] = !def[i] || !def[i-1] || cutAt(i) || Math.abs(ys[i]-ys[i-1]) > (yb-ya) || Math.abs(ys[i]) > (yb-ya)*20 && Math.abs(ys[i-1]) > (yb-ya)*20;
+      // domain runs (refine the edge of each run by bisection)
+      const runs = []; let s = null;
+      for (let i = 0; i <= N; i++){
+        if (!def[i]){ if (s !== null){ runs.push([s, i-1]); s = null; } continue; }
+        if (s !== null && cutAt(i)){ runs.push([s, i-1]); s = null; }
+        if (s === null) s = i;
+      }
+      if (s !== null) runs.push([s, N]);
+      const edge = (okx, badx) => { for (let k = 0; k < 40; k++){ const m = (okx+badx)/2; if (isFinite(F(m))) okx = m; else badx = m; } return okx; };
+      const dom = runs.map(([a,b]) => { let l = xs[a], r = xs[b];
+        if (a > 0 && !def[a-1]) l = edge(xs[a], xs[a-1]); if (b < N && !def[b+1]) r = edge(xs[b], xs[b+1]); return [l, r]; });
+      // range: mark which y-bins the graph reaches
+      const bins = new Array(NB).fill(false), bi = y => Math.floor((y-ya)/(yb-ya)*NB);
+      const mark = (y0,y1) => { let a = Math.max(0, Math.min(bi(y0),bi(y1))), b = Math.min(NB-1, Math.max(bi(y0),bi(y1))); for (let k = a; k <= b; k++) bins[k] = true; };
+      for (let i = 0; i <= N; i++){ if (!def[i]) continue; if (ys[i] >= ya && ys[i] <= yb) mark(ys[i],ys[i]);
+        if (i > 0 && !brk[i]) { const lo = Math.min(ys[i],ys[i-1]), hi = Math.max(ys[i],ys[i-1]); if (hi >= ya && lo <= yb) mark(Math.max(lo,ya), Math.min(hi,yb)); } }
+      cur = {p, F, xs, ys, brk, def, dom, bins, asym};
+    }
+    function setPreset(i){ pi = i; const p = P[i]; sl.min = p.win[0]; sl.max = p.win[1]; sl.step = (p.win[1]-p.win[0])/200; sl.value = p.win[0] + (p.win[1]-p.win[0])*.6; build(); }
+    el.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { setPreset(+b.dataset.p); draw(); });
+    function draw(){
+      if (!cur) return; const {p, F, xs, ys, brk, def, dom, bins, asym} = cur, [xa,xb,ya,yb] = p.win, x = +sl.value;
+      el.querySelectorAll('[data-p]').forEach(b => b.classList.toggle('on', +b.dataset.p === pi));
+      q('[data-o=x]').textContent = num2(x);
+      const [g,w,h] = fit(cv); g.clearRect(0,0,w,h);
+      const L = 70, R = w-20, T = 28, B = h-48, PX = v => L + (R-L)*(v-xa)/(xb-xa), PY = v => B - (B-T)*(v-ya)/(yb-ya);
+      const ax = xa <= 0 && xb >= 0 ? PX(0) : L, ay = ya <= 0 && yb >= 0 ? PY(0) : B;
+      const sx = niceStep(xb-xa), sy = niceStep(yb-ya);
+      g.strokeStyle = C.faint; g.lineWidth = 1;
+      for (let v = Math.ceil(xa/sx)*sx; v <= xb+1e-9; v += sx){ g.beginPath(); g.moveTo(PX(v),T); g.lineTo(PX(v),B); g.stroke(); }
+      for (let v = Math.ceil(ya/sy)*sy; v <= yb+1e-9; v += sy){ g.beginPath(); g.moveTo(L,PY(v)); g.lineTo(R,PY(v)); g.stroke(); }
+      g.strokeStyle = C.soft; g.lineWidth = 1.5; g.beginPath(); g.moveTo(L,ay); g.lineTo(R,ay); g.moveTo(ax,T); g.lineTo(ax,B); g.stroke();
+      for (let v = Math.ceil(xa/sx)*sx; v <= xb+1e-9; v += sx){ if (Math.abs(v) < 1e-9) continue; txt(g,v,PX(v),ay === B ? B+14 : Math.min(ay+15,B-3),'#5b5b5b',10,'center',false,MONO); }
+      for (let v = Math.ceil(ya/sy)*sy; v <= yb+1e-9; v += sy){ if (Math.abs(v) < 1e-9) continue; txt(g,v,ax === L ? L-6 : ax-6,PY(v)+4,'#5b5b5b',10,'right',false,MONO); }
+      // vertical asymptotes
+      g.save(); g.beginPath(); g.rect(L,T,R-L,B-T); g.clip();
+      g.strokeStyle = 'rgba(255,59,48,.55)'; g.lineWidth = 1.3; g.setLineDash([6,5]);
+      asym.forEach(a => { g.beginPath(); g.moveTo(PX(a),T); g.lineTo(PX(a),B); g.stroke(); }); g.setLineDash([]);
+      // graph
+      g.strokeStyle = C.ink; g.lineWidth = 2.5; g.lineJoin = 'round'; g.beginPath();
+      for (let i = 0; i < xs.length; i++){ if (!def[i]) continue; i === 0 || brk[i] ? g.moveTo(PX(xs[i]),PY(ys[i])) : g.lineTo(PX(xs[i]),PY(ys[i])); } g.stroke();
+      g.restore();
+      // domain bar (white) under the plot
+      const dy = B + 24;
+      g.strokeStyle = C.faint; g.lineWidth = 1; g.beginPath(); g.moveTo(L,dy); g.lineTo(R,dy); g.stroke();
+      g.fillStyle = 'rgba(242,242,242,.4)'; dom.forEach(([a,b]) => g.fillRect(PX(a),dy-4,Math.max(2,PX(b)-PX(a)),8));
+      asym.forEach(a => { if (a < xa || a > xb) return; g.beginPath(); g.arc(PX(a),dy,4.5,0,7); g.fillStyle = C.bg; g.fill(); g.strokeStyle = C.ink; g.lineWidth = 1.5; g.stroke(); });
+      txt(g,'Domain',L-8,dy+4,C.ink,10,'right',false,MONO);
+      // range bar (red) left of the plot
+      const ry = L-34; g.strokeStyle = C.faint; g.lineWidth = 1; g.beginPath(); g.moveTo(ry,T); g.lineTo(ry,B); g.stroke();
+      g.fillStyle = 'rgba(208,2,27,.6)'; for (let k = 0; k < bins.length; k++){ if (!bins[k]) continue; let e = k; while (e+1 < bins.length && bins[e+1]) e++;
+        const y0 = PY(ya + (yb-ya)*(e+1)/bins.length), y1 = PY(ya + (yb-ya)*k/bins.length); g.fillRect(ry-4,y0,8,Math.max(2,y1-y0)); k = e; }
+      txt(g,'Range',ry,T-10,C.red,10,'center',false,MONO);
+      // moving point
+      const fx = F(x), ok = isFinite(fx), inWin = ok && fx >= ya && fx <= yb;
+      if (ok && inWin){
+        g.strokeStyle = 'rgba(242,242,242,.5)'; g.lineWidth = 1; g.setLineDash([4,4]);
+        g.beginPath(); g.moveTo(PX(x),PY(fx)); g.lineTo(PX(x),ay); g.moveTo(PX(x),PY(fx)); g.lineTo(ax,PY(fx)); g.stroke(); g.setLineDash([]);
+        g.save(); g.shadowColor = '#fff'; g.shadowBlur = 12; g.fillStyle = C.ink; g.beginPath(); g.arc(PX(x),PY(fx),6,0,7); g.fill(); g.restore();
+      } else if (!ok){ g.strokeStyle = 'rgba(255,59,48,.7)'; g.lineWidth = 1.3; g.setLineDash([3,4]); g.beginPath(); g.moveTo(PX(x),T); g.lineTo(PX(x),B); g.stroke(); g.setLineDash([]); }
+      if (!ok) keyCard(g, w, 'f(x) is undefined here: this x is not in the domain');
+      q('.readout').innerHTML = `<div><b>x</b>${num2(x)}</div><div><b>f(x)</b>${ok ? num2(fx) : 'undefined'}</div><div><b>Domain</b>${p.dom}</div><div><b>Range</b><span style="color:${C.red}">${p.ran}</span></div>`;
+      q('[data-verdict]').innerHTML = `<div>Domain = every x the function accepts (white bar). Range = every y it produces (red bar).</div>`;
+    }
+    setPreset(pi); el.addEventListener('input', draw); addEventListener('resize', draw); draw();
+  };
+
+  /* ---------- functionMachine: each input gets exactly one output ---------- */
+  Anim.functionMachine = function(cv, o){
+    const IN = {m2:{v:'−2', o:0, out:'4', oo:0}, p2:{v:'2', o:1, out:'4', oo:0}, p3:{v:'3', o:2, out:'9', oo:1}}, GI = 3;
+    const SEG = [ {k:'move', d:2.8, id:'p3'},
+                  {k:'stop', d:2.4, card:'Each input x gets exactly one output f(x)'},
+                  {k:'move', d:2.0, id:'m2'},
+                  {k:'move', d:2.0, id:'p2'},
+                  {k:'stop', d:2.8, card:'Two inputs can share an output: f(−2) = f(2) = 4, still a function'},
+                  {k:'ghost', d:3.0},
+                  {k:'stop', d:2.8, card:'One input with two outputs is NOT a function'},
+                  {k:'fade', d:.6} ];
+    const TOTAL = SEG.reduce((a,s) => a+s.d, 0);
+    return function draw(T){
+      const [g,w,h] = fit(cv); const t = T % TOTAL;
+      let acc = 0, seg = SEG[0], u = 0, idx = 0;
+      for (let i = 0; i < SEG.length; i++){ if (t < acc + SEG[i].d){ seg = SEG[i]; idx = i; u = (t-acc)/SEG[i].d; break; } acc += SEG[i].d; }
+      const alpha = seg.k === 'fade' ? 1-u : 1, narrow = w < 560;
+      const cy = h*.45, ry = h*.25, rx = Math.min(w*.12, 100), dx = w*.16, rxc = w*.84, bw = Math.max(Math.min(w*.2, 150), 104), bh = Math.min(h*.28, 90);
+      const bl = w/2 - bw/2, br = w/2 + bw/2;
+      const inP = k => [dx, cy + ry*[-.62,-.2,.22,.64][k]], outP = k => [rxc, cy + ry*[-.5,0,.42,.78][k]];
+      g.fillStyle = C.bg2; g.fillRect(0,0,w,h); g.globalAlpha = alpha;
+      // which dot is travelling, and how far
+      let trav = null, p = 0; if (seg.k === 'move' || seg.k === 'ghost'){ p = ease(u); trav = seg.k === 'ghost' ? 'ghost' : seg.id; }
+      const doneIds = SEG.slice(0, idx).filter(s => s.k === 'move').map(s => s.id), ghostDone = SEG.slice(0, idx).some(s => s.k === 'ghost');
+      const inBox = trav && (trav === 'ghost' ? p > .12 && p < .55 : p > .33 && p < .67);
+      // ovals
+      g.lineWidth = 2; g.strokeStyle = C.ink; g.beginPath(); g.ellipse(dx,cy,rx,ry,0,0,7); g.stroke();
+      g.strokeStyle = C.red; g.beginPath(); g.ellipse(rxc,cy,rx,ry,0,0,7); g.stroke();
+      txt(g,'Domain',dx,cy-ry+18,C.ink,11,'center',false,MONO); txt(g,'Range',rxc,cy-ry+18,C.red,11,'center',false,MONO);
+      // machine box
+      g.save(); if (inBox){ g.shadowColor = C.red; g.shadowBlur = 22; }
+      g.fillStyle = inBox ? 'rgba(208,2,27,.22)' : '#0f1013'; g.fillRect(bl,cy-bh/2,bw,bh); g.strokeStyle = inBox ? C.red : C.ink; g.lineWidth = 2; g.strokeRect(bl,cy-bh/2,bw,bh); g.restore();
+      txt(g,'f(x) = x²',w/2,cy+6,C.ink,narrow ? 12 : 19,'center',true,MONO);
+      // faint rails
+      g.strokeStyle = C.faint; g.lineWidth = 1; g.beginPath(); g.moveTo(dx+rx,cy); g.lineTo(bl,cy); g.moveTo(br,cy); g.lineTo(rxc-rx,cy); g.stroke();
+      // static input dots
+      Object.keys(IN).forEach(id => { const q = inP(IN[id].o); g.fillStyle = C.ink; g.beginPath(); g.arc(q[0],q[1],5,0,7); g.fill(); txt(g,IN[id].v,q[0]-14,q[1]+5,C.ink,14,'right',true,MONO); });
+      { const q = inP(GI); g.fillStyle = '#7a7a7a'; g.beginPath(); g.arc(q[0],q[1],5,0,7); g.fill(); txt(g,'x',q[0]-14,q[1]+5,'#7a7a7a',14,'right',true,MONO); }
+      // finished arrows + landed outputs
+      const landed = {}; doneIds.forEach(id => { const a = inP(IN[id].o), b = outP(IN[id].oo);
+        arrow(g,a[0]+8,a[1],b[0]-8,b[1],'#3a3d44',1.2); landed[IN[id].oo] = IN[id].out; });
+      if (trav && trav !== 'ghost' && p >= .98) landed[IN[trav].oo] = IN[trav].out;
+      Object.keys(landed).forEach(k => { const q = outP(+k); g.save(); g.shadowColor = C.red; g.shadowBlur = 8; g.fillStyle = C.red; g.beginPath(); g.arc(q[0],q[1],5,0,7); g.fill(); g.restore(); txt(g,landed[k],q[0]+14,q[1]+5,C.red,14,'left',true,MONO); });
+      // ghost: one input, two outputs
+      const gi = inP(GI), ga = outP(2), gb = outP(3);
+      if (ghostDone || seg.k === 'ghost'){ const a = ghostDone ? 1 : (p < .55 ? 0 : (p-.55)/.45);
+        if (a > 0){ [ga,gb].forEach((q,i) => { const e = ghostDone ? 1 : a;
+            arrow(g,gi[0]+8,gi[1],gi[0]+8+(q[0]-8-gi[0]-8)*e,gi[1]+(q[1]-gi[1])*e,'#4a4d54',1.4);
+            if (e > .95){ g.fillStyle = '#9a9a9a'; g.beginPath(); g.arc(q[0],q[1],5,0,7); g.fill(); txt(g,i ? 'b' : 'a',q[0]+14,q[1]+5,'#9a9a9a',14,'left',true,MONO); } });
+          if (ghostDone || u > .9){ const mx = rxc - rx*.62, my = (ga[1]+gb[1])/2, s = 13, fa = ghostDone ? 1 : Math.min(1,(u-.9)*10);
+            g.save(); g.globalAlpha *= fa; g.strokeStyle = C.red; g.lineWidth = 4; g.lineCap = 'round'; g.shadowColor = C.red; g.shadowBlur = 10;
+            g.beginPath(); g.moveTo(mx-s,my-s); g.lineTo(mx+s,my+s); g.moveTo(mx+s,my-s); g.lineTo(mx-s,my+s); g.stroke(); g.restore(); } } }
+      // travelling dot
+      if (trav){
+        let a, b, pts, lab1, lab2, col = trav === 'ghost' ? '#9a9a9a' : C.ink;
+        if (trav === 'ghost'){ a = gi; b = null; lab1 = lab2 = 'x'; } else { a = inP(IN[trav].o); b = outP(IN[trav].oo); lab1 = IN[trav].v; lab2 = IN[trav].out; }
+        const bx = trav === 'ghost' ? br : br;
+        const path = [a, [bl,cy], [br,cy], b || [br,cy]], lens = [0,1,2].map(i => Math.hypot(path[i+1][0]-path[i][0], path[i+1][1]-path[i][1]));
+        const pp = trav === 'ghost' ? Math.min(1, p/.55) : p, tot = lens[0]+lens[1]+lens[2]; let dd = pp*tot, pos = path[3];
+        for (let i = 0; i < 3; i++){ if (dd <= lens[i] || i === 2){ const f = lens[i] ? Math.min(1, dd/lens[i]) : 1; pos = [path[i][0]+(path[i+1][0]-path[i][0])*f, path[i][1]+(path[i+1][1]-path[i][1])*f]; break; } dd -= lens[i]; }
+        const draws = [pos];
+        if (trav === 'ghost' && p > .55){ const e = (p-.55)/.45; draws.length = 0; [ga,gb].forEach(q => draws.push([br+(q[0]-br)*e, cy+(q[1]-cy)*e])); }
+        draws.forEach((q,i) => { g.save(); g.shadowColor = '#fff'; g.shadowBlur = 12; g.fillStyle = col; g.beginPath(); g.arc(q[0],q[1],6.5,0,7); g.fill(); g.restore();
+          txt(g, trav === 'ghost' ? (p > .55 ? (i ? 'b' : 'a') : 'x') : (p < .5 ? lab1 : lab2), q[0], q[1]-14, C.ink, 14, 'center', true, MONO); });
+      }
+      g.globalAlpha = 1;
+      const stops = SEG.filter(x => x.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, 'function machine', si >= 0 ? `0${si+1} / 0${stops.length}` : '', t/TOTAL, 't = ' + t.toFixed(2) + ' s');
+      if (seg.k === 'stop'){ g.globalAlpha = Math.min(1, u*6); keyCard(g, w, seg.card, 24, h - (narrow ? 92 : 74)); g.globalAlpha = 1; }
+    };
+  };
+
+  /* ================= Intro to Computer Science ================= */
+  function box(g, x, y, w, h, label, on, col){ // rounded-ish node with 1–2 line label
+    g.save(); if (on){ g.shadowColor = col || C.red; g.shadowBlur = 18; }
+    g.fillStyle = on ? 'rgba(208,2,27,.2)' : '#0f1013'; g.fillRect(x,y,w,h);
+    g.strokeStyle = on ? (col || C.red) : '#3a3d44'; g.lineWidth = on ? 2 : 1.2; g.strokeRect(x,y,w,h); g.restore();
+    const fs = w < 70 ? 9.5 : w < 100 ? 11 : 13, lines = String(label).split('\n');
+    lines.forEach((l,i) => txt(g, l, x+w/2, y+h/2 + (i - (lines.length-1)/2)*(fs+3) + fs*.35, on ? C.ink : '#a3a3a3', fs, 'center', on, SANS));
+  }
+  function chip(g, x, y, s, col, alpha=1){ // small labelled pill, centred at x,y; returns width
+    g.save(); g.globalAlpha *= alpha; g.font = '11px '+MONO; const w = g.measureText(s).width + 14;
+    g.fillStyle = '#16181c'; g.fillRect(x-w/2, y-9, w, 18); g.strokeStyle = col; g.lineWidth = 1; g.strokeRect(x-w/2, y-9, w, 18);
+    g.fillStyle = col; g.textAlign = 'center'; g.fillText(s, x, y+4); g.restore(); return w;
+  }
+
+  /* ---------- clickToScreen: 5 + 3 travels User → … → CPU (fetch/decode/execute/store) → … → Screen ---------- */
+  Anim.clickToScreen = function(cv, o){
+    const N = ['You\nclick', 'Input\ndevice', 'Operating\nsystem', 'Calculator\napp', 'RAM', 'CPU', 'RAM /\napp', 'OS /\ndisplay', 'Screen'];
+    const PH = ['FETCH', 'DECODE', 'EXECUTE', 'STORE'], PHT = ['get the next instruction from RAM', 'understand what it means', 'the ALU adds 5 + 3', 'save the result back to memory'];
+    const SEG = [ {k:'stop', d:1.8, at:0, card:'You click: 5 + 3 = on the calculator'},
+                  {k:'move', d:1.0, from:0, to:1}, {k:'move', d:1.0, from:1, to:2},
+                  {k:'stop', d:2.4, at:2, card:'Operating system: decides which app gets the input'},
+                  {k:'move', d:1.0, from:2, to:3}, {k:'move', d:1.0, from:3, to:4},
+                  {k:'stop', d:2.4, at:4, card:'RAM: the working area with code and data'},
+                  {k:'move', d:1.0, from:4, to:5},
+                  {k:'ph', d:1.3, ph:0}, {k:'ph', d:1.3, ph:1}, {k:'ph', d:1.3, ph:2},
+                  {k:'stop', d:2.4, at:5, ph:2, card:'EXECUTE: the ALU adds 5 + 3 = 8'},
+                  {k:'ph', d:1.3, ph:3},
+                  {k:'stop', d:2.2, at:5, ph:3, card:'STORE: the result goes back to memory'},
+                  {k:'move', d:1.0, from:5, to:6}, {k:'move', d:1.0, from:6, to:7}, {k:'move', d:1.0, from:7, to:8},
+                  {k:'stop', d:2.6, at:8, card:'Screen shows 8: ready for the next input'},
+                  {k:'fade', d:.6} ];
+    const TOTAL = SEG.reduce((a,s) => a+s.d, 0);
+    return function draw(T){
+      const [g,w,h] = fit(cv); const t = T % TOTAL;
+      let acc = 0, seg = SEG[0], u = 0, idx = 0;
+      for (let i = 0; i < SEG.length; i++){ if (t < acc + SEG[i].d){ seg = SEG[i]; idx = i; u = (t-acc)/SEG[i].d; break; } acc += SEG[i].d; }
+      const narrow = w < 560, alpha = seg.k === 'fade' ? 1-u : 1;
+      // layout: row 1 = nodes 0–4 left→right, row 2 = nodes 5–8 right→left (like slide 40, folded)
+      const m = 24, gap = narrow ? 8 : 16, bw = (w - 2*m - 4*gap)/5, bh = narrow ? 40 : 52, r1 = h*(narrow ? .43 : .30), r2 = h*(narrow ? .62 : .54);
+      const pos = i => i <= 4 ? [m + i*(bw+gap) + bw/2, r1] : [m + (9-i)*(bw+gap) + bw/2, r2];
+      // where is the token?
+      let at = 0, ph = -1;
+      for (let i = 0; i < idx; i++){ const S = SEG[i]; if (S.k === 'move') at = S.to; if (S.k === 'ph') ph = S.ph; }
+      let tp = pos(at);
+      if (seg.k === 'move'){ const a = pos(seg.from), b = pos(seg.to), e = ease(u); tp = [a[0]+(b[0]-a[0])*e, a[1]+(b[1]-a[1])*e]; }
+      if (seg.k === 'ph') ph = seg.ph; if (seg.ph !== undefined) ph = seg.ph;
+      const done = ph >= 2 && (seg.k !== 'ph' || seg.ph > 2 || u > .6) || at >= 6 || (seg.k === 'move' && seg.from >= 5);
+      const label = at >= 3 || (seg.k === 'move' && seg.from >= 3) ? (done ? '8' : '5 + 3') : '5';
+      g.fillStyle = C.bg2; g.fillRect(0,0,w,h); g.globalAlpha = alpha;
+      // links
+      for (let i = 0; i < 8; i++){ const a = pos(i), b = pos(i+1);
+        if (i === 4) arrow(g, a[0], a[1]+bh/2+2, b[0], b[1]-bh/2-4, '#3a3d44', 1.2);
+        else { const dir = i < 4 ? 1 : -1; arrow(g, a[0]+dir*(bw/2+2), a[1], b[0]-dir*(bw/2+4), b[1], '#3a3d44', 1.2); } }
+      // nodes
+      const cur = seg.k === 'move' ? -1 : at;
+      N.forEach((n,i) => { const p = pos(i); box(g, p[0]-bw/2, p[1]-bh/2, bw, bh, n, i === cur, i === 5 ? C.red : C.ink); });
+      // CPU instruction cycle panel
+      const py = h*(narrow ? .785 : .70), ph0 = m, pw = w - 2*m, cw = (pw - 3*gap)/4, ch = narrow ? 30 : 36;
+      const cpuOn = at === 5 && seg.k !== 'move';
+      txt(g, 'CPU instruction cycle', ph0, py - 8, cpuOn ? C.red : '#5c6068', 10, 'left', false, MONO);
+      PH.forEach((s,i) => { const x = ph0 + i*(cw+gap), on = cpuOn && ph === i;
+        box(g, x, py, cw, ch, s, on, C.red); if (i < 3) arrow(g, x+cw+1, py+ch/2, x+cw+gap-1, py+ch/2, '#3a3d44', 1); });
+      if (cpuOn && ph >= 0 && !narrow) txt(g, PHT[ph], ph0 + ph*(cw+gap) + cw/2, py+ch+16, C.muted, 11, 'center', false, SANS);
+      // token
+      if (seg.k !== 'fade' || u < 1){
+        const tx = tp[0], ty = tp[1] - bh/2 - 14;
+        g.save(); g.shadowColor = '#fff'; g.shadowBlur = 14; g.fillStyle = C.ink; g.beginPath(); g.arc(tp[0], tp[1]-bh/2-2, 4, 0, 7); g.fill(); g.restore();
+        txt(g, label, tx, ty, label === '8' ? C.red : C.ink, narrow ? 12 : 15, 'center', true, MONO);
+      }
+      g.globalAlpha = 1;
+      const stops = SEG.filter(x => x.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, 'from click to screen', si >= 0 ? `0${si+1} / 0${stops.length}` : '', t/TOTAL, 't = ' + t.toFixed(2) + ' s');
+      if (seg.k === 'stop'){ g.globalAlpha = Math.min(1, u*6); keyCard(g, w, seg.card, 24, 30); g.globalAlpha = 1; }
+    };
+  };
+
+  /* ---------- memoryLadder: the CPU looks in cache → RAM → secondary storage; power off/on ---------- */
+  Lab.memoryLadder = function(el, o){
+    const ASK = o.ask || [ {label:'Read x = 5', item:'x = 5'}, {label:'Use the calculator app', item:'calc app'}, {label:'Open photo.jpg', item:'photo.jpg'} ];
+    const q = shell(el, `<div class="choices">${ASK.map((a,i) => `<button class="ghost" type="button" data-a="${i}">${a.label}</button>`).join('')}
+        <button class="ghost" type="button" data-pw>⏻ Power off</button><button class="ghost" type="button" data-rs>↺ Reset</button></div>
+      <canvas width="900" height="400" data-minh="390"></canvas><div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>`);
+    const cv = q('canvas');
+    const L = ['CPU', 'Cache', 'RAM', 'Secondary\n(hard disk)'], DW = [0, .35, .8, 1.8]; // dwell = how long a look takes (fastest → slowest)
+    let S;
+    const reset = () => { S = { on:true, lv:{1:['x = 5'], 2:['OS', 'calc app', 'x = 5'], 3:['OS', 'calc app', 'photo.jpg', 'notes.docx']},
+      anim:null, card:null, found:null, log:'Pick something for the CPU to read.' }; };
+    reset();
+    const has = (l, it) => S.lv[l].includes(it), add = (l, it) => { if (!has(l,it)) S.lv[l].push(it); };
+    function ask(i){
+      if (S.anim) return; const it = ASK[i].item;
+      if (!S.on){ S.card = 'Computer is off: power it on first'; draw(); return; }
+      // plan the probe path: CPU → cache → RAM → disk until found
+      const path = []; let f = 0; for (const l of [1,2,3]){ path.push(l); if (has(l,it)){ f = l; break; } }
+      S.anim = {k:'probe', it, path, f, t0:performance.now()}; S.card = null; S.found = null; loop();
+    }
+    function power(){
+      if (S.anim) return;
+      if (S.on){ S.on = false; S.lv[1] = []; S.lv[2] = []; S.card = 'Power off: RAM + cache erased, ROM + disk kept';
+        S.log = 'RAM is volatile. ROM and secondary storage are non-volatile.'; q('[data-pw]').textContent = '⏻ Power on'; draw(); }
+      else { S.on = true; q('[data-pw]').textContent = '⏻ Power off'; S.anim = {k:'boot', t0:performance.now()}; S.card = null; loop(); }
+    }
+    el.querySelectorAll('[data-a]').forEach(b => b.onclick = () => ask(+b.dataset.a));
+    q('[data-pw]').onclick = power; q('[data-rs]').onclick = () => { reset(); q('[data-pw]').textContent = '⏻ Power off'; draw(); };
+    function loop(){ draw(); if (S.anim) requestAnimationFrame(loop); }
+    function geo(w, h){ const m = 20, gap = 14, cw = (w - 2*m - 3*gap)/4; return { m, gap, cw, top: 46, ch: Math.max(150, h*.4), x: l => m + l*(cw+gap) }; }
+    function draw(){
+      const [g,w,h] = fit(cv); g.clearRect(0,0,w,h); g.fillStyle = C.bg2; g.fillRect(0,0,w,h);
+      const G = geo(w,h), now = performance.now(), A = S.anim;
+      let probe = null, hot = -1;
+      if (A && A.k === 'probe'){
+        // timeline: travel .35 s between levels, dwell DW[l] at each
+        let tt = (now - A.t0)/1000, x = 0, done = false;
+        const seq = []; A.path.forEach(l => { seq.push({k:'go', l, d:.35}); seq.push({k:'look', l, d:DW[l]}); });
+        if (A.f) seq.push({k:'back', l:A.f, d: .5 + .3*A.f});
+        for (const s of seq){ if (tt < s.d){ x = {s, u: tt/s.d}; break; } tt -= s.d; }
+        if (!x){ done = true; }
+        if (!done){
+          const s = x.s, prev = s.l - 1;
+          if (s.k === 'go'){ probe = [G.x(prev) + G.cw/2 + (G.x(s.l)-G.x(prev))*ease(x.u), G.top + G.ch*.5]; }
+          else if (s.k === 'look'){ probe = [G.x(s.l) + G.cw/2, G.top + G.ch*.5]; hot = s.l; }
+          else { probe = [G.x(s.l) + G.cw/2 + (G.x(0)-G.x(s.l))*ease(x.u), G.top + G.ch*.5]; }
+        } else {
+          // finished: copy the item up into RAM and cache, report
+          const f = A.f; if (f){ if (f === 3) add(2, A.it); add(1, A.it); }
+          S.found = f; S.anim = null;
+          S.card = !f ? 'Not found anywhere' : f === 1 ? 'Found in cache: the fastest memory'
+            : f === 2 ? 'Found in RAM: the CPU reads it directly' : 'Found on the disk: first copied into RAM';
+          S.log = !f ? '' : `Looked in: ${A.path.map(l => L[l].replace('\n', ' ')).join(' → ')}. Now "${A.it}" is also in RAM and cache, so next time it is found faster.`;
+        }
+      }
+      if (A && A.k === 'boot'){
+        const tt = (now - A.t0)/1000;
+        if (tt < 1.2){ hot = 'rom'; S.card = 'Power on: BIOS in ROM prepares the hardware'; }
+        else if (tt < 2.6){ const u = ease((tt-1.2)/1.4); probe = [G.x(3)+G.cw/2 + (G.x(2)-G.x(3))*u, G.top + G.ch*.5]; S.card = 'BIOS loads the OS: from storage into RAM'; }
+        else { add(2, 'OS'); S.anim = null; S.card = 'OS is in RAM: the computer is ready'; S.log = 'Booting: ROM (BIOS) → loads OS from secondary storage → RAM.'; }
+      }
+      // level boxes
+      for (let l = 0; l < 4; l++){
+        const x = G.x(l), on = hot === l, isCpu = l === 0;
+        g.save(); if (on){ g.shadowColor = C.red; g.shadowBlur = 16; }
+        g.fillStyle = on ? 'rgba(208,2,27,.16)' : '#0f1013'; g.fillRect(x, G.top, G.cw, G.ch);
+        g.strokeStyle = on ? C.red : isCpu ? C.ink : '#3a3d44'; g.lineWidth = on ? 2 : 1.2; g.strokeRect(x, G.top, G.cw, G.ch); g.restore();
+        L[l].split('\n').forEach((s,i) => txt(g, s, x + G.cw/2, G.top - 22 + i*13, l && !S.on && l < 3 ? '#5c6068' : C.ink, w < 560 ? 10 : 12, 'center', !i, SANS));
+        if (isCpu){ txt(g, 'registers', x + G.cw/2, G.top + 22, '#7b7f88', 10, 'center', false, MONO); txt(g, S.on ? '' : 'off', x + G.cw/2, G.top + G.ch/2, C.muted, 12, 'center', false, MONO); continue; }
+        const items = S.lv[l]; items.forEach((it,i) => chip(g, x + G.cw/2, G.top + 22 + i*24, it, it === (A && A.it) && hot === l ? C.red : '#c8c8c8'));
+        if (!items.length) txt(g, l < 3 && !S.on ? 'empty (power off)' : 'empty', x + G.cw/2, G.top + G.ch/2, '#5c6068', 10, 'center', false, MONO);
+      }
+      // ROM under RAM/disk gap
+      const rx = G.x(2), ry = G.top + G.ch + 14, rw = G.cw, rh = 30, ron = hot === 'rom';
+      g.save(); if (ron){ g.shadowColor = C.red; g.shadowBlur = 16; } g.fillStyle = ron ? 'rgba(208,2,27,.16)' : '#0f1013'; g.fillRect(rx, ry, rw, rh);
+      g.strokeStyle = ron ? C.red : '#3a3d44'; g.strokeRect(rx, ry, rw, rh); g.restore();
+      txt(g, 'ROM', rx - 6, ry + rh/2 + 4, C.ink, 11, 'right', true, SANS); chip(g, rx + rw/2, ry + rh/2, 'BIOS', '#c8c8c8');
+      // speed scale (no numbers, like slide 25)
+      const sy = h - 26; g.strokeStyle = '#3a3d44'; g.lineWidth = 1.2; arrow(g, w/2, sy, G.m + 4, sy, '#3a3d44', 1.2); arrow(g, w/2, sy, w - G.m - 4, sy, '#3a3d44', 1.2);
+      txt(g, 'FASTEST', G.m + 18, sy - 7, C.muted, 10, 'left', true, MONO); txt(g, 'SLOWEST', w - G.m - 18, sy - 7, C.muted, 10, 'right', true, MONO);
+      // probe dot
+      if (probe){ g.save(); g.shadowColor = '#fff'; g.shadowBlur = 14; g.fillStyle = C.ink; g.beginPath(); g.arc(probe[0], probe[1], 6, 0, 7); g.fill(); g.restore(); }
+      if (S.card) keyCard(g, w, S.card, 12, ry + rh + 12);
+      const fl = S.found; q('.readout').innerHTML = `<div><b>power</b>${S.on ? 'on' : '<span style="color:' + C.red + '">off</span>'}</div>`
+        + `<div><b>found in</b>${fl ? L[fl].replace('\n', ' ') : '—'}</div><div><b>speed</b>${fl ? ['', 'fastest', 'fast', 'slowest'][fl] : '—'}</div>`;
+      q('[data-verdict]').innerHTML = `<span class="tag">NOTE</span><div>${S.log}</div>`;
+    }
+    addEventListener('resize', draw); draw();
+  };
+
+  /* ---------- sorter: put each item in the right group (presets of bins + items) ---------- */
+  Lab.sorter = function(el, o){
+    const P = o.presets || []; let pi = 0, order = [], k = 0, score = 0, placed = [], last = null;
+    const q = shell(el, `<div class="choices" data-ps>${P.map((p,i) => `<button class="ghost" type="button" data-p="${i}">${p.label}</button>`).join('')}</div>
+      <div data-card style="margin:12px 0;padding:14px 16px;border:1px solid #2E2E2E;background:#0f1013;font:600 18px Helvetica,Arial,sans-serif;text-align:center"></div>
+      <div class="choices" data-bins></div><div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>
+      <div data-done style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:10px"></div>`);
+    function start(i){
+      pi = i; const p = P[i]; order = p.items.map((_,j) => j); for (let j = order.length-1; j > 0; j--){ const r = Math.floor(Math.random()*(j+1)); [order[j], order[r]] = [order[r], order[j]]; }
+      k = 0; score = 0; placed = []; last = null;
+      q('[data-bins]').innerHTML = p.bins.map((b,j) => `<button class="ghost" type="button" data-b="${j}">${b}</button>`).join('');
+      el.querySelectorAll('[data-b]').forEach(b => b.onclick = () => pick(+b.dataset.b)); draw();
+    }
+    function pick(b){
+      const p = P[pi]; if (k >= order.length) return; const it = p.items[order[k]], ok = it[1] === b;
+      if (ok) score++; placed.push([it, b]); last = {it, ok, b}; k++; draw();
+    }
+    el.querySelectorAll('[data-p]').forEach(b => b.onclick = () => start(+b.dataset.p));
+    function draw(){
+      const p = P[pi]; if (!p) return;
+      el.querySelectorAll('[data-p]').forEach(b => b.classList.toggle('on', +b.dataset.p === pi));
+      const end = k >= order.length;
+      q('[data-card]').innerHTML = end ? `Done: ${score} / ${order.length} correct <button class="ghost" type="button" data-again style="margin-left:10px;font-size:13px">↻ Again</button>`
+        : `${p.items[order[k]][0]}<div style="font:11px 'JetBrains Mono',Consolas,monospace;color:${C.muted};margin-top:6px">item ${k+1} / ${order.length} · where does it go?</div>`;
+      const ag = q('[data-again]'); if (ag) ag.onclick = () => start(pi);
+      q('.readout').innerHTML = `<div><b>score</b>${score} / ${k}</div>` + (last ? `<div><b>last</b><span style="color:${last.ok ? C.ink : C.red}">${last.ok ? '✓ ' : '✗ '}${last.it[0]} → ${p.bins[last.it[1]]}</span></div>` : '');
+      q('[data-verdict]').innerHTML = last ? `<span class="tag">${last.ok ? 'CORRECT' : 'NOT QUITE'}</span><div>${last.it[2] || (last.it[0] + ' belongs to ' + p.bins[last.it[1]])}</div>` : `<span class="tag">HOW</span><div>${p.how || 'Click the group each item belongs to.'}</div>`;
+      q('[data-done]').innerHTML = p.bins.map((b,j) => `<div style="border:1px solid #2E2E2E;padding:8px 10px;font-size:13px"><b style="font-size:12px">${b}</b><div style="color:${C.muted};margin-top:4px">`
+        + placed.filter(x => x[0][1] === j).map(x => x[1] === j ? x[0][0] : `<span style="color:${C.red}">${x[0][0]}</span>`).join(' · ') + `</div></div>`).join('');
+    }
+    start(Math.min(o.preset || 0, P.length-1));
+  };
+
+  /* ================= Math (shared by every subject) ================= */
+  /* powerRule: the derivative of c·tⁿ. The power slides straight down past the t to the front and multiplies,
+     and at the same time the power becomes n − 1. A constant: 6 = 6t⁰ → the 0 comes down → 0 × 6 = 0.
+     opts: { v:'t' (or 'x'), examples:[[c,n],…] }  — default t³, 5t⁴, then the constant 6. */
+  Anim.powerRule = function(cv, o){
+    const V = o.v || 't', EX = o.examples || [[1,3],[5,4],[6,0]];
+    const SUP = n => String(n).split('').map(ch => ch === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[+ch]).join('');
+    const term = (c,n) => n === 0 ? String(c) : (c === 1 ? '' : c) + V + (n === 1 ? '' : SUP(n));
+    const SERIF = 'Georgia,"Times New Roman",serif', GREY = '#8A8A8A';
+    const D = {id:'D', frac:true}, X = {id:'x', s:'×', muted:true}, EQ = {id:'q', s:'=', muted:true}, tt = {id:'t', s:V, it:true};
+    const SEG = [];
+    EX.forEach(([c,n]) => {
+      const C0 = {id:'c', s:String(c)};
+      if (n === 0){                                   // a constant
+        const K0 = [D, C0], K1 = [D, C0, tt, {id:'e', s:'0', sup:true, red:true}];
+        const K2 = [{id:'e', s:'0', red:true}, X, C0, {...tt, dim:true}];
+        const K3 = [{id:'e', s:'0', red:true}, X, C0, EQ, {id:'r', s:'0', red:true}];
+        const K4 = [D, {id:'o', s:String(c), muted:true}, EQ, {id:'r', s:'0', red:true}];
+        SEG.push({k:'stop', d:2.0, L:K0, card:`A number on its own: ${c}`},
+                 {k:'move', d:1.3, A:K0, B:K1},
+                 {k:'stop', d:3.2, L:K1, card:`${c} is the same as ${c}${V}⁰: anything to the power 0 is 1`},
+                 {k:'move', d:1.8, A:K1, B:K2, slide:true},
+                 {k:'stop', d:2.8, L:K2, card:'Power rule: the 0 comes down and multiplies'},
+                 {k:'move', d:1.0, A:K2, B:K3},
+                 {k:'stop', d:3.0, L:K3, card:'Anything × 0 = 0: so the derivative of a number is 0'},
+                 {k:'move', d:1.0, A:K3, B:K4}, {k:'stop', d:2.6, L:K4});
+        return;
+      }
+      const m = n - 1, cc = c !== 1 ? [X, C0] : [];
+      const L0 = [D, ...(c !== 1 ? [C0] : []), tt, {id:'e', s:String(n), sup:true, red:true}];
+      const L1 = [{id:'e', s:String(n), red:true}, ...cc, tt, {id:'m', s:`${n}−1`, sup:true, red:true}];
+      const L2 = [{id:'e', s:String(n), red:true}, ...cc, tt, {id:'m', s:String(m), sup:true, red:true}];
+      const L3 = [D, ...(c !== 1 ? [{id:'oc', s:String(c), muted:true}] : []), {id:'ot', s:V, it:true, muted:true}, {id:'oe', s:String(n), sup:true, muted:true}, EQ, {id:'r', s:String(n*c), red:true},
+                  ...(m ? [tt] : []), ...(m > 1 ? [{id:'m', s:String(m), sup:true, red:true}] : [])];
+      SEG.push({k:'stop', d:1.6, L:L0},
+               {k:'move', d:1.9, A:L0, B:L1, slide:true},
+               {k:'stop', d:3.0, L:L1, card:`The ${n} comes down and multiplies: the new power is ${n} − 1`},
+               {k:'move', d:.8, A:L1, B:L2},
+               {k:'stop', d:2.4, L:L2, card:`Lower the power by 1: ${n} − 1 = ${m}`},
+               {k:'move', d:1.1, A:L2, B:L3},
+               {k:'stop', d:3.0, L:L3, card:`So the derivative of ${term(c,n)} is ${term(n*c, m)}`});
+    });
+    SEG.push({k:'fade', d:.6, L:SEG[SEG.length-1].L});
+    const TOTAL = SEG.reduce((a,s) => a+s.d, 0);
+    const fontOf = (tk, S) => tk.it ? `italic ${tk.sup ? S*.58 : S}px ${SERIF}` : `700 ${tk.sup ? S*.58 : S}px ${SANS}`;
+    function widthOf(g, tk, S){ if (tk.frac){ g.font = `italic ${S*.6}px ${SERIF}`; return g.measureText('d' + V).width + S*.16; }
+      g.font = fontOf(tk, S); return g.measureText(tk.s).width; }
+    function layout(g, L, cx, by, S){ // → {P: {id: {x,y,size,tk}}}
+      const P = {}; let x = 0;
+      L.forEach((tk,i) => { const wd = widthOf(g, tk, S), nx = L[i+1];
+        const gap = tk.frac ? S*.28 : (tk.id === 'x' || tk.id === 'q' || (nx && (nx.id === 'x' || nx.id === 'q'))) ? S*.26 : tk.sup ? S*.06 : S*.05;
+        P[tk.id] = {x, y: tk.sup ? by - S*.44 : by, size: tk.sup ? S*.58 : S, tk, w: wd}; x += wd + gap; });
+      const off = cx - x/2; Object.values(P).forEach(p => p.x += off); return P;
+    }
+    function put(g, p, alpha, S, glow=true){
+      if (alpha <= .01) return; const tk = p.tk; g.save(); g.globalAlpha *= Math.min(1, alpha);
+      if (tk.frac){                                   // a real fraction: d over dt
+        const fs = S*.6, mid = p.y - S*.33, wd = p.w - S*.08;
+        g.font = `italic ${fs}px ${SERIF}`; g.fillStyle = '#B8B8B8'; g.textAlign = 'center';
+        g.fillText('d', p.x + wd/2, mid - fs*.22); g.fillText('d' + V, p.x + wd/2, mid + fs*.86);
+        g.strokeStyle = '#B8B8B8'; g.lineWidth = Math.max(1.2, S*.03); g.beginPath(); g.moveTo(p.x, mid); g.lineTo(p.x + wd, mid); g.stroke();
+        g.restore(); return;
+      }
+      g.font = tk.it ? `italic ${p.size}px ${SERIF}` : `700 ${p.size}px ${SANS}`;
+      if (tk.red && glow){ g.shadowColor = C.red; g.shadowBlur = 16; }
+      g.fillStyle = tk.red ? C.red : tk.muted ? GREY : C.ink; if (tk.dim) g.globalAlpha *= .3;
+      g.textAlign = 'left'; g.fillText(tk.s, p.x, p.y); g.restore();
+    }
+    return function draw(T){
+      const [g,w,h] = fit(cv); const t = T % TOTAL, narrow = w < 560;
+      let acc = 0, seg = SEG[0], u = 0;
+      for (const S of SEG){ if (t < acc + S.d){ seg = S; u = (t-acc)/S.d; break; } acc += S.d; }
+      g.fillStyle = C.bg2; g.fillRect(0,0,w,h);
+      // faint baseline guide
+      const S = Math.min(w*(narrow ? .13 : .085), h*.21, 68), cx = w*.5, by = h*(narrow ? .8 : .72);
+      g.strokeStyle = C.faint; g.lineWidth = 1; g.beginPath(); g.moveTo(w*.12, by + S*.22); g.lineTo(w*.88, by + S*.22); g.stroke();
+      g.globalAlpha = seg.k === 'fade' ? 1-u : 1;
+      if (seg.k === 'move'){
+        const e = ease(u), a = layout(g, seg.A, cx, by, S), b = layout(g, seg.B, cx, by, S);
+        new Set([...Object.keys(a), ...Object.keys(b)]).forEach(id => {
+          const p = a[id], q = b[id];
+          if (p && q){
+            const at = k => ({x:p.x+(q.x-p.x)*k, y:p.y+(q.y-p.y)*k, size:p.size+(q.size-p.size)*k, w:p.w+(q.w-p.w)*k});
+            if (seg.slide && id === 'e'){                // the power slides in a straight line, past the t, to the front
+              [.16,.1,.05].forEach((lag,i) => { if (e > lag) put(g, Object.assign(at(e-lag),{tk:q.tk}), .12+.08*i, S); });
+            }
+            if (p.tk.s === q.tk.s && !!p.tk.dim === !!q.tk.dim) put(g, Object.assign(at(e),{tk:q.tk}), 1, S);
+            else { put(g, Object.assign(at(e),{tk:p.tk}), 1-2*e, S); put(g, Object.assign(at(e),{tk:q.tk}), 2*e-1, S); }   // old text out, then new text in (no overlap)
+          }
+          else if (p) put(g, p, 1-e*(seg.slide ? 3.5 : 1.6), S, false);
+          else put(g, q, seg.slide ? (e-.45)*2.2 : e*1.5-.5, S);   // with a slide, the new power (n−1) appears as the old one lands
+        });
+      } else { const a = layout(g, seg.L, cx, by, S); Object.values(a).forEach(p => put(g, p, 1, S)); }
+      g.globalAlpha = 1;
+      const stops = SEG.filter(x => x.card), si = stops.indexOf(seg);
+      frame(g, w, h, 'power rule', si >= 0 ? `${String(si+1).padStart(2,'0')} / ${String(stops.length).padStart(2,'0')}` : '', t/TOTAL, '');
+      if (seg.card){ g.globalAlpha = Math.min(1, u*6); keyCard(g, w, seg.card, narrow ? 18 : 28, narrow ? 44 : 48); g.globalAlpha = 1; }
+    };
+  };
+
+  const MINH = { powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, functionMachine:300, clickToScreen:340 };
+  Anim.mount = function(box, name, opts, extra){
+    const hd = document.createElement('div'); hd.className = 'anim-head';
+    hd.innerHTML = (box.dataset.title ? '<b>' + box.dataset.title + '</b>' : '') + (box.dataset.what ? '<span>' + box.dataset.what + '</span>' : '');
+    if (box.dataset.title || box.dataset.what) box.appendChild(hd);
+    const cv = document.createElement('canvas'); cv.width = 1280; cv.height = 620; cv.dataset.minh = MINH[name] || 230; box.appendChild(cv);
+    const cap = document.createElement('div'); cap.className = 'anim-cap'; cap.innerHTML = '<span></span>'; box.appendChild(cap); cv._capOn = true;
+    const hint = document.createElement('div'); hint.className = 'hint'; box.appendChild(hint);
+    const draw = Anim[name](cv, opts||{}); let T = 0, last = performance.now(), playing = true, visible = true, alive = true;
+    if (!(extra && extra.big)){
+      const b = document.createElement('button'); b.className = 'ghost'; b.textContent = '⤢ Enlarge'; b.type = 'button';
+      b.style.cssText = 'position:absolute;top:8px;right:8px;padding:2px 8px;font-size:12px;background:rgba(7,8,10,.85)';
+      b.onclick = e => { e.stopPropagation(); window.FSH && FSH.lightboxAnim(name, opts); }; box.appendChild(b);
+    }
+    cv.style.cursor = 'pointer';
+    cv.addEventListener('click', e => { e.stopPropagation(); playing = !playing; hint.textContent = playing ? '' : '❚❚ paused · click to play'; });
+    if ('IntersectionObserver' in window){ new IntersectionObserver(es => es.forEach(en => visible = en.isIntersecting)).observe(box); }
+    (function loop(now){ if (!alive) return; const dt = Math.min(.25,(now-last)/1000); last = now; if (playing && visible) T += dt; cv._capNext = ''; draw(T); if (cv._capNext !== cv._capCur){ cv._capCur = cv._capNext; if (cv._capNext) cap.firstChild.textContent = cv._capNext; cap.classList.toggle('on', !!cv._capNext); } requestAnimationFrame(loop); })(last);
+    return () => { alive = false; };
+  };
+
+  /* ---------- auto-mount ---------- */
+  window.Lab = Lab; window.Anim = Anim;
+  document.querySelectorAll('[data-lab]').forEach(el => Lab[el.dataset.lab] && Lab[el.dataset.lab](el, JSON.parse(el.dataset.opts || '{}')));
+  document.querySelectorAll('[data-anim]').forEach(el => { el.classList.add('anim'); Anim.mount(el, el.dataset.anim, JSON.parse(el.dataset.opts || '{}')); });
+})();

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animation titles preview</title>
+<link rel="stylesheet" href="assets/lesson.css">
+<style>
+  main{max-width:1000px;margin:0 auto;padding:28px 16px 80px}
+  .mock-note{border:1px dashed #444;padding:12px 16px;color:var(--muted);font-size:14px;margin:0 0 30px}
+  .mock-note b{color:var(--ink)}
+  h2{font-size:22px;margin:40px 0 4px} .src{font:12px var(--mono);color:var(--muted)}
+  ul.pts{padding-left:18px;margin:8px 0} ul.pts li{margin:4px 0}
+
+  /* NEW: title + "what you're watching" line above every animation */
+  .anim-head{display:flex;flex-direction:column;gap:2px;padding:10px 92px 10px 14px;background:var(--surface);border:1px solid var(--rule);border-bottom:0}
+  .anim-head b{font-size:15px;line-height:1.35}
+  .anim-head span{font-size:13.5px;line-height:1.5;color:var(--muted)}
+  .anim>button.ghost{top:10px !important}
+
+  /* NEW: caption bar under the canvas (replaces the KEY POINT card) */
+  .anim-cap{min-height:50px;display:flex;align-items:center;padding:8px 14px 8px 16px;background:#0f0708;
+    border:1px solid var(--rule);border-top:0;position:relative}
+  .anim-cap::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;background:var(--red);box-shadow:0 0 10px var(--red);opacity:.25;transition:opacity .25s}
+  .anim-cap span{font-size:15.5px;font-weight:600;line-height:1.4;opacity:0;transform:translateY(3px);transition:opacity .25s,transform .25s}
+  .anim-cap.on::before{opacity:1} .anim-cap.on span{opacity:1;transform:none}
+  .anim .hint{left:auto;right:12px;bottom:16px}
+  .lab-cap{border:1px solid var(--rule);margin-top:10px;font-size:15px}
+  .lab-cap b{color:var(--ink)}
+
+  /* NEW: "What's going on" box at the top of every practical */
+  .what{display:flex;gap:14px;background:var(--bg);border:1px solid var(--rule);border-left:3px solid var(--ink);padding:10px 14px;margin:0 0 12px;font-size:14.5px;line-height:1.55}
+  .what>b{font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap;padding-top:3px}
+  @media (max-width:600px){ .what{flex-direction:column;gap:4px} .anim-head{padding-right:14px;padding-top:40px} }
+</style>
+</head>
+<body>
+<main>
+  <div class="mock-note">
+    <b>Preview only. Nothing on the live site has changed.</b><br>
+    What's new: <b>①</b> every animation has a <b>title and one line saying what you're watching</b> above it,
+    <b>②</b> the big "KEY POINT" card is gone and the sentence appears in a <b>thin bar under the drawing</b>, so nothing covers the drawing,
+    <b>③</b> every practical opens with a <b>"What's going on"</b> box, and <b>④</b> the dice practical shows <b>real dice faces</b> on its edges.
+    Make the window narrow to see the phone layout.
+  </div>
+
+  <h2>Intersection, union &amp; mutually exclusive</h2>
+  <span class="src">P&amp;S · Lecture 1 · Slides 26–32</span>
+  <div class="pair">
+    <ul class="pts">
+      <li><b>Intersection A ∩ B:</b> A <b>and</b> B happen together, so the elements common to both.</li>
+      <li><b>Mutually exclusive:</b> A and B can't happen at the same time: A ∩ B = ∅.</li>
+      <li><b>Union A ∪ B:</b> A happens, B happens, or both.</li>
+    </ul>
+    <figure style="margin:0"><div class="anim" data-anim="vennOps"
+      data-title="Two events inside one sample space"
+      data-what="The box S holds every possible outcome. The white circle is event A and the red circle is event B. Watch them move together, then see which part gets coloured."></div></figure>
+  </div>
+
+  <h2>Tree diagram</h2>
+  <span class="src">P&amp;S · Lecture 1</span>
+  <div class="anim" data-anim="treeDiagram"
+    data-title="Tree diagram: a coin, then a second coin or a die"
+    data-what="First a coin is tossed. If it lands H, the coin is tossed again. If it lands T, a die is rolled. Follow one path from start to the end to get one outcome."></div>
+
+  <h2>Practical: two dice</h2>
+  <span class="src">P&amp;S · Lecture 1 · Slide 22</span>
+  <div data-lab="diceGrid" data-num="1" data-title="Two dice: light up an event"
+    data-what="Two dice are rolled together. Each square is one possible result, written (1st die, 2nd die): the <b>row</b> is the 1st die and the <b>column</b> is the 2nd die. 6 × 6 = <b>36 squares = 36 possible results</b>. Pick an event E with the buttons, and every square where E is true turns red."
+    data-predict="how many of the 36 pairs have a sum less than 8?" data-reveal="21 pairs."></div>
+
+  <h2>Practical: Venn diagram</h2>
+  <span class="src">P&amp;S · Lecture 1 · Slides 26–32</span>
+  <div data-lab="vennDie" data-num="3" data-title="Venn diagram: build A ∩ B, A ∪ B, A′, A − B"
+    data-what="One die is rolled once, so S = {1, 2, 3, 4, 5, 6}. Use the first row to choose what event <b>A</b> means and the second row for event <b>B</b>, then pick an operation. The red area and the white numbers are the answer."
+    data-predict="pick A = even and B = odd. What is A ∩ B?" data-reveal="∅, because even and odd can't happen in the same toss."></div>
+
+  <h2>Same look in Physics</h2>
+  <span class="src">Physics 1 · Lecture 1</span>
+  <div class="anim" data-anim="constantAcceleration"
+    data-title="Constant acceleration: position, velocity and acceleration together"
+    data-what="An object starts moving forward while its acceleration points backward, the same amount the whole time. It slows down, stops, and comes back. The graphs show its position x, velocity v and acceleration a at each moment."></div>
+</main>
+<script src="assets/labs.js"></script>
+<script>document.querySelectorAll('.lab-h').forEach(h => h.click());</script>
+</body>
+</html>
