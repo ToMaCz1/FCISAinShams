@@ -53,7 +53,7 @@
         <div class="eq"><div class="lbl">Rule method (slide 17)</div>$$S = \{x \mid x \text{ is a city with a population over 1 million}\}$$</div>
         <p class="muted" style="font-size:13px;margin-top:-4px">Read "|" as "such that": S is the set of all x such that x is a city with over 1 million people.</p>
       </div>
-      <figure><div data-anim="treeDiagram"></div><figcaption>Each path from start to end = one outcome</figcaption></figure>
+      <figure><div data-anim="treeDiagram" data-title="Tree diagram: a coin, then a second coin or a die" data-what="First a coin is tossed. If it lands H, the coin is tossed again. If it lands T, a die is rolled. Follow one path from start to the end to get one outcome."></div><figcaption>Each path from start to end = one outcome</figcaption></figure>
     </div>
     <div class="key"><span class="tag">KEY POINT</span><div>In a tree diagram, every path from the start to the end of the tree is <b>one outcome</b>. List every path once, and you have S.</div></div>
     <details class="more"><summary>Slide 15: flip a coin; if H, flip again; if T, roll a die</summary><div class="in">
@@ -93,7 +93,7 @@
       $S = \{(x,y) \mid 1 \le x, y \le 6\}$ has 36 pairs. The sum is 2–7 for:<br>
       <span class="set">E = {(1,1), (1,2), (1,3), (1,4), (1,5), (1,6), (2,1), (2,2), (2,3), (2,4), (2,5), (3,1), (3,2), (3,3), (3,4), (4,1), (4,2), (4,3), (5,1), (5,2), (6,1)}</span> → <span class="ans">21 outcomes</span>
     </div></details>
-    <div data-lab="diceGrid" data-num="1" data-title="Two dice: light up an event" data-predict="how many of the 36 pairs have a sum less than 8?" data-reveal="21 pairs."></div>
+    <div data-lab="diceGrid" data-num="1" data-what="Two dice are rolled together. Each square is one possible result, written (1st die, 2nd die): the <b>row</b> is the 1st die and the <b>column</b> is the 2nd die. 6 × 6 = <b>36 squares = 36 possible results</b>. Pick an event E with the buttons, and every square where E is true turns red." data-title="Two dice: light up an event" data-predict="how many of the 36 pairs have a sum less than 8?" data-reveal="21 pairs."></div>
   </section>
 
   <!-- 3 ─────────────────────────────── -->
@@ -108,7 +108,7 @@
     <details class="more"><summary>Slide 25: list E′ (sum 8 or more)</summary><div class="in">
       <span class="set">E′ = {(2,6), (3,5), (3,6), (4,4), (4,5), (4,6), (5,3), (5,4), (5,5), (5,6), (6,2), (6,3), (6,4), (6,5), (6,6)}</span> → <span class="ans">15 outcomes</span> · check: 21 + 15 = 36
     </div></details>
-    <div data-lab="diceGrid" data-num="2" data-title="Switch an event to its complement" data-opts='{"complement":true}'></div>
+    <div data-lab="diceGrid" data-num="2" data-what="Same 36 results of two dice. Pick an event E, then switch to its complement E′: every square that was red goes plain and every plain one turns red. E and E′ together always fill all 36." data-title="Switch an event to its complement" data-opts='{"complement":true}'></div>
   </section>
 
   <!-- 4 ─────────────────────────────── -->
@@ -124,7 +124,7 @@
           <li><b>Difference $A - B$</b> (Section 1): the elements in A but not in $A \cap B$.</li>
         </ul>
       </div>
-      <figure><div data-anim="vennOps"></div><figcaption>White = A · red = B · filled = the result</figcaption></figure>
+      <figure><div data-anim="vennOps" data-title="Two events inside one sample space" data-what="The box S holds every possible outcome. The white circle is event A and the red circle is event B. Watch them move together, then see which part gets coloured."></div><figcaption>White = A · red = B · filled = the result</figcaption></figure>
     </div>
     <div class="tablewrap"><table class="cmp">
       <tr><th>One die, S = {1,…,6}</th><th>A</th><th>B</th><th>Result</th></tr>
@@ -135,7 +135,7 @@
     <details class="more"><summary>Slide 28: engineering students who are female</summary><div class="in">
       $E$ = engineering students (men and women), $F$ = female students → $E \cap F$ = <span class="ans">all the female engineering students</span> in the classroom.
     </div></details>
-    <div data-lab="vennDie" data-num="3" data-title="Venn diagram: build A ∩ B, A ∪ B, A′, A − B" data-predict="pick A = even and B = odd. What is A ∩ B?" data-reveal="∅, because even and odd can't happen in the same toss (mutually exclusive)."></div>
+    <div data-lab="vennDie" data-num="3" data-what="One die is rolled once, so S = {1, 2, 3, 4, 5, 6}. Use the first row to choose what event <b>A</b> means and the second row for event <b>B</b>, then pick an operation. The red area and the white numbers are the answer." data-title="Venn diagram: build A ∩ B, A ∪ B, A′, A − B" data-predict="pick A = even and B = odd. What is A ∩ B?" data-reveal="∅, because even and odd can't happen in the same toss (mutually exclusive)."></div>
   </section>
 
   <!-- 5 ─────────────────────────────── -->

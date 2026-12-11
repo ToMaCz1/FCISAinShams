@@ -50,7 +50,7 @@ Always use this together with **`skills/fcis-lesson/SKILL.md`**, which has the b
   - L3/L5: projectile ($v_x$ constant, $v_y$ goes to 0 then negative, $a$ = −g) and uniform circular motion ($a_c$ toward the centre).
   - L4: forces and free-body diagrams, an incline with friction.
   - L6: banked curves and tension in circles.
-- Pause at the key moments with KEY POINT cards (e.g. "At max height: v_y = 0 and y = max").
+- Pause at the key moments; the caption bar under the drawing states the fact (e.g. "At max height: v_y = 0 and y = max"). Use numbers (the lecture's, or simple ones) and show the working in the caption.
 
 ## Tutorial learning support (see fcis-lesson §4b)
 - **Physics difficulty rule:**

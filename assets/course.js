@@ -48,9 +48,10 @@
   stage.innerHTML = `<div class="stage-tabs">${tabsKeys.map(k => `<button data-k="${k}">${KIND[k][0]} ${L0.files[k][1]}</button>`).join('')}<span class="sp"></span>
       <button class="act" id="stExpand">⤢ Expand</button></div>
     <div class="stage-view"><iframe allow="autoplay; fullscreen" allowfullscreen title="Lecture viewer"></iframe></div>
-    <div class="stage-cap"><span id="stLabel"></span><a id="stOpen" target="_blank" rel="noopener">Open in Google Drive ↗</a></div>`;
+    <div class="stage-cap"><span id="stLabel"></span><button id="stBright"></button><a id="stOpen" target="_blank" rel="noopener">Open in Google Drive ↗</a></div>`;
   function show(id, kind, label, key){
     const v = stage.querySelector('.stage-view'); v.className = 'stage-view ' + kind;
+    $('#stBright').style.display = kind === 'pdf' ? '' : 'none';
     const f = v.querySelector('iframe'); if (f.dataset.id !== id){ f.src = preview(id); f.dataset.id = id; }
     $('#stLabel').textContent = label; $('#stOpen').href = openUrl(id);
     stage.querySelectorAll('.stage-tabs [data-k]').forEach(b => b.classList.toggle('on', !!key && b.dataset.k === key && label.startsWith('Lecture ' + cur)));
@@ -63,6 +64,11 @@
     else showKey(C.lectures.find(l => l.n === +b.dataset.l), b.dataset.k);
     document.body.classList.remove('side-open'); stage.scrollIntoView({behavior:'smooth', block:'start'});
   });
+  /* slides are dimmed by default; the choice is remembered on this device */
+  const br = $('#stBright');
+  const setBright = on => { stage.classList.toggle('bright', on); br.textContent = on ? '◐ Dim slides' : '☀ Full brightness'; };
+  setBright(localStorage.getItem('slidesBright') === '1');
+  br.onclick = () => { const on = !stage.classList.contains('bright'); localStorage.setItem('slidesBright', on ? '1' : '0'); setBright(on); };
   const ex = $('#stExpand');
   ex.onclick = () => { const on = stage.classList.toggle('full'); ex.textContent = on ? '✕ Close' : '⤢ Expand'; };
   addEventListener('keydown', e => { if (e.key === 'Escape' && stage.classList.contains('full')) ex.click(); });

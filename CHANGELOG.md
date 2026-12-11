@@ -2,6 +2,25 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · Animation titles + captions, Arabic underlines once (2026-12-11)
+- From the `preview/animation-captions` mockup, approved and moved into the real `assets/labs.js` and `assets/lesson.css` (in the new colours):
+  - every animation has a **title + "what you're watching" line**; the KEY POINT card no longer covers the drawing, its sentence appears in a **caption bar under it**;
+  - every practical opens with a **"What's going on"** box; the dice grid shows real dice faces;
+  - `constantAcceleration` now uses numbers (v₀ = +10 m/s, a = −5 m/s²) and pauses every second with the working shown.
+- `data-title` / `data-what` added to all 6 animations and 13 practicals in the 4 subjects.
+- **Arabic help:** each glossary word is underlined only the **first time** it appears on the page (Physics L1: 270 → 57 underlines).
+- Rules in `AGENTS.md` §1.5 and the skills updated: captions under the drawing, title + what-line, numbers allowed in physics animations.
+
+**What to check:** the animation in Physics L1 topic 4, the dice practical in P&S L1, and عربي on Physics L1.
+
+## `main` · Softer colours: "Soft slate" + dimmed slides (2026-12-11)
+**Why:** the site looked very bright and hurt the eyes.
+- **New palette on every page** (home, lessons, animations, practicals): blue-grey background `#171C23`, soft grey text `#C5CED8`, coral instead of bright red.
+- **Slides are dimmed** in the viewer, with a **☀ Full brightness** button (remembered on the device). Videos are not dimmed.
+- Colour list in `AGENTS.md` §2 updated. Use those values for anything new.
+
+**What to check:** any lecture page, its slides, the animations, and Tutorial 1 on Physics.
+
 ## `main` · New KEY POINT card (all animations) + power-rule visual v2 (2026-12-10)
 - **KEY POINT card** (`keyCard` in `assets/labs.js`, used by every animation in every subject):
   - **Look:** bigger, bold text (16 px on phones, 19 px on desktop), a soft red glow, rounded corners and a "● KEY POINT" label on top.

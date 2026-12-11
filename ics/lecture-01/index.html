@@ -112,7 +112,7 @@
     <details class="more"><summary>Labelled motherboard parts (slide 28)</summary><div class="in">
       <p>CPU socket · heat sink · RAM memory slots · BIOS chip · PCI and AGP slots (for expansion cards) · SATA and IDE connectors (for drives) · 24-pin and 8-pin power connectors · case-fan connector · ports: USB, HDMI, VGA, DVI, PS/2, audio, modem.</p>
     </div></details>
-    <div data-lab="sorter" data-num="1" data-title="Which hardware block is it?" data-opts='{"presets":[
+    <div data-lab="sorter" data-num="1" data-what="A computer part is shown on the card. Put it in the right group with the buttons: input, output, processing or storage." data-title="Which hardware block is it?" data-opts='{"presets":[
       {"label":"Hardware blocks","how":"Click the block each device belongs to (slides 15–26).","bins":["Input","Processing","Output","Storage","Communication"],"items":[
         ["Keyboard",0],["Scanner",0],["Microphone",0],["Webcam",0],["Touch screen",0,"A touch screen is listed with the input devices on slide 15."],["Joystick",0],
         ["CPU",1],["GPU",1,"The GPU is a processor (slide 18): it does many calculations in parallel."],
@@ -142,7 +142,7 @@
       <li>Traditionally ROM was read-only, but modern computers keep the BIOS in a chip that <b>can be updated</b>.</li>
     </ul>
     <div class="eq"><div class="lbl">Speed (slide 25): primary memory is faster than secondary</div>CPU + cache (fastest) → RAM → hard disk (slowest)</div>
-    <div data-lab="memoryLadder" data-num="2" data-title="Where does the CPU find the data? Power off and on" data-predict="the CPU wants photo.jpg, which is only on the hard disk. Can it read it straight from the disk?" data-reveal="No. The disk is secondary memory, so photo.jpg is first loaded into RAM (and cache)."></div>
+    <div data-lab="memoryLadder" data-num="2" data-what="The CPU wants a file. It looks in the cache first, then RAM, then the hard disk; each step down is slower. Press Power off to see what forgets its data and what keeps it." data-title="Where does the CPU find the data? Power off and on" data-predict="the CPU wants photo.jpg, which is only on the hard disk. Can it read it straight from the disk?" data-reveal="No. The disk is secondary memory, so photo.jpg is first loaded into RAM (and cache)."></div>
     <div class="key"><span class="tag">KEY POINT</span><div>RAM is the fast, temporary working area (erased at power-off). ROM keeps the BIOS. Secondary storage keeps everything long-term but is the slowest.</div></div>
   </section>
 
@@ -176,7 +176,7 @@
       <li>System software that <b>optimizes and maintains</b> the computer's hardware, operating system and data.</li>
       <li>Examples (slide 35): antivirus, firewall, disk cleanup, backup software, file compression, uninstallers, system optimization utilities.</li>
     </ul>
-    <div data-lab="sorter" data-num="3" data-title="System or application software?" data-opts='{"presets":[
+    <div data-lab="sorter" data-num="3" data-what="A program name is shown on the card. Decide if it is system software (runs the computer) or application software (does a job for you)." data-title="System or application software?" data-opts='{"presets":[
       {"label":"Software types","how":"Click the kind of software each item is (slides 31–35).","bins":["System: OS","System: driver","System: utility","Application"],"items":[
         ["Windows",0],["Linux (Ubuntu)",0],["Android",0],["macOS",0],
         ["Printer driver",1],["Graphics card driver",1],["Wi-Fi driver",1,"Network drivers (Wi-Fi, Ethernet) are on slide 34."],
@@ -201,7 +201,7 @@
           <li>The result goes back through <b>RAM / the app</b> and the <b>OS / display</b> to the <b>screen</b>.</li>
         </ol>
       </div>
-      <figure><div data-anim="clickToScreen"></div><figcaption>Click to pause · ⤢ to enlarge</figcaption></figure>
+      <figure><div data-anim="clickToScreen" data-title="From your click to the screen" data-what="Follow one click: the input device sends it, the CPU fetches the instruction from memory, decodes it, executes it, stores the result, and the output device shows it."></div><figcaption>Click to pause · ⤢ to enlarge</figcaption></figure>
     </div>
     <details class="more"><summary>What RAM holds for 5 + 3 (slide 37)</summary><div class="in">
       <div class="tablewrap"><table class="cmp">
@@ -261,7 +261,7 @@
   <section class="topic" id="t-steps">
     <h2><span class="tn">07</span>Midterm Q1 + Lab 1 · step by step</h2>
     <span class="src">Midterm 2024 Q1 · Lab 1</span>
-    <p style="color:var(--muted,#A3A3A3)">Lecture 1 has no section sheet (Sheet 1 is on numbering systems, Lectures 2–3). These are the Lecture-1 questions from the <b>2024 midterm</b> (Question 1, 5 marks) and the steps from <b>Lab 1</b>.</p>
+    <p style="color:var(--muted,#7D8998)">Lecture 1 has no section sheet (Sheet 1 is on numbering systems, Lectures 2–3). These are the Lecture-1 questions from the <b>2024 midterm</b> (Question 1, 5 marks) and the steps from <b>Lab 1</b>.</p>
     <div class="note rev" data-kind="Answer missing steps" data-where="Midterm 2024 · Question 1">The Drive has <b>no answer key</b> for the 2024 midterm. The answers below are ours, each checked against the slide named in the solution.</div>
 
     <div class="tq"><div class="tq-h"><span class="tq-n">1</span><div>
@@ -302,7 +302,7 @@
       </ol></details></div></div></div>
 
     <h3>Lab 1 · Word, Google Drive &amp; Gmail</h3>
-    <p style="color:var(--muted,#A3A3A3)">Lab 1 is hands-on (it is not about the lecture topics). The lab's exercise: make a document like the one in the lab picture in 15 minutes. <a class="src" data-drive="tutorial" href="#">Lab 1 slides ↗</a></p>
+    <p style="color:var(--muted,#7D8998)">Lab 1 is hands-on (it is not about the lecture topics). The lab's exercise: make a document like the one in the lab picture in 15 minutes. <a class="src" data-drive="tutorial" href="#">Lab 1 slides ↗</a></p>
     <div class="note rev" data-kind="Possible error in source" data-where="Lab 1 · slide 7">Slide 7 says Word was first released in 1990 and that Word 2010 is "Version 13". These dates/version numbers look doubtful and should be checked. They are not needed for the exercise, so they are left out here.</div>
 
     <div class="tq"><div class="tq-h"><span class="tq-n">A</span><div>

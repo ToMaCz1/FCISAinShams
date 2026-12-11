@@ -58,13 +58,13 @@
         <div class="eq"><div class="lbl">Distance over several moves</div>$$|x_1-x_0| + |x_2-x_1| + \dots$$</div>
         <div class="mb" data-mb="absValue"></div>
       </div>
-      <figure><div data-anim="distanceDisplacement"></div><figcaption>Red = distance · white = Δx</figcaption></figure>
+      <figure><div data-anim="distanceDisplacement" data-title="Distance vs displacement" data-what="An object moves along a line, then turns back. The grey bar counts every metre it travels (distance). The red arrow only joins the start to where it is now (displacement)."></div><figcaption>Red = distance · white = Δx</figcaption></figure>
     </div>
     <details class="more"><summary>Board example (slide 15)</summary><div class="in">
       $x_A=4,\ x_B=14,\ x_C=10,\ x_D=12$ m → $\Delta x = 12-4 = $ <span class="ans">8 m</span> · distance $= 10+4+2 = $ <span class="ans">16 m</span>
       <div class="note rev" data-kind="Question unclear" data-where="Slide 15 · board example">Slide 15 appears in two versions: x<sub>A</sub> = 5 (giving Δx = 7 m, distance = 17 m) and x<sub>A</sub> = 4 (used here: Δx = 8 m, distance = 16 m). The handwritten board notes may show a different total. Please confirm which numbers the doctor used.</div>
     </div></details>
-    <div data-lab="pathDistance" data-num="1" data-title="Build a path: distance vs displacement"></div>
+    <div data-lab="pathDistance" data-num="1" data-what="Drag the sliders to place 4 points on a line: the object goes start → 1 → 2 → end. The page adds up every step it walks (distance) and compares it with the straight line from start to end (displacement)." data-title="Build a path: distance vs displacement"></div>
   </section>
 
   <!-- 2 ─────────────────────────────── -->
@@ -82,7 +82,7 @@
       <li>Speed is the size of the velocity, and is always ≥ 0.</li>
     </ul>
     <div class="mb" data-mb="powerRule"></div>
-    <div data-lab="tangentSlope" data-num="2" data-title="The tangent's slope is the velocity" data-opts='{"x":"t*t*t-6*t*t+9*t+2","t":[0,4.5],"start":0.4}'></div>
+    <div data-lab="tangentSlope" data-num="2" data-what="The curve is the position x at each time t. Move the time slider: the straight line touching the curve is the tangent, and its slope is the velocity at that moment." data-title="The tangent's slope is the velocity" data-opts='{"x":"t*t*t-6*t*t+9*t+2","t":[0,4.5],"start":0.4}'></div>
   </section>
 
   <!-- 3 ─────────────────────────────── -->
@@ -123,7 +123,7 @@
           <li>The 4 equations work <b>only when a is constant</b>. Pick the one that leaves out the quantity you neither have nor need.</li>
         </ul>
       </div>
-      <figure><div data-anim="constantAcceleration"></div><figcaption>Slope of x–t = v · slope of v–t = a</figcaption></figure>
+      <figure><div data-anim="constantAcceleration" data-title="Constant acceleration: position, velocity and acceleration together" data-what="An object starts moving forward while its acceleration points backward, the same amount the whole time. It slows down, stops, and comes back. The graphs show its position x, velocity v and acceleration a at each moment."></div><figcaption>Slope of x–t = v · slope of v–t = a</figcaption></figure>
     </div>
     <div class="tablewrap"><table class="cmp">
       <tr><th>#</th><th>Equation</th><th>Missing</th></tr>
@@ -132,7 +132,7 @@
       <tr><td>3</td><td>$v_f^2 = v_i^2 + 2a(x_f - x_i)$</td><td class="red">$t$</td></tr>
       <tr><td>4</td><td>$x_f - x_i = \tfrac12 (v_i + v_f)\,t$</td><td class="red">$a$</td></tr>
     </table></div>
-    <div data-lab="equationPicker" data-num="3" data-title="Which equation do I use?"></div>
+    <div data-lab="equationPicker" data-num="3" data-what="Tick the quantities the question gives you and the one it asks for. The page picks the one constant-acceleration equation that links exactly those." data-title="Which equation do I use?"></div>
   </section>
 
   <!-- 5 ─────────────────────────────── -->
@@ -159,7 +159,7 @@
       $4 = 1.5v_i - 4.9(1.5)^2$ → <span class="ans">$v_i$ ≈ 10 m/s</span> · $v_f = 10 - 9.8(1.5)$ = <span class="ans">−4.7 m/s</span> · caught on the way up: <span class="ans">t ≈ 0.54 s</span>
       <div class="mb" data-mb="quadratic"></div>
     </div></details>
-    <div data-lab="freeFall" data-num="4" data-title="Free-fall launcher" data-predict="at the very top, what is v? And a?" data-reveal="v = 0, but a = −9.8 m/s² still." data-opts='{"v":15,"h":40}'></div>
+    <div data-lab="freeFall" data-num="4" data-what="A ball is thrown straight up from the top of a building. Change the starting speed and the height, then launch it and watch v and y while gravity pulls it down." data-title="Free-fall launcher" data-predict="at the very top, what is v? And a?" data-reveal="v = 0, but a = −9.8 m/s² still." data-opts='{"v":15,"h":40}'></div>
   </section>
 
   <section class="topic" id="t-tutorial">

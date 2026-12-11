@@ -54,7 +54,7 @@ Check each sheet question's topic against the lecture before using it (sheets co
 
 ## Practicals and animations that fit ICS
 - Existing (in `assets/labs.js`, "Intro to Computer Science" block):
-  - `Anim.clickToScreen`: 5 + 3 travels User → input → OS → app → RAM → CPU (fetch/decode/execute/store) → RAM/app → OS/display → screen. KEY POINT stops at OS, RAM, EXECUTE, STORE, screen.
+  - `Anim.clickToScreen`: 5 + 3 travels User → input → OS → app → RAM → CPU (fetch/decode/execute/store) → RAM/app → OS/display → screen. caption stops at OS, RAM, EXECUTE, STORE, screen.
   - `Lab.memoryLadder`: the CPU looks in cache → RAM → disk (fastest → slowest, no numbers); data found on disk is copied into RAM and cache; Power off erases RAM + cache, Power on runs BIOS → OS into RAM. Option `ask: [{label, item}]`.
   - `Lab.sorter`: generic "put each item in the right group" quiz. `presets: [{label, how, bins:[…], items:[[text, binIndex, why?], …]}]`. Reuse it for flowchart symbols, data types, valid/invalid identifiers, etc.
   - Helpers `box()` and `chip()` for labelled nodes/pills.
@@ -62,7 +62,7 @@ Check each sheet question's topic against the lecture before using it (sheets co
   - L2–L3: base converter (binary/decimal/hex, showing the repeated-division and place-value steps), bit/byte visualiser, 2's complement and binary addition/subtraction step-through.
   - L4–L5: flowchart step-through (a token walks the shapes, decisions light up true/false).
   - L6–L10: tiny C++ tracer (step through lines, a variables table updates; `if` branches and loop iterations highlighted).
-- KEY POINT moments: a carry/borrow, the sign bit, the remainder that becomes a digit, a decision going true/false, a loop condition becoming false, a variable changing.
+- Caption stops (key moments): a carry/borrow, the sign bit, the remainder that becomes a digit, a decision going true/false, a loop condition becoming false, a variable changing.
 
 ## Lecture 1 decisions (keep the same style)
 - 6 topics + step by step: What computers do (10–13) · Hardware: the five blocks (14–19, 26–30) · Memory & storage (20–25) · Software (31–35) · From your click to the screen (36–40) · Types of computers & choosing a laptop (41–48) · Midterm Q1 + Lab 1 · step by step.

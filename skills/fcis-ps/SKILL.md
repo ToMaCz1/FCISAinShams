@@ -63,7 +63,7 @@ Sections are matched **by topic, not by number** (they lag behind the lectures).
   - L3/L4: a probability tree for conditional probability and Bayes (branch probabilities, reversing a tree).
   - L5–L7: a PMF bar chart / CDF step; binomial and Poisson with sliders for n, p and λ.
   - L8–L9: area under the normal and uniform curves with sliders for μ and σ.
-- KEY POINT moments: a set becomes empty (mutually exclusive), all branches are counted, probabilities add to 1, the mean sits at the peak.
+- Caption stops (key moments): a set becomes empty (mutually exclusive), all branches are counted, probabilities add to 1, the mean sits at the peak.
 
 ## Lecture 1 decisions (keep the same style)
 - 4 topics + section: Random experiment & sample space · Events · Complement · Intersection, union & mutually exclusive (plus difference A − B from Section 1) · Section 1 · step by step.

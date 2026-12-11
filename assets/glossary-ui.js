@@ -19,6 +19,8 @@
   const re = variants.length
     ? new RegExp('\\b(' + variants.map(v => v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+')).join('|') + ')\\b', 'gi') : null;
 
+  /* each glossary term is underlined only the FIRST time it appears on the page */
+  const seen = new Set();
   function wrap(el){
     if (!re || !el) return;
     const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n =>
@@ -31,7 +33,8 @@
       const f = document.createDocumentFragment(); let last = 0, m;
       while ((m = re.exec(s))) {
         const idx = lookup[m[0].toLowerCase().replace(/\s+/g, ' ')];
-        if (idx === undefined) continue;
+        if (idx === undefined || seen.has(idx)) continue;
+        seen.add(idx);
         f.appendChild(document.createTextNode(s.slice(last, m.index)));
         const sp = document.createElement('span'); sp.className = 'gl'; sp.dataset.g = idx; sp.textContent = m[0];
         f.appendChild(sp); last = m.index + m[0].length;

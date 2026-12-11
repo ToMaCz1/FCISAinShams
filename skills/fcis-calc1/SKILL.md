@@ -65,7 +65,7 @@ Sections match lectures **by number** for Section 1 (checked). For the others, c
   - L4–L5: limit from the left/right (a point sliding toward $a$ from both sides, holes and jumps); limits at infinity and horizontal asymptotes.
   - L6–L7: slope of the secant → tangent as $h \to 0$ (reuse `tangentSlope`); chain rule as nested machines.
   - L8–L9: critical points, increasing/decreasing from the sign of $f'$, concavity, graph sketching.
-- KEY POINT moments: a sign change at a root, a hole/denominator = 0, 2+ hits on one vertical line, the left and right limits agree or differ, $f' = 0$ at a max/min.
+- Caption stops (key moments): a sign change at a root, a hole/denominator = 0, 2+ hits on one vertical line, the left and right limits agree or differ, $f' = 0$ at a max/min.
 
 ## Lecture 1 decisions (keep the same style)
 - 5 topics + section: Calculus, number sets & symbols (3–13) · Inequality rules: linear & absolute value (14–19) · Quadratic inequalities: test the intervals (15, 20–21) · Functions & the vertical line test (22–30) · Finding domain & range (31–35) · Section 1 · step by step.

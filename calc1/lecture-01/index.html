@@ -159,7 +159,7 @@
       </ol>
     </div></details>
 
-    <div data-lab="signChart" data-num="1" data-title="Test the intervals of an inequality" data-predict="for x² + 2x − 8 ≥ 0, is the interval between −4 and 2 in the answer?" data-reveal="No: at x = 0 we get −8 ≥ 0, which is false."
+    <div data-lab="signChart" data-num="1" data-what="Pick an inequality. Its roots cut the number line into intervals. Move the test point into each interval: if the sign makes the inequality true, that interval is part of the answer." data-title="Test the intervals of an inequality" data-predict="for x² + 2x − 8 ≥ 0, is the interval between −4 and 2 in the answer?" data-reveal="No: at x = 0 we get −8 ≥ 0, which is false."
       data-opts='{"presets":[
         {"label":"x² + 2x − 8 ≥ 0","f":"x*x+2*x-8","op":">=","roots":[-4,2],"holes":[],"x":[-7,5],"ans":"(−∞, −4] ∪ [2, ∞)"},
         {"label":"x² − 5x + 6 ≤ 0","f":"x*x-5*x+6","op":"<=","roots":[2,3],"holes":[],"x":[-1,6],"ans":"[2, 3]"},
@@ -180,14 +180,14 @@
           <li>The <b>graph</b> of $f$ is all points $(x, y)$ with $y = f(x)$. The <b>argument</b> is what the function works on: $x$ in $f(x)$.</li>
         </ul>
       </div>
-      <figure><div data-anim="functionMachine"></div><figcaption>Figure 1.1: input → f → one output</figcaption></figure>
+      <figure><div data-anim="functionMachine" data-title="A function is a machine" data-what="Each input x goes into the machine and exactly one output f(x) comes out. The same x always gives the same answer."></div><figcaption>Figure 1.1: input → f → one output</figcaption></figure>
     </div>
     <div class="eq"><div class="lbl">Vertical line test (slide 26)</div>A graph is a function <b>if and only if</b> every vertical line hits it <b>at most once</b>. A graph that fails this test is not a function.</div>
     <div class="key"><span class="tag">KEY POINT</span><div>Two $y$ values for one $x$ → not a function. Two $x$ values with the same $y$ (e.g. two times with the same temperature, Figure 1.2) → still a function.</div></div>
     <ul class="pts">
       <li>Figure 1.3: (a) function · (b) not a function · (c) function · (d) not a function.</li>
     </ul>
-    <div data-lab="verticalLine" data-num="2" data-title="Vertical line test: drag the line" data-predict="does a circle pass the vertical line test?" data-reveal="No: most vertical lines hit a circle twice."
+    <div data-lab="verticalLine" data-num="2" data-what="Pick a graph and drag the vertical line across it. If the line ever hits the graph in 2 or more points, the graph is not a function." data-title="Vertical line test: drag the line" data-predict="does a circle pass the vertical line test?" data-reveal="No: most vertical lines hit a circle twice."
       data-opts='{"presets":[
         {"label":"Sideways parabola (Fig. 1.2)","x":"t*t+0.6","y":"t+2","t":[-1.8,1.8],"win":[0,5,0,4.5]},
         {"label":"Temperature (Fig. 1.2)","x":"t","y":"2+Math.sin(t)","t":[0,6.2],"win":[0,6.5,0,4]},
@@ -228,7 +228,7 @@
       <p class="muted">In (c), a graphing tool that draws the vertical line $u = 1$ is wrong: there is no point at $u = 1$ (Figure 1.6).</p>
     </div></details>
 
-    <div data-lab="domainRange" data-num="3" data-title="Read the domain and range from the graph" data-predict="what is the range of √(4 − x²)?" data-reveal="[0, 2]: the top is at x = 0, and it never goes below 0."
+    <div data-lab="domainRange" data-num="3" data-what="Pick a function. The bar under the graph is the domain (every x you can use) and the bar beside it is the range (every y you get out)." data-title="Read the domain and range from the graph" data-predict="what is the range of √(4 − x²)?" data-reveal="[0, 2]: the top is at x = 0, and it never goes below 0."
       data-opts='{"presets":[
         {"label":"x² + 1","f":"x*x+1","win":[-3,3,-1,5],"dom":"ℝ","ran":"[1, ∞)","asym":[]},
         {"label":"√(4 − x²)","f":"Math.sqrt(4-x*x)","win":[-3,3,-1,3],"dom":"[−2, 2]","ran":"[0, 2]","asym":[]},
