@@ -38,10 +38,14 @@ window.COURSE = {
       topics: [ ["t-ucm", "Uniform circular motion: same speed, turning velocity"], ["t-centripetal", "Centripetal acceleration: v²/r"], ["t-quantities", "Period, frequency & angular velocity"],
                 ["t-nonuniform", "Non-uniform circular motion: tangential + centripetal"], ["t-examples", "Worked examples: total acceleration & finding the point"], ["t-revision", "Revision (Part 2): worked problems"],
                 ["t-tutorial", "Tutorial 5 · step by step"] ] },
-    { n: 6, title: "Circular Motion (Ch. 6)", ch: "Ch. 6",
-      files: { video: ["1VpDGtc4hEQPWVY4kSjfxQDGKyrMX--fA", "Recording (2025)"], slides: ["19tssEpwGQwdW6ytiNEwRCQgYq-8SYmBM", "Slides"],
-               tutorial: ["1g5A_omG2SjHwspdbBZWY4e6MPW9cOBln", "Tutorial 6"] } },
-    { n: 7, title: "Not uploaded yet", files: { tutorial: ["10XW7u9-5ivrCslQ7ImtjfWj6adpiHZrq", "Tutorial 7"] } },
+    { n: 6, title: "Newton's Laws in Circular Motion", ch: "Ch. 6", page: "physics/lecture-06/",
+      files: { video: ["1VpDGtc4hEQPWVY4kSjfxQDGKyrMX--fA", "Recording (2025)"], slides: ["1cviJBUM_Xo3fQauFiRixILhLjvVhEvNe", "Slides (with notes)"],
+               tutorial: ["1g5A_omG2SjHwspdbBZWY4e6MPW9cOBln", "Tutorial 6 (revision)"], tutorial2: ["10XW7u9-5ivrCslQ7ImtjfWj6adpiHZrq", "Tutorial 7 (Ch. 6)"] },
+      topics: [ ["t-newton", "Newton's 2nd law in a circle: ΣF = mv²/r"], ["t-horizontal", "Horizontal circles: a string & the conical pendulum"],
+                ["t-vertical", "Vertical circles: loop, roller coaster & Ferris wheel"], ["t-rope", "A ball on a rope: any angle in a vertical circle"],
+                ["t-curves", "Cars on curves: flat (friction) & banked"], ["t-tutorial6", "Tutorial 6 (revision) · step by step"], ["t-tutorial", "Tutorial 7 (Ch. 6) · step by step"] ] },
+    // Tutorial 7 is the Ch. 6 (circular motion) sheet, so it is solved on the Lecture 6 page (tutorial2 above).
+    { n: 7, title: "Not uploaded yet", files: {} },
     { n: 8, title: "Not uploaded yet", files: {} },
     { n: 9, title: "Not uploaded yet", files: {} }
   ],

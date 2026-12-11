@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics 1 · Lecture 6 · Newton's Laws in Circular Motion — FCIS Study Hub</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="../../assets/course.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../course.js"></script>
+<script defer src="../../assets/mathbasics.js"></script>
+<script defer src="../../assets/labs.js"></script>
+<script defer src="../../assets/lesson.js"></script>
+<script defer src="../../assets/course.js"></script>
+<link rel="stylesheet" href="../../assets/learn.css">
+<script defer src="../glossary.js"></script>
+<script defer src="tutorial-data.js"></script>
+<script defer src="../../assets/difficulty.js"></script>
+<script defer src="../../assets/glossary-ui.js"></script>
+<script defer src="../../assets/thinkcard.js"></script>
+<script defer src="../../assets/practice.js"></script>
+</head>
+<body data-lecture="6">
+
+<header class="top">
+  <a class="brand" href="../../" style="text-decoration:none">FCIS <b>/</b> Study Hub</a>
+  <div class="crumbs">Year 1 · <span>Physics 1</span> · Lecture 6</div>
+  <div class="ctools" style="margin-left:auto;display:flex;gap:8px"></div>
+</header>
+
+<div class="cwrap">
+<nav class="cside" aria-label="Course"></nav>
+
+<main class="cmain">
+
+  <div class="lhead">
+    <div><div class="kicker">Lecture 6 · Chapter 6</div><h1>Newton's Laws in Circular Motion</h1></div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="notes-intro"><h2>Key notes</h2><span>Only from the lecture slides · one question all lecture long: which real force points to the centre? · solved Tutorials 6 and 7</span></div>
+  <p class="muted">Slide numbers are the page numbers of the viewer ("Slides (with notes)", 44 pages). From page 42 on, the number printed on the slide is one higher (page 42 prints "43").</p>
+
+  <!-- 1 ─────────────────────────────── -->
+  <section class="topic" id="t-newton">
+    <h2><span class="tn">01</span>Newton's 2nd law in a circle: ΣF = mv²/r</h2>
+    <span class="src">Slides 3–16</span>
+    <ul class="pts">
+      <li><b>Remember</b> (slides 3–5): no net force → no acceleration (1st law). A net force → $\Sigma\vec F = m\vec a$ (2nd law). The net force is the <b>vector sum</b> of all the forces: 30 N right and 20 N left on the horse give $\Sigma F = 30 - 20 = 10$ N to the right.</li>
+      <li><b>Remember</b> (slide 6, Lecture 5): $|\vec a| = \sqrt{a_c^2 + a_t^2}$ with $a_c = v^2/r$. Uniform motion: only $a_c$ ($a_t = 0$). Non-uniform: both. ($a_c$ changes the <b>direction</b> of $\vec v$, $a_t$ changes its <b>size</b>.)</li>
+      <li>So in a circle we write Newton's 2nd law along two directions (slide 7): <b>centripetal</b> (toward the centre) and <b>tangential</b> (along $\vec v$).</li>
+    </ul>
+    <div class="eqrow">
+      <div class="eq"><div class="lbl">Toward the centre (slides 7–9)</div>$$\Sigma F_c = m a_c = \frac{m v^2}{r}$$</div>
+      <div class="eq"><div class="lbl">Along the path</div>$$\Sigma F_t = m a_t \qquad (\text{uniform: } \Sigma F_t = 0)$$</div>
+    </div>
+    <div class="pair">
+      <div>
+        <p><b>The centripetal force is not a new kind of force</b> (slides 10–11)</p>
+        <ul class="pts">
+          <li>$F_c$ is a <b>net</b> force: the total of the real forces toward the centre. At least one real force must point to the centre.</li>
+          <li>So <b>never draw $F_c$ in a free-body diagram.</b> (On slide 11 the handwriting draws $F_c$ and crosses it out.)</li>
+          <li>Who supplies it? <b>String → tension · curve → friction · loop → normal force.</b></li>
+          <li>Slide 11: a ball at the bottom of its circle. Up (toward the centre) is +: $T - mg = \dfrac{mv^2}{r}$.</li>
+        </ul>
+        <div class="key"><span class="tag">KEY POINT</span><div>First draw the real forces (weight, normal force, tension, friction). Then add the ones along the radius, with "toward the centre" as +, and set the sum equal to $mv^2/r$.</div></div>
+      </div>
+      <figure><div data-anim="whoPulls" data-title="Who pulls it to the centre?" data-what="Three scenes, one at a time: a ball on a string, a car on a flat curve, a car on a banked curve. Grey = the real forces (the free-body diagram). Then the thick white arrow, ΣF toward the centre, shows which real force does the job."></div><figcaption>grey = real forces · white = ΣF toward the centre</figcaption></figure>
+    </div>
+    <div class="ex"><div class="ex-h"><b>Five steps for every circular-motion problem</b><span>slide 12</span></div><div class="ex-b"><ol class="steps">
+      <li>Draw the object and <b>mark the centre</b> of the circle.</li>
+      <li>Draw the <b>real forces only</b>: weight, normal force, tension, friction, …</li>
+      <li>Choose the radial axis <b>toward the centre as +</b>.</li>
+      <li>Write $\Sigma F = mv^2/r$ along the radial axis.</li>
+      <li>Balance the forces on the other axis ($\Sigma F = m a_t$ or $\Sigma F = 0$), then solve.</li>
+    </ol></div></div>
+    <details class="more"><summary>The general case: forces in, out and along the path (slides 13–15)</summary><div class="in">
+      <ul class="pts">
+        <li>Toward the centre: $F_{c1}$ in, $F_{c2}$ out → $F_{c1} - F_{c2} = \dfrac{mv^2}{r}$.</li>
+        <li><b>Uniform</b> (slide 13): $a_t = 0$, so $\Sigma F_t = 0$ → $F_{t1} = F_{t2}$ (or no tangential forces at all).</li>
+        <li><b>Non-uniform</b> (slide 14): $\Sigma F_t = m a_t$, + in the direction of motion. The handwriting: clockwise → $F_{t1} - F_{t2} = m a_t$; anti-clockwise → $F_{t2} - F_{t1} = m a_t$.</li>
+        <li><b>Total force</b> (slide 15): the two parts are at 90°, so $|\vec F| = \sqrt{F_c^2 + F_t^2}$, with $F_c = \Sigma F_c = mv^2/r$ and $F_t = \Sigma F_t = m a_t$.</li>
+      </ul>
+    </div></details>
+    <details class="more"><summary>Problem 1 (slide 16): the driver in a dip</summary><div class="in">
+      <p>A car travels through a dip in the road shaped as a vertical circle (radius = 0.25 km) at a constant speed of 30 m/s. What is the magnitude of the resultant force on the 60-kg driver of the car at the lowest point of the dip?</p>
+      <ol class="steps">
+        <li>$r = 0.25$ km $= 250$ m, $v = 30$ m/s, $m = 60$ kg <div class="mb" data-mb="unitConvert">1 km = 1000 m, so 0.25 km = 250 m.</div></li>
+        <li>Constant speed → only a centripetal part. The <b>resultant</b> force is the net force, so no need to find each force: $$\Sigma F_c = \frac{mv^2}{r} = \frac{60(30)^2}{250}$$ <span class="ans">216 N</span> (upward, toward the centre)</li>
+      </ol>
+    </div></details>
+    <div class="tip">"Resultant force" or "net force" asked? It is simply $mv^2/r$ (plus $ma_t$ if the speed changes). You only need the separate forces when one of them (n, T, f) is asked.</div>
+    <div class="qc" data-title="Topic 1">
+      <div class="qc-q"><p>A ball whirls on a string in a horizontal circle. In its free-body diagram you draw…</p><ol>
+        <li data-why="$F_c$ is a net force, not a separate force: never draw it in a free-body diagram (slide 10).">the tension T and a centripetal force $F_c$</li>
+        <li data-ok data-why="Only real forces. Here the tension T is the force toward the centre, so ΣF<sub>c</sub> = T = mv²/r (slides 10, 17).">only the real forces: T (plus n and mg if it rests on a table)</li>
+        <li data-why="Nothing pushes the ball outward. The only sideways force is T, toward the centre.">T and an outward force</li></ol></div>
+      <div class="qc-q"><p>Which real force supplies the centripetal force for a car on a flat curve?</p><ol>
+        <li data-why="n is vertical on a flat road; it balances mg.">the normal force</li>
+        <li data-ok data-why="Static friction from the road points toward the centre (slide 10: curve → friction).">static friction</li>
+        <li data-why="Weight is vertical, so it can't point to a centre that is to the side.">the weight</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 2 ─────────────────────────────── -->
+  <section class="topic" id="t-horizontal">
+    <h2><span class="tn">02</span>Horizontal circles: a string &amp; the conical pendulum</h2>
+    <span class="src">Slides 17–22</span>
+    <p><b>Application 1: a ball on a string in a horizontal circle</b> (slide 17), moving at a constant speed on a smooth table.</p>
+    <ul class="pts">
+      <li>Up/down: $\Sigma F_y = 0$ → $n = mg$.</li>
+      <li>The centripetal force is supplied by the <b>tension</b>: $T = \dfrac{mv^2}{r}$ → $v = \sqrt{\dfrac{T\,r}{m}}$ (handwriting).</li>
+      <li>The speed depends on the mass and the tension. The <b>maximum speed</b> goes with the maximum tension the string can take: $v_{max} = \sqrt{\dfrac{T_{max}\, r}{m}}$.</li>
+    </ul>
+    <p><b>Application 2: the conical pendulum</b> (slides 18–21). A chair-swing ride is one: each seat is a conical pendulum.</p>
+    <ul class="pts">
+      <li>A ball of mass $m$ hangs from a string of length $L$ and goes round a <b>horizontal</b> circle of radius $r$ at a constant speed $v$. The string keeps a constant angle $\theta$ with the vertical.</li>
+      <li>The forces are only the tension and the weight $mg$. The centre is at the ball's height, on the vertical line under the pivot.</li>
+    </ul>
+    <div class="ex"><div class="ex-h"><b>Find v and the period from g, L, θ</b><span>slides 20–21</span></div><div class="ex-b"><ol class="steps">
+      <li>Geometry: $\sin\theta = \dfrac{r}{L}$ → $r = L\sin\theta$ &nbsp;(1)</li>
+      <li>Up/down ($\Sigma F_y = 0$): $T\cos\theta = mg$ → $T = \dfrac{mg}{\cos\theta}$ &nbsp;(2)</li>
+      <li>Toward the centre: $T\sin\theta = \dfrac{mv^2}{r}$ &nbsp;(3)</li>
+      <li>Put (2) into (3): $\dfrac{mg}{\cos\theta}\sin\theta = \dfrac{mv^2}{r}$ → $v = \sqrt{g\,r\tan\theta}$, and with (1): $$v = \sqrt{g L \sin\theta \tan\theta}$$ <div class="mb" data-mb="substitute"></div></li>
+      <li>Period: $T_{period} = \dfrac{2\pi r}{v}$, which simplifies to $$T_{period} = 2\pi\sqrt{\frac{L\cos\theta}{g}}$$ It does <b>not</b> depend on the mass $m$ (slide 21).</li>
+    </ol></div></div>
+    <div class="tip">The slides write the tension as a small <b>t</b> (slide 19) because capital <b>T</b> is used for the period here. Keep the two apart in your own working.</div>
+    <div data-lab="conical" data-num="1" data-title="The conical pendulum" data-what="A ball on a string of length L goes round a horizontal circle with the string at θ to the vertical. Grey: the real forces T (along the string) and mg. White: T sin θ, the part of T that points to the centre. Change θ, L and the mass m and watch r, T, v and the period." data-predict="Double the mass. Does the ball go round faster, slower, or the same?" data-reveal="The same. T doubles, but v = √(gL sin θ tan θ) and the period = 2π√(L cos θ/g) have no m in them: the mass cancels." data-opts='{"th":30,"L":1.5,"m":1}'></div>
+    <details class="more"><summary>Problem 2 (slide 22): a conical pendulum with an 80 kg bob</summary><div class="in">
+      <p>Consider a conical pendulum with a 80 kg bob on a 10 m wire making an angle of 5° with the vertical. Determine: a) the force exerted by the wire on the pendulum, b) the radial acceleration of the bob.</p>
+      <ol class="steps">
+        <li>$m = 80$ kg, $L = 10$ m, $\theta = 5^\circ$. The force of the wire is the tension $T$.</li>
+        <li>Up/down: $\Sigma F_y = 0$ → $T\cos\theta = mg$ &nbsp;(1). Toward the centre: $T\sin\theta = m a_c$ &nbsp;(2)</li>
+        <li>(a) $T = \dfrac{mg}{\cos\theta} = \dfrac{80 \times 9.8}{\cos 5^\circ}$ = <span class="ans">T = 787 N</span> <div class="mb" data-mb="divideBoth"></div></li>
+        <li>(b) $a_c = \dfrac{T\sin 5^\circ}{m} = \dfrac{787 \times \sin 5^\circ}{80}$ = <span class="ans">a<sub>c</sub> = 0.857 m/s²</span> (the same as $g\tan 5^\circ$)
+          <div class="note rev" data-kind="Answer missing steps" data-where="Slide 22">The slide's solution box is empty; the working above follows the handwriting on the slide (equations ① and ②, 787 N and 0.857 m/s²).</div></li>
+      </ol>
+    </div></details>
+    <div class="qc" data-title="Topic 2">
+      <div class="qc-q"><p>In a conical pendulum, which force (or part of a force) points to the centre?</p><ol>
+        <li data-why="T cos θ is vertical: it balances mg.">$T\cos\theta$</li>
+        <li data-ok data-why="The horizontal part of the tension points to the centre: T sin θ = mv²/r (slide 20).">$T\sin\theta$</li>
+        <li data-why="mg is vertical; the centre is to the side, at the ball's height.">$mg$</li></ol></div>
+      <div class="qc-q"><p>A string can take at most $T_{max}$. A ball on it goes round a horizontal circle (radius $r$). The fastest it can go is…</p><ol>
+        <li data-ok data-why="T = mv²/r → v = √(Tr/m), so the largest T gives the largest v (slide 17, handwriting).">$v_{max} = \sqrt{T_{max}\,r/m}$</li>
+        <li data-why="Check the units: T r m is not (m/s)². Solve T = mv²/r for v.">$v_{max} = \sqrt{T_{max}\,r\,m}$</li>
+        <li data-why="The weight doesn't pull toward the centre in a horizontal circle; the tension does.">$v_{max} = \sqrt{g r}$</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 3 ─────────────────────────────── -->
+  <section class="topic" id="t-vertical">
+    <h2><span class="tn">03</span>Vertical circles: loop, roller coaster &amp; Ferris wheel</h2>
+    <span class="src">Slides 23–30</span>
+    <ul class="pts">
+      <li>At the top and the bottom, every force is along the radius (vertical), so we only need $\Sigma F_c = \dfrac{mv^2}{r}$ (slides 23, 25). Take <b>toward the centre</b> as +.</li>
+      <li>The normal force $n$ is the force of the seat (or the track) on the rider: what the rider "feels" as weight.</li>
+    </ul>
+    <div class="pair">
+      <div>
+        <div class="tablewrap"><table class="cmp">
+          <tr><th>Where</th><th>Centre is</th><th>Law</th><th>Result</th></tr>
+          <tr><td>Bottom (A)</td><td>above</td><td>$n - mg = \dfrac{mv^2}{r}$</td><td>$n = m\left(\dfrac{v^2}{r} + g\right)$ &gt; mg: <b>heavier</b></td></tr>
+          <tr><td>Top, sitting on top (roller coaster, Ferris wheel)</td><td>below</td><td>$mg - n = \dfrac{mv^2}{r}$</td><td>$n = m\left(g - \dfrac{v^2}{r}\right)$ &lt; mg: <b>lighter</b></td></tr>
+          <tr><td>Top, upside down (B, the loop)</td><td>below</td><td>$n + mg = \dfrac{mv^2}{r}$</td><td>$n = m\left(\dfrac{v^2}{r} - g\right)$</td></tr>
+        </table></div>
+        <p class="muted">Slides 23–24 (the pilot): $n_A &gt; n_B$, so the pilot feels heavier at the bottom than at the top. Slides 25–26 (the child on the roller coaster): heavier at the bottom, lighter at the top.</p>
+      </div>
+      <figure><div data-anim="verticalCircle" data-title="Top and bottom of a loop" data-what="A 10 kg rider goes round a vertical loop (r = 10 m). First the real forces (grey), then ΣF (white) toward the centre: up at the bottom, down at the top. Then the speed drops to the minimum √(gr), and below it."></div><figcaption>grey = real forces · white = ΣF = mv²/r</figcaption></figure>
+    </div>
+    <div class="eq"><div class="lbl">Upside down at the top: the minimum speed (slide 27)</div>$$n_{top} = 0 \;\Rightarrow\; mg = \frac{mv^2}{r} \;\Rightarrow\; v_{min} = \sqrt{g r}$$</div>
+    <ul class="pts">
+      <li>Why doesn't the person fall? At the top both forces point toward the centre. The slowest it can go is when $n_{top} = 0$ and gravity alone gives the centripetal force: $\dfrac{v^2}{r} = g$. The handwriting writes the condition as $\dfrac{v^2}{r} \ge g$.</li>
+      <li><b>Below this speed the person falls out of the seat.</b> Game designers choose $r$ and $v$ so this never happens (slide 27).
+        <div class="note rev" data-kind="Question unclear" data-where="Slide 27">The slide says the designers set r and v to "minimize centripetal forces and make n<sub>top</sub> = 0". The idea taught is the minimum speed: at v<sub>min</sub> = √(gr), n<sub>top</sub> = 0; any faster and n<sub>top</sub> &gt; 0.</div></li>
+    </ul>
+    <div data-lab="vcircle" data-num="2" data-title="Top or bottom: how hard does the seat push?" data-what="Pick where the rider is: at the bottom, on top sitting on the track (a hill, a Ferris-wheel seat), or upside down inside a loop. Grey: mg and the seat's push n. White: ΣF toward the centre = mv²/r. If n would have to be negative, the rider leaves the seat." data-predict="500 kg on top of a hill with r = 15 m. How fast can it go before it leaves the track?" data-reveal="mg − n = mv²/r with n = 0 → v = √(gr) = √(9.8 × 15) = 12.1 m/s (Tutorial 7, Q4). Try 'top, sitting on it' with r = 15 m and v above 12 m/s." data-opts='{"v":10,"r":10,"m":500}'></div>
+    <details class="more"><summary>Problem 3 (slide 28): a child on a Ferris wheel, every 22 s</summary><div class="in">
+      <p>A 30-kg child rides on a circus Ferris wheel that takes her around a vertical circular path with a radius of 20 m every 22 s. What is the magnitude of the resultant force on the child at the highest point on this trajectory?</p>
+      <ol class="steps">
+        <li>$m = 30$ kg, $r = 20$ m, $T = 22$ s: the time to complete one cycle (the period).</li>
+        <li>Speed: $v = \dfrac{2\pi r}{T} = \dfrac{2\pi(20)}{22} = 5.7$ m/s</li>
+        <li>Resultant force: $\Sigma F_c = \dfrac{mv^2}{r} = \dfrac{30(5.7)^2}{20}$ = <span class="ans">49 N downward</span> (toward the centre)</li>
+      </ol>
+    </div></details>
+    <details class="more"><summary>Problem 4 (slide 29): a roller-coaster car at the bottom of a dip</summary><div class="in">
+      <p>A roller-coaster car has a mass of 500 kg when fully loaded with passengers. At the bottom of a circular dip of radius 40 m the car has a speed of 16 m/s. What is the magnitude of the force of the track on the car at the bottom of the dip?</p>
+      <ol class="steps">
+        <li>$m = 500$ kg, $r = 40$ m, $v = 16$ m/s. The force of the track is the normal force $n$.</li>
+        <li>The centre is above: $n - mg = \dfrac{mv^2}{r}$ <div class="mb" data-mb="moveAcross"></div></li>
+        <li>$n = m\left(g + \dfrac{v^2}{r}\right) = 500\left(9.8 + \dfrac{16^2}{40}\right) = 500(9.8 + 6.4)$ = <span class="ans">n = 8100 N</span></li>
+      </ol>
+    </div></details>
+    <details class="more"><summary>Problem 5 (slide 30): the seat's force at the top of a Ferris wheel</summary><div class="in">
+      <p>A 50-kg child riding a Ferris wheel (radius = 10 m) travels in a vertical circle. The wheel completes one revolution every 10 seconds. What is the magnitude of the force on the child by the seat at the highest point on the circular path?</p>
+      <ol class="steps">
+        <li>$m = 50$ kg, $r = 10$ m, $T = 10$ s → $v = \dfrac{2\pi r}{T} = \dfrac{2\pi(10)}{10} = 6.3$ m/s</li>
+        <li>At the top the child sits on the seat and the centre is below (down = +): $mg - n = \dfrac{mv^2}{r}$</li>
+        <li>$n = m\left(g - \dfrac{v^2}{r}\right) = 50\left(9.8 - \dfrac{(6.3)^2}{10}\right)$ = <span class="ans">n = 292 N ≈ 0.29 kN</span></li>
+      </ol>
+    </div></details>
+    <div class="tip ai">At the top, ask "is the rider <b>on</b> the track or <b>under</b> it?" On top of it (sitting): n points up, away from the centre → $mg - n$. Upside down: n points down, toward the centre → $n + mg$.</div>
+    <div class="qc" data-title="Topic 3">
+      <div class="qc-q"><p>At the bottom of a dip, the normal force on a rider is…</p><ol>
+        <li data-why="That's only true when v = 0 or the road is flat (no circle).">equal to mg</li>
+        <li data-ok data-why="n − mg = mv²/r, so n = mg + mv²/r: more than mg. The rider feels heavier (slide 25).">more than mg</li>
+        <li data-why="Less than mg is the top (sitting on top), not the bottom.">less than mg</li></ol></div>
+      <div class="qc-q"><p>Upside down at the top of a loop (r = 10 m), the slowest safe speed is…</p><ol>
+        <li data-why="That would be v = gr without the square root: check the units.">98 m/s</li>
+        <li data-ok data-why="n = 0 → mg = mv²/r → v = √(gr) = √(9.8 × 10) = 9.9 m/s (slide 27).">9.9 m/s</li>
+        <li data-why="At v = 0 the rider just falls: gravity is more than the mv²/r needed.">0 m/s</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 4 ─────────────────────────────── -->
+  <section class="topic" id="t-rope">
+    <h2><span class="tn">04</span>A ball on a rope: any angle in a vertical circle</h2>
+    <span class="src">Slides 31–34, 43</span>
+    <ul class="pts">
+      <li>A ball tied to a rope swings in a vertical circle, like a pendulum (slide 31). Its speed changes ($a_t \ne 0$), so v is different at every angle: <b>non-uniform</b> circular motion.</li>
+      <li>The forces: the tension $T$ (along the rope, toward the centre) and $mg$ (down). Split $mg$ into a part along the rope and a part along the path.</li>
+    </ul>
+    <div class="ex"><div class="ex-h"><b>The rope at θ from the downward vertical</b><span>slide 31</span></div><div class="ex-b"><ol class="steps">
+      <li>Along the path: $\Sigma F_t = m a_t$ → $mg\sin\theta = m a_t$</li>
+      <li>Toward the centre: $\Sigma F_c = \dfrac{mv^2}{r}$ → $T - mg\cos\theta = \dfrac{mv^2}{r}$ → $$T = m\left(\frac{v^2}{r} + g\cos\theta\right)$$ (The part $mg\cos\theta$ points away from the centre, so it is subtracted.)</li>
+    </ol></div></div>
+    <p class="muted">Slide 32: at another position the weight splits differently ($mg\cos\theta$ along the path, $mg\sin\theta$ toward the centre), giving $T + mg\sin\theta = \dfrac{mv^2}{r}$, $T = m\left(\dfrac{v^2}{r} - g\sin\theta\right)$. The force analysis depends on where the ball is and how θ is measured, so always draw it.</p>
+    <div class="note rev" data-kind="Unsure transcription" data-where="Slide 32">The text of slide 32 does not say where θ is measured from; from the equations, the ball is above the centre's level with θ measured from the horizontal. Please check against the slide's figure.</div>
+    <div class="tablewrap"><table class="cmp">
+      <tr><th>Special position (slide 33)</th><th>Tension</th><th></th></tr>
+      <tr><td>Bottom (θ = 0°)</td><td>$T = m\left(\dfrac{v^2}{r} + g\right)$</td><td><b>largest</b> tension</td></tr>
+      <tr><td>Side (θ = 90°)</td><td>$T = \dfrac{mv^2}{r}$</td><td>the weight does not change T</td></tr>
+      <tr><td>Top (θ = 180°)</td><td>$T = m\left(\dfrac{v^2}{r} - g\right)$</td><td><b>smallest</b> tension</td></tr>
+    </table></div>
+    <details class="more"><summary>Problem 6 (slide 34): the resultant force at θ = 50°</summary><div class="in">
+      <p>A 0.30-kg mass attached to the end of a string swings in a vertical circle (R = 1.6 m), as shown. At an instant when θ = 50°, the tension in the string is 8.0 N. What is the magnitude of the resultant force on the mass at this instant?</p>
+      <ol class="steps">
+        <li>$m = 0.3$ kg, $r = 1.6$ m, $\theta = 50^\circ$, $T = 8$ N
+          <div class="note rev" data-kind="Possible error in source" data-where="Slide 34">The givens on the slide also list "v = 8 m/s". The question gives no speed: 8 is the tension (8 N). The speed is not needed.</div></li>
+        <li>Toward the centre: $\Sigma F_c = T - mg\cos\theta = 8 - (0.3)(9.8)\cos 50^\circ = 6.11$ N</li>
+        <li>Along the path: $\Sigma F_t = mg\sin\theta = (0.3)(9.8)\sin 50^\circ = 2.25$ N</li>
+        <li>$|\vec F| = \sqrt{F_c^2 + F_t^2} = \sqrt{6.11^2 + 2.25^2}$ = <span class="ans">6.5 N</span> <div class="mb" data-mb="squareRoot"></div></li>
+      </ol>
+    </div></details>
+    <details class="more"><summary>Problem 10 (page 43, printed "44"): the tension at the top</summary><div class="in">
+      <p>A 0.400-kg object is swung in a vertical circular path on a string 0.500 m long. If its speed is 4.00 m/s at the top of the circle, what is the tension in the string there?</p>
+      <ol class="steps">
+        <li>At the top, the tension and the weight both point down, toward the centre: $T + mg = \dfrac{mv^2}{r}$</li>
+        <li>$T = m\left(\dfrac{v^2}{r} - g\right) = 0.400\left(\dfrac{(4.00)^2}{0.500} - 9.80\right) = 0.4(32 - 9.8)$ = <span class="ans">T ≈ 8.88 N</span></li>
+        <li>That is more than the weight, $mg = 3.92$ N.</li>
+      </ol>
+    </div></details>
+    <div class="tip ai">Rope or seat, the method is the same: at the bottom the up-force must beat mg (+ mg), at the top mg helps (− mg). That is why the rope is most likely to break at the bottom.</div>
+    <div class="qc" data-title="Topic 4">
+      <div class="qc-q"><p>A ball on a rope swings in a vertical circle. Where is the tension largest?</p><ol>
+        <li data-ok data-why="At the bottom T − mg = mv²/r: T must hold up the weight AND give mv²/r (slide 33).">at the bottom</li>
+        <li data-why="At the side mg is along the path, so T = mv²/r only.">at the side</li>
+        <li data-why="At the top mg already points to the centre, so T = m(v²/r − g): the smallest.">at the top</li></ol></div>
+      <div class="qc-q"><p>Problem 6: why is $mg\sin\theta$ not in $\Sigma F_c$?</p><ol>
+        <li data-why="It is not zero: mg sin 50° = 2.25 N.">because it is zero</li>
+        <li data-ok data-why="mg sin θ lies along the path (tangent), so it goes in ΣF<sub>t</sub> = m a<sub>t</sub>; only mg cos θ lies along the rope.">because it points along the path, so it is tangential</li>
+        <li data-why="Tension is along the rope; mg sin θ is a part of the weight.">because the tension cancels it</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 5 ─────────────────────────────── -->
+  <section class="topic" id="t-curves">
+    <h2><span class="tn">05</span>Cars on curves: flat (friction) &amp; banked</h2>
+    <span class="src">Slides 35–42</span>
+    <p><b>A flat, horizontal curve</b> (slides 36–37): radius $r$, coefficient of friction μ between the tyres and the dry road. Find the maximum speed.</p>
+    <ul class="pts">
+      <li>The centripetal force that keeps the car on its circle is <b>static friction</b>. With no friction (an icy road) the car would go on in a straight line and slide off the road.</li>
+      <li>Up/down: $\Sigma F_y = 0$ → $n = mg$, so $f_{max} = \mu mg$ &nbsp;(1)</li>
+      <li>Toward the centre: $f_s = \dfrac{mv^2}{r}$. At the maximum speed friction is at its largest: $\mu m g = \dfrac{m v^2}{r}$ (the handwriting crosses out the m's).</li>
+    </ul>
+    <div class="eq"><div class="lbl">Flat curve: maximum speed (slide 37)</div>$$v_{max} = \sqrt{\mu g r}$$</div>
+    <p class="muted">$v_{max}$ does not depend on the mass of the car.</p>
+    <div data-lab="flatCurve" data-num="3" data-title="Make the turn, or slide off?" data-what="Top view of a car on a flat curve. Friction f (white) is the only force toward the centre. The bars compare the friction the turn needs (mv²/r) with the most the road can give (μmg). Go faster than √(μgr) and the car slides off along the tangent." data-predict="Problem 7: m = 1500 kg, r = 35 m, μ = 0.523. What is the fastest safe speed? Does a heavier car change it?" data-reveal="v<sub>max</sub> = √(0.523 × 9.8 × 35) = 13.4 m/s. A heavier car needs more friction, but the road also gives more (μmg): the mass cancels." data-opts='{"v":12,"r":35,"mu":0.5,"m":1500}'></div>
+    <details class="more"><summary>Problem 7 (slide 38): the maximum speed on a flat curve</summary><div class="in">
+      <p>A 1500-kg car moving on a flat, horizontal road negotiates a curve. If the radius of the curve is 35.0 m and the coefficient of static friction between the tires and dry pavement is 0.523, find the maximum speed the car can have and still make the turn successfully.</p>
+      <ol class="steps">
+        <li>$m = 1500$ kg, $r = 35$ m, $\mu = 0.523$. Up/down: $n = mg$ → $f = \mu mg$ &nbsp;(1)</li>
+        <li>Toward the centre: $f = \dfrac{mv^2}{r}$ → $\mu m g = \dfrac{m v^2}{r}$ (m cancels) <div class="mb" data-mb="cancelSame"></div></li>
+        <li>$v_{max} = \sqrt{\mu g r} = \sqrt{0.523 \times 9.8 \times 35}$ = <span class="ans">v<sub>max</sub> = 13.4 m/s</span> <div class="mb" data-mb="sqrtBothSides"></div></li>
+      </ol>
+    </div></details>
+    <details class="more"><summary>The banked curve (slides 39–41) · <b>Read only</b></summary><div class="in">
+      <p class="muted">The handwriting marks the banked curve "read only".</p>
+      <ul class="pts">
+        <li>The road is tilted toward the inside of the curve, so a car doesn't have to rely on friction in rain or ice. At what angle should it be banked? (Icy road: no friction.)</li>
+        <li>The normal force is at 90° to the road, so it leans toward the centre. Split it: $n\cos\theta$ (up) and $n\sin\theta$ (toward the centre). <b>The horizontal part of the normal force supplies the centripetal force.</b></li>
+        <li>$n\cos\theta = mg$ &nbsp;(1) &nbsp;and&nbsp; $n\sin\theta = \dfrac{mv^2}{r}$ &nbsp;(2). Divide (2) by (1): n and m cancel: $$\tan\theta = \frac{v^2}{r g} \qquad v = \sqrt{r g \tan\theta}$$</li>
+        <li>The banking angle does not depend on the mass. The car should go at this exact speed to avoid slipping.</li>
+      </ul>
+    </div></details>
+    <details class="more"><summary>Problem 9 (page 42, printed "43"): the same curve, a faster speed</summary><div class="in">
+      <p>A curve in a road forms part of a horizontal circle. As a car goes around it at constant speed 14.0 m/s, the total force on the driver has magnitude 130 N. What is the total force on the driver if the speed is 18.0 m/s instead?</p>
+      <ol class="steps">
+        <li>Constant speed → $F_t = 0$, so the total force is only $F_c = \dfrac{mv^2}{r}$.
+          <div class="note rev" data-kind="Unsure transcription" data-where="Page 42">The handwriting writes the total force as "F<sub>t</sub> = √(F<sub>c</sub>² + F<sub>t</sub>²)", using F<sub>t</sub> for two things: the total on the left and the tangential part (crossed out, as it is 0) inside. Here "total" is written |F|.</div></li>
+        <li>Same driver (m) and same curve (r): $F_1 = \dfrac{m v_1^2}{r}$, $F_2 = \dfrac{m v_2^2}{r}$. Divide: $\dfrac{F_2}{F_1} = \dfrac{v_2^2}{v_1^2}$</li>
+        <li>$F_2 = F_1\dfrac{v_2^2}{v_1^2} = 130 \times \dfrac{18^2}{14^2}$ = <span class="ans">F<sub>2</sub> = 215 N</span></li>
+      </ol>
+    </div></details>
+    <div class="note rev" data-kind="Question unclear" data-where="Pages 38–43">The slides number the problems 1–7, then 9 and 10: there is no Problem 8. From page 42 on, the printed slide number is one higher than the page number.</div>
+    <div class="tip">Two "mass cancels" results in one lecture: $v_{max} = \sqrt{\mu g r}$ on a flat curve and $\tan\theta = v^2/(rg)$ on a banked one. Don't look for m when it isn't given.</div>
+    <div class="qc" data-title="Topic 5">
+      <div class="qc-q"><p>Two cars, 1000 kg and 2000 kg, take the same flat curve on the same road. The heavier car's maximum speed is…</p><ol>
+        <li data-why="It needs twice the friction, but the road gives twice as much (μmg).">half as much</li>
+        <li data-ok data-why="v<sub>max</sub> = √(μgr): the mass cancels (slide 37).">the same</li>
+        <li data-why="More mass does not help: m appears on both sides and cancels.">twice as much</li></ol></div>
+      <div class="qc-q"><p>On a banked curve with no friction, which force gives the centripetal force?</p><ol>
+        <li data-why="There is no friction here (icy road).">friction</li>
+        <li data-ok data-why="The normal force leans toward the centre; its part n sin θ = mv²/r (slide 40).">the horizontal part of the normal force, $n\sin\theta$</li>
+        <li data-why="n cos θ is vertical: it balances mg.">$n\cos\theta$</li></ol></div>
+    </div>
+  </section>
+
+  <!-- Tutorial 6 ─────────────────────────────── -->
+  <section class="topic" id="t-tutorial6">
+  <h2><span class="tn">06</span>Tutorial 6 (revision) · step by step</h2>
+  <span class="src">Tutorial 6 · 5 problems · revises Lectures 1, 3 and 4</span>
+  <p class="muted">Tutorial 6 is a revision sheet: straight-line motion (Q1), two stages and projectiles (Q2, Q4), 2-D motion (Q3) and friction (Q5). The circular-motion sheet for this lecture is <a href="#t-tutorial">Tutorial 7</a>, below. Sheet: <a class="src" href="https://drive.google.com/file/d/1g5A_omG2SjHwspdbBZWY4e6MPW9cOBln/view" target="_blank" rel="noopener">Tutorial 6 ↗</a></p>
+  <p class="muted">Each question shows how hard it is. <b>🧠 Solve it with me</b> walks through one question of each type step by step, and <b>✎ دورك · Your turn</b> gives you the same question with new numbers to try alone.</p>
+  <div class="note rev" data-kind="Answer missing steps" data-where="Tutorial 6 · answers">There is no Tutorial 6 answer sheet in the course Drive (this year's or 2025's folder, checked 2026-12-11). Every answer here was worked out on this page; please check them when the official answers appear.</div>
+  <div class="note rev" data-kind="Unsure transcription" data-where="Tutorial 6 · Arabic help">The Arabic words (physics/glossary.js) and the question translations are AI-assisted. Please check: "motorist" → سائق السيارة, "overtake" → يلحق بـ, "catapult" → المنجنيق, "burn" → احتراق المحرك, "stationary" → ساكن.</div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">6.1</span><div>
+    <p>A motorist drives along a straight road at a constant speed of 15.0 m/s. Just as she passes a parked motorcycle police officer, the officer starts to accelerate at 2.00 m/s² to overtake her. Assuming that the officer maintains this acceleration, (a) determine the time interval required for the police officer to reach the motorist. Find (b) the speed and (c) the total displacement of the officer as he overtakes the motorist.</p>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li>Both start at the same place ($x = 0$) at $t = 0$. Motorist: constant speed, $x_m = 15t$. Officer: from rest, $a = 2$ m/s², $x_p = \tfrac12 (2)t^2 = t^2$ (Lecture 1, eq. 3).</li>
+      <li>(a) They meet when $x_p = x_m$: $t^2 = 15t$ → $t^2 - 15t = 0$ → $t(t - 15) = 0$ → $t = 0$ (the start) or <span class="ans">t = 15.0 s</span> <div class="mb" data-mb="quadratic">Take t out as a common factor: t(t − 15) = 0. A product is 0 when one bracket is 0.</div></li>
+      <li>(b) $v = v_i + at = 0 + 2(15)$ = <span class="ans">v = 30.0 m/s</span></li>
+      <li>(c) $\Delta x = t^2 = 15^2$ = <span class="ans">Δx = 225 m</span>. Check with the motorist: $15 \times 15 = 225$ m ✓</li>
+    </ol></details></div></div></div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">6.2</span><div>
+    <p>A catapult launches a rocket at an angle of 53.0° above the horizontal with an initial speed of 100 m/s. The rocket engine immediately starts a burn, and for 3.00 s the rocket moves along its initial line of motion with an acceleration of 30.0 m/s². Then its engine fails, and the rocket proceeds to move in free fall. Find (a) the maximum altitude reached by the rocket, (b) its total time of flight.</p>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li><b>Stage 1</b> (engine on, a straight line at 53°): along the line, $\Delta s = v_i t + \tfrac12 a t^2 = 100(3) + \tfrac12(30)(3)^2 = 435$ m and $v = v_i + at = 100 + 30(3) = 190$ m/s.</li>
+      <li>Split them (Lecture 2): height $y_1 = 435\sin 53^\circ = 347$ m; $v_y = 190\sin 53^\circ = 151.7$ m/s; $v_x = 190\cos 53^\circ = 114.3$ m/s. <div class="mb" data-mb="trigBasics"></div></li>
+      <li><b>Stage 2</b> (free fall, $a_y = -g$): it rises until $v_y = 0$: $0 = 151.7^2 - 2(9.8)\Delta y$ → $\Delta y = \dfrac{151.7^2}{19.6} = 1175$ m</li>
+      <li>(a) $y_{max} = 347 + 1175 = 1522$ m = <span class="ans">y<sub>max</sub> ≈ 1.52 km</span></li>
+      <li>Time to the top: $0 = 151.7 - 9.8\,t_{up}$ → $t_{up} = 15.5$ s. Fall from 1522 m (starting with $v_y = 0$): $1522 = \tfrac12(9.8)t_{down}^2$ → $t_{down} = 17.6$ s <div class="mb" data-mb="sqrtBothSides"></div></li>
+      <li>(b) Total: $3.00 + 15.5 + 17.6$ = <span class="ans">t ≈ 36.1 s</span></li>
+      <li class="muted">Splitting stage 2 at the top avoids a quadratic (−347 = 151.7t − 4.9t² does not factorise).</li>
+    </ol></details></div></div></div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">6.3</span><div>
+    <p>A fish swimming in a horizontal plane has velocity $\vec v_i = (4.00\hat{\imath} + 1.00\hat{\jmath})$ m/s at a point in the ocean where the position relative to a certain rock is $\vec r_i = (10.0\hat{\imath} - 4.00\hat{\jmath})$ m. After the fish swims with constant acceleration for 20.0 s, its velocity is $\vec v = (20.0\hat{\imath} - 5.00\hat{\jmath})$ m/s. (a) What are the components of the acceleration of the fish? (b) What is the direction of its acceleration with respect to unit vector $\hat{\imath}$? (c) If the fish maintains constant acceleration, where is it at t = 25.0 s and in what direction is it moving?</p>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li>This is the fish example of Lecture 3 (slides 8–9).</li>
+      <li>(a) $\vec a = \dfrac{\vec v_f - \vec v_i}{t} = \dfrac{(20 - 4)\hat{\imath} + (-5 - 1)\hat{\jmath}}{20}$ → <span class="ans">a<sub>x</sub> = 0.800 m/s², a<sub>y</sub> = −0.300 m/s²</span></li>
+      <li>(b) $\theta = \tan^{-1}\!\left(\dfrac{-0.3}{0.8}\right) = -20.6^\circ$: 4th quadrant → <span class="ans">20.6° below +î (θ = 339.4°)</span> <div class="mb" data-mb="trigBasics"></div></li>
+      <li>(c) $x = x_i + v_{xi}t + \tfrac12 a_x t^2 = 10 + 4(25) + \tfrac12(0.8)(25)^2 = 360$ m; $y = -4 + 1(25) + \tfrac12(-0.3)(25)^2 = -72.75$ m → <span class="ans">r = (360î − 72.8ĵ) m</span></li>
+      <li>$\vec v = (4 + 0.8 \times 25)\hat{\imath} + (1 - 0.3 \times 25)\hat{\jmath} = 24\hat{\imath} - 6.5\hat{\jmath}$ m/s; $\tan^{-1}(-6.5/24) = -15.2^\circ$ → <span class="ans">moving at 344.8° (15.2° below +î)</span></li>
+    </ol></details></div></div></div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">6.4</span><div>
+    <p>A block of mass m = 2.00 kg is released from rest at h = 0.500 m above the surface of a table, at the top of a θ = 30.0° incline as shown in Figure P5.101. The frictionless incline is fixed on a table of height H = 2.00 m. (a) Determine the acceleration of the block as it slides down the incline. (b) What is the velocity of the block as it leaves the incline? (c) How far from the table will the block hit the floor? (d) What time interval elapses between when the block is released and when it hits the floor?</p>
+    <figure class="qfig"><svg viewBox="0 0 260 170" role="img" aria-label="A wedge of height h on a table of height H; the block slides down the 30 degree incline, leaves the table's edge and lands a distance R away" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" stroke="currentColor"><defs><marker id="q64m" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" stroke="none"/></marker></defs><line x1="10" y1="160" x2="250" y2="160" stroke-width="1.4"/><rect x="40" y="70" width="110" height="8" fill="none" stroke-width="1.2"/><line x1="50" y1="78" x2="50" y2="160" stroke-width="1.2"/><line x1="140" y1="78" x2="140" y2="160" stroke-width="1.2"/><path d="M60,70 L60,26 L150,70 Z" fill="none" stroke-width="1.4"/><rect x="62" y="16" width="14" height="10" fill="none" stroke-width="1.2" transform="rotate(26 69 21)"/><path d="M150,70 Q190,80 214,160" fill="none" stroke-dasharray="3 4" stroke-width="1"/><path d="M126,70 A24,24 0 0 1 128.5,59" fill="none" stroke-width="1"/><text x="108" y="66" stroke="none" font-size="10">30°</text><text x="46" y="52" stroke="none">h</text><text x="26" y="122" stroke="none">H</text><line x1="150" y1="150" x2="214" y2="150" stroke-width=".8" marker-end="url(#q64m)"/><text x="176" y="144" stroke="none">R</text></svg><figcaption>Figure P5.101 (redrawn)</figcaption></figure>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li>(a) Frictionless incline (Lecture 4): along the slope $mg\sin\theta = ma$ → $a = g\sin 30^\circ = 9.8 \times 0.5$ = <span class="ans">a = 4.90 m/s²</span> down the incline</li>
+      <li>(b) Length of the slope: $\sin 30^\circ = \dfrac{h}{d}$ → $d = \dfrac{0.5}{0.5} = 1.00$ m. From rest: $v^2 = 0 + 2(4.9)(1.0)$ → <span class="ans">v = 3.13 m/s, 30.0° below the horizontal</span> <div class="mb" data-mb="sqrtBothSides"></div></li>
+      <li>(c) It leaves as a projectile (Lecture 3): $v_x = 3.13\cos 30^\circ = 2.71$ m/s, $v_{yi} = -3.13\sin 30^\circ = -1.57$ m/s. Fall H = 2 m: $-2 = -1.565t - 4.9t^2$ → $4.9t^2 + 1.565t - 2 = 0$. These numbers don't factorise, so use the formula: $t = \dfrac{-1.565 + \sqrt{1.565^2 + 4(4.9)(2)}}{2(4.9)} = 0.499$ s <div class="mb" data-mb="quadratic"></div></li>
+      <li>$R = v_x t = 2.71 \times 0.499$ = <span class="ans">R = 1.35 m</span> from the table</li>
+      <li>(d) On the incline: $v = at$ → $t_1 = \dfrac{3.13}{4.9} = 0.639$ s. Total: $0.639 + 0.499$ = <span class="ans">t ≈ 1.14 s</span></li>
+    </ol></details></div></div></div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">6.5</span><div>
+    <p>A block of mass 3.00 kg is pushed up against a wall by a force $\vec P$ that makes an angle of θ = 50.0° with the horizontal as shown in Figure P5.66. The coefficient of static friction between the block and the wall is 0.250. Determine the possible values for the magnitude of $\vec P$ that allow the block to remain stationary.</p>
+    <figure class="qfig"><svg viewBox="0 0 220 150" role="img" aria-label="A block against a vertical wall on the right; the force P pushes it from below-left, at 50 degrees above the horizontal" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" stroke="currentColor"><defs><marker id="q65m" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" stroke="none"/></marker></defs><line x1="160" y1="10" x2="160" y2="140" stroke-width="2"/><rect x="120" y="40" width="40" height="40" fill="none" stroke-width="1.4"/><text x="128" y="64" stroke="none" font-size="10">3 kg</text><line x1="72" y1="117" x2="118" y2="62" stroke-width="2" marker-end="url(#q65m)"/><line x1="40" y1="117" x2="120" y2="117" stroke-dasharray="3 3" stroke-width=".8"/><path d="M98,117 A26,26 0 0 0 89,97" fill="none" stroke-width="1"/><text x="102" y="110" stroke="none" font-size="10">50°</text><text x="58" y="100" stroke="none">P</text></svg><figcaption>Figure P5.66 (redrawn)</figcaption></figure>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li>Forces (Lecture 4): $mg = 3 \times 9.8 = 29.4$ N down; $\vec P$: $P\cos 50^\circ$ into the wall and $P\sin 50^\circ$ up; the wall's normal force $n$; static friction $f$ along the wall.</li>
+      <li>Into/out of the wall: $n = P\cos 50^\circ$, so $f_{max} = \mu_s n = 0.25\,P\cos 50^\circ$.</li>
+      <li><b>Smallest P</b>: the block is about to slide <b>down</b>, so friction points up and is at its maximum: $P\sin 50^\circ + 0.25P\cos 50^\circ = 29.4$ → $P = \dfrac{29.4}{0.766 + 0.161} = 31.7$ N</li>
+      <li><b>Largest P</b>: about to slide <b>up</b>, so friction points down: $P\sin 50^\circ - 0.25P\cos 50^\circ = 29.4$ → $P = \dfrac{29.4}{0.766 - 0.161} = 48.6$ N <div class="mb" data-mb="divideBoth"></div></li>
+      <li>Any P between them keeps it still: <span class="ans">31.7 N ≤ P ≤ 48.6 N</span></li>
+    </ol></details></div></div></div>
+  </section>
+
+  <!-- Tutorial 7 ─────────────────────────────── -->
+  <section class="topic" id="t-tutorial">
+  <h2><span class="tn">07</span>Tutorial 7 (Ch. 6) · step by step</h2>
+  <span class="src">Tutorial 7 · 5 problems · circular motion with Newton's laws</span>
+  <p class="muted">This sheet practises this lecture. Try each one before opening its solution. Sheet: <a class="src" href="https://drive.google.com/file/d/10XW7u9-5ivrCslQ7ImtjfWj6adpiHZrq/view" target="_blank" rel="noopener">Tutorial 7 ↗</a></p>
+  <div class="note rev" data-kind="Answer missing steps" data-where="Tutorial 7 · answers">There is no Tutorial 7 answer sheet in the course Drive yet (checked 2026-12-11). Every answer here was worked out on this page; please check them when the official answers appear. Tutorial 7 is shown with Lecture 6 because it is the Ch. 6 (circular motion) sheet; Tutorial 6 is a revision sheet.</div>
+  <div class="note rev" data-kind="Unsure transcription" data-where="Tutorial 7 · figures, Arabic">Figures P6.9, P6.11, P6.18 and the roller-coaster figure are redrawn from the sheet. The Arabic words are AI-assisted; please check: "centripetal force" → القوة المركزية, "conical pendulum" → البندول المخروطي, "turntable" → قرص دوّار, "bob" → ثقل البندول, "banked curve" → منحنى مائل.</div>
+  <div class="tip">Every question here: draw the real forces, mark the centre, then $\Sigma F$ toward the centre $= mv^2/r$. If the question says "maximum speed" on top of a hill, the push of the track is $n = 0$.</div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">7.1</span><div>
+    <p>A coin placed 30.0 cm from the center of a rotating, horizontal turntable slips when its speed is 50.0 cm/s. (a) What force causes the centripetal acceleration when the coin is stationary relative to the turntable? (b) What is the coefficient of static friction between coin and turntable?</p>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li>(a) The forces on the coin: mg (down), n (up) and friction. Only friction lies in the horizontal plane, so it points to the centre: <span class="ans">static friction</span> (like the flat curve, slide 36).</li>
+      <li>$r = 30.0$ cm $= 0.300$ m, $v = 50.0$ cm/s $= 0.500$ m/s <div class="mb" data-mb="unitConvert">1 cm = 0.01 m.</div></li>
+      <li>(b) It slips at this speed, so friction is at its maximum: $n = mg$, $f = \mu_s mg = \dfrac{mv^2}{r}$ → m cancels: $\mu_s = \dfrac{v^2}{r g}$ <div class="mb" data-mb="cancelSame"></div></li>
+      <li>$\mu_s = \dfrac{(0.5)^2}{0.3 \times 9.8} = \dfrac{0.25}{2.94}$ = <span class="ans">μ<sub>s</sub> = 0.0850</span></li>
+    </ol></details></div></div></div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">7.2</span><div>
+    <p>Consider a conical pendulum with an 80.0-kg bob on a 10.0-m wire making an angle of 5.00° with the vertical (Fig. P6.9). Determine (a) the horizontal and vertical components of the force exerted by the wire on the pendulum and (b) the radial acceleration of the bob.</p>
+    <figure class="qfig"><svg viewBox="0 0 200 150" role="img" aria-label="A wire hangs from a ceiling at 5 degrees to the vertical; the bob goes round a horizontal dashed circle" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" stroke="currentColor"><rect x="60" y="8" width="80" height="6" fill="none" stroke-width="1.2"/><line x1="100" y1="14" x2="100" y2="124" stroke-dasharray="3 3" stroke-width=".8"/><line x1="100" y1="14" x2="113" y2="118" stroke-width="1.4"/><path d="M100,40 A26,26 0 0 0 103.3,39.8" fill="none" stroke-width="1"/><text x="104" y="54" stroke="none" font-size="10">θ = 5°</text><ellipse cx="100" cy="118" rx="13" ry="4" fill="none" stroke-dasharray="3 3" stroke-width="1"/><circle cx="113" cy="118" r="5" fill="none" stroke-width="1.6"/><text x="120" y="92" stroke="none" font-size="10">10.0 m</text><text x="122" y="132" stroke="none" font-size="10">80.0 kg</text></svg><figcaption>Figure P6.9 (redrawn) · the same as Problem 2 (slide 22)</figcaption></figure>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li>This is Problem 2 of the lecture (slide 22). Up/down: $T\cos\theta = mg$; toward the centre: $T\sin\theta = m a_c$.</li>
+      <li>$T = \dfrac{mg}{\cos 5^\circ} = \dfrac{80 \times 9.8}{\cos 5^\circ} = 787$ N</li>
+      <li>(a) Vertical component: $T\cos 5^\circ = mg$ = <span class="ans">784 N (up)</span>; horizontal component: $T\sin 5^\circ = 787 \times \sin 5^\circ$ = <span class="ans">68.6 N (toward the centre)</span></li>
+      <li>(b) $a_c = \dfrac{T\sin 5^\circ}{m} = \dfrac{68.6}{80}$ = <span class="ans">a<sub>c</sub> = 0.857 m/s²</span> (also $= g\tan 5^\circ$)</li>
+    </ol></details></div></div></div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">7.3</span><div>
+    <p>A 4.00-kg object is attached to a vertical rod by two strings, as in Figure P6.11. The object rotates in a horizontal circle at constant speed 6.00 m/s. Find the tension in (a) the upper string and (b) the lower string.</p>
+    <figure class="qfig"><svg viewBox="0 0 220 170" role="img" aria-label="A vertical rod; two strings, each 2.00 m long, are tied to the rod 3.00 m apart and meet at the object, which goes round a horizontal circle" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" stroke="currentColor"><rect x="60" y="6" width="12" height="160" fill="none" stroke-width="1.4"/><line x1="72" y1="30" x2="156" y2="85" stroke-width="1.4"/><line x1="72" y1="140" x2="156" y2="85" stroke-width="1.4"/><circle cx="156" cy="85" r="8" fill="none" stroke-width="1.6"/><ellipse cx="66" cy="85" rx="90" ry="14" fill="none" stroke-dasharray="3 4" stroke-width=".9"/><text x="112" y="46" stroke="none" font-size="10">2.00 m</text><text x="112" y="132" stroke="none" font-size="10">2.00 m</text><line x1="36" y1="30" x2="36" y2="140" stroke-width=".8"/><line x1="31" y1="30" x2="41" y2="30" stroke-width=".8"/><line x1="31" y1="140" x2="41" y2="140" stroke-width=".8"/><text x="2" y="60" stroke="none" font-size="10">3.00 m</text></svg><figcaption>Figure P6.11 (redrawn)</figcaption></figure>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li>Geometry: each string is 2.00 m and the two knots are 3.00 m apart, so each string drops (or rises) 1.50 m. With θ from the vertical: $\cos\theta = \dfrac{1.5}{2} = 0.75$ → $\theta = 41.4^\circ$, $\sin\theta = 0.661$. Radius: $r = 2\sin\theta = 1.32$ m.</li>
+      <li>Forces: $T_u$ along the upper string (up and in), $T_l$ along the lower string (down and in), and $mg = 39.2$ N down.</li>
+      <li>Up/down ($\Sigma F_y = 0$): $T_u\cos\theta - T_l\cos\theta - mg = 0$ → $T_u - T_l = \dfrac{39.2}{0.75} = 52.3$ N &nbsp;(1)</li>
+      <li>Toward the centre: $T_u\sin\theta + T_l\sin\theta = \dfrac{mv^2}{r} = \dfrac{4(6)^2}{1.32} = 108.8$ N → $T_u + T_l = \dfrac{108.8}{0.661} = 164.6$ N &nbsp;(2)</li>
+      <li>Add (1) and (2): $2T_u = 216.9$ → (a) <span class="ans">T<sub>upper</sub> ≈ 108 N</span>; then (b) $T_l = 164.6 - 108.4$ = <span class="ans">T<sub>lower</sub> ≈ 56.2 N</span> <div class="mb" data-mb="simultaneous"></div></li>
+    </ol></details></div></div></div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">7.4</span><div>
+    <p>A roller coaster car has a mass of 500 kg when fully loaded with passengers. (a) If the vehicle has a speed of 20.0 m/s at point Ⓐ, what is the force exerted by the track on the car at this point? (b) What is the maximum speed the vehicle can have at Ⓑ and still remain on the track?</p>
+    <figure class="qfig"><svg viewBox="0 0 260 130" role="img" aria-label="A roller-coaster track: point A at the bottom of a dip of radius 10 m, point B at the top of a hill of radius 15 m" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" stroke="currentColor"><path d="M6,60 C30,60 40,110 80,110 C120,110 130,40 150,30 C175,18 200,22 215,40 C230,58 240,90 256,96" fill="none" stroke-width="1.6"/><circle cx="80" cy="70" r="40" fill="none" stroke-dasharray="3 4" stroke-width=".8"/><circle cx="80" cy="70" r="2" stroke="none"/><line x1="80" y1="70" x2="106" y2="40" stroke-width=".8"/><text x="94" y="68" stroke="none" font-size="10">10 m</text><circle cx="80" cy="110" r="7" fill="none" stroke-width="1.2"/><text x="76" y="114" stroke="none" font-size="9">A</text><circle cx="178" cy="78" r="56" fill="none" stroke-dasharray="3 4" stroke-width=".8"/><circle cx="178" cy="78" r="2" stroke="none"/><line x1="178" y1="78" x2="214" y2="38" stroke-width=".8"/><text x="200" y="70" stroke="none" font-size="10">15 m</text><circle cx="178" cy="22" r="7" fill="none" stroke-width="1.2"/><text x="174" y="26" stroke="none" font-size="9">B</text></svg><figcaption>The roller-coaster figure (redrawn)</figcaption></figure>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li>(a) At A, the bottom of a dip with r = 10 m: the centre is above (up = +). $n - mg = \dfrac{mv^2}{r}$ (slides 25, 29)</li>
+      <li>$n = m\left(g + \dfrac{v^2}{r}\right) = 500\left(9.8 + \dfrac{20^2}{10}\right) = 500(49.8)$ = <span class="ans">n = 2.49 × 10⁴ N, upward</span></li>
+      <li>(b) At B, the top of a hill with r = 15 m: the car is on top of the track, the centre is below (down = +): $mg - n = \dfrac{mv^2}{r}$</li>
+      <li>The faster it goes, the smaller n. It stays on the track only while $n \ge 0$; the maximum speed has $n = 0$: $mg = \dfrac{mv^2}{r}$ → $v_{max} = \sqrt{g r} = \sqrt{9.8 \times 15}$ = <span class="ans">v<sub>max</sub> = 12.1 m/s</span></li>
+    </ol></details></div></div></div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">7.5</span><div>
+    <p>One end of a cord is fixed and a small 0.500-kg object is attached to the other end, where it swings in a section of a vertical circle of radius 2.00 m as shown in Figure P6.18. When θ = 20.0°, the speed of the object is 8.00 m/s. At this instant, find (a) the tension in the string, (b) the tangential and radial components of acceleration, and (c) the total acceleration.</p>
+    <figure class="qfig"><svg viewBox="0 0 200 150" role="img" aria-label="A cord hangs from a fixed point; the object is at 20 degrees from the vertical, below the pivot, moving with velocity v" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" stroke="currentColor"><defs><marker id="q75m" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" stroke="none"/></marker></defs><rect x="70" y="8" width="60" height="6" fill="none" stroke-width="1.2"/><line x1="100" y1="14" x2="100" y2="134" stroke-dasharray="3 3" stroke-width=".8"/><line x1="100" y1="14" x2="138" y2="118" stroke-width="1.4"/><path d="M100,44 A30,30 0 0 0 110.3,42.2" fill="none" stroke-width="1"/><text x="104" y="60" stroke="none" font-size="10">θ</text><circle cx="138" cy="118" r="6" fill="none" stroke-width="1.6"/><line x1="138" y1="118" x2="176" y2="104" stroke-width="1.6" marker-end="url(#q75m)"/><text x="178" y="100" stroke="none">v</text><text x="124" y="70" stroke="none" font-size="10">2.00 m</text></svg><figcaption>Figure P6.18 (redrawn)</figcaption></figure>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li>The object is below the pivot, the cord at θ = 20° from the downward vertical: the case of slide 31. $m = 0.5$ kg, $r = 2$ m, $v = 8$ m/s.</li>
+      <li>(a) Toward the centre: $T - mg\cos\theta = \dfrac{mv^2}{r}$ → $T = m\left(\dfrac{v^2}{r} + g\cos\theta\right) = 0.5\left(\dfrac{64}{2} + 9.8\cos 20^\circ\right) = 0.5(32 + 9.21)$ = <span class="ans">T = 20.6 N</span></li>
+      <li>(b) Along the path: $mg\sin\theta = m a_t$ → $a_t = g\sin 20^\circ$ = <span class="ans">a<sub>t</sub> = 3.35 m/s²</span> (along the path, downward). Radial: $a_c = \dfrac{v^2}{r} = \dfrac{64}{2}$ = <span class="ans">a<sub>r</sub> = 32.0 m/s²</span> (toward the fixed end)</li>
+      <li>(c) $|\vec a| = \sqrt{a_r^2 + a_t^2} = \sqrt{32^2 + 3.35^2}$ = <span class="ans">a = 32.2 m/s²</span>, at $\tan^{-1}\!\left(\dfrac{3.35}{32}\right)$ = <span class="ans">5.98° from the cord</span> <div class="mb" data-mb="squareRoot"></div></li>
+    </ol></details></div></div></div>
+
+  <details class="ai" style="margin-top:24px"><summary>Further details · Generated by AI <em>not from the lecture</em></summary><div class="body">
+    <p><b>Patterns in Tutorial 7:</b> Q1 and the flat curve: friction is the centripetal force, and m cancels. Q2: a conical pendulum, T cos θ = mg and T sin θ = mv²/r. Q3: two strings, so two unknowns: one equation up/down, one toward the centre, then add them. Q4: bottom of a dip (n − mg) and top of a hill (mg − n, the limit is n = 0). Q5: a rope at an angle: T − mg cos θ = mv²/r along the rope, mg sin θ along the path.</p>
+  </div></details>
+</section>
+
+</main>
+</div>
+</body>
+</html>

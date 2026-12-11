@@ -30,7 +30,7 @@ window.CATALOG = {
     ]}
   ],
   lessons: {
-    "1:PHY1": [ { n: 1, title: "Motion in One Dimension", href: "physics/lecture-01/" }, { n: 2, title: "Vectors", href: "physics/lecture-02/" }, { n: 3, title: "Motion in Two Dimensions", href: "physics/lecture-03/" }, { n: 4, title: "The Laws of Motion", href: "physics/lecture-04/" }, { n: 5, title: "Circular Motion + Revision", href: "physics/lecture-05/" } ],
+    "1:PHY1": [ { n: 1, title: "Motion in One Dimension", href: "physics/lecture-01/" }, { n: 2, title: "Vectors", href: "physics/lecture-02/" }, { n: 3, title: "Motion in Two Dimensions", href: "physics/lecture-03/" }, { n: 4, title: "The Laws of Motion", href: "physics/lecture-04/" }, { n: 5, title: "Circular Motion + Revision", href: "physics/lecture-05/" }, { n: 6, title: "Newton's Laws in Circular Motion", href: "physics/lecture-06/" } ],
     "1:CAL1": [ { n: 1, title: "Inequalities, Functions, Domain & Range", href: "calc1/lecture-01/" } ],
     "1:ICS":  [ { n: 1, title: "Computer Fundamentals", href: "ics/lecture-01/" } ],
     "1:P&S":  [ { n: 1, title: "Sample Space & Events", href: "ps/lecture-01/" } ]

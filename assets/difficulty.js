@@ -5,8 +5,9 @@
   const T = window.TUTORIAL;
   if (!T || !T.q) return;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const root = document.getElementById('t-tutorial') || document;
-  const tqs = [...root.querySelectorAll('.tq')];
+  // every tutorial section (a page can hold two sheets, e.g. #t-tutorial6 and #t-tutorial); else the whole page
+  const roots = [...document.querySelectorAll('section[id^="t-tutorial"]')];
+  const tqs = roots.length ? roots.flatMap(r => [...r.querySelectorAll('.tq')]) : [...document.querySelectorAll('.tq')];
   const levels = T.levels || {}, types = T.types || {}, cards = T.cards || [];
   const num = tq => { const n = tq.querySelector('.tq-n'); return n ? n.textContent.trim() : ''; };
   const col = tq => tq.querySelector('.tq-h > div');

@@ -1156,6 +1156,283 @@
     addEventListener('resize', draw); draw();
   };
 
+  /* ================= Physics 1 · Newton's laws in circular motion (Lecture 6, Ch. 6) ================= */
+  const lerp = (a, b, u) => [a[0] + (b[0] - a[0])*u, a[1] + (b[1] - a[1])*u];
+  function dashLine(g, a, b, col='rgba(196,205,215,.45)', w=1){ g.save(); g.setLineDash([4, 4]); g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke(); g.restore(); }
+  function toCentre(g, x, y, s='to the centre'){ txt(g, '← ' + s, x, y, C.muted, 11, 'left', true, MONO); }
+
+  /* whoPulls: "Fc is not a new kind of force" (slides 10–12, 17, 36–41). Three scenes, one at a time:
+     1. a ball on a string (top view): T = mv²/r = 0.5 × 4²/1 = 8 N;
+     2. a car on a flat curve (rear view): mg, n (cancel), then friction f toward the centre = mv²/r = 1000 × 14²/25 = 7840 N;
+     3. a banked curve, no friction (rear view): mg, n ⟂ road, n cos θ = mg, n sin θ = mv²/r → tan θ = v²/(rg).
+     The free-body diagram comes first (real forces only); ΣF (white, thick) toward the centre comes last. */
+  Anim.whoPulls = function(cv, o){
+    const TH = 20;
+    const CAP = [
+      'Top view: a 0.5 kg ball on a string goes round at 4 m/s, r = 1 m. Mark the centre first',
+      'The only real force toward the centre is the string\'s tension T (n and mg cancel up/down, so they are not in this top view)',
+      'ΣF toward the centre = T, so T = mv²/r = 0.5 × 4²/1 = 8 N. Here the centripetal force IS the tension',
+      'A 1000 kg car on a flat curve, seen from behind (centre to the left). Up/down: n = mg, they cancel',
+      'Static friction from the road on the tyres points toward the centre: it is the only sideways force',
+      'ΣF toward the centre = f = mv²/r = 1000 × 14²/25 = 7840 N. Here the centripetal force IS the friction. No friction (ice): the car goes straight on',
+      'A banked curve with no friction: mg down, n at 90° to the road, so n leans toward the centre',
+      'Split n: n cos θ (up) balances mg; n sin θ points to the centre',
+      'ΣF toward the centre = n sin θ = mv²/r, and n cos θ = mg → tan θ = v²/(rg). For θ = 20°, r = 50 m: v = √(50 × 9.8 × tan 20°) = 13.4 m/s' ];
+    const SEG = [ {k:'stop', d:3.8, sc:1, i:0}, {k:'grow', d:1, sc:1, f:'T'}, {k:'stop', d:5, sc:1, i:1}, {k:'grow', d:1.1, sc:1, f:'S1'}, {k:'stop', d:5.2, sc:1, i:2}, {k:'fade', d:.6, sc:1},
+      {k:'grow', d:1, sc:2, f:'W'}, {k:'grow', d:1, sc:2, f:'n'}, {k:'stop', d:4.4, sc:2, i:3}, {k:'grow', d:1, sc:2, f:'f'}, {k:'stop', d:4.4, sc:2, i:4}, {k:'grow', d:1.1, sc:2, f:'S2'}, {k:'stop', d:6, sc:2, i:5}, {k:'fade', d:.6, sc:2},
+      {k:'grow', d:1, sc:3, f:'W3'}, {k:'grow', d:1, sc:3, f:'n3'}, {k:'stop', d:4.6, sc:3, i:6}, {k:'grow', d:1.2, sc:3, f:'split'}, {k:'stop', d:4.6, sc:3, i:7}, {k:'grow', d:1.1, sc:3, f:'S3'}, {k:'stop', d:6.4, sc:3, i:8}, {k:'fade', d:.7, sc:3} ];
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0), pos = k => SEG.findIndex(s => s.f === k);
+    let phi = 0, lastT = 0;
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg, u] = findSeg(SEG, t), idx = SEG.indexOf(seg), narrow = w < 560;
+      const gr = k => { const i = pos(k); return idx > i ? 1 : idx === i ? ease(u) : 0; };
+      const glow = k => (seg.f === k || (seg.k === 'stop' && SEG[idx - 1] && SEG[idx - 1].f === k)) ? 14 : 0;
+      const dt = Math.max(0, Math.min(.1, T - lastT)); lastT = T;
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h); g.globalAlpha = seg.k === 'fade' ? 1 - u : 1;
+      if (seg.sc === 1){
+        phi = (phi + dt*40) % 360;                                   // the ball keeps going round (CCW)
+        const R = Math.min(w*(narrow ? .3 : .2), (h - 140)/2), c = [w/2, h/2 + 20], P = cpt(c, R, phi), id = cdir(phi + 180), vd = cdir(phi + 90);
+        ring(g, c, R); g.strokeStyle = '#596574'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(...c); g.lineTo(...P); g.stroke();
+        txt(g, 'centre', c[0], c[1] + 18, C.muted, 11, 'center', true, MONO);
+        const vt = along(P, vd, R*.42); gvec(g, P, vt, C.red, 2.5, 8); tipLabel(g, vt, vd, 'v', C.red);
+        const gT = gr('T'), gS = gr('S1'), L = R*.62;
+        if (gT && !gS) { force(g, P, along(P, id, L*gT), FGREY, '', null, glow('T')); if (gT > .5) vlab(g, P, along(P, id, L), 'T', FGREY, 1, 14); }
+        if (gS){ g.save(); g.globalAlpha *= 1 - gS*.6; force(g, P, along(P, id, L), FGREY); g.restore();
+          const e = along(P, id, L*gS); force(g, P, e, C.ink, '', null, 16, 1, 4.5); if (gS > .5) txt(g, 'ΣF = T = 8 N', 26, h - 52, C.ink, 13, 'left', true, MONO); }
+        ballAt(g, P);
+        txt(g, 'm = 0.5 kg · v = 4 m/s · r = 1 m', 26, h - 34, C.muted, 12, 'left', true, MONO);
+        frame(g, w, h, narrow ? 'string · top view' : 'ball on a string · top view', '', t/TOTAL, '');
+      } else if (seg.sc === 2){
+        const road = h*.6, cx = w*(narrow ? .58 : .55), bw = Math.min(w*.26, 150), bh = bw*.5, cy = road - bh/2 - 6, top = cy - bh/2, K = Math.min(top - 40, h - road - 56)/9800;
+        floorLine(g, w*.06, w*.94, road);
+        g.fillStyle = '#596574'; [[-1], [1]].forEach(([s]) => { g.beginPath(); g.arc(cx + s*bw*.32, road - 6, 6, 0, 7); g.fill(); });
+        block(g, cx, cy, bw, bh, narrow ? '' : 'car (rear view)');
+        toCentre(g, 22, road + 30, narrow ? 'centre' : 'centre of the curve');
+        const gW = gr('W'), gn = gr('n'), gf = gr('f'), gS = gr('S2');
+        if (gW) force(g, [cx, road], [cx, road + 9800*K*gW], FGREY, gW > .5 ? 'mg' : '', [cx + 10, road + 9800*K*.7, 'left'], glow('W'), 1 - .6*gS);
+        if (gn) force(g, [cx, top], [cx, top - 9800*K*gn], FGREY, gn > .5 ? 'n' : '', [cx + 10, top - 9800*K*.7, 'left'], glow('n'), 1 - .6*gS);
+        const fL = 7840*K;
+        if (gf) force(g, [cx - bw*.32, road - 1], [cx - bw*.32 - fL*gf, road - 1], VINK, gf > .5 ? 'f' : '', [cx - bw*.32 - fL/2, road + 20], glow('f'), 1 - .5*gS);
+        if (gS){ const y = cy - 4, e = [cx - bw/2 - fL*gS, y]; force(g, [cx - bw/2, y], e, C.ink, '', null, 16, 1, 4.5); if (gS > .5) txt(g, 'ΣF = f', cx - bw/2 - fL/2, y - 12, C.ink, 13, 'center', true, MONO); }
+        txt(g, 'm = 1000 kg · v = 14 m/s · r = 25 m', 26, h - 34, C.muted, 12, 'left', true, MONO);
+        frame(g, w, h, narrow ? 'flat curve' : 'flat curve · rear view', '', t/TOTAL, '');
+      } else {
+        const th = TH*D2R, ud = [Math.cos(th), -Math.sin(th)], nd = [-Math.sin(th), -Math.cos(th)];
+        const base = [w*(narrow ? .5 : .5), h*.66], road0 = along(base, ud, -w*.42), road1 = along(base, ud, w*.42);
+        g.strokeStyle = '#596574'; g.lineWidth = 2; g.beginPath(); g.moveTo(...road0); g.lineTo(...road1); g.stroke();
+        dashLine(g, [base[0] - w*.2, base[1]], [base[0] + w*.3, base[1]]); arcDeg(g, base, w*.14, 0, TH, C.muted, 1.2);
+        txt(g, 'θ', base[0] + w*.15 + 6, base[1] - 8, C.muted, 13, 'left', true, MONO);
+        const bw = Math.min(w*.24, 140), bh = bw*.5, mid = along(along(base, ud, narrow ? w*.04 : -w*.1), nd, bh/2 + 2);
+        block(g, mid[0], mid[1], bw, bh, '', -th);
+        toCentre(g, 22, h*.2, narrow ? 'centre' : 'centre of the curve');
+        const L = Math.min((h*.66 - 60)*.5, w*.24), gW = gr('W3'), gn = gr('n3'), gp = gr('split'), gS = gr('S3');
+        const nL = L/Math.cos(th), top = along(mid, nd, bh/2);
+        if (gW) force(g, mid, [mid[0], mid[1] + L*gW], FGREY, gW > .5 ? 'mg' : '', [mid[0] + 10, mid[1] + L*.8, 'left'], glow('W3'), 1 - .5*gS);
+        if (gn) force(g, top, along(top, nd, nL*gn), FGREY, gn > .5 ? 'n' : '', [top[0] + nd[0]*nL + 14, top[1] + nd[1]*nL, 'left'], glow('n3'), 1);
+        if (gp){ const tip = along(top, nd, nL), cy = [top[0], top[1] - L], sx = [top[0] - nL*Math.sin(th), top[1]];
+          g.save(); g.globalAlpha *= gp; dashLine(g, top, cy, 'rgba(171,181,194,.8)', 1.6); dashLine(g, cy, tip); dashLine(g, top, sx, 'rgba(212,219,227,.9)', 1.6); dashLine(g, sx, tip);
+          txt(g, 'n cos θ', top[0] + 8, top[1] - L*.55, FGREY, 12, 'left', true, MONO); if (gS < .3) txt(g, 'n sin θ', (top[0] + sx[0])/2, top[1] - 10, VINK, 12, 'center', true, MONO); g.restore(); }
+        if (gS){ const y = top[1] - 2, e = [top[0] - nL*Math.sin(th)*gS*1.0 - 2, y]; force(g, [top[0] - 2, y], e, C.ink, '', null, 16, 1, 4.5); if (gS > .5) txt(g, 'ΣF = n sin θ', 26, h - 34, C.ink, 13, 'left', true, MONO); }
+        frame(g, w, h, narrow ? 'banked curve' : 'banked curve · no friction', '', t/TOTAL, '');
+      }
+      g.globalAlpha = 1;
+      const stops = SEG.filter(s => s.k === 'stop'), si = stops.indexOf(seg);
+      if (si >= 0){ g.save(); g.font = '10px ' + MONO; g.fillStyle = '#84909E'; g.textAlign = 'right'; g.fillText(`0${si + 1} / 0${stops.length}`, w - 26, 30); g.restore(); }
+      if (seg.k === 'stop') keyCard(g, w, CAP[seg.i]);
+    };
+  };
+
+  /* verticalCircle: the loop (slides 23–27). m = 10 kg, r = 10 m, v = 14 m/s → mv²/r = 196 N, mg = 98 N.
+     Bottom: n − mg = 196 → n = 294 N (heavier). Top (upside down): n + mg = 196 → n = 98 N (lighter).
+     Slower, v = √(gr) = 9.9 m/s → n = 0 (the minimum speed). Slower still (7 m/s) → mg is more than needed → falls. */
+  Anim.verticalCircle = function(cv, o){
+    const M = 10, RM = 10, G = 9.8, WT = M*G, V0 = 14, VMIN = Math.sqrt(G*RM), VS = 7;
+    const CAP = [
+      'A 10 kg rider goes round a vertical loop (r = 10 m) at a constant 14 m/s. At the bottom the centre is above',
+      'Real forces only: weight mg = 10 × 9.8 = 98 N down, the seat\'s normal force n up',
+      'Up (toward the centre) is +: n − mg = mv²/r = 10 × 14²/10 = 196 N → n = 196 + 98 = 294 N. n > mg: the rider feels heavier',
+      'At the top (upside down) the centre is below: mg and n BOTH point down, toward the centre',
+      'n + mg = mv²/r = 196 N → n = 196 − 98 = 98 N. n < mg: the rider feels lighter',
+      'Slower: v = √(gr) = √(9.8 × 10) = 9.9 m/s. Now mg alone = mv²/r, so n = 0. This is the minimum speed at the top',
+      'Below that, at 7 m/s: mv²/r = 10 × 7²/10 = 49 N, less than mg = 98 N. n would have to be negative, so the rider falls out of the seat' ];
+    const SEG = [ {k:'stop', d:4.2, at:'bot', i:0}, {k:'grow', d:1, at:'bot', f:'W'}, {k:'grow', d:1, at:'bot', f:'n'}, {k:'stop', d:4, at:'bot', i:1}, {k:'grow', d:1.1, at:'bot', f:'S'}, {k:'stop', d:6, at:'bot', i:2},
+      {k:'move', d:2.2}, {k:'grow', d:1, at:'top', f:'W2'}, {k:'grow', d:1, at:'top', f:'n2'}, {k:'stop', d:4.4, at:'top', i:3}, {k:'grow', d:1.1, at:'top', f:'S2'}, {k:'stop', d:5.4, at:'top', i:4},
+      {k:'slow', d:2, at:'top'}, {k:'stop', d:6, at:'top', i:5, v:VMIN}, {k:'slow2', d:1.2, at:'top'}, {k:'stop', d:2.4, at:'top', v:VS, i:6}, {k:'fall', d:1.4, at:'top'}, {k:'stop', d:3.6, at:'fall', v:VS, i:6}, {k:'fade', d:.7, at:'fall'} ];
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0), pos = k => SEG.findIndex(s => s.f === k || s.k === k);
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg, u] = findSeg(SEG, t), idx = SEG.indexOf(seg), narrow = w < 560;
+      const gr = k => { const i = pos(k); return idx > i ? 1 : idx === i ? ease(u) : 0; }, done = k => idx > pos(k);
+      const glow = k => (seg.f === k || (seg.k === 'stop' && SEG[idx - 1] && SEG[idx - 1].f === k)) ? 14 : 0;
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h); g.globalAlpha = seg.k === 'fade' ? 1 - u : 1;
+      const R = Math.min(w*(narrow ? .26 : .18), (h - 140)/2), c = [w*(narrow ? .5 : .46), h/2 - 18], K = R*1.25/294;
+      ring(g, c, R); txt(g, 'r = 10 m', c[0] + 8, c[1] - 12, C.muted, 11, 'left', true, MONO);
+      // speed now
+      let v = V0;
+      if (seg.k === 'slow') v = V0 + (VMIN - V0)*ease(u); else if (seg.k === 'slow2') v = VMIN + (VS - VMIN)*ease(u); else if (idx > pos('slow2') || (seg.k === 'stop' && seg.v)) v = seg.v || VS;
+      if (idx > pos('slow') && idx < pos('slow2')) v = VMIN;
+      const need = M*v*v/RM;
+      let th = seg.k === 'move' ? 270 + 180*ease(u) : seg.at === 'bot' ? 270 : 90, P = cpt(c, R, th);
+      if (seg.at === 'fall' || seg.k === 'fall'){ const s = seg.k === 'fall' ? u : 1, tt = s*1.1, px = R/RM;   // a projectile from the top, moving left (CCW)
+        const T0 = cpt(c, R, 90); P = [T0[0] - VS*tt*px, T0[1] + .5*G*tt*tt*px];
+        dashLine(g, cpt(c, R, 90), P); }
+      const bot = seg.at === 'bot', top = !bot && seg.k !== 'move';
+      if (bot){
+        const gW = gr('W'), gn = gr('n'), gS = gr('S'), n = WT + need;
+        if (gW) force(g, P, [P[0], P[1] + WT*K*gW], FGREY, gW > .5 ? 'mg = 98 N' : '', [P[0] - 10, P[1] + WT*K*.8, 'right'], glow('W'), 1 - .5*gS);
+        if (gn) force(g, P, [P[0], P[1] - n*K*gn], FGREY, gn > .5 ? 'n = ' + (gS > .5 ? '294 N' : '?') : '', [P[0] - 10, P[1] - n*K*.7, 'right'], glow('n'), 1 - .5*gS);
+        if (gS){ const x = P[0] + 26; force(g, [x, P[1]], [x, P[1] - need*K*gS], C.ink, gS > .5 ? 'ΣF = 196 N' : '', [x + 10, P[1] - need*K*.6, 'left'], 16, 1, 4.5); }
+      } else if (top){
+        const gW = gr('W2'), gn = gr('n2'), gS = gr('S2'), n = Math.max(0, need - WT), falling = seg.at === 'fall' || seg.k === 'fall';
+        if (gW) force(g, [P[0] + 8, P[1]], [P[0] + 8, P[1] + WT*K*gW], FGREY, gW > .5 ? 'mg' : '', [P[0] + 18, P[1] + WT*K*.7, 'left'], glow('W2'), 1 - .4*gS);
+        if (gn && n*K > 2 && !falling) force(g, [P[0] - 8, P[1]], [P[0] - 8, P[1] + n*K*gn], FGREY, gn > .5 ? 'n' : '', [P[0] - 18, P[1] + n*K*.7, 'right'], glow('n2'), 1 - .4*gS);
+        else if (gn && !falling && idx >= pos('slow')) txt(g, 'n = 0', P[0] - 16, P[1] + 22, FGREY, 13, 'right', true, MONO);
+        if (gS && !falling){ const x = P[0] - (narrow ? 70 : 90); force(g, [x, P[1]], [x, P[1] + need*K*gS], C.ink, gS > .5 ? 'ΣF = ' + f1(need, 0) + ' N' : '', [x - 8, P[1] + need*K*.6, 'right'], 16, 1, 4.5); }
+      }
+      ballAt(g, P, 8);
+      txt(g, 'v = ' + f1(v) + ' m/s', 26, h - 70, C.red, 12, 'left', true, MONO);
+      txt(g, 'mv²/r = ' + f1(need, 0) + ' N', 26, h - 52, C.ink, 12, 'left', true, MONO);
+      txt(g, 'mg = 98 N', 26, h - 34, FGREY, 12, 'left', true, MONO);
+      g.globalAlpha = 1;
+      const stops = SEG.filter(s => s.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, narrow ? 'vertical circle' : 'vertical circle · top and bottom', si >= 0 ? `0${si + 1} / 0${stops.length}` : '', t/TOTAL, '');
+      if (seg.k === 'stop') keyCard(g, w, CAP[seg.i]);
+    };
+  };
+
+  /* vcircle practical: top or bottom of a vertical circle (slides 23–30). n = m(g + v²/r) at the bottom;
+     on top of a hill / a Ferris-wheel seat (centre below, rider above the track): mg − n = mv²/r → n = m(g − v²/r);
+     upside down inside a loop: n + mg = mv²/r → n = m(v²/r − g). n < 0 means the rider leaves the seat/track. */
+  Lab.vcircle = function(el, o){
+    const grp = (k, lab, opts) => `<div class="pick"><span>${lab}</span>` + opts.map(([v, s]) => `<button type="button" class="ghost" data-g="${k}" data-v="${v}">${s}</button>`).join('') + '</div>';
+    const q = shell(el, `<canvas width="900" height="420" data-minh="320"></canvas><div class="ctrls">
+      ${grp('at', 'where is the rider?', [['bot', 'bottom'], ['hill', 'top, sitting on it'], ['loop', 'top, upside down']])}
+      ${slider('v', 'speed v', 1, 30, .5, o.v ?? 20)}${slider('r', 'radius r', 2, 40, 1, o.r ?? 10)}${slider('m', 'mass m', 10, 600, 10, o.m ?? 500)}</div>
+      <div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>`);
+    const S = { at: o.at || 'bot' }, cv = q('canvas');
+    function draw(){
+      el.querySelectorAll('[data-g]').forEach(b => b.classList.toggle('on', S[b.dataset.g] === b.dataset.v));
+      const v = +q('[data-k=v]').value, r = +q('[data-k=r]').value, m = +q('[data-k=m]').value, G = 9.8;
+      q('[data-o=v]').textContent = v + ' m/s'; q('[data-o=r]').textContent = r + ' m'; q('[data-o=m]').textContent = m + ' kg';
+      const mg = m*G, need = m*v*v/r, n = S.at === 'bot' ? mg + need : S.at === 'hill' ? mg - need : need - mg, vlim = Math.sqrt(G*r);
+      const [g, w, h] = fit(cv); g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      const narrow = w < 560, R = Math.min(w*(narrow ? .3 : .2), (h - 80)/2), c = [w*(narrow ? .52 : .45), h/2 + (S.at === 'bot' ? -30 : 40)];
+      const P = cpt(c, R, S.at === 'bot' ? 270 : 90), big = Math.max(mg, Math.abs(n), need), K = R*.85/big;
+      if (S.at === 'hill'){ g.strokeStyle = '#3E4957'; g.lineWidth = 1.4; g.beginPath(); g.arc(c[0], c[1], R, Math.PI*1.1, Math.PI*1.9); g.stroke(); }   // a hill: the track is under the rider
+      else ring(g, c, R);
+      g.fillStyle = '#788492'; g.beginPath(); g.arc(c[0], c[1], 3, 0, 7); g.fill(); txt(g, 'centre', c[0] + 8, c[1] + 4, C.muted, 11, 'left', true, MONO);
+      const down = S.at !== 'bot', nDir = S.at === 'loop' ? 1 : -1;          // canvas y: +1 = down
+      const off = S.at === 'bot' ? 0 : 9;
+      force(g, [P[0] + off, P[1]], [P[0] + off, P[1] + mg*K], FGREY, 'mg', [P[0] + off + 10, P[1] + mg*K*.7, 'left']);
+      if (n > 0.5) force(g, [P[0] - off, P[1]], [P[0] - off, P[1] + nDir*n*K], FGREY, 'n', [P[0] - off - 10, P[1] + nDir*n*K*.7, 'right']);
+      else txt(g, 'n = 0', P[0] - 14, P[1] + (S.at === 'loop' ? 24 : -16), FGREY, 13, 'right', true, MONO);
+      const sx = P[0] + (narrow ? 60 : 80), sd = S.at === 'bot' ? -1 : 1;
+      if (n >= -0.5) force(g, [sx, P[1]], [sx, P[1] + sd*need*K], C.ink, 'ΣF', [sx + 10, P[1] + sd*need*K*.6, 'left'], 12, 1, 4);
+      ballAt(g, P, 8);
+      txt(g, 'grey = real forces · white = ΣF toward the centre', 10, 18, C.muted, 11, 'left', false, MONO);
+      const N0 = x => f1(x, Math.abs(x) >= 100 ? 0 : 1);
+      const law = S.at === 'bot' ? 'n − mg = mv²/r' : S.at === 'hill' ? 'mg − n = mv²/r' : 'n + mg = mv²/r';
+      q('.readout').innerHTML = `<div><b>mg</b>${N0(mg)} N</div><div><b>mv²/r</b>${N0(need)} N</div><div><b>${law} → n</b>${n < 0 ? '<span style="color:' + C.red + '">' + N0(n) + ' N</span>' : N0(n) + ' N'}</div><div><b>√(gr)</b>${f1(vlim, 2)} m/s</div>`;
+      let msg;
+      if (S.at === 'bot') msg = `Bottom: the centre is above, so up is +. n − mg = mv²/r → n = ${N0(mg)} + ${N0(need)} = <b>${N0(n)} N</b>, more than mg: the rider feels heavier. n is never 0 here.`;
+      else if (S.at === 'hill') msg = n >= 0 ? `On top, sitting on the track/seat: the centre is below, so down is +. mg − n = mv²/r → n = ${N0(mg)} − ${N0(need)} = <b>${N0(n)} N</b>, less than mg: the rider feels lighter. Faster than √(gr) = ${f1(vlim, 2)} m/s, n would be negative.`
+        : `Too fast: mg (${N0(mg)} N) is less than mv²/r (${N0(need)} N), so n would be ${N0(n)} N. A seat can only push, so the car <b>leaves the track</b>. The maximum speed on top is √(gr) = ${f1(vlim, 2)} m/s (n = 0).`;
+      else msg = n >= 0 ? `Upside down: the centre is below, so mg and n both point down. n + mg = mv²/r → n = ${N0(need)} − ${N0(mg)} = <b>${N0(n)} N</b>. The minimum speed here is √(gr) = ${f1(vlim, 2)} m/s (n = 0).`
+        : `Too slow: mg (${N0(mg)} N) is more than mv²/r (${N0(need)} N), so n would be ${N0(n)} N. The rider <b>falls out of the seat</b>. Go at least √(gr) = ${f1(vlim, 2)} m/s.`;
+      q('[data-verdict]').innerHTML = `<span class="tag">WHAT HAPPENS</span><div>${msg}</div>`;
+    }
+    el.addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (!b) return; S[b.dataset.g] = b.dataset.v; draw(); });
+    el.addEventListener('input', draw); addEventListener('resize', draw); draw();
+  };
+
+  /* flatCurve practical (slides 36–38): static friction is the centripetal force. Needed f = mv²/r, the most the road
+     can give is μmg, so v_max = √(μgr) (the mass cancels). Too fast → the car slides off along the tangent. */
+  Lab.flatCurve = function(el, o){
+    const q = shell(el, `<canvas width="900" height="420" data-minh="300"></canvas><div class="ctrls">
+      ${slider('v', 'speed v', 2, 30, .5, o.v ?? 12)}${slider('r', 'radius r', 10, 100, 5, o.r ?? 35)}${slider('mu', 'μ (static)', .1, 1, .05, o.mu ?? .5)}${slider('m', 'mass m', 500, 3000, 100, o.m ?? 1500)}</div>
+      <div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>`);
+    const cv = q('canvas'), body = q('.lab-b'), S = { th: 200, slide: 0, last: performance.now() };
+    const val = () => { const v = +q('[data-k=v]').value, r = +q('[data-k=r]').value, mu = +q('[data-k=mu]').value, m = +q('[data-k=m]').value;
+      return { v, r, mu, m, need: m*v*v/r, fmax: mu*m*9.8, vmax: Math.sqrt(mu*9.8*r) }; };
+    function draw(){
+      const p = val(), ok = p.need <= p.fmax + 1e-9;
+      q('[data-o=v]').textContent = p.v + ' m/s'; q('[data-o=r]').textContent = p.r + ' m'; q('[data-o=mu]').textContent = p.mu.toFixed(2); q('[data-o=m]').textContent = p.m + ' kg';
+      const [g, w, h] = fit(cv); g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      const narrow = w < 560, Rmax = Math.min(w*(narrow ? .34 : .26), (h - 130)/2), R = Rmax*(.45 + .55*p.r/100), c = [w*.5, (h - 70)/2 + 8];
+      g.strokeStyle = '#3E4957'; g.lineWidth = 16; g.beginPath(); g.arc(c[0], c[1], R, 0, 7); g.stroke();      // the road
+      g.save(); g.setLineDash([6, 8]); g.strokeStyle = '#596574'; g.lineWidth = 1; g.beginPath(); g.arc(c[0], c[1], R, 0, 7); g.stroke(); g.restore();
+      g.fillStyle = '#788492'; g.beginPath(); g.arc(c[0], c[1], 3, 0, 7); g.fill();
+      let P, d;
+      if (S.slide > 0){ const A = cpt(c, R, S.th), vd = cdir(S.th + 90); P = along(A, vd, S.slide); d = vd; dashLine(g, A, P); }
+      else { P = cpt(c, R, S.th); d = cdir(S.th + 90); }
+      g.save(); g.translate(...P); g.rotate(Math.atan2(d[1], d[0])); g.fillStyle = '#222934'; g.strokeStyle = '#9DA8B5'; g.lineWidth = 1.6; g.beginPath(); g.rect(-13, -8, 26, 16); g.fill(); g.stroke(); g.restore();
+      if (S.slide === 0){ const id = cdir(S.th + 180), L = Math.min(R*.75, Math.min(p.need, p.fmax)/p.fmax*R*.6); force(g, P, along(P, id, L), C.ink, '', null, 10, 1, 3.5); vlab(g, P, along(P, id, L), 'f', C.ink, 1, 13); }
+      // needed vs available friction bars
+      const bx = 18, by = h - 46, bw = Math.min(170, w*.32), big = Math.max(p.need, p.fmax);
+      g.fillStyle = '#28313C'; g.fillRect(bx, by, bw, 8); g.fillRect(bx, by + 22, bw, 8);
+      g.fillStyle = ok ? C.ink : C.red; g.fillRect(bx, by, bw*p.need/big, 8); g.fillStyle = FGREY; g.fillRect(bx, by + 22, bw*p.fmax/big, 8);
+      txt(g, 'needed  mv²/r', bx + bw + 8, by + 8, ok ? C.ink : C.red, 11, 'left', true, MONO); txt(g, 'max  μmg', bx + bw + 8, by + 30, FGREY, 11, 'left', true, MONO);
+      txt(g, 'top view', 10, 18, C.muted, 11, 'left', false, MONO);
+      const N0 = x => Math.round(x).toLocaleString('en-US');
+      q('.readout').innerHTML = `<div><b>needed f = mv²/r</b>${N0(p.need)} N</div><div><b>max f = μmg</b>${N0(p.fmax)} N</div><div><b>v<sub>max</sub> = √(μgr)</b>${f1(p.vmax, 2)} m/s</div>`;
+      const msg = ok ? `Friction is the only force toward the centre, so f = mv²/r = ${p.m} × ${p.v}²/${p.r} = ${N0(p.need)} N. The road can give up to μmg = ${N0(p.fmax)} N, so the car <b>makes the turn</b>. v<sub>max</sub> = √(μgr) = ${f1(p.vmax, 2)} m/s. Change m: both bars change together, so v<sub>max</sub> stays the same (the mass cancels).`
+        : `Too fast: the turn needs f = ${N0(p.need)} N but the road can give only μmg = ${N0(p.fmax)} N. Without enough force toward the centre the car <b>slides off along the tangent</b>. Slow down to v<sub>max</sub> = √(μgr) = ${f1(p.vmax, 2)} m/s or less.`;
+      q('[data-verdict]').innerHTML = `<span class="tag">WHAT HAPPENS</span><div>${msg}</div>`;
+    }
+    el.addEventListener('input', () => { S.slide = 0; draw(); });
+    (function loop(now){ const dt = Math.min(.05, (now - S.last)/1000); S.last = now;
+      if (!body.hidden && el.isConnected){ const p = val();
+        if (p.need > p.fmax + 1e-9 && S.slide === 0 && Math.abs(((S.th % 360) + 360) % 360 - 200) < 3) S.slide = .01;   // lets go at the same place each lap
+        if (S.slide > 0){ S.slide += dt*160; if (S.slide > 240){ S.slide = 0; S.th = 120; } }
+        else S.th = (S.th + Math.max(10, Math.min(120, p.v*5))*dt) % 360;
+        draw(); }
+      requestAnimationFrame(loop); })(S.last);
+    addEventListener('resize', draw); draw();
+  };
+
+  /* conical practical (slides 19–22): angle θ, string length L, mass m → r = L sin θ, T = mg/cos θ, v = √(gL sin θ tan θ),
+     period = 2π√(L cos θ/g). Forces on the ball: T along the string, mg down; T cos θ balances mg, T sin θ points to the centre. */
+  Lab.conical = function(el, o){
+    const q = shell(el, `<canvas width="900" height="440" data-minh="330"></canvas><div class="ctrls">
+      ${slider('th', 'angle θ', 5, 70, 1, o.th ?? 30)}${slider('L', 'string L', .5, 3, .1, o.L ?? 1.5)}${slider('m', 'mass m', .5, 5, .5, o.m ?? 1)}</div>
+      <div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>`);
+    const cv = q('canvas'), body = q('.lab-b'), S = { ph: 0, last: performance.now() };
+    const val = () => { const th = +q('[data-k=th]').value, L = +q('[data-k=L]').value, m = +q('[data-k=m]').value, G = 9.8, t = th*D2R;
+      return { th, L, m, r: L*Math.sin(t), T: m*G/Math.cos(t), v: Math.sqrt(G*L*Math.sin(t)*Math.tan(t)), per: 2*Math.PI*Math.sqrt(L*Math.cos(t)/G) }; };
+    function draw(){
+      const p = val(), t = p.th*D2R;
+      q('[data-o=th]').textContent = p.th + '°'; q('[data-o=L]').textContent = p.L.toFixed(1) + ' m'; q('[data-o=m]').textContent = p.m + ' kg';
+      const [g, w, h] = fit(cv); g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      const narrow = w < 560, sc = Math.min((h - 90)/3, w*(narrow ? .42 : .3)/(3*Math.sin(70*D2R))), piv = [w*.5, 34], Lp = p.L*sc;
+      const cy = piv[1] + Lp*Math.cos(t), rp = Lp*Math.sin(t), c = [piv[0], cy];
+      g.strokeStyle = '#596574'; g.lineWidth = 2; g.beginPath(); g.moveTo(piv[0] - 50, piv[1]); g.lineTo(piv[0] + 50, piv[1]); g.stroke();
+      dashLine(g, piv, [piv[0], cy + 30]);
+      g.save(); g.setLineDash([4, 5]); g.strokeStyle = '#3E4957'; g.lineWidth = 1.2; g.beginPath(); g.ellipse(c[0], c[1], rp, rp*.22, 0, 0, 7); g.stroke(); g.restore();
+      const P = [c[0] + rp*Math.cos(S.ph), c[1] + rp*.22*Math.sin(S.ph)], front = Math.sin(S.ph) > 0;
+      g.strokeStyle = '#9DA8B5'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(...piv); g.lineTo(...P); g.stroke();
+      if (Math.abs(Math.cos(S.ph)) > .5) arcDeg(g, piv, 34, 270, 270 + (Math.cos(S.ph) > 0 ? 1 : -1)*Math.atan2(Math.abs(P[0] - piv[0]), P[1] - piv[1])/D2R, C.muted, 1.2);
+      txt(g, 'θ', piv[0] + (Math.cos(S.ph) > 0 ? 8 : -14), piv[1] + 52, C.muted, 13, 'left', true, MONO);
+      const K = Lp*.6/p.T, mgL = p.m*9.8*K, sd = [(piv[0] - P[0]), (piv[1] - P[1])], sl = Math.hypot(...sd), su = [sd[0]/sl, sd[1]/sl];
+      g.save(); g.globalAlpha = front ? 1 : .55;
+      force(g, P, along(P, su, p.T*K), FGREY, 'T', null); tipLabel(g, along(P, su, p.T*K), su, 'T', FGREY);
+      force(g, P, [P[0], P[1] + mgL], FGREY, 'mg', [P[0] + 10, P[1] + mgL*.8, 'left']);
+      const hd = [c[0] - P[0], c[1] - P[1]], hl = Math.hypot(...hd) || 1, hu = [hd[0]/hl, hd[1]/hl], Ls = p.T*Math.sin(t)*K;
+      force(g, [P[0], P[1] - 2], along([P[0], P[1] - 2], hu, Ls), C.ink, '', null, 12, 1, 3.5);
+      if (Ls > 14 && Math.abs(hu[0]) > .4) tipLabel(g, along([P[0], P[1] - 2], hu, Ls), hu, 'T sin θ', C.ink, 12);
+      g.restore();
+      ballAt(g, P, 7);
+      txt(g, 'grey = T, mg · white = T sin θ (to the centre)', 10, h - 22, C.muted, 11, 'left', false, MONO);
+      const n2 = x => f1(x, 2);
+      q('.readout').innerHTML = `<div><b>r = L sin θ</b>${n2(p.r)} m</div><div><b>T = mg/cos θ</b>${n2(p.T)} N</div><div><b>v = √(gL sin θ tan θ)</b>${n2(p.v)} m/s</div><div><b>period = 2π√(L cos θ/g)</b>${n2(p.per)} s</div>`;
+      q('[data-verdict]').innerHTML = `<span class="tag">WHAT HAPPENS</span><div>Up/down: T cos θ = mg → T = ${p.m} × 9.8 / cos ${p.th}° = ${n2(p.T)} N. Toward the centre: T sin θ = mv²/r → v = ${n2(p.v)} m/s, one turn every ${n2(p.per)} s. `
+        + `A bigger angle needs more tension and goes faster. Change m: T changes, but v and the period do not (the mass cancels, slide 21).</div>`;
+    }
+    el.addEventListener('input', draw);
+    (function loop(now){ const dt = Math.min(.05, (now - S.last)/1000); S.last = now;
+      if (!body.hidden && el.isConnected){ const p = val(); S.ph = (S.ph + 2*Math.PI/p.per*dt*.6) % (2*Math.PI); draw(); }
+      requestAnimationFrame(loop); })(S.last);
+    addEventListener('resize', draw); draw();
+  };
+
   /* ================= Probability & Statistics ================= */
   function die(g, cx, cy, s, n, col){ // small die face with n pips
     const r = s*.18, x = cx-s/2, y = cy-s/2; g.save(); g.strokeStyle = col; g.lineWidth = 1.4; g.fillStyle = '#101419';
@@ -1902,7 +2179,7 @@
     };
   };
 
-  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, functionMachine:300, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400 };
+  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, functionMachine:300, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420 };
   Anim.mount = function(box, name, opts, extra){
     const hd = document.createElement('div'); hd.className = 'anim-head';
     hd.innerHTML = (box.dataset.title ? '<b>' + box.dataset.title + '</b>' : '') + (box.dataset.what ? '<span>' + box.dataset.what + '</span>' : '');
