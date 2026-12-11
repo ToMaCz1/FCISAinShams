@@ -234,6 +234,9 @@ button.ghost.on{border-color:var(--red);color:var(--red)}
   .anim .hint{left:auto;right:12px;bottom:16px}
   .lab-cap{border:1px solid var(--rule);margin-top:10px;font-size:15px}
   .lab-cap b{color:var(--ink)}
+  .lab-cap{gap:12px} .lab-cap > div{flex:1;min-width:0}
+  .lab-cap .tag{flex:none;font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--red);white-space:nowrap;align-self:flex-start;padding-top:3px}
+  @media (max-width:520px){ .lab-cap{flex-direction:column;align-items:flex-start;gap:4px} }
 
   /* "What's going on" box at the top of every practical */
   .what{display:flex;gap:14px;background:var(--bg);border:1px solid var(--rule);border-left:3px solid var(--ink);padding:10px 14px;margin:0 0 12px;font-size:14.5px;line-height:1.55}
@@ -241,11 +244,11 @@ button.ghost.on{border-color:var(--red);color:var(--red)}
   @media (max-width:600px){ .what{flex-direction:column;gap:4px} .anim-head{padding-right:14px;padding-top:40px} }
 
 /* ---------- Tip box (any subject): <div class="tip">…</div> · own (AI) idea: <div class="tip ai">…</div> ---------- */
-.tip{display:flex;gap:12px;align-items:baseline;margin:14px 0;padding:9px 14px;max-width:820px;background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--ink);font-size:14.5px;line-height:1.55}
-.tip::before{content:"💡 Tip";flex:none;font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.tip{display:block;margin:14px 0;padding:9px 14px;max-width:820px;background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--ink);font-size:14.5px;line-height:1.55}
+.tip::before{content:"💡 Tip";display:inline-block;margin-right:12px;font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
 .tip.ai{border-style:dashed;border-left:3px solid var(--amber)}
 .tip.ai::before{content:"💡 Tip · AI, not from the lecture";color:var(--amber)}
-@media (max-width:600px){ .tip{flex-direction:column;gap:2px} }
+@media (max-width:600px){ .tip::before{display:block;margin:0 0 2px} }
 
 /* ---------- Quick check (any subject): built by assets/lesson.js from <div class="qc"> ---------- */
 .qc{margin:20px 0;max-width:860px;background:var(--surface);border:1px solid var(--rule);border-top:2px solid var(--ink);padding:10px 16px 8px}

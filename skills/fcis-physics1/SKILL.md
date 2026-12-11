@@ -31,7 +31,7 @@ Always use this together with **`skills/fcis-lesson/SKILL.md`**, which has the b
 | 1 | Ch. 2 | Motion in One Dimension | Ch. 2 |
 | 2 | Ch. 3 | Vectors | Ch. 3 |
 | 3 | Ch. 4 | Motion in Two Dimensions | Ch. 4 |
-| 4 | Ch. 5 | The Laws of Motion | Ch. 5 |
+| 4 | Ch. 5 | The Laws of Motion (done: `physics/lecture-04/`) | Ch. 5 |
 | 5 | Ch. 4 | Circular motion (Ch. 4) + Revision | Ch. 4 |
 | 6 | Ch. 6 | Circular Motion | — |
 | 7–9 | Ch. 7–9 | Not uploaded yet (course roadmap: Work & Energy, Potential Energy, Momentum & Collisions) | — |
@@ -49,8 +49,8 @@ Always use this together with **`skills/fcis-lesson/SKILL.md`**, which has the b
 - The vector helpers in `labs.js` (`plane`, `gvec`, `vlab`, `compLines`, `thetaArc`, `ptLabel`, `angleStory`, `gridStep`) work for any 2-D drawing.
 - Likely next (build once, reuse):
   - L5: uniform circular motion ($a_c$ toward the centre). The projectile animation/practical can be reused for the L5 revision.
-  - L4: forces and free-body diagrams, an incline with friction.
-  - L6: banked curves and tension in circles.
+  - L6: banked curves and tension in circles (reuse `freeBody`'s helpers `block`, `force`, `floorLine`).
+- **L4 (laws of motion) components:** animations `freeBody` (a 2 kg block: mg, n, F = 16 N, f = 6 N appear one at a time, then ΣF = 10 N (white) and a = 5 m/s² (amber), then F = f → ΣF = 0, a = 0), `elevator` (10 kg on a scale in a lift: n = 98 / 118 / 98 / 78 N; the lift moves on the left, the FBD on the right changes only at stops; a dashed tick marks the length of mg), `pulley` (4 kg on a smooth table + 1 kg hanging: FBD 1, FBD 2, add → a = 1.96 m/s², T = 7.84 N); practicals `netForce` (F₁, F₂, m, starting velocity; the camera follows the block so the floor marks show the speed) and `incline` (θ, μ, m; mg sinθ white, mg cosθ red, n, f, a; "friction can hold it" case; mass cancels). Force arrows: up/down forces grey, forces along the motion white, ΣF white and thicker, a amber. Keep every force to ONE scale (N → px) inside a drawing; when the arrows get too short, change the numbers rather than the scale (L4 changed F = 10 → 16 N for this).
 - Pause at the key moments; the caption bar under the drawing states the fact (e.g. "At max height: v_y = 0 and y = max"). Use numbers (the lecture's, or simple ones) and show the working in the caption.
 
 ## Tutorial learning support (see fcis-lesson §4b)
@@ -67,6 +67,8 @@ Always use this together with **`skills/fcis-lesson/SKILL.md`**, which has the b
 - **Glossary:** `physics/glossary.js` (one file for the whole course). Add the new terms of each lecture to it; don't make a new file. Use g = 9.8 in generators, like the lecture.
 - **L1 data:** `physics/lecture-01/tutorial-data.js`. It has 15 generators and 5 cards (Q6 direct, Q12 free fall, Q8 two stages, Q9 meeting, Q3 x(t)).
 - **L2 data:** `physics/lecture-02/tutorial-data.js`. 12 generators and 5 cards (Q1 polar, Q8 resultant, Q6 component algebra, Q7 |A ± B|, Q12 dot product). Vector Arabic terms: الضرب القياسي (dot, from the handwritten slide 39), الضرب الاتجاهي (cross, slide 44), المحصلة (resultant), عكس عقارب الساعة (CCW, slide 7).
+  L4 (laws of motion): `netF` Net force ↔ acceleration (vectors) · `rtF` x(t), y(t) → a → net force · `equil` Equilibrium of a knot · `elevator` Apparent weight in an elevator · `connected` Connected bodies (string & pulley) · `inclineF` Incline with friction & a push. L4 difficulty: a simple pair of connected bodies (no friction, no incline) is Medium; with an incline or friction, or two unknowns solved together with trig, it is Hard.
+- **L4 data:** `physics/lecture-04/tutorial-data.js`. 9 generators and 5 cards (Q1 netF, Q3 equil, Q4 elevator, Q6 connected, Q8 inclineF). Arabic terms: القوة المحصلة (net force), مخطط الجسم الحر (free-body diagram), الاتزان (equilibrium), القوة العمودية / رد الفعل العمودي (normal force), الاحتكاك السكوني / الحركي, الشد (tension), بكرة (pulley), قوة التلامس (contact force), ميزان زنبركي (spring scale).
 - **L3 data:** `physics/lecture-03/tutorial-data.js`. 9 generators and 5 cards (Q2 kin2d, Q4 proj, Q6 target, Q7 range, Q9 two stages). 2-D Arabic terms: المقذوف (projectile), المدى الأفقي (range; the handwritten slide 13 writes "range المدى"), زمن الطيران (time of flight), زاوية القذف (angle of projection), معادلة المسار (path equation).
 
 ## Lecture 1 decisions (keep the same style)
@@ -89,4 +91,10 @@ Always use this together with **`skills/fcis-lesson/SKILL.md`**, which has the b
 - 5 topics: Position, velocity & acceleration in 2D (2–6) · The kinematic equations in 2D (7–10: fish example, slide-10 max-x example) · Projectile motion: two motions, one clock (11–14, 17–18 + path equation) · Max height, range & time of flight (15–16, 19–20, 26) · Other projectile types & worked examples (21–31: cliff stone, netball, ski jump in folded boxes).
 - Tutorial 3: 9 problems. Figures for Q4, Q5, Q6 (P4.54), Q9 redrawn as small SVGs.
 - Notes left: **fix** — slides 18/22 write V<sub>yf</sub> = V<sub>i</sub> − gt (should be v<sub>yi</sub> − gt); slide 29 "tan 5°" and 0.7 + 1.8 = 2.53 (y is 0.73); Q6's official intermediates (10 tan 40° = 7.27, cos² 40° = 0.65; really 8.39 and 0.587; the final 10.7 m/s is right). **Review** — slide 8 angle 339.4° and slide 9 r<sub>f</sub> = 360î − 72.8ĵ m (worked out here), slide 27 "42 × 0.86", slide 29/30 handwriting roundings, Q2's mislabelled parts on the answer sheet, Q3/Q5 rounding (11.27 m, 2.09 s), Q4 down = + on the sheet, Q7 "why the smaller angle", Q9 notation slips, Arabic terms, redrawn figures.
-- Board answers: slide 4 → Δr = 3î + 6ĵ m; slide 8 → a = 0.8î − 0.3ĵ m/s²; slide 9 → v = 24î − 6.5ĵ m/s, 344.8°; slide 10 → 20.1 m; slide 26 → 53.1°; slides 27–28 → h ≈ 51.8 m, H ≈ 67.5 m, |v<sub>A</sub>| ≈ 27.4 m/s; slide 29 → 2.53 m &lt; 3 m; slides 30–31 → d = 43.2 m, 27.4 m/s at 290.7°.
+- (L3 board answers below.)
+
+## Lecture 4 decisions (The Laws of Motion, Ch. 5)
+- Slides (with notes) `1PZdtdHwM4EQYnIF-migwXa7ULc6aAHd_`, 41 pages; quote the **viewer's page numbers**. Up to page 29 they equal the printed slide numbers; from page 30 the printed number is one higher (page 30 prints "31"). The `fcis-notes` transcription uses page numbers too. The "without notes" deck is `1EMgg5gISeyfntYq8Gx71zLrHeDGchTcG` (not in course.js). The connector's text stops at page 39; pages 25–41 were read in the Drive viewer.
+- 6 topics: Forces & FBDs (3–5) · Newton's laws: equilibrium or acceleration? (6–11) · Normal force & the elevator (12–15, 30) · Friction: smooth, rough & inclined (16–20, 31, 36) · Tension: strings & pulleys (21–29) · Contact force & forces as vectors (32–40). 12 quick-check questions in 6 quick checks, 7 tips.
+- Tutorial 4: 9 problems; figures for Q3, Q5–Q9 redrawn. Notes: **fix** — slide 26 brackets missing in "M₂g sinθ − m₁a + m₁g" and "t = 2 s" (the question says 4 s; 14.28 = 3.57 × 4); Q1 "375 m/s" (37.5); Q2 "37.5 m/s²" (37.36; final 112 N right); Q6 T = 26.14 N (26.74, as on slide 26). **Review** — slide 19 "f3", worked-out results for slides 28 (T₁ ≈ 30.0 N, T₂ ≈ 24.2 N), 29 (T₁ ≈ 0.60 mg, T₂ ≈ 0.80 mg), 30 (48.2 N, 31.8 N), 38 (1.75 m/s², 31.0°), 39 (29.1 N); Q1 angle rounding; Q8 "horizontal" label / μk unused; Arabic terms; redrawn figures.
+- L3 board answers: slide 4 → Δr = 3î + 6ĵ m; slide 8 → a = 0.8î − 0.3ĵ m/s²; slide 9 → v = 24î − 6.5ĵ m/s, 344.8°; slide 10 → 20.1 m; slide 26 → 53.1°; slides 27–28 → h ≈ 51.8 m, H ≈ 67.5 m, |v<sub>A</sub>| ≈ 27.4 m/s; slide 29 → 2.53 m &lt; 3 m; slides 30–31 → d = 43.2 m, 27.4 m/s at 290.7°.

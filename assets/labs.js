@@ -716,6 +716,259 @@
     addEventListener('resize', draw); S.cur = solve(); draw();
   };
 
+  /* ================= Physics 1 · The laws of motion (Lecture 4) ================= */
+  const FGREY = '#ABB5C2';
+  function block(g, x, y, bw, bh, label, rot=0){ // a box centred at (x, y), optionally turned by rot (radians)
+    g.save(); g.translate(x, y); g.rotate(rot); g.fillStyle = '#222934'; g.strokeStyle = '#9DA8B5'; g.lineWidth = 1.6;
+    g.beginPath(); g.rect(-bw/2, -bh/2, bw, bh); g.fill(); g.stroke(); g.restore();
+    if (label) txt(g, label, x, y + 5, C.ink, bw < 80 ? 12 : 14, 'center', true, MONO);
+  }
+  function force(g, a, b, col, label, lp, glow=0, alpha=1, w=3){ // an arrow + its label; lp = [x, y, align]
+    if (alpha <= .01) return; g.save(); g.globalAlpha *= alpha;
+    if (Math.hypot(b[0] - a[0], b[1] - a[1]) >= 3){ if (glow){ g.shadowColor = col; g.shadowBlur = glow; } arrow(g, a[0], a[1], b[0], b[1], col, w); g.shadowBlur = 0; }
+    if (label && lp) txt(g, label, lp[0], lp[1], col, 13, lp[2] || 'center', true, MONO);
+    g.restore();
+  }
+  function floorLine(g, x0, x1, y, alpha=1){ g.save(); g.globalAlpha *= alpha; g.strokeStyle = '#596574'; g.lineWidth = 2; g.beginPath(); g.moveTo(x0, y); g.lineTo(x1, y); g.stroke();
+    g.lineWidth = 1; g.strokeStyle = '#313B48'; g.beginPath(); for (let x = x0 + 6; x < x1; x += 14){ g.moveTo(x, y + 2); g.lineTo(x - 8, y + 10); } g.stroke(); g.restore(); }
+
+  /* freeBody: the lecture's free-body-diagram steps (slide 5) on one block, ONE force at a time,
+     then the net force and the acceleration it causes (slides 8–10). Simple numbers:
+     m = 2 kg, mg = n = 19.6 N, F = 16 N, f = 6 N → ΣF = 10 N → a = 5 m/s². Last: F = f → ΣF = 0 → a = 0 (equilibrium). */
+  Anim.freeBody = function(cv, o){
+    const W = 19.6, F1 = 16, FR = 6, M = 2;
+    const CAP = [
+      'Step 1: isolate the body. Draw the 2 kg block on its own (the floor fades away)',
+      'Weight: W = mg = 2 × 9.8 = 19.6 N, always straight down',
+      'Normal force from the floor: n = 19.6 N up. Up/down: ΣF_y = n − mg = 0, so it does not move up or down',
+      'An applied pull: F = 16 N to the right',
+      'Friction f = 6 N opposes the motion, so it points to the left',
+      'Net force: ΣF_x = F − f = 16 − 6 = 10 N to the right. The up/down forces cancel',
+      'Newton\'s 2nd law: a = ΣF / m = 10 / 2 = 5 m/s², in the direction of ΣF',
+      'Now F = 6 N = f: ΣF = 6 − 6 = 0, so a = 0. Equilibrium: it keeps the same velocity (Newton\'s 1st law)' ];
+    const SEG = [ {k:'stop', d:3.4, i:0}, {k:'grow', d:1.1, f:'W'}, {k:'stop', d:3.6, i:1}, {k:'grow', d:1.1, f:'n'}, {k:'stop', d:4.8, i:2},
+      {k:'grow', d:1.1, f:'F'}, {k:'stop', d:3.2, i:3}, {k:'grow', d:1.1, f:'f'}, {k:'stop', d:3.8, i:4}, {k:'grow', d:1.3, f:'net'}, {k:'stop', d:4.8, i:5},
+      {k:'grow', d:1.1, f:'a'}, {k:'stop', d:4.6, i:6}, {k:'slide', d:2.2}, {k:'shrink', d:1.4}, {k:'stop', d:5.4, i:7}, {k:'coast', d:1.6}, {k:'fade', d:.7} ];
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0), pos = k => SEG.findIndex(s => s.f === k || s.k === k);
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg, u] = findSeg(SEG, t), idx = SEG.indexOf(seg), narrow = w < 560;
+      const grown = k => { const i = pos(k); return idx > i ? 1 : idx === i ? ease(u) : 0; };
+      const done = k => idx > pos(k), now = k => seg.k === k;
+      const Fnow = done('shrink') ? FR : now('shrink') ? F1 - (F1 - FR)*ease(u) : F1, net = Fnow - FR, aNow = net/M;
+      const bw = Math.min(w*.2, 120), bh = bw*.68, floorY = h*.58, cx0 = w*.34, d = w*.13;
+      let cx = cx0;
+      if (done('slide') || now('slide')){ const s = now('slide') ? u : 1; cx += d*s*s; }                 // from rest with constant a: x grows like t²
+      if (done('coast') || now('coast')) cx += 2*d/2.2*1.6*(now('coast') ? u : 1);                    // ΣF = 0: the same speed, equal steps
+      const cy = floorY - bh/2, top = floorY - bh, K = Math.min(w*.022, (h - 56 - floorY)/W, 12), KA = K*1.6;
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h); g.globalAlpha = seg.k === 'fade' ? 1 - u : 1;
+      const iso = idx === 0 ? Math.min(1, u*1.5) : 1;
+      floorLine(g, w*.05, w*.95, floorY, 1 - .7*iso);
+      block(g, cx, cy, bw, bh, narrow ? '2 kg' : 'm = 2 kg');
+      const glowOf = k => (seg.f === k || (seg.k === 'stop' && SEG[idx - 1] && SEG[idx - 1].f === k)) ? 14 : 0;
+      const fadeNet = done('net') ? 1 : now('net') ? ease(u) : 0, dimY = 1 - .7*fadeNet, dimX = 1 - .6*fadeNet;
+      const gW = grown('W'), gn = grown('n'), gF = grown('F'), gf = grown('f'), gN = grown('net'), gA = grown('a');
+      if (gW) force(g, [cx, floorY], [cx, floorY + W*K*gW], FGREY, gW > .5 ? 'mg = 19.6 N' : '', [cx + 9, floorY + W*K*.7, 'left'], glowOf('W'), dimY);
+      if (gn) force(g, [cx, top], [cx, top - W*K*gn], FGREY, gn > .5 ? 'n = 19.6 N' : '', [cx - 9, top - W*K*.62, 'right'], glowOf('n'), dimY);
+      if (gF){ const L = Fnow*K*gF; force(g, [cx + bw/2, cy], [cx + bw/2 + L, cy], VINK, gF > .5 ? 'F = ' + Math.round(Fnow) + ' N' : '', [cx + bw/2 + Math.max(L, 66)/2 + 4, cy - 10], glowOf('F'), dimX); }
+      if (gf){ const L = FR*K*gf; force(g, [cx - bw/2, floorY - 7], [cx - bw/2 - L, floorY - 7], VINK, gf > .5 ? 'f = 6 N' : '', [cx - bw/2 - L/2, floorY + 19], glowOf('f'), dimX); }
+      if (gN){ const L = net*K*gN;
+        if (L > 2) force(g, [cx + bw/2, cy + 1], [cx + bw/2 + L, cy + 1], C.ink, 'ΣF = ' + f1(net, 0) + ' N', [cx + bw/2 + 8, cy + 24, 'left'], 16, 1, 4);
+        else txt(g, 'ΣF = 0', cx + bw/2 + 8, cy + 22, C.ink, 13, 'left', true, MONO); }
+      if (gA){ const L = aNow*KA*gA, y = top - 22;
+        if (L > 2) force(g, [cx + 12, y], [cx + 12 + L, y], C.amber, 'a = ' + f1(aNow, 0) + ' m/s²', [cx + 12 + L + 6, y + 5, 'left'], 12, 1, 3.5);
+        else txt(g, 'a = 0', cx + 12, y + 5, C.amber, 13, 'left', true, MONO); }
+      g.globalAlpha = 1;
+      const stops = SEG.filter(s => s.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, 'free-body diagram', si >= 0 ? `0${si + 1} / 0${stops.length}` : '', t/TOTAL, '');
+      if (seg.k === 'stop') keyCard(g, w, CAP[seg.i]);
+    };
+  };
+
+  /* elevator: the normal force n from the floor (= the scale reading) vs the weight mg, in a lift going up (slide 14).
+     m = 10 kg → mg = 98 N; a = 2 m/s² while it speeds up and while it slows down. The lift moves on the left;
+     the free-body diagram on the right changes only at the stops. */
+  Anim.elevator = function(cv, o){
+    const M = 10, G = 9.8, A = 2, WT = M*G, T1 = .3, T2 = .7, V = 1/(T1/2 + (T2 - T1) + (1 - T2)/2);
+    const P = tau => tau <= 0 ? 0 : tau >= 1 ? 1 : tau < T1 ? V*tau*tau/(2*T1) : tau < T2 ? V*T1/2 + V*(tau - T1)
+      : V*T1/2 + V*(T2 - T1) + V*(tau - T2) - V*(tau - T2)*(tau - T2)/(2*(1 - T2));
+    const phase = tau => tau <= 0 ? 'rest' : tau >= 1 ? 'top' : tau < T1 ? 'up' : tau < T2 ? 'const' : 'dec';
+    const N = {rest: WT, up: M*(G + A), const: WT, dec: M*(G - A), top: WT}, AY = {rest: 0, up: A, const: 0, dec: -A, top: 0};
+    const CAP = {
+      rest: 'At rest: a = 0, so n = mg = 10 × 9.8 = 98 N (Newton\'s 1st law). The scale reads n',
+      up: 'Speeding up going up: a = 2 m/s² up. n − mg = ma → n = 98 + 10 × 2 = 118 N, more than mg',
+      const: 'Constant speed: a = 0 again, so n = mg = 98 N, the same as at rest',
+      dec: 'Slowing down going up: a = 2 m/s² down. mg − n = ma → n = 98 − 10 × 2 = 78 N, less than mg',
+      top: 'Stopped at the top: a = 0, so n = mg = 98 N again' };
+    const SEG = [ {k:'stop', d:4.4, tau:0}, {k:'move', d:1.4, from:0, to:.16}, {k:'stop', d:5.2, tau:.16}, {k:'move', d:2.2, from:.16, to:.5},
+      {k:'stop', d:4.4, tau:.5}, {k:'move', d:1.8, from:.5, to:.84}, {k:'stop', d:5.2, tau:.84}, {k:'move', d:1.4, from:.84, to:1}, {k:'stop', d:3.2, tau:1}, {k:'fade', d:.7, tau:1} ];
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0);
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg, u] = findSeg(SEG, t), narrow = w < 560;
+      const tau = seg.k === 'move' ? seg.from + (seg.to - seg.from)*u : seg.tau, ph = phase(tau), n = N[ph], ay = AY[ph];
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h); g.globalAlpha = seg.k === 'fade' ? 1 - u : 1;
+      // the shaft and the lift (left)
+      const sw = Math.min(w*.24, 150), sx = narrow ? 22 : w*.1, sTop = 40, sBot = h - 26, ch = Math.min(h*.36, 140), y = sBot - ch - P(tau)*(sBot - ch - sTop);
+      g.strokeStyle = '#313B48'; g.lineWidth = 1.2; g.strokeRect(sx - 6, sTop - 6, sw + 12, sBot - sTop + 12);
+      g.strokeStyle = '#596574'; g.lineWidth = 1; g.beginPath(); g.moveTo(sx + sw/2, sTop - 6); g.lineTo(sx + sw/2, y); g.stroke();
+      g.fillStyle = '#1A2028'; g.fillRect(sx, y, sw, ch); g.strokeStyle = '#9DA8B5'; g.lineWidth = 1.6; g.strokeRect(sx, y, sw, ch);
+      g.fillStyle = '#596574'; g.fillRect(sx + sw*.2, y + ch - 12, sw*.6, 6);                                 // the scale on the floor
+      block(g, sx + sw/2, y + ch - 12 - ch*.16, sw*.36, ch*.32, narrow ? '' : '10 kg');
+      // the free-body diagram of the 10 kg body (right)
+      const bx = narrow ? sx + sw + (w - sx - sw)*.42 : w*.56, by = h*.5, bs = Math.min(w*.11, 60), K = (by - bs/2 - 50)/125;
+      block(g, bx, by, bs, bs, 'm');
+      g.save(); g.setLineDash([4, 4]); g.strokeStyle = 'rgba(171,181,194,.45)'; g.lineWidth = 1; g.beginPath(); g.moveTo(bx - 16, by - bs/2 - WT*K); g.lineTo(bx + 16, by - bs/2 - WT*K); g.stroke(); g.restore();
+      const glow = seg.k === 'stop' ? 14 : 0;
+      force(g, [bx, by - bs/2], [bx, by - bs/2 - n*K], C.ink, 'n = ' + f1(n, 0) + ' N', [bx + 10, by - bs/2 - n*K + 12, 'left'], glow);
+      force(g, [bx, by + bs/2], [bx, by + bs/2 + WT*K], FGREY, 'mg = 98 N', [bx + 10, by + bs/2 + WT*K*.6, 'left']);
+      const ax = bx - bs/2 - 30;
+      if (ay){ const L = 46*Math.sign(ay); force(g, [ax, by + L/2], [ax, by - L/2], C.amber, narrow ? 'a' : 'a = 2 m/s²', [ax - 9, by + 5, 'right'], 12, 1, 3.5); }
+      else txt(g, 'a = 0', ax + 6, by + 5, C.amber, 13, 'right', true, MONO);
+      if (!narrow){ const cmp = n > WT + .1 ? 'n > mg' : n < WT - .1 ? 'n < mg' : 'n = mg'; txt(g, cmp, w*.86, by + 5, C.ink, 18, 'center', true, MONO);
+        txt(g, 'scale reads n', w*.86, by - 22, C.muted, 11, 'center', false, MONO); }
+      g.globalAlpha = 1;
+      const stops = SEG.filter(s => s.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, narrow ? 'n vs mg' : 'normal force in a lift', si >= 0 ? `0${si + 1} / 0${stops.length}` : '', t/TOTAL, '');
+      if (seg.k === 'stop') keyCard(g, w, CAP[ph]);
+    };
+  };
+
+  /* pulley: two bodies on one string (slides 22–25). m₁ = 4 kg on a smooth table, m₂ = 1 kg hanging.
+     One free-body diagram at a time, one equation each, add them (T cancels), then they move together:
+     a = m₂g/(m₁ + m₂) = 9.8/5 = 1.96 m/s², T = m₁a = 7.84 N. */
+  Anim.pulley = function(cv, o){
+    const M1 = 4, M2 = 1, G = 9.8, A = M2*G/(M1 + M2), TN = M1*A;
+    const CAP = [
+      'One string: the same tension T pulls both blocks, and they have the same a (slide 22). The table is smooth: no friction',
+      'Block 1 (4 kg): n and m_1 g cancel. Only T pulls it along: T = m_1 a … (1)',
+      'Block 2 (1 kg): + is the way it moves, down: m_2 g − T = m_2 a … (2)',
+      'Add (1) + (2): T cancels → m_2 g = (m_1 + m_2) a → a = 9.8 / 5 = 1.96 m/s²',
+      'Put a back in (1): T = m_1 a = 4 × 1.96 = 7.84 N. T is less than m_2 g = 9.8 N, so block 2 goes down' ];
+    const SEG = [ {k:'stop', d:4.6, i:0}, {k:'grow', d:1.2, f:1}, {k:'stop', d:4.6, i:1}, {k:'grow', d:1.2, f:2}, {k:'stop', d:4.8, i:2},
+      {k:'grow', d:1.1, f:3}, {k:'stop', d:5.2, i:3}, {k:'move', d:2.2}, {k:'stop', d:5.2, i:4}, {k:'fade', d:.7} ];
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0), pos = f => SEG.findIndex(s => s.f === f || s.k === f);
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg, u] = findSeg(SEG, t), idx = SEG.indexOf(seg), narrow = w < 560;
+      const grown = f => { const i = pos(f); return idx > i ? 1 : idx === i ? ease(u) : 0; };
+      const mv = idx > pos('move') ? 1 : seg.k === 'move' ? u*u : 0;
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h); g.globalAlpha = seg.k === 'fade' ? 1 - u : 1;
+      const tY = h*.4, tx0 = w*.04, tx1 = w*.66, r = Math.min(16, w*.03), b1w = Math.min(w*.2, 110), b1h = b1w*.6, b2s = Math.min(w*.11, 54), D = Math.min(w*.14, h*.13);
+      const sY = tY - b1h/2, px = tx1 + r*.6, py = sY + r, hx = px + r;
+      const b1x = tx0 + w*.12 + b1w/2 + D*mv, b2y = py + h*.06 + b2s/2 + D*mv;
+      floorLine(g, tx0, tx1, tY);
+      g.strokeStyle = C.soft; g.lineWidth = 2; g.beginPath(); g.moveTo(tx1 - 2, tY); g.lineTo(px, py); g.stroke();   // pulley bracket on the table edge
+      g.strokeStyle = '#9DA8B5'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(b1x + b1w/2, sY); g.lineTo(px, sY); g.arc(px, py, r, -Math.PI/2, 0); g.lineTo(hx, b2y - b2s/2); g.stroke();
+      g.beginPath(); g.arc(px, py, r, 0, 7); g.stroke(); g.fillStyle = '#9DA8B5'; g.beginPath(); g.arc(px, py, 2.5, 0, 7); g.fill();
+      block(g, b1x, tY - b1h/2, b1w, b1h, narrow ? '4 kg' : 'm₁ = 4 kg');
+      block(g, hx, b2y, b2s, b2s, '1 kg');
+      const K = Math.min(h*.2, 80)/G, g1 = grown(1), g2 = grown(2), g3 = grown(3), glowOf = f => seg.f === f || (seg.k === 'stop' && SEG[idx - 1] && SEG[idx - 1].f === f) ? 14 : 0;
+      if (g1){ const c = b1x, Lv = 30*g1;
+        force(g, [c - 14, tY - b1h], [c - 14, tY - b1h - Lv], FGREY, g1 > .5 ? 'n' : '', [c - 22, tY - b1h - Lv + 10, 'right'], 0, .6, 2);
+        force(g, [c - 14, tY], [c - 14, tY + Lv], FGREY, g1 > .5 ? 'm_1 g' : '', [c - 22, tY + Lv, 'right'], 0, .6, 2);
+        force(g, [b1x + b1w/2, sY - 9], [b1x + b1w/2 + TN*K*g1, sY - 9], C.ink, g1 > .5 ? 'T' : '', [b1x + b1w/2 + TN*K*g1/2, sY - 17], glowOf(1)); }
+      if (g2){ const x = hx + b2s/2 + 12;
+        force(g, [x, b2y - b2s/2], [x, b2y - b2s/2 - TN*K*g2], C.ink, g2 > .5 ? 'T' : '', [x + 8, b2y - b2s/2 - TN*K*g2*.5 + 5, 'left'], glowOf(2));
+        force(g, [hx, b2y + b2s/2], [hx, b2y + b2s/2 + M2*G*K*g2], FGREY, g2 > .5 ? 'm_2 g' : '', [hx + 9, b2y + b2s/2 + M2*G*K*g2*.7, 'left'], glowOf(2)); }
+      if (g3){ const L = A*K*3.2*g3;
+        force(g, [b1x + 6, tY - b1h - 26], [b1x + 6 + L, tY - b1h - 26], C.amber, 'a', [b1x + 6 + L + 6, tY - b1h - 21, 'left'], 12, 1, 3);
+        const x = hx - b2s/2 - 14; force(g, [x, b2y - 10], [x, b2y - 10 + L], C.amber, 'a', [x - 7, b2y - 10 + L*.5 + 5, 'right'], 12, 1, 3); }
+      g.globalAlpha = 1;
+      const stops = SEG.filter(s => s.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, 'two bodies, one string', si >= 0 ? `0${si + 1} / 0${stops.length}` : '', t/TOTAL, '');
+      if (seg.k === 'stop') keyCard(g, w, CAP[seg.i]);
+    };
+  };
+
+  /* netForce practical: two horizontal forces on one block → ΣF, a = ΣF/m. "Let go" runs 2.5 s; the camera follows
+     the block, so the floor marks show the speed (they stand still when v = 0, move evenly when a = 0). */
+  Lab.netForce = function(el, o){
+    const q = shell(el, `<canvas width="900" height="340" data-minh="240"></canvas><div class="ctrls">
+      ${slider('f1', 'F<sub>1</sub> to the right', 0, 20, 1, o.F1 ?? 10)}${slider('f2', 'F<sub>2</sub> to the left', 0, 20, 1, o.F2 ?? 4)}
+      ${slider('m', 'mass m', 1, 10, 1, o.m ?? 2)}${slider('v', 'starting velocity v<sub>i</sub>', 0, 5, 1, o.v ?? 0)}
+      <label class="btns"><button class="btn" data-play type="button">▶ Let go</button></label></div>
+      <div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>`);
+    const cv = q('canvas'), S = {t:0, run:false, last:0};
+    const val = () => { const F1 = +q('[data-k=f1]').value, F2 = +q('[data-k=f2]').value, m = +q('[data-k=m]').value, vi = +q('[data-k=v]').value, net = F1 - F2; return {F1, F2, m, vi, net, a: net/m}; };
+    function draw(){
+      const p = val(); q('[data-o=f1]').textContent = p.F1 + ' N'; q('[data-o=f2]').textContent = p.F2 + ' N'; q('[data-o=m]').textContent = p.m + ' kg'; q('[data-o=v]').textContent = p.vi + ' m/s';
+      const [g, w, h] = fit(cv); g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      const t = S.t, v = p.vi + p.a*t, xm = p.vi*t + .5*p.a*t*t, PX = 26;                                    // 26 px per metre of floor
+      const floorY = h*.62, bw = Math.min(w*.16, 90), bh = bw*.7, cx = w/2, cy = floorY - bh/2, K = Math.min((w/2 - bw/2 - 24)/20, 9);
+      g.strokeStyle = '#596574'; g.lineWidth = 2; g.beginPath(); g.moveTo(10, floorY); g.lineTo(w - 10, floorY); g.stroke();
+      g.strokeStyle = '#313B48'; g.lineWidth = 1; const off = ((xm*PX) % PX + PX) % PX;
+      g.beginPath(); for (let x = -off; x < w; x += PX){ g.moveTo(x, floorY + 2); g.lineTo(x - 8, floorY + 10); } g.stroke();
+      block(g, cx, cy, bw, bh, p.m + ' kg');
+      if (p.F1) force(g, [cx + bw/2, cy], [cx + bw/2 + p.F1*K, cy], VINK, 'F₁ = ' + p.F1 + ' N', [cx + bw/2 + 5, cy - 11, 'left']);
+      if (p.F2) force(g, [cx - bw/2, cy], [cx - bw/2 - p.F2*K, cy], VINK, 'F₂ = ' + p.F2 + ' N', [cx - bw/2 - 5, cy - 11, 'right']);
+      const ny = floorY + 30;
+      if (p.net) force(g, [cx, ny], [cx + p.net*K, ny], C.ink, 'ΣF = ' + p.net + ' N', [cx + p.net*K/2, ny + 22], 14, 1, 4);
+      else txt(g, 'ΣF = 0', cx, ny + 8, C.ink, 14, 'center', true, MONO);
+      const ay = floorY - bh - 22, KA = Math.min(K*3, 14);
+      if (p.a) force(g, [cx, ay], [cx + p.a*KA, ay], C.amber, 'a = ' + f1(p.a, 2).replace(/\.?0+$/, '') + ' m/s²', [cx + p.a*KA/2, ay - 10], 12, 1, 3.5);
+      else txt(g, 'a = 0', cx, ay + 4, C.amber, 14, 'center', true, MONO);
+      txt(g, 't = ' + f1(t, 1) + ' s   v = ' + f1(v, 1) + ' m/s', 12, 20, C.muted, 12, 'left', false, MONO);
+      const dir = p.net > 0 ? 'to the right' : 'to the left', an = f1(Math.abs(p.a), 2).replace(/\.?0+$/, '');
+      q('.readout').innerHTML = `<div><b>ΣF = F<sub>1</sub> − F<sub>2</sub></b>${p.F1} − ${p.F2} = ${p.net} N</div><div><b>a = ΣF / m</b><span style="color:${C.amber}">${p.net} / ${p.m} = ${f1(p.a, 2)} m/s²</span></div><div><b>v = v<sub>i</sub> + at</b>${f1(v, 2)} m/s</div>`;
+      let msg;
+      if (!p.net) msg = `<b>Equilibrium</b> (Newton's 1st law): ΣF = 0, so a = 0. ` + (p.vi ? `It keeps moving at ${p.vi} m/s: same speed, same direction.` : 'At rest, it stays at rest.');
+      else msg = `<b>Not in equilibrium</b> (Newton's 2nd law): ΣF = ${Math.abs(p.net)} N ${dir}, so a = ${Math.abs(p.net)} / ${p.m} = ${an} m/s² ${dir}, toward the larger force.`
+        + (p.vi && p.net < 0 ? ' It starts moving to the right, but a points left: its speed gets smaller, it stops, then it moves to the left.' : '');
+      q('[data-verdict]').innerHTML = `<span class="tag">WHAT HAPPENS</span><div>${msg}</div>`;
+    }
+    function step(now){ if (!S.run) return; S.t += Math.min(.05, (now - S.last)/1000); S.last = now;
+      if (S.t >= 2.5){ S.t = 2.5; S.run = false; q('[data-play]').textContent = '↺ Again'; } draw(); if (S.run) requestAnimationFrame(step); }
+    q('[data-play]').onclick = () => { S.t = 0; S.run = true; S.last = performance.now(); q('[data-play]').textContent = '… moving'; requestAnimationFrame(step); };
+    el.addEventListener('input', () => { S.run = false; S.t = 0; q('[data-play]').textContent = '▶ Let go'; draw(); });
+    addEventListener('resize', draw); draw();
+  };
+
+  /* incline practical (slide 20): a block on a ramp. mg splits into mg sinθ (along, white) and mg cosθ (into the ramp, red);
+     n = mg cosθ, f = μn, a = g sinθ − μg cosθ. The mass cancels. If friction can hold it, it stays (a = 0). */
+  Lab.incline = function(el, o){
+    const G = 9.8;
+    const q = shell(el, `<canvas width="900" height="420" data-minh="290"></canvas><div class="ctrls">
+      ${slider('a', 'angle θ', 5, 60, 1, o.th ?? 30)}${slider('u', 'friction μ (0 = smooth)', 0, .8, .05, o.mu ?? .2)}${slider('m', 'mass m', 1, 5, 1, o.m ?? 2)}
+      <label class="btns"><button class="btn" data-play type="button">▶ Release</button></label></div>
+      <div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>`);
+    const cv = q('canvas'), S = {t:0, run:false, last:0};
+    const val = () => { const th = +q('[data-k=a]').value, mu = +q('[data-k=u]').value, m = +q('[data-k=m]').value, s = Math.sin(th*D2R), c = Math.cos(th*D2R);
+      const along = m*G*s, n = m*G*c, f = mu*n, slides = along > f + 1e-9; return {th, mu, m, s, c, along, n, f, slides, a: slides ? G*(s - mu*c) : 0}; };
+    function draw(){
+      const p = val(); q('[data-o=a]').textContent = p.th + '°'; q('[data-o=u]').textContent = p.mu.toFixed(2); q('[data-o=m]').textContent = p.m + ' kg';
+      const [g, w, h] = fit(cv); g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      const narrow = w < 560, x0 = narrow ? 16 : w*.08, yB = h - 34, L = Math.min((w*(narrow ? .9 : .62))/p.c, (h - 90)/p.s), top = [x0, yB - L*p.s], bot = [x0 + L*p.c, yB];
+      const d = [p.c, p.s], nh = [p.s, -p.c];                                                              // down the slope · out of the slope
+      g.fillStyle = 'rgba(49,59,72,.35)'; g.beginPath(); g.moveTo(...top); g.lineTo(...bot); g.lineTo(x0, yB); g.closePath(); g.fill();
+      g.strokeStyle = '#9DA8B5'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(...top); g.lineTo(...bot); g.stroke(); g.strokeStyle = '#596574'; g.beginPath(); g.moveTo(...bot); g.lineTo(x0, yB); g.lineTo(...top); g.stroke();
+      arcDeg(g, bot, 34, 180 - p.th, 180, VINK, 1.4); txt(g, 'θ', bot[0] - 46, bot[1] - 8, VINK, 13, 'center', true, MONO);
+      const bw = Math.min(w*.13, 70), bh = bw*.62, sm = 4, Lm = L/sm;                                       // the ramp is 4 m long
+      const s0 = L*.3, sNow = Math.min(L - bw*.8, s0 + .5*p.a*S.t*S.t*Lm), foot = [top[0] + d[0]*sNow, top[1] + d[1]*sNow], C0 = [foot[0] + nh[0]*bh/2, foot[1] + nh[1]*bh/2];
+      block(g, C0[0], C0[1], bw, bh, '', p.th*D2R);
+      const K = Math.min(h*.3, 115)/(p.m*G), at = (v, k) => [C0[0] + v[0]*k, C0[1] + v[1]*k];
+      const mg = p.m*G*K, ga = p.along*K, gc = p.n*K;
+      g.save(); g.setLineDash([4, 3]); force(g, C0, at(d, ga), C.ink, 'mg sinθ', [...at(d, ga + 10), 'left'], 0, .9, 2); force(g, C0, at([-nh[0], -nh[1]], gc), C.red, 'mg cosθ', [at([-nh[0], -nh[1]], gc)[0] - 6, at([-nh[0], -nh[1]], gc)[1] + 14, 'right'], 0, .9, 2); g.restore();
+      force(g, C0, [C0[0], C0[1] + mg], FGREY, 'mg', [C0[0] + 7, C0[1] + mg + 12, 'left'], 0, 1, 2.5);
+      force(g, C0, at(nh, gc), VINK, 'n', [...at(nh, gc + 12), 'center'], 8);
+      if (p.f > 1e-6){ const fe = p.slides ? p.f : p.along, a0 = [foot[0] - d[0]*bw*.1, foot[1] - d[1]*bw*.1];
+        force(g, a0, [a0[0] - d[0]*fe*K, a0[1] - d[1]*fe*K], VINK, 'f', [a0[0] - d[0]*fe*K - 8, a0[1] - d[1]*fe*K + 4, 'right'], 8); }
+      if (p.a > 1e-6){ const st = [C0[0] + nh[0]*(bh/2 + 22) + d[0]*14, C0[1] + nh[1]*(bh/2 + 22) + d[1]*14], L2 = 16 + p.a*Math.min(8, w*.016);   // longer for a bigger a
+        force(g, st, [st[0] + d[0]*L2, st[1] + d[1]*L2], C.amber, 'a', [st[0] + d[0]*L2 + nh[0]*14, st[1] + d[1]*L2 + nh[1]*14 + 4], 12, 1, 3.5); }
+      const a2 = f1(p.a, 2);
+      q('.readout').innerHTML = `<div><b>n = mg cos θ</b>${f1(p.n, 2)} N</div><div><b>mg sin θ</b>${f1(p.along, 2)} N</div><div><b>${p.slides ? 'f = μ n' : 'largest f = μ n'}</b>${f1(p.f, 2)} N</div>`
+        + `<div><b>a = g sin θ − μ g cos θ</b><span style="color:${C.amber}">${p.slides ? a2 : '0 (it stays)'} m/s²</span></div>`;
+      let msg;
+      if (!p.slides) msg = `mg sin θ = ${f1(p.along, 2)} N is not bigger than μ mg cos θ = ${f1(p.f, 2)} N: friction is enough to hold the block, so it does not slide (a = 0, equilibrium). Make the ramp steeper or μ smaller.`;
+      else if (p.mu === 0) msg = `<b>Smooth</b> (no friction): mg sin θ = ma → a = g sin θ = 9.8 × sin ${p.th}° = ${a2} m/s². The mass cancels: change m, a stays the same.`;
+      else msg = `<b>Rough:</b> mg sin θ − μ mg cos θ = ma → a = g(sin θ − μ cos θ) = 9.8(${f1(p.s, 3)} − ${p.mu.toFixed(2)} × ${f1(p.c, 3)}) = ${a2} m/s². The mass cancels: change m, the forces change but a does not.`;
+      q('[data-verdict]').innerHTML = `<span class="tag">WHAT HAPPENS</span><div>${msg}</div>`;
+      return sNow >= L - bw*.8 - .5;
+    }
+    function step(now){ if (!S.run) return; S.t += Math.min(.05, (now - S.last)/1000)*.8; S.last = now;
+      const end = draw(); if (end || S.t > 8){ S.run = false; q('[data-play]').textContent = '↺ Again'; } if (S.run) requestAnimationFrame(step); }
+    q('[data-play]').onclick = () => { S.t = 0; S.run = true; S.last = performance.now(); q('[data-play]').textContent = '… sliding'; requestAnimationFrame(step); };
+    el.addEventListener('input', () => { S.run = false; S.t = 0; q('[data-play]').textContent = '▶ Release'; draw(); });
+    addEventListener('resize', draw); draw();
+  };
+
   /* ================= Probability & Statistics ================= */
   function die(g, cx, cy, s, n, col){ // small die face with n pips
     const r = s*.18, x = cx-s/2, y = cy-s/2; g.save(); g.strokeStyle = col; g.lineWidth = 1.4; g.fillStyle = '#101419';
@@ -1462,7 +1715,7 @@
     };
   };
 
-  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, functionMachine:300, clickToScreen:340 };
+  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, functionMachine:300, clickToScreen:340, freeBody:400, elevator:360, pulley:360 };
   Anim.mount = function(box, name, opts, extra){
     const hd = document.createElement('div'); hd.className = 'anim-head';
     hd.innerHTML = (box.dataset.title ? '<b>' + box.dataset.title + '</b>' : '') + (box.dataset.what ? '<span>' + box.dataset.what + '</span>' : '');

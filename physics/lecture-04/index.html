@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics 1 · Lecture 4 · The Laws of Motion — FCIS Study Hub</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="../../assets/course.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../course.js"></script>
+<script defer src="../../assets/mathbasics.js"></script>
+<script defer src="../../assets/labs.js"></script>
+<script defer src="../../assets/lesson.js"></script>
+<script defer src="../../assets/course.js"></script>
+<link rel="stylesheet" href="../../assets/learn.css">
+<script defer src="../glossary.js"></script>
+<script defer src="tutorial-data.js"></script>
+<script defer src="../../assets/difficulty.js"></script>
+<script defer src="../../assets/glossary-ui.js"></script>
+<script defer src="../../assets/thinkcard.js"></script>
+<script defer src="../../assets/practice.js"></script>
+</head>
+<body data-lecture="4">
+
+<header class="top">
+  <a class="brand" href="../../" style="text-decoration:none">FCIS <b>/</b> Study Hub</a>
+  <div class="crumbs">Year 1 · <span>Physics 1</span> · Lecture 4</div>
+  <div class="ctools" style="margin-left:auto;display:flex;gap:8px"></div>
+</header>
+
+<div class="cwrap">
+<nav class="cside" aria-label="Course"></nav>
+
+<main class="cmain">
+
+  <div class="lhead">
+    <div><div class="kicker">Lecture 4 · Chapter 5</div><h1>The Laws of Motion</h1></div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="notes-intro"><h2>Key notes</h2><span>Only from the lecture slides · 6 topics + solved tutorial</span></div>
+
+  <!-- 1 ─────────────────────────────── -->
+  <section class="topic" id="t-fbd">
+    <h2><span class="tn">01</span>Forces &amp; free-body diagrams</h2>
+    <span class="src">Slides 3–5</span>
+    <ul class="pts">
+      <li>A <b>force</b> is the measure of the interaction between two objects. Its unit is the <b>newton (N)</b>.</li>
+      <li>Forces may be <b>contact</b> forces or <b>field (non-contact)</b> forces.</li>
+      <li><b>Weight</b> is a force, $W = mg$, directed <b>downwards</b>.</li>
+    </ul>
+    <div class="pair">
+      <div>
+        <p><b>Free-body diagram (FBD)</b>: a drawing of the forces acting on <b>one</b> body (slide 5).</p>
+        <ol class="steps">
+          <li><b>Isolate</b> the object: draw it alone.</li>
+          <li><b>Pick axes</b> along the motion / surface and the normal direction; resolve forces into components.</li>
+          <li>Show <b>only the forces on it</b>: weight, normal, friction, tension, applied, …</li>
+          <li><b>Label</b> each direction and magnitude (if known); draw from the contact point or the centre.</li>
+        </ol>
+        <div class="tip">Step 3 is the one students forget: only forces acting <b>on</b> this body. A force this body exerts on something else belongs on the other body's diagram.</div>
+      </div>
+      <figure><div data-anim="freeBody" data-title="Build a free-body diagram, one force at a time" data-what="A 2 kg block is pulled across a rough floor. Each force appears as a labelled arrow. Then the forces are added: the net force ΣF (white) and the acceleration a it causes (amber)."></div><figcaption>grey = up/down forces · white = along the floor · amber = a</figcaption></figure>
+    </div>
+    <details class="more"><summary>Reminder (slide 3): resolving a force into components</summary><div class="in">
+      <div class="eq"><div class="lbl">Components (θ from +x, CCW)</div>$$A_x = A\cos\theta \qquad A_y = A\sin\theta \qquad \vec A = A_x\,\hat{\imath} + A_y\,\hat{\jmath}$$</div>
+      <p>Example: $A = 50$ m, $\theta = 30^\circ$: $A_x = 50\cos 30^\circ = 43.3$ m, $A_y = 50\sin 30^\circ = 25.0$ m → <span class="ans">$\vec A = (43.3\hat{\imath} + 25.0\hat{\jmath})$ m</span></p>
+      <p class="muted">Measure θ from the +x axis (counter-clockwise): the signs of $A_x$ and $A_y$ then come out automatically.</p>
+      <div class="mb" data-mb="trigBasics"></div>
+    </div></details>
+    <div class="qc" data-title="Topic 1">
+      <div class="qc-q"><p>A book rests on a table. Which forces go on the <b>book's</b> free-body diagram?</p><ol>
+        <li data-why="The table also pushes up on the book; the book is at rest, so something balances its weight.">only its weight $mg$</li>
+        <li data-ok data-why="Weight down and the normal force from the table up: the forces ON the book (slides 5, 12).">its weight $mg$ and the normal force $n$</li>
+        <li data-why="The force of the book on the table acts on the table, not on the book (step 3: only forces on it).">$mg$, $n$ and the force of the book on the table</li></ol></div>
+      <div class="qc-q"><p>A force of 50 N at θ = 30° from +x. Its x component is…</p><ol>
+        <li data-why="That is $50\sin 30^\circ$, the y component.">25.0 N</li>
+        <li data-ok data-why="$A_x = A\cos\theta = 50\cos 30^\circ$ (slide 3).">43.3 N</li>
+        <li data-why="The whole force is 50 N; its x part is smaller.">50 N</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 2 ─────────────────────────────── -->
+  <section class="topic" id="t-laws">
+    <h2><span class="tn">02</span>Newton's laws: equilibrium or acceleration?</h2>
+    <span class="src">Slides 6–11</span>
+    <div class="qa">
+      <div><h4>1st law · equilibrium ($\vec a = 0$)</h4>
+        <p>"An object at rest tends to stay at rest and an object in motion tends to stay in motion with the same speed and in the same direction unless acted upon by an unbalanced force."</p>
+        $$\sum\vec F = 0 \;\Rightarrow\; \sum F_x = 0,\quad \sum F_y = 0$$
+        <p class="muted">At rest ($v = 0$, $a = 0$) <b>or</b> moving with constant velocity ($v \ne 0$, $a = 0$).</p></div>
+      <div><h4>2nd law · not in equilibrium</h4>
+        <p>The acceleration is directly proportional to the net force and inversely proportional to the mass: $a \propto F_{net}$, $a \propto 1/m$.</p>
+        $$\sum\vec F = m\vec a \;\Rightarrow\; \sum F_x = m a_x,\quad \sum F_y = m a_y$$
+        <p class="muted">$1\ \text{N} = 1\ \text{kg·m/s}^2$ (a derived unit).</p></div>
+    </div>
+    <div class="key"><span class="tag">KEY POINT</span><div>ΣF = 0 → a = 0: equilibrium (Newton's 1st law). ΣF ≠ 0 → the body accelerates, and $\vec a$ points along $\Sigma\vec F$, toward the larger force (Newton's 2nd law, slide 10).</div></div>
+    <ul class="pts">
+      <li>Slide 7 (at rest, $a = 0$): $F_1 + F_2 - F_3 = 0 \Rightarrow F_1 + F_2 = F_3$, and up/down $F_4 - F_5 = 0 \Rightarrow F_4 = F_5$.</li>
+      <li>Slide 9: <b>forces in the direction of the movement are positive</b>. With $\vec a$ to the right: $F_1 + F_2 - F_3 = m a_x$. With $\vec a$ to the <b>left</b> (the handwriting): $F_3 - F_1 - F_2 = ma$.</li>
+      <li>If there is no motion in y, apply the 1st law in y: $F_4 = F_5$.</li>
+    </ul>
+    <div data-lab="netForce" data-num="1" data-title="Net force → acceleration" data-what="Two forces pull one block in opposite directions. Change them and the mass: the white arrow is the net force ΣF, the amber arrow is a = ΣF / m. Press Let go: the floor marks show how fast it moves." data-predict="F<sub>1</sub> = 10 N, F<sub>2</sub> = 4 N, m = 2 kg. What is a? What happens to a if you double the mass?" data-reveal="a = (10 − 4) / 2 = 3 m/s² to the right. With 4 kg: 1.5 m/s². Double the mass → half the acceleration (a ∝ 1/m, slide 8). Now make F<sub>1</sub> = F<sub>2</sub> with a starting velocity: it keeps the same speed (1st law)." data-opts='{"F1":10,"F2":4,"m":2,"v":0}'></div>
+    <h3>Newton's 3rd law (slide 11)</h3>
+    <ul class="pts">
+      <li>If two objects interact, the force of object 1 on object 2 is <b>equal in magnitude and opposite in direction</b> to the force of object 2 on object 1: the "reaction".</li>
+      <li>"For every action, there is a reaction equal in magnitude and opposite in direction."</li>
+    </ul>
+    <div class="tip">Pick + in the direction the body moves (slide 9). Then $a$ comes out positive, and every force against the motion gets a minus sign.</div>
+    <div class="tip ai">Action and reaction never cancel each other: they act on two <b>different</b> bodies, so they never appear on the same free-body diagram.</div>
+    <div class="qc" data-title="Topic 2">
+      <div class="qc-q"><p>A car moves along a straight road at a constant velocity. The net force on it is…</p><ol>
+        <li data-why="A force is needed to change the velocity, not to keep it (1st law).">in the direction of motion</li>
+        <li data-ok data-why="Constant velocity → a = 0 → equilibrium: ΣF = 0 (slide 6).">zero</li>
+        <li data-why="Opposite to the motion would make it slow down; its velocity is constant.">opposite to the motion</li></ol></div>
+      <div class="qc-q"><p>$F_1$ and $F_2$ push right, $F_3$ pushes left, and the body accelerates to the <b>left</b>. Which equation? (slide 9)</p><ol>
+        <li data-why="Here + should be the direction of the movement: to the left.">$F_1 + F_2 - F_3 = ma$</li>
+        <li data-ok data-why="+ = the direction of motion (left), so $F_3$ is + and $F_1$, $F_2$ are − (the slide-9 handwriting).">$F_3 - F_1 - F_2 = ma$</li>
+        <li data-why="The body accelerates, so ΣF is not 0.">$F_1 + F_2 = F_3$</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 3 ─────────────────────────────── -->
+  <section class="topic" id="t-normal">
+    <h2><span class="tn">03</span>Normal force &amp; the elevator</h2>
+    <span class="src">Slides 12–15, 30</span>
+    <ul class="pts">
+      <li>The <b>normal force</b> $n$ is the force from a solid surface that keeps the object from falling through it.</li>
+      <li>Direction: always <b>perpendicular</b> to the surface (slide 15). Magnitude: it depends on the situation. <b>It is not always equal to the weight.</b></li>
+    </ul>
+    <div class="tablewrap"><table class="cmp">
+      <tr><th>Situation</th><th>Free-body diagram (up = +)</th><th>Normal force</th></tr>
+      <tr><td>At rest, nothing else (slide 12)</td><td>$n - mg = 0$</td><td>$n = mg$</td></tr>
+      <tr><td>At rest, pushed down with $F_1$ (slide 13)</td><td>$n - mg - F_1 = 0$</td><td>$n = mg + F_1$</td></tr>
+      <tr><td>Elevator, speeding up ↑ (slide 14)</td><td>$n - mg = ma$ (2nd law)</td><td>$n = mg + ma \;&gt; mg$</td></tr>
+      <tr><td>Elevator, speeding down ↓</td><td>$mg - n = ma$ (2nd law)</td><td>$n = mg - ma \;&lt; mg$</td></tr>
+      <tr><td>Elevator at rest</td><td>$\Sigma F = 0$ (1st law)</td><td>$n = mg$</td></tr>
+    </table></div>
+    <div class="pair">
+      <div>
+        <ul class="pts">
+          <li>A scale under your feet reads the normal force $n$, not $mg$.</li>
+          <li>Only the <b>acceleration</b> matters: at constant speed (a = 0) the reading is the same as at rest.</li>
+          <li>$\vec a$ up (speeding up going up) → $n &gt; mg$. $\vec a$ down → $n &lt; mg$.</li>
+        </ul>
+        <div class="tip">In the elevator, write + in the direction of $\vec a$, not of the velocity (slide 14: "speeding down" means a points down).</div>
+      </div>
+      <figure><div data-anim="elevator" data-title="Normal force vs weight in a lift" data-what="A 10 kg body stands on a scale in a lift that goes up. The lift moves on the left; on the right is the body's free-body diagram: n (white) changes with a, mg (grey) never changes. The dashed line marks the length of mg."></div><figcaption>white = n (the scale reading) · grey = mg · amber = a</figcaption></figure>
+    </div>
+    <details class="more"><summary>Example 6 (slide 30): weighing a fish in an elevator</summary><div class="in">
+      <p>A fish hangs from a spring scale attached to the ceiling of an elevator. Find the scale readings for a 40.0 N fish if the elevator moves with $a_y = \pm 2.00$ m/s².</p>
+      <ol class="steps">
+        <li>Mass: $m = \dfrac{W}{g} = \dfrac{40}{9.8} = 4.08$ kg. Forces on the fish: the scale's pull $T$ up, $mg$ down.</li>
+        <li>$a_y = +2$ (up): $T - mg = ma$ → $T = 40 + 4.08(2)$ = <span class="ans">48.2 N</span></li>
+        <li>$a_y = -2$ (down): $T = mg + ma = 40 + 4.08(-2)$ = <span class="ans">31.8 N</span></li>
+      </ol>
+      <div class="note rev" data-kind="Answer missing steps" data-where="Slide 30 · fish example">The slide only gives the question. The two readings (48.2 N and 31.8 N) were worked out here with the slide-14 equations.</div>
+    </div></details>
+    <div class="qc" data-title="Topic 3">
+      <div class="qc-q"><p>You stand on a scale in an elevator moving <b>up at constant speed</b>. The scale reads…</p><ol>
+        <li data-why="Constant speed means a = 0: nothing extra is needed.">more than $mg$</li>
+        <li data-ok data-why="a = 0 → ΣF = 0 → n = mg, the same as at rest (1st law).">exactly $mg$</li>
+        <li data-why="It reads less only when a points down.">less than $mg$</li></ol></div>
+      <div class="qc-q"><p>A block at rest on a table is pushed straight down with $F_1$. The normal force is…</p><ol>
+        <li data-why="The table must also hold back $F_1$.">$mg$</li>
+        <li data-ok data-why="$n - mg - F_1 = 0$ → $n = mg + F_1$ (slide 13).">$mg + F_1$</li>
+        <li data-why="$F_1$ pushes the block into the table, so n gets bigger, not smaller.">$mg - F_1$</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 4 ─────────────────────────────── -->
+  <section class="topic" id="t-friction">
+    <h2><span class="tn">04</span>Friction: smooth, rough &amp; inclined surfaces</h2>
+    <span class="src">Slides 16–20, 31, 36</span>
+    <ul class="pts">
+      <li><b>Friction</b> $f$: a resistive force that opposes the relative motion of two surfaces in contact. It acts <b>opposite to the direction of motion</b>.</li>
+      <li><b>Smooth</b> (frictionless) surface: ignore $f$. <b>Rough</b> surface: it has a coefficient of friction $\mu$ (depends on the materials): <b>static</b> $\mu_s$ before motion starts, <b>kinetic</b> $\mu_k$ during the movement, and $\mu_k &lt; \mu_s$.</li>
+      <li>Pressing harder makes friction bigger: friction is directly proportional to the normal force (slide 18).</li>
+    </ul>
+    <div class="eq"><div class="lbl">Friction (slide 18)</div>$$f \propto n \qquad f = \mu\,n$$</div>
+    <p class="muted">Slide 18 handwriting: just resting → $n = mg$, so $f = \mu mg$. Pushed down with $F$ → $n = mg + F$, so $f = \mu(mg + F)$. Always find $n$ first.</p>
+    <div class="qa">
+      <div><h4>Horizontal surface (slide 19)</h4>
+        $$\textstyle\sum F_y = 0:\ n = mg,\ \ f = \mu mg \quad (1)$$
+        $$\textstyle\sum F_x = ma:\ F_1 + F_2 - F_3 - f = ma \quad (2)$$
+        <p class="muted">(1) in (2): $F_1 + F_2 - F_3 - \mu mg = ma$</p></div>
+      <div><h4>Incline, sliding down (slide 20)</h4>
+        $$\textstyle\sum F_y = 0:\ n = mg\cos\theta,\ \ f = \mu mg\cos\theta \quad (1)$$
+        $$\textstyle\sum F_x = ma:\ mg\sin\theta - f = ma \quad (2)$$
+        <p class="muted">(1) in (2): $mg\sin\theta - \mu mg\cos\theta = ma$</p></div>
+    </div>
+    <div class="note rev" data-kind="Unsure transcription" data-where="Slide 19 · last line">The slide writes "F1+F2−f3−μ mg = ma" with a small f3; from the line above it is the force $F_3$.</div>
+    <div class="key"><span class="tag">KEY POINT</span><div>On an incline, take x along the surface and y perpendicular to it. Then $mg$ splits into $mg\sin\theta$ (along the incline, down) and $mg\cos\theta$ (into the surface), so $n = mg\cos\theta$, not $mg$ (slide 20).</div></div>
+    <div data-lab="incline" data-num="2" data-title="A block on a ramp" data-what="Change the angle, the friction μ and the mass. mg (grey) splits into mg sinθ along the ramp (white, dashed) and mg cosθ into the ramp (red, dashed). n balances mg cosθ, friction f points up the ramp, and a (amber) is what is left. Press Release." data-predict="make the ramp steeper. What happens to n, to f and to a? Does a change if you change the mass?" data-reveal="n = mg cosθ and f = μ mg cosθ get smaller, mg sinθ gets bigger, so a gets bigger. The mass cancels: a = g sinθ − μ g cosθ (slide 20), so changing m does not change a." data-opts='{"th":30,"mu":0.2,"m":2}'></div>
+    <details class="more"><summary>Example (slide 36): a sliding object comes to rest</summary><div class="in">
+      <p>An object of mass $m$ slides to the right on a surface with coefficient of friction $\mu$ until it comes to rest. Find its acceleration.</p>
+      <ol class="steps">
+        <li>$\sum F_y = 0$: $n = mg$, so $f = \mu mg$.</li>
+        <li>$\sum F_x = ma$: the only horizontal force is $f$, to the left: $-f = ma$ → $-\mu mg = ma$ → <span class="ans">$a = -\mu g$</span> (to the left, against the motion)</li>
+      </ol>
+    </div></details>
+    <details class="more"><summary>Example (slide 31): keep a coin steady on your vertical hand</summary><div class="in">
+      <p>A coin is held against your vertical hand. With what acceleration must you move your hand to keep the coin in place?</p>
+      <ol class="steps">
+        <li>The hand moves sideways; its push is the normal force $n$ (horizontal). Friction $f$ (up, along the hand) holds the weight.</li>
+        <li>$\sum F_y = 0$: $f = mg$ … (1)</li>
+        <li>$\sum F_x = ma$: $n = ma$, so $f = \mu n = \mu m a$ … (2)</li>
+        <li>(1) = (2): $mg = \mu m a$; $m$ cancels: <span class="ans">$a = \dfrac{g}{\mu}$</span> <div class="mb" data-mb="cancelSame"></div></li>
+      </ol>
+    </div></details>
+    <div class="qc" data-title="Topic 4">
+      <div class="qc-q"><p>A block slides down a rough incline at angle θ. The friction force on it is…</p><ol>
+        <li data-why="On an incline $n = mg\cos\theta$, not $mg$.">$\mu mg$</li>
+        <li data-ok data-why="$f = \mu n$ and $n = mg\cos\theta$ (slide 20).">$\mu mg\cos\theta$</li>
+        <li data-why="$mg\sin\theta$ is the part of the weight along the incline; friction uses n.">$\mu mg\sin\theta$</li></ol></div>
+      <div class="qc-q"><p>Which is usually bigger?</p><ol>
+        <li data-ok data-why="Slide 17: $\mu_k &lt; \mu_s$. It is harder to start the motion than to keep it.">$\mu_s$ (static)</li>
+        <li data-why="Slide 17 writes $\mu_k &lt; \mu_s$.">$\mu_k$ (kinetic)</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 5 ─────────────────────────────── -->
+  <section class="topic" id="t-tension">
+    <h2><span class="tn">05</span>Tension: strings &amp; pulleys</h2>
+    <span class="src">Slides 21–29</span>
+    <ul class="pts">
+      <li><b>Tension</b> $T$: the pulling force in a stretched string, rope or cable. It appears with pulleys and hanging objects.</li>
+      <li>It points <b>out of the body</b>, along the string, toward the hanging point.</li>
+      <li>Two bodies on the <b>same string</b> have the <b>same tension</b> (unless another body separates them) and the <b>same acceleration</b> (slide 22).</li>
+      <li>A block hanging at rest: $T = mg$ (board, slide 21).</li>
+    </ul>
+    <div class="pair">
+      <div>
+        <p><b>The method for connected bodies</b> (slides 23–28):</p>
+        <ol class="steps">
+          <li>One free-body diagram per body.</li>
+          <li>One equation per body, $\sum F = ma$, with + in that body's direction of motion.</li>
+          <li>Add the equations: the tensions cancel, and you get $a$.</li>
+          <li>Put $a$ back into one equation to get $T$.</li>
+        </ol>
+        <div class="mb" data-mb="simultaneous"></div>
+      </div>
+      <figure><div data-anim="pulley" data-title="Two bodies, one string" data-what="A 4 kg block on a smooth table is tied to a hanging 1 kg block. The free-body diagram of each block appears, one at a time; the two equations are added, T cancels, and both blocks move with the same a."></div><figcaption>white = T · grey = weights &amp; n · amber = a</figcaption></figure>
+    </div>
+    <details class="more"><summary>Example 1 (slides 23–24): train cars pulled by F</summary><div class="in">
+      <p>Three cars $m_1$ (front), $m_2$, $m_3$ are pulled by $F$; the strings between them have tensions $T_1$ and $T_2$.</p>
+      <ol class="steps">
+        <li>FBDs: $m_1$: $F - T_1 = m_1 a$ · $m_2$: $T_1 - T_2 = m_2 a$ · $m_3$: $T_2 = m_3 a$</li>
+        <li>Add all three: the tensions cancel: $$F = (m_1 + m_2 + m_3)\,a \;\Rightarrow\; a = \frac{F}{m_1 + m_2 + m_3}$$</li>
+      </ol>
+    </div></details>
+    <details class="more"><summary>Example 2 (slide 25): Atwood's machine</summary><div class="in">
+      <p>Two masses hang on one string over a pulley; $m_2 &gt; m_1$ (the board uses $m_1 = 3$, $m_2 = 5$), so $m_2$ goes down and $m_1$ goes up.</p>
+      <ol class="steps">
+        <li>$m_1$ (up = +): $T - m_1 g = m_1 a$ → $T = m_1 g + m_1 a$ … (1)</li>
+        <li>$m_2$ (down = +): $m_2 g - T = m_2 a$</li>
+        <li>(1) in it: $m_2 g - (m_1 g + m_1 a) = m_2 a$, then solve for the unknowns.</li>
+      </ol>
+    </div></details>
+    <details class="more"><summary>Example 3 (slide 26): a block on a smooth incline pulls a hanging block (= Tutorial Q6)</summary><div class="in">
+      <p>$m_1 = 2.00$ kg hangs, $m_2 = 6.00$ kg is on a frictionless incline, θ = 55.0°. Find (a) a, (b) T, (c) the velocity 4.00 s after release from rest.</p>
+      <ol class="steps">
+        <li>$m_1$: $T - m_1 g = m_1 a$ → $T = m_1 a + m_1 g$ … (1). $m_2$: $m_2 g\sin\theta - T = m_2 a$.</li>
+        <li>(1) in it: $m_2 g\sin\theta - (m_1 a + m_1 g) = m_2 a$ → <span class="ans">a = 3.57 m/s²</span>, <span class="ans">T = 26.74 N</span> (full steps in Tutorial Q6)
+          <div class="note fix" data-kind="Possible error in source" data-where="Slide 26 · equation for m₂">The slide writes "M<sub>2</sub>g sinθ − m<sub>1</sub>a + m<sub>1</sub>g = m<sub>2</sub>a". The brackets are missing: it should be $m_2 g\sin\theta - (m_1 a + m_1 g) = m_2 a$. The slide's answers use the right form.</div></li>
+        <li>(c) $v_i = 0$: $v_f = v_i + at = 0 + 3.57 \times 4$ = <span class="ans">14.28 m/s</span>
+          <div class="note fix" data-kind="Possible error in source" data-where="Slide 26 · part (c)">The typed box and the handwriting write "t = 2 s", but the question says 4.00 s, and 14.28 = 3.57 × 4. The time is 4 s.</div></li>
+      </ol>
+    </div></details>
+    <details class="more"><summary>Example 4 (slides 27–28): three blocks, a rough table and two pulleys</summary><div class="in">
+      <p>The table has $\mu_k = 0.350$; $m_1 = 4.00$ kg hangs on the left, $m_2 = 1.00$ kg is on the table, $m_3 = 2.00$ kg hangs on the right. Find (a) the acceleration and directions, (b) the two tensions.</p>
+      <ol class="steps">
+        <li>$m_1$ is the heaviest, so $m_1$ goes down, $m_2$ goes left, $m_3$ goes up. Friction on $m_2$ points right.</li>
+        <li>$m_1$: $m_1 g - T_1 = m_1 a$ → $T_1 = m_1 g - m_1 a$ … ①</li>
+        <li>$m_3$: $T_2 - m_3 g = m_3 a$ → $T_2 = m_3 g + m_3 a$ … ②</li>
+        <li>$m_2$: $\sum F_y = 0$ → $n = m_2 g$, $f = \mu m_2 g$ … ③; $\sum F_x = m_2 a$: $T_1 - T_2 - f = m_2 a$ … ④</li>
+        <li>①, ②, ③ in ④: $$a = \frac{g(m_1 - \mu m_2 - m_3)}{m_1 + m_2 + m_3} = \frac{9.8(4 - 0.35 - 2)}{7}$$ <span class="ans">a = 2.31 m/s²</span></li>
+        <li>(b) $T_1 = 4(9.8 - 2.31)$ = <span class="ans">T<sub>1</sub> ≈ 30.0 N</span> · $T_2 = 2(9.8 + 2.31)$ = <span class="ans">T<sub>2</sub> ≈ 24.2 N</span>
+          <div class="note rev" data-kind="Answer missing steps" data-where="Slide 28 · tensions">The handwriting only ticks "T<sub>1</sub> = ✓, T<sub>2</sub> = ✓" without numbers. 29.96 ≈ 30.0 N and 24.2 N were worked out here from ① and ②.</div></li>
+      </ol>
+    </div></details>
+    <details class="more"><summary>Example 5 (slide 29): the traffic light (equilibrium of a knot)</summary><div class="in">
+      <p>A traffic light hangs from cable $T_3$, tied at a knot to cables $T_1$ (at 37°) and $T_2$ (at 53°).</p>
+      <ol class="steps">
+        <li>Light in equilibrium: $T_3 = mg$.</li>
+        <li>Knot, $\sum F_x = 0$: $T_1\cos 37^\circ = T_2\cos 53^\circ$ → $T_1 = T_2\dfrac{\cos 53^\circ}{\cos 37^\circ}$ … (1)</li>
+        <li>Knot, $\sum F_y = 0$: $T_1\sin 37^\circ + T_2\sin 53^\circ = mg$ … (2)</li>
+        <li>(1) in (2): $T_2(0.754 \times 0.602 + 0.799) = mg$ → <span class="ans">T<sub>2</sub> ≈ 0.80 mg</span>, then <span class="ans">T<sub>1</sub> ≈ 0.60 mg</span></li>
+      </ol>
+      <p class="muted">Slide hint: if θ<sub>1</sub> = θ<sub>2</sub>, then $T_1 = T_2$.</p>
+      <div class="note rev" data-kind="Answer missing steps" data-where="Slide 29 · traffic light">The slide stops at equations (1) and (2) and gives no weight. The results T<sub>2</sub> ≈ 0.80 mg and T<sub>1</sub> ≈ 0.60 mg were worked out here.</div>
+    </div></details>
+    <div class="tip">The tension cancels when you add the equations of the bodies on one string: that is why each body's + is its own direction of motion (slides 25, 28).</div>
+    <div class="qc" data-title="Topic 5">
+      <div class="qc-q"><p>Two blocks hang on one string over a pulley (Atwood): $m_1 = 3$ kg and $m_2 = 5$ kg. Which way does $m_2$ go?</p><ol>
+        <li data-ok data-why="Its weight is bigger, so it pulls the string its way (board, slide 21).">down</li>
+        <li data-why="The lighter block, $m_1$, goes up.">up</li>
+        <li data-why="The weights are different, so ΣF ≠ 0: it accelerates.">it stays at rest</li></ol></div>
+      <div class="qc-q"><p>On a smooth table, a 4 kg block is tied to a hanging 1 kg block. Compared with the 1 kg block's weight (9.8 N), the tension is…</p><ol>
+        <li data-why="If T = 9.8 N, the hanging block would have ΣF = 0 and not accelerate.">equal to 9.8 N</li>
+        <li data-ok data-why="The hanging block accelerates down, so $m_2 g - T = m_2 a &gt; 0$: T = 7.84 N.">less than 9.8 N</li>
+        <li data-why="Then the hanging block would go up.">more than 9.8 N</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 6 ─────────────────────────────── -->
+  <section class="topic" id="t-contact">
+    <h2><span class="tn">06</span>Contact force &amp; forces as vectors</h2>
+    <span class="src">Slides 32–40</span>
+    <ul class="pts">
+      <li><b>Contact force</b> $P$: the force a body exerts on the bodies it touches (side by side).</li>
+      <li>Two blocks pushed by $F$ (slide 33): $m_1$: $F - P = m_1 a$ · $m_2$: $P = m_2 a$ · together: $F = (m_1 + m_2)a$.</li>
+    </ul>
+    <details class="more"><summary>Example (slides 34–35): three blocks pushed by F = 18 N</summary><div class="in">
+      <p>$m_1 = 2$ kg, $m_2 = 3$ kg, $m_3 = 4$ kg on a frictionless surface; $F = 18$ N pushes $m_1$. Find a and the contact forces.</p>
+      <ol class="steps">
+        <li>All blocks together: $a = \dfrac{F}{m_1 + m_2 + m_3} = \dfrac{18}{9}$ = <span class="ans">2 m/s²</span></li>
+        <li>$m_1$: $F - P_1 = m_1 a$ → $P_1 = 18 - 2(2)$ = <span class="ans">P<sub>1</sub> = 14 N</span></li>
+        <li>$m_3$: $P_2 = m_3 a = 4(2)$ = <span class="ans">P<sub>2</sub> = 8 N</span></li>
+        <li>Check with $m_2$: $P_1 - P_2 = m_2 a$ → $14 - 8 = 6 = 3 \times 2$ ✓</li>
+      </ol>
+    </div></details>
+    <div class="tip">The contact force that pushes a group of blocks = (the mass of that group) × a: $P_2 = m_3 a$, and $P_1 = (m_2 + m_3)a = 5 \times 2 = 14$ N (the handwriting circles $m_2$ and $m_3$ together).</div>
+    <h3>Forces are vectors (slide 37)</h3>
+    <ul class="pts">
+      <li>The net force is the vector sum: $\vec F_{net} = \vec F_1 + \vec F_2 + \vec F_3 + \dots$ Use the rules of vector addition (Lecture 2).</li>
+    </ul>
+    <div class="eqrow">
+      <div class="eq"><div class="lbl">By components</div>$$\vec F = (F_{1x} + F_{2x})\hat{\imath} + (F_{1y} + F_{2y})\hat{\jmath} \qquad |\vec F| = \sqrt{F_x^2 + F_y^2} \qquad \tan\theta = \frac{F_y}{F_x}$$</div>
+      <div class="eq"><div class="lbl">Two forces with angle θ between them</div>$$|\vec F| = \sqrt{F_1^2 + F_2^2 + 2F_1F_2\cos\theta}$$</div>
+    </div>
+    <details class="more"><summary>Example 1 (slide 38): two forces on a 10 kg body</summary><div class="in">
+      <p>$\vec F_1 = 10\hat{\imath} + 7\hat{\jmath}$, $\vec F_2 = 5\hat{\imath} + 2\hat{\jmath}$ (N). (a) The total force; (b) the magnitude and direction of $\vec a$ if $m = 10$ kg.</p>
+      <ol class="steps">
+        <li>(a) $\vec F = \vec F_1 + \vec F_2$ = <span class="ans">$15\hat{\imath} + 9\hat{\jmath}$ N</span></li>
+        <li>(b) $\vec F = m\vec a$: $15\hat{\imath} + 9\hat{\jmath} = 10\,\vec a$ → $\vec a = 1.5\hat{\imath} + 0.9\hat{\jmath}$ m/s²</li>
+        <li>$|\vec a| = \sqrt{1.5^2 + 0.9^2}$ = <span class="ans">1.75 m/s²</span>, $\theta = \tan^{-1}\!\left(\dfrac{0.9}{1.5}\right)$ = <span class="ans">31.0°</span> (1st quadrant)
+          <div class="note rev" data-kind="Answer missing steps" data-where="Slide 38 · |a| and θ">The slide leaves "|a| = ??????, tanθ = ?????" for the students; the handwriting writes θ = tan⁻¹(0.9/1.5). 1.75 m/s² and 31.0° were worked out here.</div></li>
+      </ol>
+    </div></details>
+    <details class="more"><summary>Example 2 (slide 39): two forces at 30°</summary><div class="in">
+      <p>$|\vec F_1| = 10$ N, $|\vec F_2| = 20$ N, with 30° between them. Find the magnitude of the total force.</p>
+      <ol class="steps">
+        <li>$$|\vec F| = \sqrt{10^2 + 20^2 + 2(10)(20)\cos 30^\circ} = \sqrt{100 + 400 + 346.4}$$ <span class="ans">|F| ≈ 29.1 N</span>
+          <div class="note rev" data-kind="Answer missing steps" data-where="Slide 39">The slide gives the law to use but not the result; 29.1 N was worked out here.</div></li>
+      </ol>
+    </div></details>
+    <details class="more"><summary>Example 3 (slide 40): find the second force</summary><div class="in">
+      <p>Two forces act on a 3 kg object, which accelerates at 3 m/s² in the +y direction. $F_1 = 8$ N acts in +x. Find the magnitude of $F_2$.</p>
+      <ol class="steps">
+        <li>No motion in x → $\sum F_x = 0$: $F_{2x} = F_1 = 8$ N (pointing −x).</li>
+        <li>$\sum F_y = ma$: $F_{2y} - mg = ma$ → $F_{2y} = 3(3) + 3(9.8) = 38.4$ N</li>
+        <li>$F_2 = \sqrt{8^2 + 38.4^2}$ = <span class="ans">39.2 N</span> <div class="mb" data-mb="squareRoot"></div></li>
+      </ol>
+    </div></details>
+    <div class="qc" data-title="Topic 6">
+      <div class="qc-q"><p>Three blocks are pushed by $F$ (slide 34). Which contact force is bigger?</p><ol>
+        <li data-ok data-why="$P_1$ pushes both $m_2$ and $m_3$; $P_2$ pushes only $m_3$: 14 N vs 8 N.">$P_1$ (between $m_1$ and $m_2$)</li>
+        <li data-why="$P_2$ only has to accelerate $m_3$.">$P_2$ (between $m_2$ and $m_3$)</li>
+        <li data-why="They push different amounts of mass with the same a.">they are equal</li></ol></div>
+      <div class="qc-q"><p>Two forces of 10 N and 20 N point the <b>same way</b> (θ = 0°). The formula gives…</p><ol>
+        <li data-why="With cos 0° = 1 the formula is $\sqrt{(10 + 20)^2}$.">$\sqrt{10^2 + 20^2} = 22.4$ N</li>
+        <li data-ok data-why="cos 0° = 1: $\sqrt{100 + 400 + 400} = 30$ N, just 10 + 20.">30 N</li>
+        <li data-why="That would be for opposite forces (θ = 180°).">10 N</li></ol></div>
+    </div>
+  </section>
+
+  <!-- tutorial ─────────────────────────────── -->
+  <section class="topic" id="t-tutorial">
+  <h2><span class="tn">07</span>Tutorial 4 · step by step</h2>
+  <span class="src">Tutorial 4 · 9 problems</span>
+  <p class="muted">Try each one before opening its solution. The sheet and the official answers open in the viewer from the course list (left). Final answers match the official answer sheet.</p>
+  <p class="muted">Each question shows how hard it is. <b>🧠 Solve it with me</b> walks through one question of each type step by step, and <b>✎ دورك · Your turn</b> gives you the same question with new numbers to try alone.</p>
+  <div class="tip">In every question: draw one free-body diagram per body, choose + in the direction of motion, write $\sum F_x$ and $\sum F_y$, then solve. $g = 9.8$ m/s².</div>
+  <div class="note rev" data-kind="Unsure transcription" data-where="Tutorial 4 · Arabic help">The Arabic words (physics/glossary.js) and the question translations are AI-assisted. Please check: "free-body diagram" → مخطط الجسم الحر, "normal force" → القوة العمودية (رد الفعل العمودي), "tension" → الشد, "friction" → الاحتكاك, "coefficient of kinetic friction" → معامل الاحتكاك الحركي, "spring scale" → ميزان زنبركي, "pulley" → بكرة, "equilibrium" → الاتزان, "contact force" → قوة التلامس, "bag of cement" → كيس أسمنت.</div>
+  <div class="note rev" data-kind="Unsure transcription" data-where="Tutorial 4 · figures (Q3, Q5, Q6, Q7, Q8, Q9)">The sheet's figures come from the textbook and are not in the typed text. The small figures here were redrawn from the question text and the sketches on the answer sheet. Please compare them with the sheet.</div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">1</span><div>
+    <p>Three forces acting on an object are given by $\vec F_1 = (-2.00\hat{\imath} + 2.00\hat{\jmath})$ N, $\vec F_2 = (5.00\hat{\imath} - 3.00\hat{\jmath})$ N, and $\vec F_3 = (-45.0\hat{\imath})$ N. The object experiences an acceleration of magnitude 3.75 m/s². (a) What is the direction of the acceleration? (b) What is the mass of the object? (c) If the object is initially at rest, what is its speed after 10.0 s? (d) What are the velocity components of the object after 10.0 s?</p>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li>Net force by components (slide 37): $$\sum\vec F = (-2 + 5 - 45)\hat{\imath} + (2 - 3)\hat{\jmath} = (-42\hat{\imath} - 1\hat{\jmath})\ \text{N}$$ $$|\sum\vec F| = \sqrt{42^2 + 1^2} = 42.0\ \text{N}$$</li>
+      <li>(a) $\vec a$ points along $\sum\vec F$ (slide 10). The calculator: $\tan^{-1}\!\left(\dfrac{-1}{-42}\right) = 1.36^\circ$. x &lt; 0, y &lt; 0 → 3rd quadrant → add 180°: <span class="ans">θ<sub>a</sub> = 181°</span> (181.4°) <div class="mb" data-mb="trigBasics"></div></li>
+      <li>(b) $\sum F = ma$ → $$m = \frac{42}{3.75}$$ <span class="ans">m = 11.2 kg</span> <div class="mb" data-mb="divideBoth"></div></li>
+      <li>(c) From rest, constant a: $v_f = v_i + at = 0 + 3.75 \times 10$ = <span class="ans">v<sub>f</sub> = 37.5 m/s</span>
+        <div class="note fix" data-kind="Possible error in source" data-where="Tutorial 4 · Q1 (c), (d)">The answer sheet writes v<sub>f</sub> = 375 m/s (and 375 cos 181° in (d)): the decimal point is missing. 3.75 × 10 = 37.5 m/s, and its own (d) answer uses 37.5.</div></li>
+      <li>(d) The velocity has the direction of $\vec a$ (it starts from rest): $$v_x = 37.5\cos 181.4^\circ = -37.5\ \text{m/s} \qquad v_y = 37.5\sin 181.4^\circ = -0.893\ \text{m/s}$$ <span class="ans">$\vec v_f = (-37.5\hat{\imath} - 0.893\hat{\jmath})$ m/s</span></li>
+    </ol>
+    <div class="note rev" data-kind="Our answer differs" data-where="Tutorial 4 · Q1 (a), (d)">Rounding: the angle is 181.36°, written as 181°. The sheet's v<sub>y</sub> = −0.893 m/s uses the unrounded angle; with exactly 181° it would be −0.654 m/s.</div>
+    </details></div></div></div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">2</span><div>
+    <p>A 3.00-kg object is moving in a plane, with its x and y coordinates given by $x = 5t^2 - 1$ and $y = 3t^3 + 2$, where x and y are in meters and t is in seconds. Find the magnitude of the net force acting on this object at t = 2.00 s.</p>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li>$\vec r = (5t^2 - 1)\hat{\imath} + (3t^3 + 2)\hat{\jmath}$. Differentiate (Lecture 3): $$\vec v = 10t\,\hat{\imath} + 9t^2\,\hat{\jmath} \qquad \vec a = 10\,\hat{\imath} + 18t\,\hat{\jmath}$$ <div class="mb" data-mb="powerRule"></div></li>
+      <li>At t = 2 s: $\vec a = 10\hat{\imath} + 36\hat{\jmath}$ m/s² → $|\vec a| = \sqrt{10^2 + 36^2} = 37.4$ m/s²</li>
+      <li>$\sum F = ma = 3 \times 37.36$ → <span class="ans">ΣF = 112 N</span>
+        <div class="note fix" data-kind="Possible error in source" data-where="Tutorial 4 · Q2">The sheet writes √(10² + 36²) = 37.5 m/s²; it is 37.36 ≈ 37.4. With 37.36 the force is 112.1 N, so the sheet's final 112 N is right (3 × 37.5 would be 112.5 N).</div></li>
+    </ol></details></div></div></div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">3</span><div>
+    <p>A bag of cement of weight W = 325 N hangs from three wires as suggested in Figure P5.18. Two of the wires make angles θ<sub>1</sub> = 60.0° and θ<sub>2</sub> = 25.0° with the horizontal. If the system is in equilibrium, find the tensions T<sub>1</sub>, T<sub>2</sub>, and T<sub>3</sub> in the wires.</p>
+    <figure class="qfig"><svg viewBox="0 0 270 175" role="img" aria-label="A bag hangs from wire T3, tied at a knot to wire T1 at 60 degrees on the left and wire T2 at 25 degrees on the right" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" stroke="currentColor"><line x1="10" y1="16" x2="262" y2="16" stroke-width="1.4"/><path d="M14,16 l-6,-7 M34,16 l-6,-7 M54,16 l-6,-7 M74,16 l-6,-7 M214,16 l-6,-7 M234,16 l-6,-7 M254,16 l-6,-7" stroke-width=".8" opacity=".6"/><line x1="100" y1="84" x2="61" y2="16" stroke-width="1.6"/><line x1="100" y1="84" x2="245" y2="16" stroke-width="1.6"/><line x1="100" y1="84" x2="100" y2="128" stroke-width="1.6"/><circle cx="100" cy="84" r="3" stroke="none"/><line x1="100" y1="84" x2="150" y2="84" stroke-dasharray="3 3" stroke-width=".8" opacity=".7"/><line x1="100" y1="84" x2="52" y2="84" stroke-dasharray="3 3" stroke-width=".8" opacity=".7"/><path d="M78,84 A22,22 0 0 1 89,65" fill="none" stroke-width="1"/><text x="50" y="76" stroke="none" font-size="10">60.0°</text><path d="M130,84 A30,30 0 0 0 127.2,71.3" fill="none" stroke-width="1"/><text x="134" y="80" stroke="none" font-size="10">25.0°</text><text x="62" y="46" stroke="none">T₁</text><text x="176" y="40" stroke="none">T₂</text><text x="106" y="112" stroke="none">T₃</text><rect x="80" y="128" width="40" height="34" rx="4" fill="none" stroke-width="1.4"/><text x="100" y="149" stroke="none" text-anchor="middle" font-size="9">325 N</text></svg><figcaption>Figure P5.18 (redrawn)</figcaption></figure>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li>The bag is in equilibrium: <span class="ans">T<sub>3</sub> = W = 325 N</span>. Now the knot: three tensions, $\sum F = 0$.</li>
+      <li>$\sum F_x = 0$: $T_2\cos 25^\circ - T_1\cos 60^\circ = 0$ → $$T_2 = \frac{T_1\cos 60^\circ}{\cos 25^\circ} \quad (1)$$</li>
+      <li>$\sum F_y = 0$: $T_1\sin 60^\circ + T_2\sin 25^\circ - 325 = 0$ … (2)</li>
+      <li>(1) in (2): $$T_1\sin 60^\circ + \frac{T_1\cos 60^\circ}{\cos 25^\circ}\sin 25^\circ = 325 \;\Rightarrow\; 1.099\,T_1 = 325$$ <span class="ans">T<sub>1</sub> = 296 N</span> <div class="mb" data-mb="simultaneous"></div></li>
+      <li>Back in (1): $T_2 = \dfrac{296\cos 60^\circ}{\cos 25^\circ}$ = <span class="ans">T<sub>2</sub> = 163 N</span></li>
+    </ol></details></div></div></div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">4</span><div>
+    <p>A 72.0-kg man stands on a spring scale in an elevator. Starting from rest, the elevator ascends, attaining its maximum speed of 1.20 m/s in 0.800 s. It travels with this constant speed for the next 5.00 s. The elevator then undergoes a uniform acceleration in the negative y direction for 1.50 s and comes to rest. What does the spring scale register (a) before the elevator starts to move? (b) during the first 0.800 s? (c) while the elevator is traveling at constant speed? (d) during the time it is slowing down?</p>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li>Forces on the man: the scale's push $S$ up (the normal force, which is what the scale reads) and $mg$ down. Up = +: $S - mg = ma$ → $S = m(g + a)$ (slide 14).</li>
+      <li>(a) At rest, a = 0: $S = mg = 72 \times 9.8$ = <span class="ans">706 N</span></li>
+      <li>(b) $a = \dfrac{\Delta v}{\Delta t} = \dfrac{1.2 - 0}{0.8} = 1.5$ m/s² (up): $S = 72(9.8 + 1.5)$ = <span class="ans">814 N</span></li>
+      <li>(c) Constant velocity → a = 0: $S = mg$ = <span class="ans">706 N</span></li>
+      <li>(d) $a = \dfrac{0 - 1.2}{1.5} = -0.8$ m/s² (down): $S = 72(9.8 + (-0.8))$ = <span class="ans">648 N</span></li>
+    </ol></details></div></div></div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">5</span><div>
+    <p>A 5.00-kg object placed on a frictionless, horizontal table is connected to a string that passes over a pulley and then is fastened to a hanging 9.00-kg object, as in Figure P5.24. Draw free-body diagrams of both objects. Find the acceleration of the two objects and the tension in the string.</p>
+    <figure class="qfig"><svg viewBox="0 0 250 160" role="img" aria-label="A 5 kg block on a table tied over a pulley at the edge to a hanging 9 kg block" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" stroke="currentColor"><line x1="10" y1="62" x2="176" y2="62" stroke-width="1.4"/><line x1="176" y1="62" x2="176" y2="150" stroke-width="1.2" opacity=".6"/><rect x="60" y="34" width="46" height="28" fill="none" stroke-width="1.4"/><text x="83" y="52" stroke="none" text-anchor="middle">5 kg</text><line x1="106" y1="44" x2="182" y2="44" stroke-width="1.2"/><circle cx="182" cy="54" r="10" fill="none" stroke-width="1.2"/><line x1="192" y1="54" x2="192" y2="104" stroke-width="1.2"/><rect x="172" y="104" width="40" height="36" fill="none" stroke-width="1.4"/><text x="192" y="126" stroke="none" text-anchor="middle">9 kg</text><text x="118" y="38" stroke="none" font-size="10">T</text><text x="198" y="84" stroke="none" font-size="10">T</text><text x="20" y="80" stroke="none" font-size="10">frictionless</text></svg><figcaption>Figure P5.24 (redrawn)</figcaption></figure>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li>Labels (as on the answer sheet): $m_1 = 9$ kg hanging, $m_2 = 5$ kg on the table. Same string → same T and same a (slide 22).</li>
+      <li>FBD of $m_2$: $n$ up, $m_2 g$ down (they cancel), $T$ along the table. Smooth: no friction. $$T = m_2 a \quad (1)$$</li>
+      <li>FBD of $m_1$: $T$ up, $m_1 g$ down; it moves down, so down = +: $$m_1 g - T = m_1 a \quad (2)$$</li>
+      <li>(1) in (2) (or add them, T cancels): $$m_1 g = (m_1 + m_2)a \;\Rightarrow\; a = \frac{9 \times 9.8}{9 + 5}$$ <span class="ans">a = 6.3 m/s²</span> <div class="mb" data-mb="simultaneous"></div></li>
+      <li>$T = m_2 a = 5 \times 6.3$ = <span class="ans">T = 31.5 N</span></li>
+    </ol></details></div></div></div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">6</span><div>
+    <p>Two objects are connected by a light string that passes over a frictionless pulley as shown in Figure P5.42. Assume the incline is frictionless and take m<sub>1</sub> = 2.00 kg, m<sub>2</sub> = 6.00 kg, and θ = 55.0°. (a) Draw free-body diagrams of both objects. Find (b) the magnitude of the acceleration of the objects and (c) the tension in the string.</p>
+    <figure class="qfig"><svg viewBox="0 0 250 175" role="img" aria-label="m1 hangs from a pulley at the top of a frictionless incline of 55 degrees; m2 sits on the incline" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" stroke="currentColor"><path d="M100,38 L190,166 L100,166 Z" fill="none" stroke-width="1.4"/><circle cx="96" cy="30" r="9" fill="none" stroke-width="1.2"/><line x1="87" y1="30" x2="87" y2="92" stroke-width="1.2"/><rect x="70" y="92" width="34" height="30" fill="none" stroke-width="1.4"/><text x="87" y="112" stroke="none" text-anchor="middle">m₁</text><g transform="translate(140,96) rotate(54.9)"><rect x="-18" y="-26" width="36" height="26" fill="none" stroke-width="1.4"/><text x="0" y="-9" stroke="none" text-anchor="middle" transform="rotate(-54.9)">m₂</text></g><line x1="103" y1="24" x2="128" y2="73" stroke-width="1.2"/><path d="M168,166 A22,22 0 0 1 177.4,148" fill="none" stroke-width="1"/><text x="148" y="160" stroke="none" font-size="10">θ</text></svg><figcaption>Figure P5.42 (redrawn)</figcaption></figure>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li>(a) FBDs. $m_1$: $T$ up, $m_1 g$ down. $m_2$: $T$ up the incline, $n$ perpendicular to it, $m_2 g$ down, split into $m_2 g\sin\theta$ (down the incline) and $m_2 g\cos\theta$ (into it), slide 20.</li>
+      <li>Which way? $m_2 g\sin 55^\circ = 48.2$ N &gt; $m_1 g = 19.6$ N, so $m_2$ slides down and $m_1$ goes up.</li>
+      <li>$m_2$ (down the incline = +): $m_2 g\sin\theta - T = m_2 a$ → $6(9.8)\sin 55^\circ - T = 6a$ … (1)</li>
+      <li>$m_1$ (up = +): $T - m_1 g = m_1 a$ → $T - 2(9.8) = 2a$ … (2)</li>
+      <li>(b) (1) + (2): T cancels: $$6(9.8)\sin 55^\circ - 2(9.8) = 8a \;\Rightarrow\; 28.57 = 8a$$ <span class="ans">a = 3.57 m/s²</span> <div class="mb" data-mb="simultaneous"></div></li>
+      <li>(c) From (2): $T = 2(3.57) + 2(9.8) = 7.14 + 19.6$ = <span class="ans">T = 26.74 N</span>
+        <div class="note fix" data-kind="Possible error in source" data-where="Tutorial 4 · Q6 (c)">The answer sheet writes T = 2 × 3.57 + 2 × 9.8 = 26.14 N; the sum is 26.74 N (the lecture's slide 26 also gives 26.74 N).</div></li>
+    </ol></details></div></div></div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">7</span><div>
+    <p>Two blocks connected by a rope of negligible mass are being dragged by a horizontal force (Fig. P5.65). Suppose F = 68.0 N, m<sub>1</sub> = 12.0 kg, m<sub>2</sub> = 18.0 kg, and the coefficient of kinetic friction between each block and the surface is μ<sub>k</sub> = 0.100. (a) Draw a free-body diagram for each block. Determine (b) the acceleration of the system and (c) the tension T in the rope.</p>
+    <figure class="qfig"><svg viewBox="0 0 260 90" role="img" aria-label="Block m1 is tied by a rope with tension T to block m2, which is pulled to the right by F" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" stroke="currentColor"><defs><marker id="q7m" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="currentColor" stroke="none"/></marker></defs><line x1="8" y1="66" x2="252" y2="66" stroke-width="1.4"/><rect x="24" y="36" width="50" height="30" fill="none" stroke-width="1.4"/><text x="49" y="56" stroke="none" text-anchor="middle">m₁</text><line x1="74" y1="51" x2="124" y2="51" stroke-width="1.2"/><text x="95" y="45" stroke="none">T</text><rect x="124" y="30" width="58" height="36" fill="none" stroke-width="1.4"/><text x="153" y="53" stroke="none" text-anchor="middle">m₂</text><line x1="182" y1="48" x2="238" y2="48" stroke-width="1.8" marker-end="url(#q7m)"/><text x="206" y="40" stroke="none">F</text><text x="60" y="82" stroke="none" font-size="10">rough: μk = 0.100</text></svg><figcaption>Figure P5.65 (redrawn)</figcaption></figure>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li>(a) $m_2$: $F$ right, $T$ left, friction $\mu_k n_2$ left, $n_2$ up, $m_2 g$ down. $m_1$: $T$ right, friction $\mu_k n_1$ left, $n_1$ up, $m_1 g$ down. Up/down: $n_1 = m_1 g$, $n_2 = m_2 g$.</li>
+      <li>$m_2$: $F - T - \mu_k m_2 g = m_2 a$ … (1)</li>
+      <li>$m_1$: $T - \mu_k m_1 g = m_1 a$ … (2)</li>
+      <li>(b) (1) + (2): $$F - \mu_k m_2 g - \mu_k m_1 g = (m_1 + m_2)a \;\Rightarrow\; 68 - 17.64 - 11.76 = 30a$$ <span class="ans">a = 1.29 m/s²</span> <div class="mb" data-mb="simultaneous"></div></li>
+      <li>(c) From (2): $T = m_1 a + \mu_k m_1 g = 12(1.29) + 0.1(12)(9.8)$ = <span class="ans">T = 27.2 N</span></li>
+    </ol></details></div></div></div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">8</span><div>
+    <p>A block weighing 75.0 N rests on a plane inclined at 25.0° to the horizontal. A force F is applied to the object at 40.0° to the horizontal, pushing it upward on the plane. The coefficients of static and kinetic friction between the block and the plane are, respectively, 0.363 and 0.156. (a) What is the minimum value of F that will prevent the block from slipping down the plane? (b) What is the minimum value of F that will start the block moving up the plane?</p>
+    <figure class="qfig"><svg viewBox="0 0 260 150" role="img" aria-label="A block on a 25 degree incline; a force F at 40 degrees to the horizontal, that is 15 degrees above the incline, pushes it up the plane" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" stroke="currentColor"><defs><marker id="q8m" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="currentColor" stroke="none"/></marker></defs><path d="M12,136 L248,136 L248,26 Z" fill="none" stroke-width="1.4"/><path d="M52,136 A40,40 0 0 0 48.3,119.1" fill="none" stroke-width="1"/><text x="58" y="130" stroke="none" font-size="10">25°</text><g transform="translate(150,90) rotate(-25)"><rect x="-20" y="-28" width="40" height="28" fill="none" stroke-width="1.4"/></g><line x1="88" y1="122" x2="139" y2="79" stroke-width="1.8" marker-end="url(#q8m)"/><text x="96" y="92" stroke="none">F</text><line x1="88" y1="122" x2="128" y2="122" stroke-dasharray="3 3" stroke-width=".8" opacity=".7"/><path d="M112,122 A24,24 0 0 0 106.4,106.6" fill="none" stroke-width="1"/><text x="116" y="117" stroke="none" font-size="10">40°</text></svg><figcaption>Redrawn from the question and the answer sheet's sketch</figcaption></figure>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li>Axes along and perpendicular to the incline (slide 20). F makes $40^\circ - 25^\circ = 15^\circ$ with the incline: $F\cos 15^\circ$ along it (up), $F\sin 15^\circ$ away from the surface. $mg = 75$ N splits into $75\sin 25^\circ = 31.70$ N (down the incline) and $75\cos 25^\circ = 67.97$ N (into it).</li>
+      <li>Perpendicular, $\sum F_y = 0$: $n + F\sin 15^\circ - 75\cos 25^\circ = 0$ → $n = 67.97 - 0.259F$. Not moving yet → static: $$f_s = \mu_s n = 0.363(67.97 - 0.259F) = 24.67 - 0.094F$$</li>
+      <li>(a) About to slip <b>down</b> → friction points <b>up</b> the incline. Along, $\sum F_x = 0$: $$F\cos 15^\circ + 24.67 - 0.094F - 31.70 = 0 \;\Rightarrow\; 0.872F = 7.02$$ <span class="ans">F = 8.05 N</span> <div class="mb" data-mb="moveAcross"></div></li>
+      <li>(b) About to move <b>up</b> → friction points <b>down</b> the incline: $$F\cos 15^\circ - (24.67 - 0.094F) - 31.70 = 0 \;\Rightarrow\; 1.060F = 56.37$$ <span class="ans">F = 53.2 N</span></li>
+    </ol>
+    <div class="note rev" data-kind="Question unclear" data-where="Tutorial 4 · Q8">The sheet labels the along-the-incline equation "horizontal". Both parts are the moment just before motion, so only μ<sub>s</sub> = 0.363 is used (slide 17: static before motion starts); μ<sub>k</sub> = 0.156 is not needed.</div>
+    </details></div></div></div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">9</span><div>
+    <p>Two blocks of mass 3.50 kg and 8.00 kg are connected by a massless string that passes over a frictionless pulley (Fig. P5.68). The inclines are frictionless. Find (a) the magnitude of the acceleration of each block and (b) the tension in the string.</p>
+    <figure class="qfig"><svg viewBox="0 0 260 130" role="img" aria-label="Two frictionless inclines, both at 35 degrees, meet at a pulley; 3.50 kg on the left slope and 8.00 kg on the right" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" stroke="currentColor"><path d="M14,116 L130,34 L246,116 Z" fill="none" stroke-width="1.4"/><circle cx="130" cy="28" r="8" fill="none" stroke-width="1.2"/><g transform="translate(78,72) rotate(-35.3)"><rect x="-16" y="-22" width="32" height="22" fill="none" stroke-width="1.4"/></g><g transform="translate(184,74) rotate(35.3)"><rect x="-20" y="-28" width="40" height="28" fill="none" stroke-width="1.4"/></g><line x1="122" y1="25" x2="88" y2="49" stroke-width="1.2"/><line x1="138" y1="25" x2="170" y2="48" stroke-width="1.2"/><text x="40" y="58" stroke="none" font-size="10">3.50 kg</text><text x="196" y="58" stroke="none" font-size="10">8.00 kg</text><text x="40" y="112" stroke="none" font-size="10">35°</text><text x="204" y="112" stroke="none" font-size="10">35°</text></svg><figcaption>Figure P5.68 (redrawn)</figcaption></figure>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li>Both blocks: $T$ up their incline, and the part of the weight along the incline, $mg\sin 35^\circ$, down it ($n$ balances $mg\cos 35^\circ$). The 8 kg block pulls harder, so it slides down and the 3.5 kg block goes up.</li>
+      <li>8 kg: $8(9.8)\sin 35^\circ - T = 8a$ … (1)</li>
+      <li>3.5 kg: $T - 3.5(9.8)\sin 35^\circ = 3.5a$ … (2)</li>
+      <li>(a) (1) + (2): $$(8 - 3.5)(9.8)\sin 35^\circ = (8 + 3.5)a \;\Rightarrow\; 25.3 = 11.5a$$ <span class="ans">a = 2.2 m/s²</span> <div class="mb" data-mb="simultaneous"></div></li>
+      <li>(b) From (2): $T = 3.5(2.2) + 3.5(9.8)\sin 35^\circ = 7.7 + 19.67$ = <span class="ans">T = 27.4 N</span></li>
+    </ol></details></div></div></div>
+
+  <details class="ai" style="margin-top:24px"><summary>Further details · Generated by AI <em>not from the lecture</em></summary><div class="body">
+    <p><b>Patterns in this sheet:</b> Q1–Q2 are "net force ↔ acceleration" for one body (find ΣF or a as a vector). Q3 is equilibrium of a knot (ΣF<sub>x</sub> = 0 and ΣF<sub>y</sub> = 0, two unknowns). Q4 is the elevator: the scale reads n = m(g + a). Q5, Q6, Q7 and Q9 are connected bodies: one equation per body, add them so T cancels. Q8 is an incline with an angled push and static friction: find n first, then friction, and check which way friction points.</p>
+  </div></details>
+</section>
+
+</main>
+</div>
+</body>
+</html>

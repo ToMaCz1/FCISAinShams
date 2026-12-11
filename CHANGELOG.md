@@ -2,6 +2,17 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · Physics 1 Lecture 4 (The Laws of Motion) (2026-12-11)
+**Why:** Lecture 4 was the next Physics lecture. Free-body diagrams and "net force → acceleration" are its heart, so they got their own animations and practicals.
+- **New page `physics/lecture-04/`** (Ch. 5), course layout: 6 topics (forces & free-body diagrams · Newton's laws: equilibrium or acceleration? · normal force & the elevator · friction: smooth, rough & inclined · tension: strings & pulleys · contact force & forces as vectors) + **"Tutorial 4 · step by step"** with all 9 problems solved. Final answers match the official sheet (or carry a correction note). 12 quick-check questions in 6 quick checks, 7 tips.
+- **Tutorial learning support** (`physics/lecture-04/tutorial-data.js`): difficulty badges, Arabic translations, 5 "Solve it with me" cards (Q1, Q3, Q4, Q6, Q8) and 9 "Your turn" generators (each run 2000 times, no NaN; the official numbers reproduce the official answers; every hint/card line renders in KaTeX). About 37 new words in `physics/glossary.js` (التسارع rule kept).
+- **New in `assets/labs.js`:** animations `freeBody` (forces appear one at a time, then ΣF and a; then F = f → equilibrium), `elevator` (n vs mg while a lift speeds up, moves steadily and slows down) and `pulley` (two bodies on one string: one FBD and one equation each, add them, T cancels); practicals `netForce` (two forces, mass and starting velocity → ΣF, a; equilibrium with constant velocity) and `incline` (angle, μ, mass → n, f, a; the mass cancels). Small helpers `block`, `force`, `floorLine`.
+- **Shared fixes (all subjects):** tip boxes (`.tip`) were flex boxes, so a tip with math or bold text broke into separate pieces (L2/L3 had it, worst on phones); now normal text. The "WHAT HAPPENS / RESULT" tag in practical captions no longer squeezes into the text on phones (`.lab-cap .tag`).
+- `physics/course.js` (page, topics, slides with notes), `assets/catalog.js` (home page), `AGENTS.md` status, skills updated (L4 decisions, page vs printed slide numbers, L4 question types, testing tips).
+- Notes: **corrections** (5) — slide 26: missing brackets in the m₂ equation, and "t = 2 s" (should be 4 s); Q1 "375 m/s" (37.5); Q2 "37.5 m/s²" (37.36; the final 112 N is right); Q6 T = 26.14 N (26.74 N, as on slide 26). **Review notes** (10) — slide 19 "f3", results worked out here for slides 28, 29, 30, 38, 39; Q1 rounding; Q8 wording; Arabic terms; redrawn figures.
+
+**What to check:** https://fcis-ultimate.github.io/physics/lecture-04/?review=1 — watch the three animations (topics 1, 3, 5), open Practicals 1 and 2, answer a quick check, turn on عربي, try "Your turn" on Q6, and look at it on a phone.
+
 ## `main` · Fix: colours back to the chosen Soft slate + quadratics by factorising (2026-12-11)
 - **Bug fix:** the recolouring was run twice by mistake on 11 Dec, so every page was one shade lighter than the chosen "Soft slate" (background `#262E3A` instead of `#171C23`). All colours are back to the values in `AGENTS.md` §2.
 - **Math basics box** now uses the page background (with a thin border) instead of a lighter blue-grey.
