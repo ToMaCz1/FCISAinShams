@@ -34,7 +34,8 @@ Always use this together with **`skills/fcis-lesson/SKILL.md`**, which has the b
 | 4 | Ch. 5 | The Laws of Motion (done: `physics/lecture-04/`) | Ch. 5 |
 | 5 | Ch. 4 | Circular motion (Ch. 4) + Revision (done: `physics/lecture-05/`) | Ch. 4 |
 | 6 | Ch. 6 | Newton's laws in circular motion (done: `physics/lecture-06/`; Tutorials 6 + 7) | none for Ch. 6 |
-| 7–9 | Ch. 7–9 | Not uploaded yet (course roadmap: Work & Energy, Potential Energy, Momentum & Collisions) | — |
+| 7 | Ch. 7 | Work and Energy (done: `physics/lecture-07/`; Tutorial 8) | Ch. 7 |
+| 8–9 | Ch. 8 | Conservation of Energy (slides in Drive; Tutorial 9 is in Tutorials folder) | — |
 
 `physics/course.js` already holds every file ID found so far. Update it as new files appear.
 
@@ -119,3 +120,11 @@ Always use this together with **`skills/fcis-lesson/SKILL.md`**, which has the b
 - Components: animations `whoPulls` (three scenes, one at a time: string T = 8 N top view · flat curve f = 7840 N rear view · banked curve n sin θ, θ = 20° → 13.4 m/s; FBD first, then ΣF white to the centre) and `verticalCircle` (10 kg, r = 10 m, 14 m/s: bottom n = 294 N, top upside down n = 98 N, then v_min = 9.9 m/s with n = 0, then 7 m/s → falls). Practicals `conical` (θ, L, m → r, T, v, period; mass cancels), `vcircle` (bottom / top sitting on it / top upside down; v, r, m → n; n < 0 → leaves the seat or the track) and `flatCurve` (v, r, μ, m; needed mv²/r vs max μmg bars; too fast → slides off along the tangent). Helpers `dashLine`, `toCentre`, `lerp`.
 - Notes: **review** — slide 22 empty solution box (handwriting used), slide 27 "minimize centripetal forces" wording, slide 32 θ reference, slide 34 "v = 8 m/s" in the givens (it is T = 8 N), page 42 handwriting uses F_t for the total, problem numbering (no 8), Tutorials 6/7 have no answer sheets, redrawn figures, Arabic terms.
 - Board answers: Problem 1 → 216 N; 2 → 787 N, 0.857 m/s²; 3 → 49 N down; 4 → 8100 N; 5 → 292 N; 6 → 6.5 N; 7 → 13.4 m/s; 9 → 215 N; 10 → 8.88 N.
+
+## Lecture 7 decisions (Work and Energy, Ch. 7)
+- Slides (with notes) `1Tn4qTeZKG2jYyaw4-ShFxVmeBtbwoJmf`, 33 pages; viewer pages equal the printed slide numbers. Recording (2025) `15NRw7sWCeVTMwZFKXTFws9hkllcrT_GB`. Test bank Ch. 7 (`1hj-E0Lj4YNaW0tVeyKLxIoIQWTJ5sOTd`) + answers (`1YXfXRBvxXaQJmTfWcKopVX7KaQYx7i2m`).
+- 5 topics: Work by a constant force (2–7, 11) · Work done by gravity: horizontal, vertical & incline (8–10) · Work by a varying force: area & integration (12–17) · Hooke's law & work done by a spring (18–22) · Kinetic energy & the Work–Kinetic Energy Theorem (23–32; slide 25 proof marked "read only" → folded box). 10 quick-check questions in 5 quick checks, 5 tips.
+- **Tutorial 8** (`1OAGXbviLh7O0-pgH-IxO9-6fUjncTENR`) + official handwritten answers (`18yrUEBkGsdv0gAEZksauUu8QJ8LPuced`): 9 problems. Figures for Q5, Q6 redrawn. Question types: `constW`, `springW`, `vecKE`, `wke`, `springRamp`, `fricLoop`. 9 generators, 5 cards (Q2, Q3, Q4, Q7, Q8).
+- Components: animations `workAngle` (10 N over 4 m at 0°, 60°, 90°, 180° showing F cos θ and W bar) and `workKE` (2 kg block: +6 N pull over 2 m raises K 4 → 16 J; −6 N friction over 2 m lowers K 16 → 4 J); practicals `workArea` (Example 3 signed area + Example 4 trapezoid, drag x_i and x_f) and `springWork` (k, x_i, x_f → F_s = −kx, W_s = ½k(x_i² − x_f²), defaults match Example 5).
+- Notes: **fix** (1) — Tutorial 8 Q7(e) official answer stops at K_f = 159.5 J without solving for speed v_f = 5.65 m/s. **Review** (6) — slide 26 Example 6 blank solution worked out here (1.20 J, 5.00 m/s, 6.30 J); Q2(b) 36.86° vs 36.87°; Q5 official flips both sides' signs (same 23.6 J); Q8 sketch writes 20° and x_f² − x_i² (answers use 60° and match); Q9(c) rounded μ = 0.15 → 2.3 vs 2.29 rev; redrawn figures; Arabic terms.
+- Board answers: Ex 1 → 31.9 J, 0, 0, 31.9 J; Ex 2 → 175 J; Ex 3 → −26 J; Ex 4 → 30 J; Ex 5 → 1.2 J; Ex 6 → 1.20 J, 5.00 m/s, 6.30 J; Ex 7 → −68 J; Ex 8 → 0.6 m/s; Ex 9 → −3.3 J.

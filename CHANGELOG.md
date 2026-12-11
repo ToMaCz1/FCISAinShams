@@ -2,6 +2,18 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · Physics 1 Lecture 7 (Work and Energy, Ch. 7) + L5 sheet link fix (2026-12-11)
+**Why:** Lecture 7 (Work and Energy) was the next Physics lecture, paired with Tutorial 8 (since Tutorial 7 is the Ch. 6 sheet on Lecture 6). Also finishes the Lecture 5 broken "Tutorial 5 answers" link fix.
+- **New page `physics/lecture-07/`**, course layout: 5 topics (work by a constant force $W = F\Delta r\cos\theta$ · work done by gravity: horizontal, vertical &amp; incline · work by a varying force: area &amp; integration · Hooke's law &amp; work done by a spring · kinetic energy &amp; the Work–Kinetic Energy Theorem, with the slide-25 "read only" proof folded) and all 9 lecture examples in folded boxes. 10 quick-check questions in 5 quick checks, 5 tips.
+- **Tutorial 8 solved step by step** (9 problems) matching the official handwritten answer sheet, with direct Drive links to both sheets.
+- **Tutorial learning support** (`physics/lecture-07/tutorial-data.js`): difficulty badges, Arabic translations, 5 "Solve it with me" cards (Q2, Q3, Q4, Q7, Q8) and 9 "Your turn" generators (each run 2000 times, no NaN; official numbers reproduce the official answers). 25 new words/phrases in `physics/glossary.js` (الشغل, الطاقة الحركية, قانون هوك, ثابت الزنبرك, قوة الإرجاع; التسارع rule kept).
+- **New in `assets/labs.js`:** animations `workAngle` (10 N over 4 m at 0°, 60°, 90°, 180° showing $F\cos\theta$ and live Work bar) and `workKE` (2 kg block: +6 N pull raises $K$ from 4 to 16 J; −6 N friction lowers it back to 4 J); practicals `workArea` (Example 3 signed areas and Example 4 trapezoid, drag $x_i$ and $x_f$) and `springWork` ($k$, $x_i$, $x_f$ → $F_s = -kx$, $W_s = \tfrac12 k(x_i^2 - x_f^2)$, defaulting to Example 5).
+- **Fix in `physics/lecture-05/index.html`:** replaced the broken `data-drive="answers"` `href="#"` link with the direct Drive link to Tutorial 5 answers (2025).
+- `physics/course.js` (Lecture 7 page, topics, 2025 recording, slides with notes, Tutorial 8 + answers, Ch. 7 test bank + answers), `assets/catalog.js`, `AGENTS.md`, and `skills/fcis-physics1/SKILL.md` updated.
+- Notes: **correction** (1) — Tutorial 8 Q7(e) official answer stops at $K_f = 159.5$ J without solving for the speed $v_f = 5.65$ m/s. **Review notes** (6) — slide 26 Example 6 blank solution worked out here (1.20 J, 5.00 m/s, 6.30 J); Q2(b) 36.86° vs 36.87°; Q5 official flips both sides' signs (same 23.6 J); Q8 sketch writes 20° and $x_f^2 - x_i^2$ (final answers use 60° and match); Q9(c) rounded $\mu = 0.15 \to 2.3$ vs 2.29 rev; redrawn figures (Q5, Q6); Arabic terms.
+
+**What to check:** https://fcis-ultimate.github.io/physics/lecture-07/?review=1 — watch the two animations (topics 1 and 5), open Practicals 1 and 2, answer a quick check, turn on عربي, try "Your turn" on Q7, and check the L5 Tutorial 5 answers link.
+
 ## `main` · Physics 1 Lecture 6 (Newton's Laws in Circular Motion, Ch. 6) (2026-12-11)
 **Why:** Lecture 6 was the next Physics lecture. Its one big idea is "which real force points to the centre?", so the visuals always draw the free-body diagram first and then ΣF = mv²/r toward the centre.
 - **New page `physics/lecture-06/`**, course layout: 5 topics (ΣF = mv²/r and "F<sub>c</sub> is not a new force" · horizontal circles and the conical pendulum · vertical circles: loop, roller coaster, Ferris wheel, minimum speed √(gr) · a ball on a rope at any angle · cars on flat and banked curves) with all 9 lecture problems in folded boxes. 10 quick-check questions in 5 quick checks, 6 tips.

@@ -1433,6 +1433,263 @@
     addEventListener('resize', draw); draw();
   };
 
+  /* ================= Physics 1 · Work and Energy (Lecture 7, Ch. 7) ================= */
+
+  /* workAngle (slides 3–6): a 10 N force acts on a block over S = 4 m as θ turns through 0°, 60°, 90°, 180°.
+     Shows the projection F cos θ along S and how the sign of W = F S cos θ means gaining (+), zero (0), or losing (−) energy. */
+  Anim.workAngle = function(cv, o){
+    const F = 10, S = 4;
+    const CAP = [
+      'θ = 0° (same direction as S): F cos 0° = 10 N → W = 10 × 4 × 1 = +40 J (gains energy)',
+      'θ = 60° (angled pull): only F cos 60° = 5 N acts along S → W = 10 × 4 × 0.5 = +20 J',
+      'θ = 90° (perpendicular, like n or mg on a flat floor): F cos 90° = 0 → W = 0 J',
+      'θ = 180° (opposite S, like friction): F cos 180° = −10 N → W = −40 J (loses energy)' ];
+    const SEG = [
+      {k:'stop', d:4.4, a0:0, a1:0, i:0}, {k:'turn', d:1.3, a0:0, a1:60},
+      {k:'stop', d:4.6, a0:60, a1:60, i:1}, {k:'turn', d:1.1, a0:60, a1:90},
+      {k:'stop', d:4.6, a0:90, a1:90, i:2}, {k:'turn', d:1.5, a0:90, a1:180},
+      {k:'stop', d:4.8, a0:180, a1:180, i:3}, {k:'fade', d:.7, a0:180, a1:180} ];
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0);
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg, u] = findSeg(SEG, t), narrow = w < 560;
+      const deg = seg.a0 + (seg.a1 - seg.a0)*(seg.k === 'turn' ? ease(u) : 1), rad = deg*D2R;
+      const cosT = Math.cos(rad), W = F*S*cosT, fx = F*cosT;
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h); g.globalAlpha = seg.k === 'fade' ? 1 - u : 1;
+      const fy = h*.66, bx = narrow ? w*.44 : w*.40, bw = narrow ? 58 : 68, bh = narrow ? 38 : 44, by = fy - bh/2;
+      floorLine(g, 24, narrow ? w - 24 : w*.72, fy);
+      // displacement S arrow below the floor
+      const sx0 = bx - bw/2, sx1 = bx + (narrow ? 96 : 124);
+      force(g, [sx0, fy + 24], [sx1, fy + 24], C.muted, 'S = 4 m', [(sx0 + sx1)/2, fy + 42, 'center'], 0, 1, 2);
+      block(g, bx, by, bw, bh, 'm');
+      // force F arrow (grey) and its horizontal projection F cos θ (white if +, red if −)
+      const L = narrow ? 78 : 102, O = [bx, by], tip = [O[0] + L*Math.cos(rad), O[1] - L*Math.sin(rad)];
+      const proj = [O[0] + L*cosT, O[1]];
+      if (Math.abs(cosT) > .05){
+        const pcol = cosT > 0 ? C.ink : C.red;
+        dashLine(g, tip, proj);
+        force(g, O, proj, pcol, '', null, seg.k === 'stop' ? 10 : 0, 1, 3.5);
+        txt(g, `F cos θ = ${fx > 0 ? '+' : ''}${f1(fx, 0)} N`, (O[0] + proj[0])/2, O[1] + bh/2 + 16, pcol, narrow ? 11 : 12, 'center', true, MONO);
+      }
+      force(g, O, tip, FGREY, '', null, 0, 1, 2.8);
+      tipLabel(g, tip, [Math.cos(rad), -Math.sin(rad)], 'F = 10 N', FGREY, narrow ? 11 : 12);
+      if (deg > 2 && deg < 178){
+        arcDeg(g, O, 28, 0, deg, C.muted, 1.3);
+        const mid = (deg/2)*D2R;
+        txt(g, Math.round(deg) + '°', O[0] + 40*Math.cos(mid), O[1] - 40*Math.sin(mid) + 4, C.muted, 11, 'center', true, MONO);
+      } else if (deg >= 178){
+        arcDeg(g, O, 26, 0, 180, C.muted, 1.3);
+        txt(g, '180°', O[0], O[1] - 34, C.muted, 11, 'center', true, MONO);
+      }
+      // Work bar on right (or top-right on narrow)
+      const mx = narrow ? w - 68 : w*.84, my = narrow ? 62 : h*.24, mh = narrow ? 110 : 160, midY = my + mh/2;
+      txt(g, 'W = F S cos θ', mx, my - 12, C.muted, 11, 'center', true, MONO);
+      g.fillStyle = '#28313C'; g.fillRect(mx - 14, my, 28, mh);
+      g.strokeStyle = '#596574'; g.lineWidth = 1; g.beginPath(); g.moveTo(mx - 22, midY); g.lineTo(mx + 22, midY); g.stroke();
+      const bhW = (W/40)*(mh/2);
+      g.fillStyle = W > .5 ? C.ink : W < -.5 ? C.red : C.muted;
+      if (Math.abs(bhW) > 1) g.fillRect(mx - 14, bhW > 0 ? midY - bhW : midY, 28, Math.abs(bhW));
+      txt(g, (W > .5 ? '+' : '') + f1(W, 0) + ' J', mx, my + mh + 20, W > .5 ? C.ink : W < -.5 ? C.red : C.muted, narrow ? 13 : 15, 'center', true, MONO);
+      const stops = SEG.filter(x => x.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, 'work = F S cos θ', si >= 0 ? `${String(si+1).padStart(2,'0')} / ${String(stops.length).padStart(2,'0')}` : '', t/TOTAL, '');
+      if (seg.k === 'stop') keyCard(g, w, CAP[seg.i], 14, 14);
+      g.globalAlpha = 1;
+    };
+  };
+
+  /* workKE (slides 23–24): a 2 kg block starts at v = 2 m/s (K = 4 J).
+     Stage 1: +6 N pull over 2 m → W = +12 J → K grows 4 → 16 J (v = 4 m/s).
+     Stage 2: −6 N friction over 2 m → W = −12 J → K drops 16 → 4 J (v = 2 m/s). */
+  Anim.workKE = function(cv, o){
+    const CAP = [
+      'Start: a 2 kg block moves at v_i = 2 m/s, so K_i = ½(2)(2²) = 4 J',
+      'Positive work: F = +6 N over 2 m does W = +12 J → K_f = 4 + 12 = 16 J, so speed rises to v = 4 m/s',
+      'Negative work: friction f = 6 N opposes motion over 2 m (W = −12 J) → K drops 16 − 12 = 4 J, back to v = 2 m/s' ];
+    const SEG = [
+      {k:'stop', d:3.8, st:0, i:0}, {k:'push', d:2.2, st:1}, {k:'stop', d:5.0, st:1, i:1},
+      {k:'brake', d:2.2, st:2}, {k:'stop', d:5.2, st:2, i:2}, {k:'fade', d:.7, st:2} ];
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0);
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg, u] = findSeg(SEG, t), narrow = w < 560;
+      const e = ease(u);
+      let xFrac = .16, K = 4, v = 2, fDir = 0;
+      if (seg.k === 'push'){ xFrac = .16 + .32*e; K = 4 + 12*e; v = Math.sqrt(K); fDir = 1; }
+      else if (seg.st === 1){ xFrac = .48; K = 16; v = 4; fDir = 1; }
+      else if (seg.k === 'brake'){ xFrac = .48 + .32*e; K = 16 - 12*e; v = Math.sqrt(K); fDir = -1; }
+      else if (seg.st === 2){ xFrac = .80; K = 4; v = 2; fDir = -1; }
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h); g.globalAlpha = seg.k === 'fade' ? 1 - u : 1;
+      const fy = h*.72, bx = w*xFrac, bw = narrow ? 52 : 62, bh = narrow ? 36 : 42, by = fy - bh/2;
+      floorLine(g, 20, w - 20, fy);
+      // stage markers along the floor
+      const xA = w*.16, xB = w*.48, xC = w*.80;
+      [[xA,'0 m'],[xB,'2 m'],[xC,'4 m']].forEach(([px,lb]) => {
+        g.strokeStyle = '#3E4957'; g.lineWidth = 1; g.beginPath(); g.moveTo(px, fy); g.lineTo(px, fy + 8); g.stroke();
+        txt(g, lb, px, fy + 22, C.muted, 11, 'center', false, MONO);
+      });
+      block(g, bx, by, bw, bh, '2 kg');
+      // velocity arrow (red) above block
+      const vL = v*(narrow ? 14 : 18);
+      force(g, [bx, by - bh/2 - 14], [bx + vL, by - bh/2 - 14], C.red, `v = ${f1(v, 1)} m/s`, [bx + vL/2, by - bh/2 - 24, 'center'], 0, 1, 2.8);
+      // active force arrow
+      if (fDir === 1) force(g, [bx + bw/2 + 4, by], [bx + bw/2 + (narrow ? 46 : 60), by], C.ink, 'F = +6 N', [bx + bw/2 + (narrow ? 28 : 34), by - 12, 'center'], 10, 1, 3.2);
+      if (fDir === -1) force(g, [bx - bw/2 - 4, by], [bx - bw/2 - (narrow ? 46 : 60), by], C.red, 'f = 6 N', [bx - bw/2 - (narrow ? 28 : 34), by - 12, 'center'], 10, 1, 3.2);
+      // Kinetic energy bar at top
+      const barX = narrow ? 24 : w*.22, barW = narrow ? w - 48 : w*.56, barY = 58;
+      txt(g, `K = ½mv² = ${f1(K, 1)} J`, barX, barY - 8, C.ink, narrow ? 12 : 13, 'left', true, MONO);
+      txt(g, seg.st === 0 ? 'W_net = 0' : seg.st === 1 ? 'W = +12 J  (ΔK = +12 J)' : 'W = −12 J  (ΔK = −12 J)', barX + barW, barY - 8, seg.st === 2 ? C.red : C.muted, narrow ? 11 : 12, 'right', true, MONO);
+      g.fillStyle = '#28313C'; g.fillRect(barX, barY, barW, 14);
+      g.fillStyle = seg.st === 2 ? C.red : C.ink; g.fillRect(barX, barY, barW*(K/18), 14);
+      const stops = SEG.filter(x => x.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, 'W_net = ΔK', si >= 0 ? `${String(si+1).padStart(2,'0')} / ${String(stops.length).padStart(2,'0')}` : '', t/TOTAL, '');
+      if (seg.k === 'stop') keyCard(g, w, CAP[seg.i], 14, 14);
+      g.globalAlpha = 1;
+    };
+  };
+
+  /* workArea practical (slides 12–17): interactive F_x(x) graph with presets for Example 3 (signed areas) and Example 4 (trapezoid).
+     Student drags x_i and x_f and sees positive (above axis) and negative (below axis) areas sum to W_total. */
+  Lab.workArea = function(el, o){
+    const PRESETS = {
+      ex3: { name:'Example 3 (signed)', min:0, max:9, ymin:-10, ymax:6, xi:1, xf:8, pts:[[0,-8],[4,-8],[7,4],[9,4]] },
+      ex4: { name:'Example 4 (trapezoid)', min:0, max:15, ymin:-1, ymax:4, xi:0, xf:15, pts:[[0,0],[5,3],[10,3],[15,0]] }
+    };
+    const q = shell(el, `<div class="ctrls" style="margin-bottom:8px"><div class="pick"><span>graph</span><button type="button" class="ghost on" data-p="ex3">Example 3 (signed)</button><button type="button" class="ghost" data-p="ex4">Example 4 (trapezoid)</button></div></div>
+      <canvas width="900" height="340" data-minh="250"></canvas><div class="ctrls">
+      ${slider('xi', 'start x<sub>i</sub>', 0, 8, .5, 1)}${slider('xf', 'end x<sub>f</sub>', 1, 9, .5, 8)}</div>
+      <div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>`);
+    const cv = q('canvas'), sXi = q('[data-k=xi]'), sXf = q('[data-k=xf]');
+    let pk = 'ex3';
+    function fAt(pts, x){
+      if (x <= pts[0][0]) return pts[0][1];
+      for (let i = 0; i < pts.length - 1; i++){
+        const [x0, y0] = pts[i], [x1, y1] = pts[i + 1];
+        if (x <= x1) return y0 + (y1 - y0)*((x - x0)/(x1 - x0 || 1));
+      }
+      return pts[pts.length - 1][1];
+    }
+    function areaBetween(pts, a, b){
+      const N = 400, dx = (b - a)/N; let pos = 0, neg = 0;
+      for (let i = 0; i < N; i++){
+        const y = fAt(pts, a + (i + .5)*dx), dA = y*dx;
+        if (dA >= 0) pos += dA; else neg += dA;
+      }
+      return { pos, neg, tot: pos + neg };
+    }
+    function setPreset(k){
+      pk = k; const P = PRESETS[k];
+      sXi.min = P.min; sXi.max = P.max - 1; sXi.value = P.xi;
+      sXf.min = P.min + 1; sXf.max = P.max; sXf.value = P.xf;
+      el.querySelectorAll('[data-p]').forEach(b => b.classList.toggle('on', b.dataset.p === k));
+      draw();
+    }
+    function draw(){
+      const P = PRESETS[pk];
+      let xi = +sXi.value, xf = +sXf.value;
+      if (xf <= xi){ xf = Math.min(P.max, xi + .5); sXf.value = xf; }
+      q('[data-o=xi]').textContent = f1(xi, 1) + ' m'; q('[data-o=xf]').textContent = f1(xf, 1) + ' m';
+      const [g, w, h] = fit(cv); g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      const pad = { l:46, r:20, t:22, b:36 }, pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+      const X = x => pad.l + (x - P.min)/(P.max - P.min)*pw;
+      const Y = y => pad.t + (P.ymax - y)/(P.ymax - P.ymin)*ph;
+      const y0 = Y(0);
+      // grid & axes
+      g.strokeStyle = '#252E38'; g.lineWidth = 1;
+      for (let gx = Math.ceil(P.min); gx <= P.max; gx += (P.max > 10 ? 5 : 1)){
+        g.beginPath(); g.moveTo(X(gx), pad.t); g.lineTo(X(gx), h - pad.b); g.stroke();
+        txt(g, String(gx), X(gx), h - pad.b + 16, C.muted, 11, 'center', false, MONO);
+      }
+      const ystep = P.ymax - P.ymin > 8 ? 4 : 1;
+      for (let gy = Math.ceil(P.ymin/ystep)*ystep; gy <= P.ymax; gy += ystep){
+        g.beginPath(); g.moveTo(pad.l, Y(gy)); g.lineTo(w - pad.r, Y(gy)); g.stroke();
+        txt(g, String(gy), pad.l - 8, Y(gy) + 4, C.muted, 11, 'right', false, MONO);
+      }
+      // shaded area strips between xi and xf
+      const N = 180, dx = (xf - xi)/N;
+      for (let i = 0; i < N; i++){
+        const xm = xi + (i + .5)*dx, y = fAt(P.pts, xm), px = X(xi + i*dx), px2 = X(xi + (i + 1)*dx);
+        g.fillStyle = y >= 0 ? 'rgba(196,205,215,.22)' : 'rgba(231,119,111,.25)';
+        g.fillRect(px, Math.min(y0, Y(y)), Math.max(1, px2 - px + .4), Math.abs(Y(y) - y0));
+      }
+      // axes
+      g.strokeStyle = '#596574'; g.lineWidth = 1.6;
+      g.beginPath(); g.moveTo(pad.l, y0); g.lineTo(w - pad.r, y0); g.moveTo(pad.l, pad.t); g.lineTo(pad.l, h - pad.b); g.stroke();
+      txt(g, 'F_x (N)', pad.l + 4, pad.t - 6, C.muted, 11, 'left', true, MONO);
+      txt(g, 'x (m)', w - pad.r, y0 - 6, C.muted, 11, 'right', true, MONO);
+      // curve
+      g.strokeStyle = C.ink; g.lineWidth = 2.6; g.beginPath();
+      P.pts.forEach(([px, py], i) => i ? g.lineTo(X(px), Y(py)) : g.moveTo(X(px), Y(py)));
+      g.stroke();
+      // x_i and x_f markers
+      [[xi, 'x_i'], [xf, 'x_f']].forEach(([xv, lb]) => {
+        dashLine(g, [X(xv), pad.t], [X(xv), h - pad.b], C.red, 1.3);
+        txt(g, lb, X(xv), pad.t + 12, C.red, 11, 'center', true, MONO);
+      });
+      const A = areaBetween(P.pts, xi, xf);
+      q('.readout').innerHTML = `<div><b>above axis (+)</b>+${f1(A.pos, 1)} J</div><div><b>below axis (−)</b>${f1(A.neg, 1)} J</div><div><b>total work W</b>${f1(A.tot, 1)} J</div>`;
+      const msg = A.neg < -0.05
+        ? `Area above the x-axis is positive (+${f1(A.pos, 1)} J) and area below is negative (${f1(A.neg, 1)} J). Add them with their signs: W = ${f1(A.pos, 1)} + (${f1(A.neg, 1)}) = <b>${f1(A.tot, 1)} J</b>.`
+        : `From x = ${f1(xi, 1)} m to ${f1(xf, 1)} m, F<sub>x</sub> stays above the axis, so every piece of area is positive: W = <b>${f1(A.tot, 1)} J</b>.`;
+      q('[data-verdict]').innerHTML = `<span class="tag">RESULT</span><div>${msg}</div>`;
+    }
+    el.addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) setPreset(b.dataset.p); });
+    el.addEventListener('input', draw); addEventListener('resize', draw); setPreset('ex3');
+  };
+
+  /* springWork practical (slides 18–22): Hooke's law F_s = −kx and W_s = ½k(x_i² − x_f²).
+     Defaults match Example 5 (k = 60 N/m, x_i = −0.2 m, x_f = 0 → W_s = +1.2 J). */
+  Lab.springWork = function(el, o){
+    const q = shell(el, `<canvas width="900" height="360" data-minh="270"></canvas><div class="ctrls">
+      ${slider('k', 'spring k', 20, 200, 10, o.k ?? 60)}${slider('xi', 'start x<sub>i</sub>', -.4, .4, .05, o.xi ?? -.2)}${slider('xf', 'end x<sub>f</sub>', -.4, .4, .05, o.xf ?? 0)}</div>
+      <div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>`);
+    const cv = q('canvas');
+    function draw(){
+      const k = +q('[data-k=k]').value, xi = +q('[data-k=xi]').value, xf = +q('[data-k=xf]').value;
+      q('[data-o=k]').textContent = k + ' N/m'; q('[data-o=xi]').textContent = f1(xi, 2) + ' m'; q('[data-o=xf]').textContent = f1(xf, 2) + ' m';
+      const Ws = .5*k*(xi*xi - xf*xf), Fs = -k*xf;
+      const [g, w, h] = fit(cv); g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      const narrow = w < 560, fy = h*.62, wallX = 28, eqX = w*.54, scale = Math.min(w*.34, 180)/.4;
+      const xI = eqX + xi*scale, xF = eqX + xf*scale, bw = narrow ? 38 : 46, bh = narrow ? 32 : 38, by = fy - bh/2;
+      // wall + floor + equilibrium line
+      g.fillStyle = '#28313C'; g.fillRect(wallX - 10, fy - 70, 10, 72);
+      g.strokeStyle = '#596574'; g.lineWidth = 2; g.beginPath(); g.moveTo(wallX, fy - 70); g.lineTo(wallX, fy); g.stroke();
+      floorLine(g, wallX, w - 20, fy);
+      dashLine(g, [eqX, 24], [eqX, fy + 16], '#596574', 1.2);
+      txt(g, 'x = 0 (equilibrium)', eqX, 20, C.muted, 11, 'center', true, MONO);
+      // ghost block at x_i
+      if (Math.abs(xi - xf) > .01){
+        g.save(); g.setLineDash([4, 4]); g.strokeStyle = '#596574'; g.lineWidth = 1.4;
+        g.strokeRect(xI - bw/2, by - bh/2, bw, bh); g.restore();
+        txt(g, 'x_i', xI, fy + 20, C.muted, 11, 'center', true, MONO);
+      }
+      // zigzag spring from wall to left face of block at xF
+      const sx0 = wallX, sx1 = xF - bw/2, coils = 10, amp = 10;
+      g.strokeStyle = '#9DA8B5'; g.lineWidth = 2; g.beginPath(); g.moveTo(sx0, by); g.lineTo(sx0 + 12, by);
+      const span = Math.max(20, sx1 - sx0 - 24);
+      for (let i = 0; i <= coils; i++){
+        const px = sx0 + 12 + (i/coils)*span, py = i === 0 || i === coils ? by : by + (i % 2 ? -amp : amp);
+        g.lineTo(px, py);
+      }
+      g.lineTo(sx1, by); g.stroke();
+      block(g, xF, by, bw, bh, 'm');
+      txt(g, 'x_f', xF, fy + 34, C.ink, 11, 'center', true, MONO);
+      // restoring force arrow F_s = -k x_f (always toward x = 0)
+      if (Math.abs(Fs) > .5){
+        const fL = Math.min(86, Math.max(24, Math.abs(Fs)*1.2)), dir = Fs > 0 ? 1 : -1;
+        force(g, [xF, by - bh/2 - 14], [xF + dir*fL, by - bh/2 - 14], C.red, `F_s = ${f1(Fs, 1)} N`, [xF + dir*fL/2, by - bh/2 - 24, 'center'], 8, 1, 3);
+      } else {
+        txt(g, 'F_s = 0 at equilibrium', xF, by - bh/2 - 18, C.muted, 11, 'center', true, MONO);
+      }
+      // displacement arrow x_i → x_f
+      if (Math.abs(xF - xI) > 8) force(g, [xI, fy + 48], [xF, fy + 48], C.ink, '', null, 0, 1, 2);
+      txt(g, `state at x_f: ${xf > .005 ? 'stretched (+x)' : xf < -.005 ? 'compressed (−x)' : 'at rest (x = 0)'}`, 14, h - 14, C.muted, 11, 'left', false, MONO);
+      q('.readout').innerHTML = `<div><b>F<sub>s</sub> at x<sub>f</sub> = −kx<sub>f</sub></b>${f1(Fs, 1)} N</div><div><b>spring work W<sub>s</sub></b>${Ws > 0 ? '+' : ''}${f1(Ws, 2)} J</div><div><b>external work −W<sub>s</sub></b>${-Ws > 0 ? '+' : ''}${f1(-Ws, 2)} J</div>`;
+      const msg = Math.abs(xi - xf) < 1e-6 ? `x<sub>f</sub> = x<sub>i</sub>: the block ends where it started, so W<sub>s</sub> = 0 (slide 21).`
+        : `W<sub>s</sub> = ½k(x<sub>i</sub>² − x<sub>f</sub>²) = ½(${k})((${f1(xi,2)})² − (${f1(xf,2)})²) = <b>${Ws > 0 ? '+' : ''}${f1(Ws, 2)} J</b>. `
+          + (Ws > 0 ? `Moving closer to x = 0: the spring pulls in the direction of motion, so W<sub>s</sub> is positive.` : Ws < 0 ? `Moving further from x = 0: the spring pulls against the motion, so W<sub>s</sub> is negative.` : `Same distance from x = 0 on both sides (|x<sub>i</sub>| = |x<sub>f</sub>|), so the positive and negative halves cancel: W<sub>s</sub> = 0.`);
+      q('[data-verdict]').innerHTML = `<span class="tag">RESULT</span><div>${msg}</div>`;
+    }
+    el.addEventListener('input', draw); addEventListener('resize', draw); draw();
+  };
+
   /* ================= Probability & Statistics ================= */
   function die(g, cx, cy, s, n, col){ // small die face with n pips
     const r = s*.18, x = cx-s/2, y = cy-s/2; g.save(); g.strokeStyle = col; g.lineWidth = 1.4; g.fillStyle = '#101419';
@@ -2179,7 +2436,7 @@
     };
   };
 
-  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, functionMachine:300, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420 };
+  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, functionMachine:300, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360 };
   Anim.mount = function(box, name, opts, extra){
     const hd = document.createElement('div'); hd.className = 'anim-head';
     hd.innerHTML = (box.dataset.title ? '<b>' + box.dataset.title + '</b>' : '') + (box.dataset.what ? '<span>' + box.dataset.what + '</span>' : '');

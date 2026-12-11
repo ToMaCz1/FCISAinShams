@@ -45,7 +45,13 @@ window.COURSE = {
                 ["t-vertical", "Vertical circles: loop, roller coaster & Ferris wheel"], ["t-rope", "A ball on a rope: any angle in a vertical circle"],
                 ["t-curves", "Cars on curves: flat (friction) & banked"], ["t-tutorial6", "Tutorial 6 (revision) · step by step"], ["t-tutorial", "Tutorial 7 (Ch. 6) · step by step"] ] },
     // Tutorial 7 is the Ch. 6 (circular motion) sheet, so it is solved on the Lecture 6 page (tutorial2 above).
-    { n: 7, title: "Not uploaded yet", files: {} },
+    { n: 7, title: "Work and Energy", ch: "Ch. 7", page: "physics/lecture-07/",
+      files: { video: ["15NRw7sWCeVTMwZFKXTFws9hkllcrT_GB", "Recording (2025)"], slides: ["1Tn4qTeZKG2jYyaw4-ShFxVmeBtbwoJmf", "Slides (with notes)"],
+               tutorial: ["1OAGXbviLh7O0-pgH-IxO9-6fUjncTENR", "Tutorial 8"], answers: ["18yrUEBkGsdv0gAEZksauUu8QJ8LPuced", "Tutorial 8 answers"],
+               bank: ["1hj-E0Lj4YNaW0tVeyKLxIoIQWTJ5sOTd", "Test bank · Ch. 7"], bankAns: ["1YXfXRBvxXaQJmTfWcKopVX7KaQYx7i2m", "Test bank · Ch. 7 answers"] },
+      topics: [ ["t-work", "Work by a constant force: W = F Δr cos θ"], ["t-gravity", "Work done by gravity: horizontal, vertical & incline"],
+                ["t-varying", "Work by a varying force: area & integration"], ["t-spring", "Hooke's law & work done by a spring"],
+                ["t-ke", "Kinetic energy & the Work–Kinetic Energy Theorem"], ["t-tutorial", "Tutorial 8 · step by step"] ] },
     { n: 8, title: "Not uploaded yet", files: {} },
     { n: 9, title: "Not uploaded yet", files: {} }
   ],

@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics 1 · Lecture 7 · Work and Energy — FCIS Study Hub</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="../../assets/course.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../course.js"></script>
+<script defer src="../../assets/mathbasics.js"></script>
+<script defer src="../../assets/labs.js"></script>
+<script defer src="../../assets/lesson.js"></script>
+<script defer src="../../assets/course.js"></script>
+<link rel="stylesheet" href="../../assets/learn.css">
+<script defer src="../glossary.js"></script>
+<script defer src="tutorial-data.js"></script>
+<script defer src="../../assets/difficulty.js"></script>
+<script defer src="../../assets/glossary-ui.js"></script>
+<script defer src="../../assets/thinkcard.js"></script>
+<script defer src="../../assets/practice.js"></script>
+</head>
+<body data-lecture="7">
+
+<header class="top">
+  <a class="brand" href="../../" style="text-decoration:none">FCIS <b>/</b> Study Hub</a>
+  <div class="crumbs">Year 1 · <span>Physics 1</span> · Lecture 7</div>
+  <div class="ctools" style="margin-left:auto;display:flex;gap:8px"></div>
+</header>
+
+<div class="cwrap">
+<nav class="cside" aria-label="Course"></nav>
+
+<main class="cmain">
+
+  <div class="lhead">
+    <div><div class="kicker">Lecture 7 · Chapter 7</div><h1>Work and Energy</h1></div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="notes-intro"><h2>Key notes</h2><span>Only from the lecture slides · constant forces, varying forces, springs, and the Work–Kinetic Energy Theorem · solved Tutorial 8</span></div>
+  <p class="muted">Slide numbers are the page numbers of the viewer ("Slides (with notes)", 33 pages; viewer pages match the printed slide numbers).</p>
+
+  <!-- 1 ─────────────────────────────── -->
+  <section class="topic" id="t-work">
+    <h2><span class="tn">01</span>Work by a constant force: W = F Δr cos θ</h2>
+    <span class="src">Slides 2–7, 11</span>
+    <ul class="pts">
+      <li><b>Work</b> is the energy moved to or from an object by a force acting along a displacement (slide 3).</li>
+      <li>Remember the <b>dot product</b> from Lecture 2 (slide 4): $\vec A \cdot \vec B = AB\cos\theta$. Since force $\vec F$ and displacement $\Delta\vec r$ (also written $S$) are both vectors, work is their dot product.</li>
+      <li>Work is a <b>scalar</b> quantity (size and sign only, no direction). Its SI unit is the <b>Joule</b> ($\text{J} = \text{N}\cdot\text{m}$).</li>
+    </ul>
+    <div class="eqrow">
+      <div class="eq"><div class="lbl">Constant force (slides 3–4)</div>$$W = F\,\Delta r\cos\theta = \vec F \cdot \Delta\vec r$$</div>
+      <div class="eq"><div class="lbl">Multiple constant forces (slide 7)</div>$$W_{\text{total}} = \Sigma W = W_1 + W_2 + \dots = (\Sigma F_x)\,S$$</div>
+    </div>
+    <div class="pair">
+      <div>
+        <p><b>What the sign of work means</b> (slides 4–6)</p>
+        <ul class="pts">
+          <li><b>$\theta = 0^\circ$ (same direction as $S$):</b> $\cos 0^\circ = +1 \Rightarrow W = +FS$ (<b>gaining energy</b>).</li>
+          <li><b>$\theta = 90^\circ$ (perpendicular to $S$):</b> $\cos 90^\circ = 0 \Rightarrow W = 0$ (e.g. normal force $W_n = 0$).</li>
+          <li><b>$\theta = 180^\circ$ (opposite $S$):</b> $\cos 180^\circ = -1 \Rightarrow W = -FS$ (<b>losing energy</b>, e.g. friction $W_f = -fS$).</li>
+        </ul>
+        <div class="key"><span class="tag">KEY POINT</span><div>$\theta$ is always the angle between $\vec F$ and the displacement $\Delta\vec r$. Any force perpendicular to the motion does <b>zero</b> work — cross it out first (slide 7).</div></div>
+      </div>
+      <figure><div data-anim="workAngle" data-title="How the angle θ sets the sign of work" data-what="A 10 N force acts on a block over S = 4 m as θ turns through 0°, 60°, 90° and 180°. White/red along the floor = F cos θ (the only part that does work); the bar on the right shows W = F S cos θ."></div><figcaption>grey = F · white = +F cos θ · red = −F cos θ</figcaption></figure>
+    </div>
+    <details class="more"><summary>Example 1 (slide 11): block pushed at 25° below horizontal</summary><div class="in">
+      <p>A block of mass $2.50$ kg is pushed $2.20$ m along a frictionless horizontal table by a constant $16.0$-N force directed $25.0^\circ$ below the horizontal. Determine the work done by (a) the applied force, (b) the normal force, (c) the gravitational force, and (d) the total work.</p>
+      <ol class="steps">
+        <li><b>Givens:</b> $m = 2.5$ kg, $S = \Delta r = 2.2$ m, $F = 16$ N, $\theta = 25^\circ$ (between $\vec F$ and horizontal $S$).</li>
+        <li><b>(a) Applied force:</b> $W_F = F\Delta r\cos\theta = 16 \times 2.2 \times \cos 25^\circ =$ <span class="ans">31.9 J</span></li>
+        <li><b>(b) Normal force:</b> $n$ is up, $S$ is right ($\theta = 90^\circ$): $W_n = n(2.2)\cos 90^\circ =$ <span class="ans">0 J</span></li>
+        <li><b>(c) Gravity:</b> $mg$ is down, $S$ is right ($\theta = 270^\circ$): $W_g = mg(2.2)\cos 270^\circ =$ <span class="ans">0 J</span></li>
+        <li><b>(d) Total work:</b> $W_{\text{total}} = W_F + W_n + W_g = 31.9 + 0 + 0 =$ <span class="ans">31.9 J</span></li>
+      </ol>
+    </div></details>
+    <div class="tip">Notice in Example 1 that $m = 2.50$ kg was never used! When a force is given directly and the surface is smooth, only $F$, $\Delta r$ and $\theta$ enter $W = F\Delta r\cos\theta$.</div>
+    <div class="qc" data-title="Topic 1">
+      <div class="qc-q"><p>A block slides across a rough horizontal floor. Which statement about the work done by the normal force $n$ and friction $f$ is right?</p><ol>
+        <li data-why="The normal force is at 90° to the horizontal displacement, so cos 90° = 0 (slide 5).">$W_n > 0$ and $W_f < 0$</li>
+        <li data-ok data-why="n is perpendicular to S (W_n = 0) and friction opposes S at 180° (W_f = −fS < 0) (slides 5, 7).">$W_n = 0$ and $W_f < 0$</li>
+        <li data-why="Friction always opposes the motion, so θ = 180° and cos 180° = −1, never +1.">$W_n = 0$ and $W_f > 0$</li></ol></div>
+      <div class="qc-q"><p>What does negative work ($W < 0$) mean?</p><ol>
+        <li data-why="Work is a scalar — it has no direction (slide 4).">The work vector points in the −x direction</li>
+        <li data-ok data-why="Slide 4: +ve work means gaining energy; −ve work means losing energy.">The object is losing energy</li>
+        <li data-why="Zero work means no energy transfer; negative work means energy is taken out.">No energy is transferred</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 2 ─────────────────────────────── -->
+  <section class="topic" id="t-gravity">
+    <h2><span class="tn">02</span>Work done by gravity: horizontal, vertical &amp; incline</h2>
+    <span class="src">Slides 8–10</span>
+    <ul class="pts">
+      <li>Gravity always pulls straight down with force $F_g = mg$. Its work depends only on how the displacement compares with "down".</li>
+    </ul>
+    <div class="tablewrap"><table class="cmp">
+      <thead><tr><th>Motion</th><th>Angle between $mg$ and $S$</th><th>Work by gravity $W_g$</th><th>Examples (slides 8–10)</th></tr></thead>
+      <tbody>
+        <tr><td><b>Horizontal</b></td><td>$90^\circ$ (perpendicular)</td><td>$W_g = 0$</td><td>Block sliding on a flat table</td></tr>
+        <tr><td><b>Vertical up</b> ($S = h$)</td><td>$180^\circ$ (opposite)</td><td>$W_g = -mgh$</td><td>Elevator going up · ball thrown upward</td></tr>
+        <tr><td><b>Vertical down</b> ($S = h$)</td><td>$0^\circ$ (same way)</td><td>$W_g = +mgh$</td><td>Elevator going down · orange falling</td></tr>
+        <tr><td><b>Down an incline</b> (angle $\theta$)</td><td>component $+mg\sin\theta$ along $S$</td><td>$W_g = +mg\sin\theta \cdot S$</td><td>Block sliding down a ramp</td></tr>
+        <tr><td><b>Up an incline</b> (angle $\theta$)</td><td>component $-mg\sin\theta$ along $S$</td><td>$W_g = -mg\sin\theta \cdot S$</td><td>Crate pulled up a ramp</td></tr>
+      </tbody>
+    </table></div>
+    <div class="key"><span class="tag">KEY POINT</span><div>On an incline (slide 10), split $mg$ into $mg\cos\theta$ (perpendicular to the ramp → <b>cross it out, zero work</b>) and $mg\sin\theta$ (along the ramp). Going <b>down</b> gives $+mg\sin\theta \cdot S$; going <b>up</b> gives $-mg\sin\theta \cdot S$.</div></div>
+    <div class="tip">Don't mix up $\cos$ and $\sin$ on a ramp: the incline angle $\theta$ is between the ramp and the horizontal, so the part of $mg$ <b>along</b> the ramp is always $mg\sin\theta$.</div>
+    <div class="qc" data-title="Topic 2">
+      <div class="qc-q"><p>A 2 kg orange falls straight down through a height of 5 m. What is the work done by gravity?</p><ol>
+        <li data-ok data-why="Gravity and displacement are both downward, so W_g = +mgh = 2 × 9.8 × 5 = +98 J (slide 9).">$+98$ J</li>
+        <li data-why="Negative is for upward motion (gravity opposes it). Here the orange falls downward.">$-98$ J</li>
+        <li data-why="W_g = 0 only for horizontal displacement.">0 J</li></ol></div>
+      <div class="qc-q"><p>A crate is pulled a distance $S$ <b>up</b> a ramp tilted at angle $\theta$ to the horizontal. What is $W_g$?</p><ol>
+        <li data-why="mg cos θ is perpendicular to the ramp, so it does zero work (slide 10).">$-mg\cos\theta \cdot S$</li>
+        <li data-why="The crate moves up while mg sin θ pulls down the ramp, so the sign must be negative.">$+mg\sin\theta \cdot S$</li>
+        <li data-ok data-why="mg sin θ points down the ramp, opposite to the upward displacement S (slide 10).">$-mg\sin\theta \cdot S$</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 3 ─────────────────────────────── -->
+  <section class="topic" id="t-varying">
+    <h2><span class="tn">03</span>Work by a varying force: area &amp; integration</h2>
+    <span class="src">Slides 12–17</span>
+    <ul class="pts">
+      <li>For a constant $10$-N force from $x_1 = 5$ m to $x_2 = 17$ m (slide 12), $W = 10 \times 12 = 120$ J — the exact <b>area of the rectangle</b> under the $F$ vs. $x$ line.</li>
+      <li>When $F$ <b>varies with $x$</b>, $W = F\Delta r\cos\theta$ no longer applies directly (slide 13). Chop the path into tiny strips of width $\Delta x$ and height $F_x$, add them ($\Sigma F_x\Delta x$), and let $\Delta x \to 0$ (slide 14):</li>
+    </ul>
+    <div class="eq"><div class="lbl">Varying force (slide 14)</div>$$W = \lim_{\Delta x \to 0}\sum_{x_i}^{x_f} F_x\,\Delta x = \int_{x_i}^{x_f} F_x\,dx = \text{signed area under } F_x(x)$$</div>
+    <ul class="pts">
+      <li><b>Graph rule</b> (slides 16–17): split the graph into simple shapes (rectangles, triangles, trapezoids). Area <b>above</b> the $x$-axis is <b>positive</b>; area <b>below</b> the $x$-axis is <b>negative</b>.</li>
+      <li><b>Integration rule</b> (handwriting, slide 15): 1. increment the power · 2. divide by the new power · 3. substitute the endpoints ($F(x_f) - F(x_i)$).</li>
+    </ul>
+    <div data-lab="workArea" data-num="1" data-title="Work as signed area under F(x)" data-what="Switch between Example 3 (areas above and below the axis) and Example 4 (trapezoid), then drag x<sub>i</sub> and x<sub>f</sub> to see how positive and negative areas add up to W<sub>total</sub>." data-predict="In Example 3 from x = 1 to x = 8 m, is the total work positive or negative?" data-reveal="Negative (−26 J): the area below the axis (−32 J) is much bigger than the area above (+6 J)."></div>
+    <details class="more"><summary>Example 2 (slide 15): integrate F(x) = 3x² + 2x + 5</summary><div class="in">
+      <p>Let $F(x) = 3x^2 + 2x + 5$ (N). Find the total work done between $x = 0$ and $x = 5$ m.</p>
+      <ol class="steps">
+        <li>Set up the integral: $W = \displaystyle\int_0^5 (3x^2 + 2x + 5)\,dx$</li>
+        <li>Integrate term by term (increment power, divide by new power): $$\left[\frac{3x^3}{3} + \frac{2x^2}{2} + 5x\right]_0^5 = \left[x^3 + x^2 + 5x\right]_0^5$$</li>
+        <li>Substitute endpoints: $(5^3 + 5^2 + 5\cdot 5) - (0 + 0 + 0) = 125 + 25 + 25 =$ <span class="ans">175 J</span></li>
+      </ol>
+    </div></details>
+    <details class="more"><summary>Example 3 (slide 16): F(x) graph with negative and positive areas</summary><div class="in">
+      <p>Find the total work done by the force $F_x$ from $x = 1$ m to $x = 8$ m.</p>
+      <figure class="qfig">
+        <svg viewBox="0 0 260 155" width="260" height="155" role="img" style="max-width:100%;height:auto" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" stroke="currentColor">
+          <line x1="36" y1="62" x2="245" y2="62" stroke-width="1.2"/><line x1="36" y1="14" x2="36" y2="142" stroke-width="1.2"/>
+          <text x="242" y="56" text-anchor="end" stroke="none">x (m)</text><text x="42" y="18" stroke="none">F_x (N)</text>
+          <text x="30" y="34" text-anchor="end" stroke="none">4</text><text x="30" y="65" text-anchor="end" stroke="none">0</text><text x="30" y="130" text-anchor="end" stroke="none">-8</text>
+          <polyline points="36,126 124,126 190,30 234,30" fill="none" stroke-width="2.2"/>
+          <line x1="58" y1="62" x2="58" y2="126" stroke-dasharray="3 3" stroke-width="1"/><text x="58" y="56" text-anchor="middle" stroke="none">1</text>
+          <line x1="124" y1="62" x2="124" y2="126" stroke-dasharray="3 3" stroke-width="1"/><text x="124" y="56" text-anchor="middle" stroke="none">4</text>
+          <text x="168" y="74" text-anchor="middle" stroke="none">6</text>
+          <line x1="190" y1="30" x2="190" y2="62" stroke-dasharray="3 3" stroke-width="1"/><text x="190" y="74" text-anchor="middle" stroke="none">7</text>
+          <line x1="212" y1="30" x2="212" y2="62" stroke-dasharray="3 3" stroke-width="1"/><text x="212" y="74" text-anchor="middle" stroke="none">8</text>
+          <text x="90" y="100" text-anchor="middle" stroke="none">1</text><text x="140" y="88" text-anchor="middle" stroke="none">2</text><text x="182" y="52" text-anchor="middle" stroke="none">3</text><text x="201" y="48" text-anchor="middle" stroke="none">4</text>
+        </svg>
+        <figcaption>Example 3 graph (slide 16, redrawn)</figcaption>
+      </figure>
+      <ol class="steps">
+        <li><b>Region 1</b> ($x = 1 \to 4$, rectangle below): $W_1 = (-8)(3) = -24$ J</li>
+        <li><b>Region 2</b> ($x = 4 \to 6$, triangle below): $W_2 = \tfrac12(-8)(2) = -8$ J</li>
+        <li><b>Region 3</b> ($x = 6 \to 7$, triangle above): $W_3 = \tfrac12(4)(1) = +2$ J</li>
+        <li><b>Region 4</b> ($x = 7 \to 8$, rectangle above): $W_4 = (4)(1) = +4$ J</li>
+        <li><b>Total:</b> $W_{\text{total}} = -24 - 8 + 2 + 4 =$ <span class="ans">−26 J</span></li>
+      </ol>
+    </div></details>
+    <details class="more"><summary>Example 4 (slide 17): trapezoid F(x) graph (two ways)</summary><div class="in">
+      <p>Find the work done from $x = 0$ to $5$ m, $5$ to $10$ m, and $10$ to $15$ m, then the total work ($F_x$ rises linearly $0 \to 3$ N on $[0,5]$, stays $3$ N on $[5,10]$, drops $3 \to 0$ N on $[10,15]$).</p>
+      <ol class="steps">
+        <li>$x = 0 \to 5$: triangle $W_1 = \tfrac12(5)(3) =$ <span class="ans">7.5 J</span></li>
+        <li>$x = 5 \to 10$: rectangle $W_2 = (5)(3) =$ <span class="ans">15 J</span></li>
+        <li>$x = 10 \to 15$: triangle $W_3 = \tfrac12(5)(3) =$ <span class="ans">7.5 J</span></li>
+        <li><b>Total:</b> $W_{\text{total}} = 7.5 + 15 + 7.5 =$ <span class="ans">30 J</span></li>
+        <li><b>Trapezoid shortcut (handwriting):</b> $W_{\text{total}} = \tfrac12(b_1 + b_2)\,h = \tfrac12(5 + 15)(3) =$ <span class="ans">30 J</span></li>
+      </ol>
+    </div></details>
+    <div class="tip">Whenever a graph goes below the $x$-axis, keep the minus sign on its height (like $-8$ in Example 3). Never treat area below the axis as positive!</div>
+    <div class="qc" data-title="Topic 3">
+      <div class="qc-q"><p>Why can't you use $W = F\Delta r\cos\theta$ for a varying force $F(x)$?</p><ol>
+        <li data-ok data-why="Slide 13: W = F Δr cos θ requires F to be constant; when F changes with x, you integrate F_x dx (take the area under the curve).">Because $F$ is not constant over the displacement</li>
+        <li data-why="The angle can still be 0° even when the size of F changes.">Because $\theta$ is always $90^\circ$</li>
+        <li data-why="Work is still measured in Joules for any force.">Because the unit is no longer Joules</li></ol></div>
+      <div class="qc-q"><p>On an $F_x$ vs. $x$ graph, a region of area $12$ J lies <b>below</b> the $x$-axis and a region of $5$ J lies <b>above</b> it. What is the total work?</p><ol>
+        <li data-why="Area below the x-axis is negative, not positive.">$+17$ J</li>
+        <li data-ok data-why="Signed area: +5 + (−12) = −7 J (slide 16).">$-7$ J</li>
+        <li data-why="Check the signs: 5 − 12 = −7, not +7.">$+7$ J</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 4 ─────────────────────────────── -->
+  <section class="topic" id="t-spring">
+    <h2><span class="tn">04</span>Hooke's law &amp; work done by a spring</h2>
+    <span class="src">Slides 18–22</span>
+    <ul class="pts">
+      <li>Every spring has a <b>spring constant</b> (stiffness) $k$ in <b>N/m</b> (depends on material, shape and size; bigger $k$ = stiffer spring, slide 18).</li>
+      <li>The relaxed (normal / equilibrium) position is $x = 0$. Always measure $x$ from $x = 0$, not from the previous position (slide 20).</li>
+      <li><b>Hooke's law</b> (slides 19–20): the spring's restoring force is proportional to $x$ and always points <b>back toward $x = 0$</b> (opposite to the stretch or compression):
+        stretched ($x > 0$) → $F_s < 0$ · compressed ($x < 0$) → $F_s > 0$.</li>
+      <li>Since $F_s = -kx$ varies with $x$, we integrate from $x_i$ to $x_f$ (slide 21):
+        $$W_s = \int_{x_i}^{x_f} (-kx)\,dx = -\frac{1}{2}k\left[x^2\right]_{x_i}^{x_f} = \frac{1}{2}k\left(x_i^2 - x_f^2\right)$$</li>
+    </ul>
+    <div class="eqrow">
+      <div class="eq"><div class="lbl">Hooke's law (slide 20)</div>$$F_s = -kx$$</div>
+      <div class="eq"><div class="lbl">Work done BY the spring (slide 21)</div>$$W_s = \frac{1}{2}k\left(x_i^2 - x_f^2\right)$$</div>
+    </div>
+    <div class="key"><span class="tag">KEY POINT</span><div>If the block ends where it began ($x_f = x_i$), then $W_s = 0$ (slide 21). And watch who does the work: work done <b>by the spring</b> is $\tfrac12 k(x_i^2 - x_f^2)$; work done <b>by an external agent</b> to stretch/compress it is the opposite sign, $W_{\text{ext}} = \tfrac12 k(x_f^2 - x_i^2)$ (Tutorial 8 Q3).</div></div>
+    <div data-lab="springWork" data-num="2" data-title="Hooke's law & spring work" data-what="Starts with Example 5 (k = 60 N/m, x<sub>i</sub> = −0.20 m → x<sub>f</sub> = 0). Move x<sub>i</sub> and x<sub>f</sub> to see F<sub>s</sub> always point back toward x = 0, and see when W<sub>s</sub> is positive, negative or zero." data-predict="If a spring is stretched from x = 0 to x = +0.20 m, is the work done BY the spring positive or negative?" data-reveal="Negative (−1.2 J): the spring pulls left while the block moves right."></div>
+    <details class="more"><summary>Example 5 (slide 22): compressed spring returning to equilibrium</summary><div class="in">
+      <p>If the spring constant $k = 60$ N/m, how much work is done by the force of the spring as the object moves from $x_i = -0.2$ m to $x_f = 0$?</p>
+      <ol class="steps">
+        <li>$W_s = \tfrac12 k(x_i^2 - x_f^2) = \tfrac12(60)\big((-0.2)^2 - 0^2\big) = 30(0.04) =$ <span class="ans">1.2 J</span>
+          <div class="mb" data-mb="squareNeg">$(-0.2)^2 = +0.04$ (squaring a negative gives a positive).</div></li>
+      </ol>
+    </div></details>
+    <div class="tip">Always convert cm to m before plugging $x$ into $W_s = \tfrac12 k(x_i^2 - x_f^2)$! Because $x$ is squared, forgetting $10\text{ cm} = 0.10\text{ m}$ makes your answer $10\,000$ times too big.</div>
+    <div class="qc" data-title="Topic 4">
+      <div class="qc-q"><p>A spring is compressed by $x = -0.10$ m (to the left of $x = 0$). Which way does the spring force $F_s$ point?</p><ol>
+        <li data-ok data-why="F_s = −kx: when x is negative, F_s is positive (to the right, pushing back toward x = 0) (slides 19–20).">To the right ($F_s > 0$), back toward $x = 0$</li>
+        <li data-why="A restoring force always opposes the compression, never adds to it.">To the left ($F_s < 0$)</li>
+        <li data-why="F_s = 0 only at equilibrium (x = 0).">Zero</li></ol></div>
+      <div class="qc-q"><p>A block attached to a spring moves from $x_i = 0$ to $x = +0.20$ m and then back to $x_f = 0$. What is the total work done by the spring?</p><ol>
+        <li data-why="The work going out (−½kx²) and coming back (+½kx²) cancel.">Positive</li>
+        <li data-why="The spring does negative work going out and equal positive work coming back.">Negative</li>
+        <li data-ok data-why="Slide 21 note: if the motion ends where it begins (x_f = x_i), W_s = ½k(x_i² − x_f²) = 0.">Zero</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 5 ─────────────────────────────── -->
+  <section class="topic" id="t-ke">
+    <h2><span class="tn">05</span>Kinetic energy &amp; the Work–Kinetic Energy Theorem</h2>
+    <span class="src">Slides 23–32</span>
+    <ul class="pts">
+      <li><b>Kinetic energy</b> ($K$ or $K.E.$) is the energy of a particle due to its motion (slide 23). It is a <b>scalar</b> with the same unit as work ($\text{J} = \text{kg}\cdot\text{m}^2/\text{s}^2$) and depends on <b>speed</b> $v$.</li>
+      <li><b>Work–Kinetic Energy Theorem</b> (slide 24): when work is done on a system and the only change is in its speed, the work done by the <b>net force</b> equals the change in kinetic energy.</li>
+      <li><b>$W_{\text{net}} > 0 \Rightarrow v_f > v_i$</b> (speed increases) · <b>$W_{\text{net}} < 0 \Rightarrow v_f < v_i$</b> (speed decreases).</li>
+    </ul>
+    <div class="eqrow">
+      <div class="eq"><div class="lbl">Kinetic energy (slide 23)</div>$$K = \frac{1}{2}mv^2$$</div>
+      <div class="eq"><div class="lbl">Work–Kinetic Energy Theorem (slide 24)</div>$$W_{\text{net}} = \Delta K = K_f - K_i = \frac{1}{2}mv_f^2 - \frac{1}{2}mv_i^2$$</div>
+    </div>
+    <div class="pair">
+      <div>
+        <div class="key"><span class="tag">KEY POINT</span><div>To solve any Work–KE problem: list every force along the path (cross out perpendicular ones like $n$ and $mg\cos\theta$), add their works to get $W_{\text{total}}$, and set $W_{\text{total}} = K_f - K_i$.</div></div>
+        <details class="more"><summary>Read only (slide 25): proof of the Work–KE theorem</summary><div class="in">
+          <p>Marked <i>read only</i> in the lecture handwriting:</p>
+          $$W = \int_{x_i}^{x_f} \Sigma F\,dx = \int_{x_i}^{x_f} ma\,dx = \int_{x_i}^{x_f} m\frac{dv}{dt}\,dx = \int_{v_i}^{v_f} mv\,dv = \frac{1}{2}mv_f^2 - \frac{1}{2}mv_i^2 = \Delta K$$
+        </div></details>
+      </div>
+      <figure><div data-anim="workKE" data-title="Positive work speeds it up; negative work slows it down" data-what="A 2 kg block starts at v = 2 m/s (K = 4 J). First a +6 N pull over 2 m adds +12 J (K → 16 J, v → 4 m/s); then 6 N of friction over 2 m removes 12 J (K → 4 J, v → 2 m/s)."></div><figcaption>red arrow = velocity v · top bar = kinetic energy K = ½mv²</figcaption></figure>
+    </div>
+    <details class="more"><summary>Example 6 (slide 26): particle from A to B</summary><div class="in">
+      <p>A $0.600$-kg particle has a speed of $2.00$ m/s at point A and kinetic energy of $7.50$ J at point B. Find (a) $K_A$, (b) $v_B$, and (c) the net work done from A to B.</p>
+      <div class="note rev" data-kind="Answer missing steps" data-where="Slide 26 · Example 6">Slide 26 leaves the solution space blank (only the formula is printed). The numbers below are worked out directly from $K = \tfrac12 mv^2$ and $W_{\text{net}} = K_B - K_A$.</div>
+      <ol class="steps">
+        <li><b>(a)</b> $K_A = \tfrac12 m v_A^2 = \tfrac12(0.600)(2.00)^2 =$ <span class="ans">1.20 J</span></li>
+        <li><b>(b)</b> $K_B = \tfrac12 m v_B^2 \Rightarrow 7.50 = \tfrac12(0.600)v_B^2 \Rightarrow v_B^2 = 25 \Rightarrow v_B =$ <span class="ans">5.00 m/s</span>
+          <div class="mb" data-mb="sqrtBothSides">Take the positive root because speed is non-negative.</div></li>
+        <li><b>(c)</b> $W_{\text{net}} = K_B - K_A = 7.50 - 1.20 =$ <span class="ans">6.30 J</span></li>
+      </ol>
+    </div></details>
+    <details class="more"><summary>Example 7 (slides 27–28): block lowered down a 37° incline with friction</summary><div class="in">
+      <p>A $4.0$-kg block is lowered down a $37^\circ$ incline a distance of $5.0$ m from A to B. A horizontal force $F = 10$ N pushes horizontally to the left (opposing the slide). $K_A = 10$ J and $K_B = 20$ J. How much work is done by friction?</p>
+      <ol class="steps">
+        <li>$W_{\text{total}} = K_B - K_A = 20 - 10 = 10$ J.</li>
+        <li>Forces perpendicular to the ramp ($n$, $mg\cos 37^\circ$, $F\sin 37^\circ$) do zero work — cross them out.</li>
+        <li>$W_F = -F\cos 37^\circ \cdot S = -10\cos 37^\circ \times 5 = -40$ J (its ramp component opposes the downward slide).</li>
+        <li>$W_g = +mg\sin 37^\circ \cdot S = 4(9.8)\sin 37^\circ \times 5 = +118$ J.</li>
+        <li>$W_{\text{total}} = W_F + W_g + W_f \Rightarrow W_f = 10 - (-40) - 118 = 10 + 40 - 118 =$ <span class="ans">−68 J</span></li>
+      </ol>
+    </div></details>
+    <details class="more"><summary>Example 8 (slides 29–30): block on a smooth 37° incline attached to a spring</summary><div class="in">
+      <p>A $2.0$-kg block on a frictionless $37^\circ$ incline is connected over a massless frictionless pulley to a light spring ($k = 100$ N/m). Released from rest ($v_i = 0$) when the spring is unstretched ($x_i = 0$). Find its speed after moving $0.20$ m down the plane.</p>
+      <ol class="steps">
+        <li>Spring stretches from $x_i = 0$ to $x_f = 0.2$ m: $W_s = \tfrac12 k(x_i^2 - x_f^2) = \tfrac12(100)(0 - 0.2^2) = -2$ J.</li>
+        <li>Gravity along the ramp: $W_g = +mg\sin 37^\circ \cdot S = 2(9.8)\sin 37^\circ (0.2) = +2.36$ J.</li>
+        <li>Total work: $W_{\text{total}} = W_g + W_s = 2.36 - 2 = 0.36$ J.</li>
+        <li>$W_{\text{total}} = \tfrac12 m v_f^2 - 0 \Rightarrow \tfrac12(2)v_f^2 = 0.36 \Rightarrow v_f = \sqrt{0.36} =$ <span class="ans">0.6 m/s</span></li>
+      </ol>
+    </div></details>
+    <details class="more"><summary>Example 9 (slides 31–32): rough horizontal floor + angled push P</summary><div class="in">
+      <p>A block slides $1.5$ m on a rough horizontal surface from A to B while pushed by $P = 2.0$ N at $40^\circ$ below the horizontal. $K_A = 5.0$ J and $K_B = 4.0$ J. Find the work done by friction.</p>
+      <ol class="steps">
+        <li>$W_{\text{total}} = K_B - K_A = 4 - 5 = -1$ J.</li>
+        <li>Cross out vertical forces ($n$, $mg$, $P\sin 40^\circ$). Along $S$: $W_P = P\cos 40^\circ \cdot S = 2\cos 40^\circ (1.5) = +2.3$ J.</li>
+        <li>$W_{\text{total}} = W_P + W_f \Rightarrow W_f = -1 - 2.3 =$ <span class="ans">−3.3 J</span></li>
+      </ol>
+    </div></details>
+    <div class="tip">Notice Examples 7 and 9: when the question gives $K_A$ and $K_B$ directly, you don't need $v_A$, $v_B$ or even the mass (Example 9) — jump straight to $W_{\text{total}} = K_B - K_A$!</div>
+    <div class="qc" data-title="Topic 5">
+      <div class="qc-q"><p>A block moves from A to B with $K_A = 12$ J and $K_B = 5$ J. What is the net work $W_{\text{net}}$ done on the block?</p><ol>
+        <li data-why="ΔK is always final minus initial (K_B − K_A), not K_A − K_B.">$+7$ J</li>
+        <li data-ok data-why="W_net = K_f − K_i = 5 − 12 = −7 J (the block lost kinetic energy and slowed down, slide 24).">$-7$ J</li>
+        <li data-why="We subtract initial from final, not add them.">$+17$ J</li></ol></div>
+      <div class="qc-q"><p>In Example 8 (block sliding down a smooth ramp while stretching a spring), why is $W_s$ negative?</p><ol>
+        <li data-ok data-why="The spring stretches from x_i = 0 to x_f = 0.2 m, pulling back up the ramp against the motion: W_s = ½k(0 − 0.2²) = −2 J (slide 30).">Because the spring pulls back against the block as it stretches</li>
+        <li data-why="W_s is positive when a stretched or compressed spring moves back toward x = 0 (like Example 5).">Because spring work is always negative</li>
+        <li data-why="Gravity does positive work (+2.36 J) down the ramp; the spring is what does negative work.">Because the block is moving down the ramp</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 6 ─────────────────────────────── -->
+  <section class="topic" id="t-tutorial">
+    <h2><span class="tn">06</span>Tutorial 8 · step by step</h2>
+    <span class="src">Tutorial 8 · 9 problems</span>
+    <p class="muted">Try each one before opening its solution. Sheets: <a class="src" href="https://drive.google.com/file/d/1OAGXbviLh7O0-pgH-IxO9-6fUjncTENR/view" target="_blank" rel="noopener">Tutorial 8 ↗</a> · <a class="src" href="https://drive.google.com/file/d/18yrUEBkGsdv0gAEZksauUu8QJ8LPuced/view" target="_blank" rel="noopener">Tutorial 8 answers ↗</a>. Final answers match the official answer sheet (with one correction note on Q7(e)).</p>
+    <p class="muted">Each question shows how hard it is. <b>🧠 Solve it with me</b> walks through one question of each type step by step, and <b>✎ دورك · Your turn</b> gives you the same question with new numbers to try alone.</p>
+    <div class="note rev" data-kind="Unsure transcription" data-where="Tutorial 8 · figures (Q5, Q6)">The figures for Q5 and Q6 are redrawn from the printed Tutorial 8 sheet. Please compare them with the PDF.</div>
+    <div class="note rev" data-kind="Question unclear" data-where="Tutorial 8 · Arabic terms">New Arabic terms added to the glossary (الشغل, الطاقة الحركية, قانون هوك, ثابت الزنبرك, قوة الإرجاع, نظرية الشغل والطاقة). Please check that they match the wording used in lectures.</div>
+
+    <!-- Q1 -->
+    <div class="tq"><div class="tq-h"><span class="tq-n">1</span><div>
+      <p>A shopper in a supermarket pushes a cart with a force of $35.0$ N directed at an angle of $25.0^\circ$ downward from the horizontal. Find the work done by the shopper on the cart as he moves down an aisle $50.0$ m long.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>Givens:</b> $F = 35.0$ N, $d = 50.0$ m (horizontal), $\theta = 25.0^\circ$ between $\vec F$ and $\vec d$.</li>
+        <li>Constant force: $$W = F d \cos\theta = 35.0 \times 50.0 \times \cos 25.0^\circ = 1586\text{ J} =$$ <span class="ans">1.586 × 10³ J</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <!-- Q2 -->
+    <div class="tq"><div class="tq-h"><span class="tq-n">2</span><div>
+      <p>A force $\vec F = (6\hat i - 2\hat j)$ N acts on a particle that undergoes a displacement $\Delta\vec r = (3\hat i + \hat j)$ m. Find (a) the work done by the force on the particle and (b) the angle between $\vec F$ and $\Delta\vec r$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(a) Dot product:</b> $$W = \vec F \cdot \Delta\vec r = F_x \Delta x + F_y \Delta y = (6)(3) + (-2)(1) = 18 - 2 =$$ <span class="ans">16 J</span></li>
+        <li><b>(b) Magnitudes:</b> $|\vec F| = \sqrt{6^2 + (-2)^2} = \sqrt{40}$, $|\Delta\vec r| = \sqrt{3^2 + 1^2} = \sqrt{10}$.
+          <div class="mb" data-mb="squareNeg">$(-2)^2 = +4$.</div></li>
+        <li>$|\vec F|\,|\Delta\vec r| = \sqrt{40}\sqrt{10} = \sqrt{400} = 20$.</li>
+        <li>From $W = |\vec F|\,|\Delta\vec r|\cos\theta$: $$\cos\theta = \frac{16}{20} = 0.8 \implies \theta = \cos^{-1}(0.8) =$$ <span class="ans">36.87°</span></li>
+      </ol>
+      <div class="note rev" data-kind="Our answer differs" data-where="Tutorial 8 · Q2(b)">$\cos^{-1}(0.8) = 36.8699^\circ$, which rounds to $36.87^\circ$; the official sheet truncates it to $36.86^\circ$.</div>
+      </details>
+    </div></div></div>
+
+    <!-- Q3 -->
+    <div class="tq"><div class="tq-h"><span class="tq-n">3</span><div>
+      <p>If it takes $4.00$ J of work to stretch a Hooke's-law spring $10.0$ cm from its unstressed length, determine the extra work required to stretch it an additional $10.0$ cm.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Convert to metres: $x_i = 0$, $x_1 = 10.0\text{ cm} = 0.10\text{ m}$, and stretching an <b>additional</b> $10.0$ cm reaches $x_2 = 20.0\text{ cm} = 0.20\text{ m}$.
+          <div class="mb" data-mb="unitConvert">Divide cm by 100 to get m: $10\text{ cm} = 0.10\text{ m}$, $20\text{ cm} = 0.20\text{ m}$.</div></li>
+        <li>External work to stretch from $x_i$ to $x_f$ is $W = \tfrac12 k(x_f^2 - x_i^2)$ (opposite sign to $W_s$). Use the first stretch to find $k$: $$4.00 = \frac{1}{2}k(0.10^2 - 0) \implies 4.00 = 0.005\,k \implies k = 800\text{ N/m}$$</li>
+        <li>Extra work from $x_1 = 0.10$ m to $x_2 = 0.20$ m: $$W_{\text{extra}} = \frac{1}{2}(800)\left(0.20^2 - 0.10^2\right) = 400(0.04 - 0.01) = 400(0.03) =$$ <span class="ans">12 J</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <!-- Q4 -->
+    <div class="tq"><div class="tq-h"><span class="tq-n">4</span><div>
+      <p>A $3.00$-kg object has a velocity $(6.00\hat i - 2.00\hat j)$ m/s. (a) What is its kinetic energy at this time? (b) Find the total work done on the object if its velocity changes to $(8.00\hat i + 4.00\hat j)$ m/s. <i>(Note: From the definition of the dot product, $v^2 = \vec v \cdot \vec v$.)</i></p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(a)</b> $v_i^2 = \vec v_i \cdot \vec v_i = 6.00^2 + (-2.00)^2 = 36 + 4 = 40\text{ m}^2/\text{s}^2$.</li>
+        <li>$K_i = \tfrac12 m v_i^2 = \tfrac12(3.00)(40) =$ <span class="ans">60 J</span></li>
+        <li><b>(b)</b> $v_f^2 = \vec v_f \cdot \vec v_f = 8.00^2 + 4.00^2 = 64 + 16 = 80\text{ m}^2/\text{s}^2$.</li>
+        <li>$K_f = \tfrac12(3.00)(80) = 120$ J.</li>
+        <li>Work–KE theorem: $W_{\text{total}} = K_f - K_i = 120 - 60 =$ <span class="ans">60 J</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <!-- Q5 -->
+    <div class="tq"><div class="tq-h"><span class="tq-n">5</span><div>
+      <p>A $2.0$-kg block slides down a frictionless incline from point A to point B. A force (magnitude $P = 3.0$ N) acts on the block between A and B, as shown. Points A and B are $2.0$ m apart. If the kinetic energy of the block at A is $10$ J, what is the kinetic energy of the block at B?</p>
+      <figure class="qfig">
+        <svg viewBox="0 0 240 130" width="240" height="130" role="img" style="max-width:100%;height:auto" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor" stroke="currentColor">
+          <defs><marker id="l7m1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" stroke="none"/></marker></defs>
+          <line x1="25" y1="22" x2="215" y2="118" stroke-width="1.6"/>
+          <line x1="125" y1="118" x2="220" y2="118" stroke-dasharray="3 3" stroke-width="1"/>
+          <circle cx="52" cy="36" r="2.8" stroke="none"/><text x="48" y="26" stroke="none">A</text>
+          <circle cx="188" cy="104" r="2.8" stroke="none"/><text x="194" y="98" stroke="none">B</text>
+          <g transform="translate(132,62) rotate(26.8)">
+            <rect x="-22" y="-14" width="44" height="28" fill="none" stroke-width="1.6"/>
+            <line x1="-22" y1="0" x2="-66" y2="0" stroke-width="1.8" marker-end="url(#l7m1)"/>
+            <text x="-48" y="-7" stroke="none">P</text>
+          </g>
+          <text x="150" y="113" stroke="none">30°</text>
+        </svg>
+        <figcaption>Tutorial 8 · Q5 (redrawn)</figcaption>
+      </figure>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>The block slides <b>down</b> the smooth $30^\circ$ ramp by $d = 2.0$ m. Normal force $n$ and $mg\cos 30^\circ$ do zero work.</li>
+        <li>Gravity helps the downward slide: $W_g = +mg\sin 30^\circ \cdot d = 2.0(9.8)\sin 30^\circ (2.0) = +19.6$ J.</li>
+        <li>Force $P$ points <b>up</b> the ramp (opposite $d$): $W_P = -P d = -(3.0)(2.0) = -6.0$ J.</li>
+        <li>Total work: $W_{\text{total}} = W_g + W_P = 19.6 - 6.0 = +13.6$ J.</li>
+        <li>Work–KE theorem: $W_{\text{total}} = K_B - K_A \implies 13.6 = K_B - 10 \implies K_B =$ <span class="ans">23.6 J</span></li>
+      </ol>
+      <div class="note rev" data-kind="Answer missing steps" data-where="Tutorial 8 · Q5">The official answer sheet writes both sides with the opposite sign ($6 - 19.6 = K_A - K_B \Rightarrow -13.6 = 10 - K_B$), which gives the same answer $23.6$ J.</div>
+      </details>
+    </div></div></div>
+
+    <!-- Q6 -->
+    <div class="tq"><div class="tq-h"><span class="tq-n">6</span><div>
+      <p>A $3.0$-kg block is dragged over a rough horizontal surface by a constant force of $16$ N acting at an angle of $37^\circ$ above the horizontal as shown. The speed of the block increases from $4.0$ m/s to $6.0$ m/s in a displacement of $5.0$ m. What work was done by the friction force during this displacement?</p>
+      <figure class="qfig">
+        <svg viewBox="0 0 220 105" width="220" height="105" role="img" style="max-width:100%;height:auto" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor" stroke="currentColor">
+          <defs><marker id="l7m2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" stroke="none"/></marker></defs>
+          <line x1="16" y1="88" x2="204" y2="88" stroke-width="1.6"/>
+          <rect x="44" y="44" width="52" height="44" fill="none" stroke-width="1.6"/>
+          <line x1="96" y1="64" x2="156" y2="64" stroke-dasharray="3 3" stroke-width="1"/>
+          <line x1="96" y1="64" x2="158" y2="20" stroke-width="1.8" marker-end="url(#l7m2)"/>
+          <text x="156" y="16" stroke="none">16 N</text><text x="128" y="58" stroke="none">37°</text>
+        </svg>
+        <figcaption>Tutorial 8 · Q6 (redrawn)</figcaption>
+      </figure>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Work done by the $16$-N pull: $W_F = F d \cos 37^\circ = 16(5.0)\cos 37^\circ = 63.89$ J.</li>
+        <li>Change in kinetic energy: $$\Delta K = \frac{1}{2}m(v_f^2 - v_i^2) = \frac{1}{2}(3.0)(6.0^2 - 4.0^2) = 1.5(36 - 16) = 30.0\text{ J}$$</li>
+        <li>Vertical forces ($n$, $mg$, $16\sin 37^\circ$) do zero work, so $W_F + W_f = \Delta K$: $$W_f = \Delta K - W_F = 30.0 - 63.89 =$$ <span class="ans">−33.89 J</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <!-- Q7 -->
+    <div class="tq"><div class="tq-h"><span class="tq-n">7</span><div>
+      <p>A crate of mass $10.0$ kg is pulled up a rough incline with an initial speed of $1.50$ m/s. The pulling force is $100$ N parallel to the incline, which makes an angle of $20.0^\circ$ with the horizontal. The coefficient of kinetic friction is $0.400$, and the crate is pulled $5.00$ m. (a) How much work is done by the gravitational force on the crate? (b) Determine the work done due to friction. (c) How much work is done by the $100$-N force on the crate? (d) What is the change in kinetic energy of the crate? (e) What is the speed of the crate after being pulled $5.00$ m?</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(a) Gravity</b> (moving up the ramp, so negative): $$W_g = -mg\sin 20.0^\circ \cdot d = -(10.0)(9.8)\sin 20.0^\circ (5.00) =$$ <span class="ans">−167.59 J</span> (official: $-167.58$ J)</li>
+        <li><b>(b) Friction:</b> perpendicular to the ramp $n = mg\cos 20.0^\circ$, so $f_k = \mu_k n = \mu_k mg\cos 20.0^\circ$: $$W_f = -f_k d = -(0.400)(10.0)(9.8)\cos 20.0^\circ (5.00) =$$ <span class="ans">−184.18 J</span> (official: $-184.17$ J)</li>
+        <li><b>(c) Pulling force</b> (parallel to the ramp, $\theta = 0^\circ$): $$W_F = F d = 100 \times 5.00 =$$ <span class="ans">500 J</span></li>
+        <li><b>(d) Change in K.E.:</b> $$\Delta K = \Sigma W = 500 - 167.58 - 184.17 =$$ <span class="ans">148.25 J</span></li>
+        <li><b>(e) Final speed:</b> first find $K_f = \Delta K + K_i = 148.25 + \tfrac12(10.0)(1.50)^2 = 148.25 + 11.25 = 159.5$ J.</li>
+        <li>Now solve $K_f = \tfrac12 m v_f^2$ for $v_f$: $$159.5 = \frac{1}{2}(10.0)v_f^2 \implies v_f^2 = 31.9 \implies v_f = \sqrt{31.9} =$$ <span class="ans">5.65 m/s</span></li>
+      </ol>
+      <div class="note fix" data-kind="Possible error in source" data-where="Tutorial 8 · Q7(e)">The official answer sheet finds $K_f = 159.5$ J and stops there; the question asks for the <b>speed</b>, which is $v_f = \sqrt{2(159.5)/10} = 5.65$ m/s.</div>
+      </details>
+    </div></div></div>
+
+    <!-- Q8 -->
+    <div class="tq"><div class="tq-h"><span class="tq-n">8</span><div>
+      <p>A $200$-g block is pressed against a spring of force constant $1.40$ kN/m until the block compresses the spring $10.0$ cm. The spring rests at the bottom of a ramp inclined at $60.0^\circ$ to the horizontal. Using energy considerations, determine how far up the incline the block moves before it stops (a) if there is no friction between the block and the ramp and (b) if the coefficient of kinetic friction is $0.400$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>Convert units:</b> $m = 200\text{ g} = 0.200$ kg, $k = 1.40\text{ kN/m} = 1400$ N/m, $x_i = 10.0\text{ cm} = 0.100$ m, $x_f = 0$.
+          <div class="mb" data-mb="unitConvert">g → kg: ÷1000 · kN/m → N/m: ×1000 · cm → m: ÷100.</div></li>
+        <li>Starts from rest ($v_i = 0$) and stops at the top ($v_f = 0$), so $\Delta K = 0 \implies \Sigma W = 0$.</li>
+        <li>Spring pushes the block out to $x_f = 0$: $W_s = \tfrac12 k(x_i^2 - 0) = \tfrac12(1400)(0.100)^2 = +7.00$ J.</li>
+        <li><b>(a) No friction:</b> $W_s + W_g = 0 \implies 7.00 - mg\sin 60.0^\circ \cdot d = 0$: $$d = \frac{7.00}{(0.200)(9.8)\sin 60.0^\circ} = \frac{7.00}{1.697} =$$ <span class="ans">4.12 m</span> (official: $4.123$ m)</li>
+        <li><b>(b) With friction ($\mu_k = 0.400$):</b> $f_k = \mu_k mg\cos 60.0^\circ$, so $W_s + W_g + W_f = 0$: $$7.00 - mg\sin 60.0^\circ \cdot d - \mu_k mg\cos 60.0^\circ \cdot d = 0$$</li>
+        <li>Factor out $d$: $$d = \frac{7.00}{(0.200)(9.8)(\sin 60.0^\circ + 0.400\cos 60.0^\circ)} = \frac{7.00}{2.089} =$$ <span class="ans">3.35 m</span></li>
+      </ol>
+      <div class="note rev" data-kind="Possible error in source" data-where="Tutorial 8 · Q8">In the official handwritten sketch and $f_k$ note, $20^\circ$ is written by mistake (carried over from Q7) and $W_s$ is written $\tfrac12 k(x_f^2 - x_i^2)$, but the calculation itself uses $60^\circ$ and $+7.00$ J and gets the right answers $4.123$ m and $3.35$ m.</div>
+      </details>
+    </div></div></div>
+
+    <!-- Q9 -->
+    <div class="tq"><div class="tq-h"><span class="tq-n">9</span><div>
+      <p>A $0.400$-kg particle slides around a horizontal track. The track has a smooth vertical outer wall forming a circle with a radius of $1.50$ m. The particle is given an initial speed of $8.00$ m/s. After one revolution, its speed has dropped to $6.00$ m/s because of friction with the rough floor of the track. (a) Find the energy lost by the system due to friction in one revolution. (b) Calculate the coefficient of kinetic friction. (c) What is the total number of revolutions the particle makes before stopping?</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(a)</b> Only floor friction does work (wall is smooth and perpendicular to motion; gravity and floor normal force are vertical). Over one revolution: $$W_f = \Delta K = \frac{1}{2}(0.400)(6.00^2 - 8.00^2) = 0.200(36 - 64) =$$ <span class="ans">−5.60 J</span> (energy lost $= 5.60$ J)</li>
+        <li><b>(b)</b> One revolution has distance $d = 2\pi r = 2\pi(1.50) = 9.425$ m. Floor normal force is $n = mg$, so $W_f = -\mu_k mg d$: $$-5.60 = -\mu_k (0.400)(9.8)(2\pi \times 1.50) \implies \mu_k = \frac{5.60}{36.95} =$$ <span class="ans">0.15</span> ($0.152$)</li>
+        <li><b>(c)</b> Let $N$ be the total revolutions until $v_f = 0$ (total distance $N \cdot 2\pi r$). Total work by friction equals $0 - K_i$: $$-\mu_k mg (N \cdot 2\pi r) = -\frac{1}{2}m v_i^2 \implies N = \frac{\tfrac12(0.400)(8.00)^2}{\mu_k(0.400)(9.8)(2\pi \times 1.50)} = \frac{12.8}{5.60} =$$ <span class="ans">2.29 rev</span> (official: $2.3$)</li>
+      </ol>
+      <div class="note rev" data-kind="Our answer differs" data-where="Tutorial 8 · Q9(c)">Using the unrounded energy loss per lap ($5.60$ J) gives $N = 12.8/5.60 = 2.29$ revolutions; the official sheet plugs in the rounded $\mu_k = 0.15$ and gets $2.3$ revolutions.</div>
+      </details>
+    </div></div></div>
+
+  </section>
+
+</main>
+</div>
+
+</body>
+</html>
