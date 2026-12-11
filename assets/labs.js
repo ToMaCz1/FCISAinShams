@@ -969,6 +969,193 @@
     addEventListener('resize', draw); draw();
   };
 
+  /* ================= Physics 1 · Circular motion (Lecture 5) ================= */
+  const cpt = (c, R, deg) => [c[0] + R*Math.cos(deg*D2R), c[1] - R*Math.sin(deg*D2R)];   // point on a circle, deg CCW from +x
+  const cdir = deg => [Math.cos(deg*D2R), -Math.sin(deg*D2R)];                               // unit vector on the canvas (y down)
+  const along = (p, d, L) => [p[0] + d[0]*L, p[1] + d[1]*L];
+  function ring(g, c, R){ g.strokeStyle = '#3E4957'; g.lineWidth = 1.4; g.beginPath(); g.arc(c[0], c[1], R, 0, 7); g.stroke();
+    g.fillStyle = '#788492'; g.beginPath(); g.arc(c[0], c[1], 3, 0, 7); g.fill(); }
+  function ballAt(g, p, r=7){ g.save(); g.shadowColor = '#D5DCE4'; g.shadowBlur = 14; g.fillStyle = C.ink; g.beginPath(); g.arc(p[0], p[1], r, 0, 7); g.fill(); g.restore(); }
+  function tipLabel(g, tip, d, s, col, size=13){ // a label just past an arrow's tip
+    txt(g, s, tip[0] + d[0]*13, tip[1] + d[1]*13 + 5, col, size, Math.abs(d[0]) < .35 ? 'center' : d[0] > 0 ? 'left' : 'right', true, MONO); }
+  function rightMark(g, p, d1, d2, s=9){ g.strokeStyle = 'rgba(196,205,215,.55)'; g.lineWidth = 1; g.beginPath();
+    g.moveTo(p[0] + d1[0]*s, p[1] + d1[1]*s); g.lineTo(p[0] + (d1[0] + d2[0])*s, p[1] + (d1[1] + d2[1])*s); g.lineTo(p[0] + d2[0]*s, p[1] + d2[1]*s); g.stroke(); }
+
+  /* circular: uniform circular motion (slides 3–8). r = 5 m, v = 10 m/s (constant speed), CCW.
+     v is tangent; after a quarter turn the speed is the same but v points another way → an acceleration a_c,
+     always toward the centre: a_c = v²/r = 20 m/s². Last: the string is cut → no a_c → it goes straight along the tangent. */
+  Anim.circular = function(cv, o){
+    const RM = 5, V = 10, AC = V*V/RM;
+    const CAP = [
+      'v is tangent to the circle, at 90° to the radius. Speed = 10 m/s, r = 5 m',
+      'A quarter turn later: the speed is still 10 m/s, but v now points left. Its direction changed, so the velocity changed',
+      'A changing velocity means an acceleration: a_c points to the centre, at 90° to v. a_c = v²/r = 10²/5 = 20 m/s²',
+      'All the way round: the same speed and the same size a_c = 20 m/s², but a_c keeps turning so it always points to the centre',
+      'Cut the string: no a_c any more, so the ball goes straight on along the tangent, in the direction v had' ];
+    const SEG = [ {k:'stop', d:4.2, th:0, i:0}, {k:'move', d:1.7, from:0, to:90}, {k:'stop', d:4.8, th:90, i:1}, {k:'grow', d:1.1, th:90}, {k:'stop', d:5.4, th:90, i:2},
+      {k:'move', d:3.4, from:90, to:270}, {k:'stop', d:5.2, th:270, i:3}, {k:'move', d:1.7, from:270, to:360}, {k:'fly', d:1.5}, {k:'stop', d:4.8, i:4}, {k:'fade', d:.7} ];
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0), iGrow = 3, iFly = 8;
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg, u] = findSeg(SEG, t), idx = SEG.indexOf(seg), narrow = w < 560;
+      const th = seg.k === 'move' ? seg.from + (seg.to - seg.from)*u : idx >= iFly ? 0 : seg.th;
+      const fly = idx > iFly ? 1 : idx === iFly ? u : 0, acG = idx >= iFly ? 0 : idx > iGrow ? 1 : idx === iGrow ? ease(u) : 0;
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h); g.globalAlpha = seg.k === 'fade' ? 1 - u : 1;
+      const R = Math.min(w*(narrow ? .28 : .2), (h - 150)/2), c = [w/2, h/2 + 22], KV = R*.06, KA = R*.03;
+      ring(g, c, R);
+      const A = cpt(c, R, 0), P = fly ? along(A, [0, -1], R*.6*fly) : cpt(c, R, th);
+      if (!fly){ g.strokeStyle = '#596574'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(...c); g.lineTo(...P); g.stroke();
+        if (idx === 0) txt(g, 'r = 5 m', (c[0] + P[0])/2, c[1] - 8, C.muted, 12, 'center', true, MONO); }
+      else { g.save(); g.setLineDash([3, 5]); g.strokeStyle = '#596574'; g.lineWidth = 1; g.beginPath(); g.moveTo(...A); g.lineTo(A[0], A[1] - R*.6 - 6); g.stroke(); g.restore(); }
+      if (idx >= 1 && idx < iFly){ g.save(); g.globalAlpha *= .3; gvec(g, A, along(A, [0, -1], V*KV), C.red, 2); g.restore(); }      // the first v, left behind
+      if (idx === 6) [90, 180].forEach(d => { const p = cpt(c, R, d); g.save(); g.globalAlpha *= .35; gvec(g, p, along(p, cdir(d + 180), AC*KA), C.amber, 2); g.restore(); });
+      const vd = fly ? [0, -1] : cdir(th + 90), vt = along(P, vd, V*KV);
+      if (acG){ const ad = cdir(th + 180), at = along(P, ad, AC*KA*acG); gvec(g, P, at, C.amber, 3, 10); if (acG > .5) vlab(g, P, at, 'a_c', C.amber, 1, 13);
+        if (idx === 4) rightMark(g, P, vd, ad); }
+      gvec(g, P, vt, C.red, 3, 10); tipLabel(g, vt, vd, 'v', C.red);
+      ballAt(g, P);
+      txt(g, 'speed = 10 m/s', 26, h - 52, C.red, 12, 'left', true, MONO);
+      if (acG) txt(g, 'a_c = 20 m/s²', 26, h - 34, C.amber, 12, 'left', true, MONO);
+      g.globalAlpha = 1;
+      const stops = SEG.filter(s => s.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, narrow ? 'circular motion' : 'uniform circular motion', si >= 0 ? `0${si + 1} / 0${stops.length}` : '', t/TOTAL, '');
+      if (seg.k === 'stop') keyCard(g, w, CAP[seg.i]);
+    };
+  };
+
+  /* tangentRadial: non-uniform circular motion (slides 13–16), r = 5 m, CCW.
+     Speeds up 2 → 5 m/s in 1 s (a_t = 3 m/s² along v), then a_c = 5²/5 = 5 m/s², then their sum a = √(5² + 3²) = 5.83 m/s².
+     Then constant speed (a_t = 0, a = a_c), then slows down 5 → 2 m/s in 1 s (a_t = −3: opposite to v, a_c = 0.8 m/s²). */
+  Anim.tangentRadial = function(cv, o){
+    const RM = 5, AT = 3, V0 = 2, V1 = 5, ARC = (V1*V1 - V0*V0)/(2*AT)/RM/D2R, THs = 90 - ARC;
+    const mv = (s, u) => s.ph === 'up' ? { th: -ARC + (V0*u + .5*AT*u*u)/RM/D2R, v: V0 + AT*u, at: AT }
+      : s.ph === 'down' ? { th: THs + (V1*u - .5*AT*u*u)/RM/D2R, v: V1 - AT*u, at: -AT } : { th: s.from + (s.to - s.from)*u, v: V1, at: 0 };
+    const CAP = [
+      'Start: v = 2 m/s on a circle of r = 5 m. This time the speed will change too',
+      'Speeding up: v grows from 2 to 5 m/s in 1 s, so a_t = Δv/Δt = 3/1 = 3 m/s². a_t lies along the tangent, the same way as v',
+      'The direction changes too, so there is also a_c = v²/r = 5²/5 = 5 m/s², toward the centre',
+      'Total acceleration: a = √(a_c² + a_t²) = √(5² + 3²) = 5.83 m/s². It points inside the circle, but not at the centre',
+      'Constant speed for a moment: a_t = 0, so a = a_c = 5 m/s² (uniform circular motion)',
+      'Slowing down: v drops from 5 to 2 m/s in 1 s → a_t = (2 − 5)/1 = −3 m/s², opposite to v. Now a_c = 2²/5 = 0.8 m/s²' ];
+    const SEG = [ {k:'stop', d:3.8, i:0, show:{}}, {k:'move', d:2.0, ph:'up'}, {k:'stop', d:5.2, i:1, show:{at:1}}, {k:'grow', d:1.0, show:{at:1, ac:'g'}},
+      {k:'stop', d:4.8, i:2, show:{at:1, ac:1}}, {k:'grow', d:1.0, show:{at:1, ac:1, sum:'g'}}, {k:'stop', d:5.8, i:3, show:{at:1, ac:1, sum:1}},
+      {k:'move', d:1.0, ph:'coast', from:0, to:25}, {k:'stop', d:4.6, i:4, show:{ac:1}, fin:1}, {k:'move', d:.8, ph:'coast', from:25, to:THs},
+      {k:'move', d:2.0, ph:'down'}, {k:'stop', d:6.0, i:5, show:{at:1, ac:1, sum:1}, fin:1}, {k:'fade', d:.7, show:{}} ];
+    let cur = { th: -ARC, v: V0, at: 0 };
+    SEG.forEach(s => { if (s.k === 'move') cur = mv(s, 1); else s.st = cur; });
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0);
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg, u] = findSeg(SEG, t), narrow = w < 560;
+      const st = seg.k === 'move' ? mv(seg, u) : seg.st, sh = seg.show || {};
+      const fade = seg.fin ? Math.min(1, u*seg.d/.6) : 1, f = k => sh[k] === 'g' ? ease(u) : sh[k] ? fade : 0;
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h); g.globalAlpha = seg.k === 'fade' ? 1 - u : 1;
+      const R = Math.min(w*(narrow ? .28 : .22), (h - 160)/2), c = [w/2, h/2 + 26], KV = R*.1, KA = R*.14;
+      ring(g, c, R);
+      const P = cpt(c, R, st.th), td = cdir(st.th + 90), rd = cdir(st.th + 180), out = cdir(st.th);
+      g.strokeStyle = '#3A4452'; g.lineWidth = 1; g.beginPath(); g.moveTo(...c); g.lineTo(...P); g.stroke();
+      const ac = st.v*st.v/RM, fa = f('at'), fc = f('ac'), fs = f('sum');
+      const vt = along(P, td, st.v*KV); gvec(g, P, vt, C.red, 3, 10); tipLabel(g, vt, td, 'v', C.red);
+      const P2 = along(P, out, 14), atv = [td[0]*st.at*KA, td[1]*st.at*KA], acv = [rd[0]*ac*KA, rd[1]*ac*KA];   // a_t drawn just outside v, so both show
+      if (fa && st.at){ const e = [P2[0] + atv[0]*fa, P2[1] + atv[1]*fa]; g.save(); g.globalAlpha *= Math.min(1, fa*1.5); gvec(g, P2, e, C.amber, 2.5, 8); g.restore();
+        if (fa > .5){ const L = Math.hypot(e[0] - P2[0], e[1] - P2[1]) || 1, side = Math.sign(-(e[1] - P2[1])/L*out[0] + (e[0] - P2[0])/L*out[1]) || 1; vlab(g, P2, e, 'a_t', C.amber, side, 13); } }
+      if (fc){ const e = [P[0] + acv[0]*fc, P[1] + acv[1]*fc]; g.save(); g.globalAlpha *= Math.min(1, fc*1.5); gvec(g, P, e, C.amber, 2.5, 8); g.restore();
+        if (fc > .5 && ac > 1.5) vlab(g, P, e, 'a_c', C.amber, st.at < 0 ? 1 : -1, 13); else if (fc > .5) tipLabel(g, e, rd, 'a_c', C.amber); }
+      if (fs){ const at = sh.at ? atv : [0, 0], tot = [acv[0] + at[0], acv[1] + at[1]], e = [P[0] + tot[0]*fs, P[1] + tot[1]*fs];
+        if (sh.at && st.at){ g.save(); g.setLineDash([3, 4]); g.strokeStyle = 'rgba(214,165,92,.5)'; g.lineWidth = 1; g.beginPath();
+          g.moveTo(P[0] + acv[0], P[1] + acv[1]); g.lineTo(P[0] + tot[0], P[1] + tot[1]); g.lineTo(P[0] + at[0], P[1] + at[1]); g.stroke(); g.restore(); }
+        if (sh.at && st.at){ g.save(); g.globalAlpha *= fs; gvec(g, P, e, C.amber, 4, 14); g.restore(); const L = Math.hypot(...tot) || 1; if (fs > .5) tipLabel(g, e, [tot[0]/L, tot[1]/L], 'a', C.amber, 15); } }
+      ballAt(g, P);
+      txt(g, 'v = ' + f1(st.v) + ' m/s', 26, h - 70, C.red, 12, 'left', true, MONO);
+      if (seg !== SEG[0] && seg.k !== 'fade') txt(g, 'a_t = ' + (st.at > 0 ? '+' : st.at < 0 ? '−' : '') + Math.abs(st.at) + ' m/s²', 26, h - 52, C.amber, 12, 'left', true, MONO);
+      if (fc) txt(g, 'a_c = ' + f1(ac) + ' m/s²', 26, h - 34, C.amber, 12, 'left', true, MONO);
+      g.globalAlpha = 1;
+      const stops = SEG.filter(s => s.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, narrow ? 'non-uniform' : 'tangential + centripetal', si >= 0 ? `0${si + 1} / 0${stops.length}` : '', t/TOTAL, '');
+      if (seg.k === 'stop') keyCard(g, w, CAP[seg.i]);
+    };
+  };
+
+  /* circular practical: speed v and radius r → a_c = v²/r (toward the centre), T = 2πr/v, f = 1/T, ω = v/r.
+     The caption compares with the previous setting (double v → a_c × 4; double r → a_c ÷ 2). */
+  Lab.circular = function(el, o){
+    const q = shell(el, `<canvas width="900" height="400" data-minh="280"></canvas><div class="ctrls">
+      ${slider('v', 'speed v', 1, 20, 1, o.v ?? 10)}${slider('r', 'radius r', 1, 10, .5, o.r ?? 5)}</div>
+      <div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>`);
+    const cv = q('canvas'), body = q('.lab-b'), S = { th: 30, last: performance.now(), prev: null, cur: null };
+    const val = () => { const v = +q('[data-k=v]').value, r = +q('[data-k=r]').value; return { v, r, ac: v*v/r, T: 2*Math.PI*r/v, om: v/r }; };
+    const n2 = x => f1(x, 2).replace(/\.?0+$/, '');
+    function draw(){
+      const p = val(); q('[data-o=v]').textContent = p.v + ' m/s'; q('[data-o=r]').textContent = p.r + ' m';
+      const [g, w, h] = fit(cv); g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      const Rmax = Math.min(w*.3, (h - 70)/2), R = Rmax*p.r/10, c = [w/2, h/2 + 6], P = cpt(c, R, S.th);
+      ring(g, c, R); g.strokeStyle = '#596574'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(...c); g.lineTo(...P); g.stroke();
+      const vd = cdir(S.th + 90), ad = cdir(S.th + 180), vt = along(P, vd, p.v*Rmax*.6/20), La = Math.min(p.ac*Rmax*.45/20, Rmax*1.1), at = along(P, ad, La);
+      gvec(g, P, at, C.amber, 3, 10); vlab(g, P, at, 'a_c', C.amber, 1, 13);
+      gvec(g, P, vt, C.red, 3, 10); tipLabel(g, vt, vd, 'v', C.red); ballAt(g, P, 6);
+      txt(g, 'red = v (tangent) · amber = a_c (to the centre)', 10, 18, C.muted, 11, 'left', false, MONO);
+      q('.readout').innerHTML = `<div><b>a<sub>c</sub> = v²/r</b><span style="color:${C.amber}">${p.v}²/${p.r} = ${n2(p.ac)} m/s²</span></div><div><b>T = 2πr/v</b>${n2(p.T)} s</div>`
+        + `<div><b>f = 1/T</b>${n2(1/p.T)} Hz</div><div><b>ω = v/r</b>${n2(p.om)} rad/s</div>`;
+      let msg = `The speed stays ${p.v} m/s all the way round, but v keeps turning, so there is an acceleration: a<sub>c</sub> = ${p.v}²/${p.r} = ${n2(p.ac)} m/s², always toward the centre.`;
+      const b = S.prev;
+      if (b && (b.v !== p.v || b.r !== p.r)){
+        const k = p.ac/b.ac;
+        msg += ` <b>Before</b> (v = ${b.v} m/s, r = ${b.r} m): ${n2(b.ac)} m/s². Now ${k >= 1 ? '× ' + n2(k) : '÷ ' + n2(1/k)}.`;
+        if (b.r === p.r) msg += ` Only v changed: v × ${n2(p.v/b.v)} → a<sub>c</sub> × ${n2((p.v/b.v)**2)}, because v is squared.`;
+        else if (b.v === p.v) msg += ` Only r changed: r × ${n2(p.r/b.r)} → a<sub>c</sub> ÷ ${n2(p.r/b.r)}: a bigger circle turns more gently.`;
+      }
+      q('[data-verdict]').innerHTML = `<span class="tag">WHAT HAPPENS</span><div>${msg}</div>`;
+    }
+    el.addEventListener('change', () => { const p = val(); if (S.cur && (S.cur.v !== p.v || S.cur.r !== p.r)) S.prev = S.cur; S.cur = p; draw(); });
+    (function loop(now){ const dt = Math.min(.05, (now - S.last)/1000); S.last = now;
+      if (!body.hidden && el.isConnected){ const p = val(); S.th = (S.th + Math.max(.25, Math.min(4, p.om*.5))*dt/D2R) % 360; draw(); }
+      requestAnimationFrame(loop); })(S.last);
+    addEventListener('resize', draw); S.cur = val(); draw();
+  };
+
+  /* accelPoint practical (slide 20, page 20): a_c = 5 and a_t = 3 m/s². Pick the direction (CW/CCW), speeding up or
+     slowing down, and a point A (r, 0), B (0, −r), C (−r, 0), D (0, r) → the arrows and a = (… î + … ĵ) m/s². */
+  Lab.accelPoint = function(el, o){
+    const AC = o.ac ?? 5, AT = o.at ?? 3;
+    const grp = (k, lab, opts) => `<div class="pick"><span>${lab}</span>` + opts.map(([v, s]) => `<button type="button" class="ghost" data-g="${k}" data-v="${v}">${s}</button>`).join('') + '</div>';
+    const q = shell(el, `<canvas width="900" height="420" data-minh="300"></canvas><div class="ctrls">
+      ${grp('dir', 'direction of motion', [['ccw', 'anti-clockwise'], ['cw', 'clockwise']])}${grp('sp', 'speed', [['1', 'speeding up'], ['-1', 'slowing down']])}
+      ${grp('pt', 'point', [['A', 'A'], ['B', 'B'], ['C', 'C'], ['D', 'D']])}</div>
+      <div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>`);
+    const S = { dir: o.dir || 'cw', sp: String(o.sp ?? 1), pt: o.pt || 'A' }, cv = q('canvas'), PH = { A: 0, B: 270, C: 180, D: 90 };
+    const fmt = (x, y) => `${x < 0 ? '−' : ''}${Math.abs(x)}î ${y < 0 ? '−' : '+'} ${Math.abs(y)}ĵ`;
+    function draw(){
+      el.querySelectorAll('[data-g]').forEach(b => b.classList.toggle('on', S[b.dataset.g] === b.dataset.v));
+      const [g, w, h] = fit(cv); g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      const narrow = w < 560, R = Math.min(w*(narrow ? .3 : .24), (h - 90)/2), c = [w/2, h/2 + 6], ph = PH[S.pt], sp = +S.sp, ccw = S.dir === 'ccw';
+      g.strokeStyle = C.faint; g.lineWidth = 1; g.beginPath(); g.moveTo(c[0] - R - 30, c[1]); g.lineTo(c[0] + R + 30, c[1]); g.moveTo(c[0], c[1] - R - 30); g.lineTo(c[0], c[1] + R + 30); g.stroke();
+      txt(g, '+x', c[0] + R + 34, c[1] + 4, C.muted, 11, 'left', true, MONO); txt(g, '+y', c[0], c[1] - R - 36, C.muted, 11, 'center', true, MONO);
+      ring(g, c, R);
+      // direction of travel: a curved arrow outside the circle
+      const a0 = 20, a1 = 70, rr = R + 16; g.strokeStyle = C.muted; g.lineWidth = 1.4; g.beginPath(); g.arc(c[0], c[1], rr, -a1*D2R, -a0*D2R); g.stroke();
+      const tipDeg = ccw ? a1 : a0, tp = cpt(c, rr, tipDeg), hd = cdir(tipDeg + (ccw ? 90 : -90)); arrow(g, tp[0] - hd[0]*8, tp[1] - hd[1]*8, tp[0] + hd[0]*2, tp[1] + hd[1]*2, C.muted, 1.4);
+      Object.entries(PH).forEach(([k, d]) => { const p = cpt(c, R, d), off = cdir(d); txt(g, k, p[0] + off[0]*18 + (d === 90 || d === 270 ? 14 : 0), p[1] + off[1]*18 + 5, k === S.pt ? C.ink : '#596574', 13, 'center', true, MONO); });
+      const P = cpt(c, R, ph), vd = cdir(ph + (ccw ? 90 : -90)), rd = cdir(ph + 180), K = R*.13;
+      const acv = [rd[0]*AC*K, rd[1]*AC*K], atv = [vd[0]*sp*AT*K, vd[1]*sp*AT*K], tot = [acv[0] + atv[0], acv[1] + atv[1]];
+      const vt = along(P, vd, R*.55); gvec(g, P, vt, C.red, 2.5, 8); tipLabel(g, vt, vd, 'v', C.red);
+      g.save(); g.setLineDash([3, 4]); g.strokeStyle = 'rgba(214,165,92,.5)'; g.lineWidth = 1; g.beginPath(); g.moveTo(P[0] + acv[0], P[1] + acv[1]); g.lineTo(P[0] + tot[0], P[1] + tot[1]); g.lineTo(P[0] + atv[0], P[1] + atv[1]); g.stroke(); g.restore();
+      const P2 = along(P, cdir(ph), 12), eT = [P2[0] + atv[0], P2[1] + atv[1]], eC = [P[0] + acv[0], P[1] + acv[1]], eA = [P[0] + tot[0], P[1] + tot[1]];
+      gvec(g, P2, eT, C.amber, 2.5, 6); tipLabel(g, eT, [atv[0]/(AT*K), atv[1]/(AT*K)], 'a_t', C.amber);
+      gvec(g, P, eC, C.amber, 2.5, 6); tipLabel(g, eC, rd, 'a_c', C.amber);
+      gvec(g, P, eA, C.amber, 4, 12); const L = Math.hypot(...tot); tipLabel(g, eA, [tot[0]/L, tot[1]/L], 'a', C.amber, 15);
+      ballAt(g, P, 6);
+      // the î ĵ parts (canvas y is down, so flip y); rounding removes −0
+      const ax = Math.round((acv[0] + atv[0])/K), ay = Math.round(-(acv[1] + atv[1])/K), cx = Math.round(acv[0]/K), cy = Math.round(-acv[1]/K), tx = Math.round(atv[0]/K), ty = Math.round(-atv[1]/K);
+      const part = (x, y) => x ? `${x < 0 ? '−' : '+'}${Math.abs(x)}î` : `${y < 0 ? '−' : '+'}${Math.abs(y)}ĵ`;
+      q('.readout').innerHTML = `<div><b>a<sub>c</sub></b><span style="color:${C.amber}">${part(cx, cy)}</span></div><div><b>a<sub>t</sub></b><span style="color:${C.amber}">${part(tx, ty)}</span></div><div><b>a =</b><span style="color:${C.amber}">${fmt(ax, ay)} m/s²</span></div>`;
+      const vname = { '0,1': '+y (up)', '0,-1': '−y (down)', '1,0': '+x (right)', '-1,0': '−x (left)' }[Math.round(vd[0]) + ',' + Math.round(-vd[1])];
+      const msg = `At ${S.pt}, the centre is ${ { A: 'to the left (−x)', B: 'above (+y)', C: 'to the right (+x)', D: 'below (−y)' }[S.pt] }, so a<sub>c</sub> = ${part(cx, cy)}. Going ${ccw ? 'anti-clockwise' : 'clockwise'}, v points ${vname}. `
+        + (sp > 0 ? `Speeding up → a<sub>t</sub> points the same way as v: ${part(tx, ty)}.` : `Slowing down → a<sub>t</sub> points opposite to v: ${part(tx, ty)}.`)
+        + ` Together: <b>a = ${fmt(ax, ay)} m/s²</b>, |a| = √(${AC}² + ${AT}²) = ${f1(Math.hypot(AC, AT), 2)} m/s².`;
+      q('[data-verdict]').innerHTML = `<span class="tag">WHAT HAPPENS</span><div>${msg}</div>`;
+    }
+    el.addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (!b) return; S[b.dataset.g] = b.dataset.v; draw(); });
+    addEventListener('resize', draw); draw();
+  };
+
   /* ================= Probability & Statistics ================= */
   function die(g, cx, cy, s, n, col){ // small die face with n pips
     const r = s*.18, x = cx-s/2, y = cy-s/2; g.save(); g.strokeStyle = col; g.lineWidth = 1.4; g.fillStyle = '#101419';
@@ -1715,7 +1902,7 @@
     };
   };
 
-  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, functionMachine:300, clickToScreen:340, freeBody:400, elevator:360, pulley:360 };
+  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, functionMachine:300, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400 };
   Anim.mount = function(box, name, opts, extra){
     const hd = document.createElement('div'); hd.className = 'anim-head';
     hd.innerHTML = (box.dataset.title ? '<b>' + box.dataset.title + '</b>' : '') + (box.dataset.what ? '<span>' + box.dataset.what + '</span>' : '');

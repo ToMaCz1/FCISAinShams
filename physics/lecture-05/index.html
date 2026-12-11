@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics 1 · Lecture 5 · Circular Motion + Revision — FCIS Study Hub</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="../../assets/course.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../course.js"></script>
+<script defer src="../../assets/mathbasics.js"></script>
+<script defer src="../../assets/labs.js"></script>
+<script defer src="../../assets/lesson.js"></script>
+<script defer src="../../assets/course.js"></script>
+<link rel="stylesheet" href="../../assets/learn.css">
+<script defer src="../glossary.js"></script>
+<script defer src="tutorial-data.js"></script>
+<script defer src="../../assets/difficulty.js"></script>
+<script defer src="../../assets/glossary-ui.js"></script>
+<script defer src="../../assets/thinkcard.js"></script>
+<script defer src="../../assets/practice.js"></script>
+</head>
+<body data-lecture="5">
+
+<header class="top">
+  <a class="brand" href="../../" style="text-decoration:none">FCIS <b>/</b> Study Hub</a>
+  <div class="crumbs">Year 1 · <span>Physics 1</span> · Lecture 5</div>
+  <div class="ctools" style="margin-left:auto;display:flex;gap:8px"></div>
+</header>
+
+<div class="cwrap">
+<nav class="cside" aria-label="Course"></nav>
+
+<main class="cmain">
+
+  <div class="lhead">
+    <div><div class="kicker">Lecture 5 · Chapter 4</div><h1>Circular Motion + Revision</h1></div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="notes-intro"><h2>Key notes</h2><span>Only from the lecture slides · Part 1: circular motion (topics 1–5) · Part 2: revision (topic 6) · solved Tutorial 5</span></div>
+  <p class="muted">Slide numbers are the page numbers of the viewer. In Part 1, from page 20 on, the number printed on the slide is higher (page 20 prints "21", page 22 prints "24").</p>
+
+  <!-- 1 ─────────────────────────────── -->
+  <section class="topic" id="t-ucm">
+    <h2><span class="tn">01</span>Uniform circular motion: same speed, turning velocity</h2>
+    <span class="src">Part 1 · Slides 2–6, 9</span>
+    <ul class="pts">
+      <li><b>Remember</b> (slide 2): moving in a straight line at a constant velocity, in the same direction → the acceleration is <b>zero</b>.</li>
+      <li>Two types of circular motion (slide 4): <b>uniform</b> and <b>non-uniform</b>.</li>
+      <li><b>Uniform circular motion</b>: an object moves in a circular path with a <b>constant speed</b> (slides 5–6).</li>
+    </ul>
+    <div class="pair">
+      <div>
+        <p><b>Velocity is a vector!</b> (slide 5)</p>
+        <ul class="pts">
+          <li>Magnitude of the velocity (the speed): <b>the same</b>.</li>
+          <li>Direction of the velocity: always <b>tangent</b> to the path → <b>changing</b>.</li>
+          <li>So the velocity is not constant, and the <b>acceleration is NOT zero</b>. It is the <b>centripetal acceleration</b> $a_c$, directed toward the centre (slide 6).</li>
+          <li>On the board (slide 3): $\vec v$ is tangent and at 90° to the radius $r$. If the string is cut, the ball flies off <b>along $\vec v$</b>, the tangent.</li>
+        </ul>
+        <div class="key"><span class="tag">KEY POINT</span><div>Constant speed is not constant velocity. In a circle the direction of $\vec v$ changes all the time, so there is always an acceleration, $a_c$, pointing to the centre.</div></div>
+      </div>
+      <figure><div data-anim="circular" data-title="Same speed, but the velocity keeps turning" data-what="A ball on a string goes round a circle at a constant 10 m/s. Watch the red velocity arrow: its length stays the same, its direction changes. Then the amber acceleration appears, pointing to the centre."></div><figcaption>red = v (tangent) · amber = a<sub>c</sub> (to the centre)</figcaption></figure>
+    </div>
+    <p>Real-life examples (slide 9): a car turning on a circular track · a satellite orbiting Earth in a circular path · an electron orbiting a nucleus.</p>
+    <div class="tip">"Uniform" describes the <b>speed</b> (constant), not the velocity: "although speed is constant, direction changes continuously, so velocity is not constant" (slide 6).</div>
+    <div class="qc" data-title="Topic 1">
+      <div class="qc-q"><p>A car goes round a circular track at a constant 20 m/s. Its acceleration is…</p><ol>
+        <li data-why="Zero acceleration needs a constant velocity: same speed AND same direction (slide 2). Here the direction changes.">zero, because the speed is constant</li>
+        <li data-ok data-why="The direction of v changes, so there is a centripetal acceleration toward the centre (slides 5–6).">not zero: it points to the centre of the circle</li>
+        <li data-why="An acceleration along v would change the speed; the speed here is constant.">not zero: it points along the velocity</li></ol></div>
+      <div class="qc-q"><p>A ball whirls round on a string and the string is cut. The ball then moves…</p><ol>
+        <li data-ok data-why="Nothing pulls it toward the centre any more, so it goes on along its velocity: the tangent (slide 3 board).">straight on, along the tangent (the direction of $\vec v$)</li>
+        <li data-why="Nothing pushes it outward; it just keeps the velocity it had, which is tangent.">straight outward, along the radius</li>
+        <li data-why="Without the string there is no $a_c$, so it can't keep curving.">on the same circle</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 2 ─────────────────────────────── -->
+  <section class="topic" id="t-centripetal">
+    <h2><span class="tn">02</span>Centripetal acceleration: $a_c = v^2/r$</h2>
+    <span class="src">Part 1 · Slides 7–8</span>
+    <ul class="pts">
+      <li><b>Centripetal acceleration</b> is the acceleration of an object moving in a circular path. It changes the <b>direction</b> of the velocity and keeps the object on the curve instead of a straight line (slide 7).</li>
+      <li>It is always <b>perpendicular</b> to the velocity and points <b>towards the centre</b> of the circle.</li>
+    </ul>
+    <div class="eq"><div class="lbl">Centripetal acceleration (slide 7)</div>$$a_c = \frac{v^2}{r}$$</div>
+    <details class="more"><summary>Where $v^2/r$ comes from (slide 8, uniform: $r_1 = r_2$, $v_1 = v_2$)</summary><div class="in">
+      <ol class="steps">
+        <li>Between points 1 and 2 the position turns from $\vec r_1$ to $\vec r_2$ and the velocity turns from $\vec v_1$ to $\vec v_2$. Both triangles have the same angle, so they are <b>similar</b>: $$\frac{\Delta r}{r} = \frac{\Delta v}{v}$$</li>
+        <li>Divide both sides by $\Delta t$: $\dfrac{\Delta r}{\Delta t} = v$ and $\dfrac{\Delta v}{\Delta t} = a$, so $$\frac{v}{r} = \frac{a}{v}$$</li>
+        <li>Cross-multiply: $a\,r = v^2$ → $$a_c = \frac{v^2}{r}$$ <div class="mb" data-mb="multiplyBoth"></div></li>
+      </ol>
+    </div></details>
+    <div data-lab="circular" data-num="1" data-title="Speed, radius → centripetal acceleration" data-what="A ball goes round a circle at a constant speed. Change the speed v and the radius r: the red arrow is v (always tangent), the amber arrow is a<sub>c</sub> = v²/r (always toward the centre). The caption compares with your last setting." data-predict="v = 10 m/s, r = 5 m. What is a<sub>c</sub>? What happens to a<sub>c</sub> if you double v?" data-reveal="a<sub>c</sub> = 10²/5 = 20 m/s². With v = 20 m/s: 20²/5 = 80 m/s², 4 times bigger, because v is squared. Doubling r instead halves a<sub>c</sub>." data-opts='{"v":10,"r":5}'></div>
+    <div class="tip ai">$v$ is squared: twice the speed gives <b>4 times</b> the centripetal acceleration. A bigger radius gives a smaller $a_c$ (a gentler turn).</div>
+    <div class="qc" data-title="Topic 2">
+      <div class="qc-q"><p>On the same circle, the speed doubles. The centripetal acceleration becomes…</p><ol>
+        <li data-why="$a_c = v^2/r$: v is squared.">2 times bigger</li>
+        <li data-ok data-why="$a_c = (2v)^2/r = 4v^2/r$: 4 times bigger.">4 times bigger</li>
+        <li data-why="The speed only stays the same in a uniform motion; here it doubled, and $a_c$ depends on it.">the same</li></ol></div>
+      <div class="qc-q"><p>The angle between $\vec a_c$ and $\vec v$ is always…</p><ol>
+        <li data-why="That would make it speed up, not turn.">0°</li>
+        <li data-ok data-why="$a_c$ is perpendicular to $\vec v$ and points to the centre (slide 7).">90°</li>
+        <li data-why="That would make it slow down along a straight line.">180°</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 3 ─────────────────────────────── -->
+  <section class="topic" id="t-quantities">
+    <h2><span class="tn">03</span>Period, frequency &amp; angular velocity</h2>
+    <span class="src">Part 1 · Slides 10–12</span>
+    <div class="tablewrap"><table class="cmp">
+      <tr><th>Quantity</th><th>Symbol</th><th>Unit</th></tr>
+      <tr><td>Radius</td><td>$r$</td><td>metres (m)</td></tr>
+      <tr><td>Linear / tangential velocity</td><td>$v$</td><td>m/s</td></tr>
+      <tr><td>Centripetal acceleration</td><td>$a_c = v^2/r$</td><td>m/s²</td></tr>
+      <tr><td>Period (time of one cycle)</td><td>$T$</td><td>seconds (s)</td></tr>
+      <tr><td>Frequency (no. of cycles per second)</td><td>$f$</td><td>Hz (1/s)</td></tr>
+      <tr><td>Angular velocity</td><td>$\omega = v/r$</td><td>rad/s</td></tr>
+    </table></div>
+    <div class="eqrow">
+      <div class="eq"><div class="lbl">Speed and ω</div>$$v = \omega r \qquad a_c = \frac{v^2}{r} = \omega^2 r$$</div>
+      <div class="eq"><div class="lbl">Period and frequency</div>$$T = \frac{2\pi r}{v} = \frac{2\pi}{\omega} \qquad f = \frac{1}{T} = \frac{\#\text{cycles}}{\text{time}}$$</div>
+    </div>
+    <p class="muted">One cycle is one full circle, a distance $2\pi r$, so $v = \dfrac{2\pi r}{T} = 2\pi r f$ (the handwriting on slide 11).</p>
+    <details class="more"><summary>Example 1 (slide 11): a Ferris wheel</summary><div class="in">
+      <p>A carnival Ferris wheel has a 15-m radius and completes five turns about its horizontal axis every minute. What is the acceleration of a passenger at his lowest point during the ride?</p>
+      <ol class="steps">
+        <li>Five turns every minute: $f = \dfrac{5}{60}$ Hz <div class="mb" data-mb="unitConvert">1 minute = 60 s, so 5 turns per minute = 5/60 turns per second.</div>
+          <div class="note rev" data-kind="Possible error in source" data-where="Part 1 · slide 11">The slide writes the frequency as "F = 5/60 hz"; it is the frequency f (capital F is used for force).</div></li>
+        <li>$T = \dfrac{2\pi r}{v}$ → $v = \dfrac{2\pi r}{T} = 2\pi r f = 2\pi(15)\left(\dfrac{5}{60}\right) = 7.85$ m/s</li>
+        <li>$a_c = \dfrac{v^2}{r} = \dfrac{7.85^2}{15}$ = <span class="ans">4.1 m/s² upward</span>. At the lowest point, the centre is above the passenger.</li>
+      </ol>
+    </div></details>
+    <details class="more"><summary>Example 2 (slide 12): a car going anti-clockwise</summary><div class="in">
+      <p>A car travels CCW around a flat circle of radius 0.25 km at a constant speed of 20 m/s. When the car is at point A (the east end of the circle), what is the car's acceleration, magnitude and direction?</p>
+      <ol class="steps">
+        <li>$r = 0.25 \times 1000 = 250$ m</li>
+        <li>Constant speed → only $a_c$: $a_c = \dfrac{v^2}{r} = \dfrac{20^2}{250}$ = <span class="ans">1.6 m/s² West</span>. A is on the east side, so the centre is to its west.</li>
+      </ol>
+    </div></details>
+    <div class="tip">Convert first: km → m (× 1000), turns per <b>minute</b> → per second (÷ 60). Both examples do this before using $a_c = v^2/r$.</div>
+    <div class="qc" data-title="Topic 3">
+      <div class="qc-q"><p>A wheel makes 5 turns every minute. Its frequency is…</p><ol>
+        <li data-why="That is per minute; f is cycles per second.">5 Hz</li>
+        <li data-ok data-why="f = #cycles / time = 5/60 Hz (slide 11).">5/60 Hz ≈ 0.083 Hz</li>
+        <li data-why="That is the period T = 1/f in seconds.">12 Hz</li></ol></div>
+      <div class="qc-q"><p>A passenger is at the <b>lowest</b> point of a Ferris wheel turning at a constant speed. Their acceleration points…</p><ol>
+        <li data-ok data-why="$a_c$ points to the centre, which is above the lowest point (slide 11: 4.1 m/s² upward).">up, toward the centre</li>
+        <li data-why="Down is away from the centre.">down</li>
+        <li data-why="That is the direction of the velocity (tangent), not of $a_c$.">horizontally, along the motion</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 4 ─────────────────────────────── -->
+  <section class="topic" id="t-nonuniform">
+    <h2><span class="tn">04</span>Non-uniform circular motion: $a_t$ and $a_c$</h2>
+    <span class="src">Part 1 · Slides 13–17</span>
+    <ul class="pts">
+      <li>If the <b>magnitude</b> of the velocity changes too, there is another component of the acceleration: the <b>tangential acceleration</b> (slide 13): $$a_t = \frac{\Delta v}{\Delta t}$$</li>
+      <li>$a_t$ is in the <b>same direction as $\vec v$</b> if the speed is increasing, and <b>opposite to $\vec v$</b> if it is decreasing (slide 14).</li>
+      <li>Slide 15: if $\vec v$ points along +x (east), $a_t$ can be +x (speeding up) or −x (slowing down). If $\vec v$ points along +y (north), $a_t$ is +y or −y.</li>
+    </ul>
+    <div class="qa">
+      <div><h4>1 · Centripetal (radial) $a_c$</h4><p>Due to the change in <b>direction</b>. Always points toward the centre. It exists in both uniform and non-uniform motion.</p>$$a_c = \frac{v^2}{r}$$</div>
+      <div><h4>2 · Tangential $a_t$</h4><p>Due to the change in <b>magnitude</b> (speed). Always along the tangent of the circle.</p>$$a_t = \frac{\Delta v}{\Delta t}$$</div>
+    </div>
+    <div class="pair">
+      <div>
+        <p><b>3 · Total acceleration</b> (slide 16): a vector with 2 components, tangential and radial. They are at 90° to each other, so (the handwriting):</p>
+        <div class="eq"><div class="lbl">Total acceleration</div>$$|\vec a| = \sqrt{a_c^2 + a_t^2}$$</div>
+        <p>Uniform motion: $a_t = 0$ → $|\vec a| = \sqrt{a_c^2} = a_c = \dfrac{v^2}{r}$.</p>
+        <div class="key"><span class="tag">KEY POINT</span><div>$a_c$ turns the velocity, $a_t$ changes its size. Speeding up: $a_t$ along $\vec v$. Slowing down: $a_t$ opposite to $\vec v$. The total $\vec a$ points inside the circle, but only at the centre when $a_t = 0$.</div></div>
+      </div>
+      <figure><div data-anim="tangentRadial" data-title="Speeding up and slowing down on a circle" data-what="The ball speeds up, then slows down, on a 5 m circle. At each stop one acceleration appears: first a<sub>t</sub> (along the tangent), then a<sub>c</sub> (to the centre), then their sum a."></div><figcaption>red = v · amber = a<sub>t</sub>, a<sub>c</sub> and the total a (thick)</figcaption></figure>
+    </div>
+    <div class="note rev" data-kind="Unsure transcription" data-where="Part 1 · slide 13 (board drawing)">On the board sketch, one arrow pointing backward along the tangent is labelled "a<sub>c</sub>"; it is most likely a<sub>t</sub> (pointing opposite to v, as when slowing down).</div>
+    <p>Real-life examples (slide 17): a fan accelerating · a roller coaster increasing speed while turning · a car speeding up or slowing down on a curved highway.</p>
+    <div class="qc" data-title="Topic 4">
+      <div class="qc-q"><p>A car on a curve moves north and is <b>slowing down</b>. Its tangential acceleration points…</p><ol>
+        <li data-why="North (along v) is for speeding up.">north</li>
+        <li data-ok data-why="Slowing down → $a_t$ is opposite to $\vec v$ (slides 14–15): −y, south.">south</li>
+        <li data-why="Toward the centre is $a_c$, not $a_t$.">toward the centre</li></ol></div>
+      <div class="qc-q"><p>$a_c = 4$ m/s² and $a_t = 3$ m/s². The magnitude of the total acceleration is…</p><ol>
+        <li data-why="They are at 90°, so they don't simply add.">7 m/s²</li>
+        <li data-ok data-why="$\sqrt{4^2 + 3^2} = \sqrt{25} = 5$ m/s² (slide 16).">5 m/s²</li>
+        <li data-why="Subtracting is wrong too: use $\sqrt{a_c^2 + a_t^2}$.">1 m/s²</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 5 ─────────────────────────────── -->
+  <section class="topic" id="t-examples">
+    <h2><span class="tn">05</span>Worked examples: total acceleration &amp; finding the point</h2>
+    <span class="src">Part 1 · Slides 18–22</span>
+    <details class="more"><summary>Example 1 (slide 18): a train slows down on a bend</summary><div class="in">
+      <p>A train slows down as it rounds a sharp horizontal turn, slowing from 90.0 km/h to 50.0 km/h in the 15.0 s that it takes to round the bend. The radius of the curve is 150 m. Compute the total acceleration at the moment the train speed reaches 50.0 km/h. Assume it continues to slow down at this time at the same rate.</p>
+      <ol class="steps">
+        <li>km/h → m/s: multiply by $\dfrac{1000}{60 \times 60} = \dfrac{5}{18}$. $v_i = 90 \times \dfrac{5}{18} = 25$ m/s, $v_f = 50 \times \dfrac{5}{18} = 13.9$ m/s <div class="mb" data-mb="unitConvert"></div></li>
+        <li>$a_t = \dfrac{\Delta v}{\Delta t} = \dfrac{13.9 - 25}{15} = -0.74$ m/s² (minus: slowing down, opposite to $\vec v$)</li>
+        <li>$a_c = \dfrac{v_f^2}{r} = \dfrac{13.9^2}{150} = 1.2881$ m/s²</li>
+        <li>$|\vec a| = \sqrt{a_c^2 + a_t^2} = \sqrt{1.2881^2 + (-0.74)^2}$ = <span class="ans">1.4855 m/s²</span> <div class="mb" data-mb="squareNeg"></div></li>
+      </ol>
+    </div></details>
+    <details class="more"><summary>Example 2 (slide 19): the acceleration is given at an angle</summary><div class="in">
+      <p>$r = 2.5$ m, $a = 15$ m/s² at $\theta = 30^\circ$ from the radius. Get $a_c$, $a_t$ and $v$. (This is also Tutorial 5 Q4.)</p>
+      <ol class="steps">
+        <li>The part of $\vec a$ along the radius is $a_c$; the part along the tangent is $a_t$: $$a_c = a\cos\theta = 15\cos 30^\circ = 12.99\ \text{m/s}^2 \qquad a_t = a\sin\theta = 15\sin 30^\circ = 7.5\ \text{m/s}^2$$ <div class="mb" data-mb="trigBasics"></div></li>
+        <li>$a_c = \dfrac{v^2}{r}$ → $v = \sqrt{a_c r} = \sqrt{12.99 \times 2.5}$ = <span class="ans">5.699 m/s</span> <div class="mb" data-mb="sqrtBothSides"></div></li>
+      </ol>
+    </div></details>
+    <h3>Which way do $a_c$ and $a_t$ point? (slide 20)</h3>
+    <p>Assume $a_c = 5$ m/s² and $a_t = 3$ m/s² (speeding up). Write the total acceleration vector at A (right), B (bottom), C (left) and D (top):</p>
+    <div class="tablewrap"><table class="cmp">
+      <tr><th>Point</th><th>Clockwise</th><th>Anti-clockwise</th></tr>
+      <tr><td>A</td><td>$\vec a = -5\hat{\imath} - 3\hat{\jmath}$</td><td>$\vec a = -5\hat{\imath} + 3\hat{\jmath}$</td></tr>
+      <tr><td>B</td><td>$\vec a = -3\hat{\imath} + 5\hat{\jmath}$</td><td>$\vec a = 3\hat{\imath} + 5\hat{\jmath}$</td></tr>
+      <tr><td>C</td><td>$\vec a = 5\hat{\imath} + 3\hat{\jmath}$</td><td>$\vec a = 5\hat{\imath} - 3\hat{\jmath}$</td></tr>
+      <tr><td>D</td><td>$\vec a = 3\hat{\imath} - 5\hat{\jmath}$</td><td>$\vec a = -3\hat{\imath} - 5\hat{\jmath}$</td></tr>
+    </table></div>
+    <div data-lab="accelPoint" data-num="2" data-title="Build a at A, B, C and D" data-what="Pick the direction of motion, speeding up or slowing down, and a point. a<sub>c</sub> = 5 m/s² always points to the centre; a<sub>t</sub> = 3 m/s² lies along v (speeding up) or against v (slowing down). The thick arrow is the total a, written with î and ĵ." data-predict="Clockwise, speeding up, at B (the bottom). Which way does v point? Write a." data-reveal="At the bottom, going clockwise, v points left (−x). Speeding up → a<sub>t</sub> = −3î. The centre is above → a<sub>c</sub> = +5ĵ. So a = −3î + 5ĵ (the slide-20 table)." data-opts='{"dir":"cw","sp":1,"pt":"A"}'></div>
+    <div class="tip">To split a given $\vec a$: the part of $\vec a$ along $\vec v$ is $a_t$, and the part at 90° to $\vec v$ is $a_c$ (Examples 3 and 4). $a_c$ tells you where the centre is.</div>
+    <details class="more"><summary>Example 3 (slide 21): at which point is the body?</summary><div class="in">
+      <p>At a certain instant the acceleration and velocity were $\vec a = 3\hat{\imath} + 4\hat{\jmath}$ m/s² and $\vec v = 6\hat{\imath}$ m/s. At which point (A, B, C, D as on slide 20) is the body located? What are its x and y coordinates at this moment?</p>
+      <ol class="steps">
+        <li>$\vec v$ is along x, so the x part of $\vec a$ is along $\vec v$: $a_t = 3$ m/s² (speeding up). The y part is at 90° to $\vec v$: <b>$a_c = 4$ m/s²</b>, pointing +y.</li>
+        <li>$a_c$ points to the centre, so the centre is <b>above</b> the body: it is at the bottom point, <span class="ans">B</span>. There $\vec v$ points +x, so it moves <b>anti-clockwise</b>.</li>
+        <li>$a_c = \dfrac{v^2}{r}$ → $r = \dfrac{v^2}{a_c} = \dfrac{6^2}{4} = 9$ m → with the centre at (0, 0): <span class="ans">(0, −9) m</span></li>
+      </ol>
+    </div></details>
+    <details class="more"><summary>Example 4 (slide 22): find the radius</summary><div class="in">
+      <p>A car travels in a flat circle of radius R. At a certain instant the velocity is 24 m/s west, and the acceleration of the car has components of 2.4 east and 1.8 south (m/s²). What is the radius of the circle?</p>
+      <ol class="steps">
+        <li>$\vec a = 2.4\hat{\imath} - 1.8\hat{\jmath}$ m/s², $\vec v = -24\hat{\imath}$ m/s.</li>
+        <li>The east part lies along the line of $\vec v$: $a_t = 2.4$ m/s². The south part is at 90° to $\vec v$: $a_c = 1.8$ m/s² (south, so the car is at the top of the circle).</li>
+        <li>$a_c = \dfrac{v^2}{R}$ → $R = \dfrac{v^2}{a_c} = \dfrac{24^2}{1.8}$ = <span class="ans">320 m</span></li>
+      </ol>
+      <div class="note rev" data-kind="Question unclear" data-where="Part 1 · slide 22">The slide says a<sub>t</sub> = 2.4 m/s² "as it aligns with the velocity vector" and writes "ac = −1.8". a<sub>t</sub> lies on the same line as v but points the other way (east vs west), so the car is slowing down; the "−" only means south. The answer R = 320 m is not affected.</div>
+    </div></details>
+    <div class="qc" data-title="Topic 5">
+      <div class="qc-q"><p>Anti-clockwise, speeding up, at D (the top). $a_c = 5$, $a_t = 3$ m/s². Then $\vec a$ = …</p><ol>
+        <li data-why="At D anti-clockwise, v points left, so a speeding-up $a_t$ is −x, not +x.">$3\hat{\imath} - 5\hat{\jmath}$</li>
+        <li data-ok data-why="Centre below → $a_c = -5\hat{\jmath}$; v points left and it speeds up → $a_t = -3\hat{\imath}$ (slide 20).">$-3\hat{\imath} - 5\hat{\jmath}$</li>
+        <li data-why="$a_c$ must point to the centre, which is below D.">$-3\hat{\imath} + 5\hat{\jmath}$</li></ol></div>
+      <div class="qc-q"><p>$\vec v = 6\hat{\imath}$ m/s and $\vec a = 3\hat{\imath} + 4\hat{\jmath}$ m/s². The centripetal acceleration is…</p><ol>
+        <li data-why="3 is the part along $\vec v$: that is $a_t$.">3 m/s²</li>
+        <li data-ok data-why="The part at 90° to $\vec v$ (the ĵ part) is $a_c = 4$ m/s² (slide 21).">4 m/s²</li>
+        <li data-why="5 is the total $|\vec a|$.">5 m/s²</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 6 ─────────────────────────────── -->
+  <section class="topic" id="t-revision">
+    <h2><span class="tn">06</span>Revision (Part 2): worked problems</h2>
+    <span class="src">Part 2 · Slides 2–11</span>
+    <p>Part 2 of the lecture revises Lectures 1–4 before the midterm with 7 solved examples. Try each one before opening it.</p>
+    <div class="tip">The midterm (slide 11): 3 questions: MCQs and 2 problems where you <b>must write the full steps</b>, otherwise you get zero. Draw a border around your final answers. The needed laws are given, and scientific calculators are allowed.</div>
+    <details class="more"><summary>Example 1 (slide 2) · Lecture 1: the velocity at the midway point</summary><div class="in">
+      <p>What is the velocity at the midway point of a ball able to reach a height y when thrown with velocity $V_i$ at the origin?</p>
+      <ol class="steps">
+        <li>Call the speeds $V_1$ (start), $V_2$ (midway, at $y/2$) and $V_3 = 0$ (the top). Up = +, $a = -g$.</li>
+        <li>Whole way up: $V_3^2 = V_1^2 - 2gy$ → $0 = V_1^2 - 2gy$ → $y = \dfrac{V_1^2}{2g}$, so $\dfrac{y}{2} = \dfrac{V_1^2}{4g}$ … (1)</li>
+        <li>Start → midpoint: $V_2^2 = V_1^2 - 2g\left(\dfrac{y}{2}\right) = V_1^2 - 2g\left(\dfrac{V_1^2}{4g}\right) = V_1^2 - \dfrac{V_1^2}{2} = \dfrac{V_1^2}{2}$ <div class="mb" data-mb="cancelSame"></div></li>
+        <li><span class="ans">$V_2 = \sqrt{\dfrac{V_1^2}{2}} = \dfrac{V_1}{\sqrt 2}$</span> (about 0.71 of the launch speed). The handwriting's "another solution" uses the top half instead: $0 = V_2^2 - 2g(y/2)$ gives the same result.</li>
+      </ol>
+    </div></details>
+    <details class="more"><summary>Example 2 (slides 3–4) · Lecture 1: two objects pass each other</summary><div class="in">
+      <p>An object is thrown downward with an initial speed of 10 m/s from a height of 60 m above the ground. At the same instant (t = 0) a second object is propelled vertically upward from ground level with a speed of 40 m/s. At what height above the ground will the two objects pass each other?</p>
+      <ol class="steps">
+        <li>They meet at height $h$ at the same $t$. Object 2 (from the ground, $v_i = +40$): $h = 40t - \tfrac12(9.8)t^2 = 40t - 4.9t^2$ … (1)</li>
+        <li>Object 1 (from 60 m, $v_i = -10$): its displacement is $-(60 - h) = -10t - 4.9t^2$ → $h = 60 - 10t - 4.9t^2$ … (2)</li>
+        <li>(1) = (2): $40t - 4.9t^2 = 60 - 10t - 4.9t^2$ → the $4.9t^2$ cancel: $50t = 60$ → $t = \dfrac65 = 1.2$ s <div class="mb" data-mb="moveAcross"></div></li>
+        <li>In (1): $h = 40(1.2) - 4.9(1.2)^2$ = <span class="ans">h = 40.9 m ≈ 41 m</span></li>
+      </ol>
+    </div></details>
+    <details class="more"><summary>Example 3 (slide 5) · Lecture 1: Jim and Rob</summary><div class="in">
+      <p>When Jim and Rob ride bicycles, Jim can only accelerate at three quarters the acceleration of Rob. Both start from rest at the bottom of a long straight road with constant upward slope. If Rob takes 5.0 minutes to reach the top, how much earlier should Jim start to reach the top at the same time as Rob?</p>
+      <ol class="steps">
+        <li>$a_J = \tfrac34 a_R$, both from rest, $t_R = 5 \times 60 = 300$ s, $t_J = t_R + t$.</li>
+        <li>Same road: $x_R = \tfrac12 a_R (300)^2$ … (1) and $x_J = \tfrac12 \left(\tfrac34 a_R\right) t_J^2$ … (2)</li>
+        <li>(1) = (2): $\tfrac12 a_R$ cancels: $300^2 = \tfrac34 t_J^2$ → $t_J = \dfrac{300}{\sqrt{0.75}} = 346.4$ s = 5.77 min <div class="mb" data-mb="sqrtBothSides"></div></li>
+        <li>$t = t_J - t_R = 346.4 - 300$ = <span class="ans">46 s earlier</span>
+          <div class="note rev" data-kind="Our answer differs" data-where="Part 2 · slide 5">The typed slide gives 46 s; the handwriting writes 0.77 min = 45 s. 0.77 × 60 = 46.2 s, and without rounding 346.4 − 300 = 46.4 s, so 46 s is right.</div></li>
+      </ol>
+    </div></details>
+    <details class="more"><summary>Example 4 (slide 6) · Lecture 2: $\vec A - \vec B + 2\vec C$</summary><div class="in">
+      <p>The vectors on the slide are $\vec A = 3\hat{\imath} + 4\hat{\jmath}$, $\vec B = 3\hat{\imath}$ and $\vec C = -2\hat{\jmath}$. What is the result of $\vec A - \vec B + 2\vec C$?</p>
+      <ol class="steps">
+        <li>Algebraic: $(3\hat{\imath} + 4\hat{\jmath}) - 3\hat{\imath} + 2(-2\hat{\jmath}) = 3\hat{\imath} + 4\hat{\jmath} - 3\hat{\imath} - 4\hat{\jmath}$ = <span class="ans">0 (zero)</span></li>
+        <li>Graphically (the handwriting): $\vec A$, then $-\vec B$, then $2\vec C$ head to tail end back at the start, so the sum is zero.</li>
+      </ol>
+    </div></details>
+    <details class="more"><summary>Example 5 (slides 7–8) · Lecture 3: the juice mug</summary><div class="in">
+      <p>In a local juice shop, a customer slides an empty juice mug down the counter for a refill. The waiter is momentarily distracted and does not see the mug, which slides off the counter and strikes the floor 1.40 m from the base of the counter. If the height of the counter is 0.860 m, (a) with what velocity did the mug leave the counter, and (b) what was the direction of the mug's velocity just before it hit the floor?</p>
+      <ol class="steps">
+        <li>It leaves horizontally: $\theta_i = 0$. Path equation (Lecture 3) with $\tan 0 = 0$, $\cos 0 = 1$: $$y = -\frac12 g\left(\frac{\Delta x}{v_i}\right)^2 \;\Rightarrow\; -0.86 = -\frac12(9.8)\frac{(1.4)^2}{v_i^2}$$</li>
+        <li>(a) $v_i^2 = \dfrac{4.9 \times 1.96}{0.86} = 11.17$ → <span class="ans">v<sub>i</sub> = 3.34 m/s</span> (horizontal) <div class="mb" data-mb="sqrtBothSides"></div></li>
+        <li>(b) $v_{xf} = v_{xi} = 3.34$ m/s. $v_{yf}^2 = 0 - 2(9.8)(-0.86) = 16.86$ → $v_{yf} = -4.11$ m/s (it moves down)</li>
+        <li>$\theta = \tan^{-1}\!\left(\dfrac{-4.11}{3.34}\right) = -50.9^\circ$ → <span class="ans">50.9° below the horizontal (309.1° from +x)</span> <div class="mb" data-mb="trigBasics"></div></li>
+      </ol>
+    </div></details>
+    <div data-lab="projectile" data-num="3" data-title="A horizontal launch, like the juice mug" data-what="Set the angle to 0° and give it a launch height: the object leaves horizontally, like the mug sliding off the counter. White = v<sub>x</sub> (never changes), red = v<sub>y</sub> (grows downward)." data-predict="With θ<sub>i</sub> = 0, does a faster launch change the time it takes to reach the floor?" data-reveal="No. The time depends only on the height (Δy = −½gt²). A faster launch only lands farther away." data-opts='{"v":5,"a":0,"h":5}'></div>
+    <details class="more"><summary>Example 6 (slide 9) · Lecture 3: how high is the fence?</summary><div class="in">
+      <p>A baseball is observed to reach its maximum height above ground level 3 sec after being hit. And 2.5 sec after reaching this maximum height, the ball is observed to barely clear a fence that is 97.5 m from where it was hit. How high is the fence?</p>
+      <ol class="steps">
+        <li>At the top $v_y = 0$: $T_{max} = \dfrac{v_i\sin\theta_i}{g}$ → $v_{yi} = v_i\sin\theta_i = gT_{max} = 9.8 \times 3 = 29.4$ m/s</li>
+        <li>It reaches the fence at $t = 3 + 2.5 = 5.5$ s: $$y = v_{yi}t - \frac12 gt^2 = (29.4)(5.5) - 0.5(9.8)(5.5)^2 = 161.7 - 148.2$$ <span class="ans">y ≈ 13.5 m</span>
+          <div class="note rev" data-kind="Answer missing steps" data-where="Part 2 · slide 9">The slide stops at "= ??"; 13.5 m was worked out here. The 97.5 m distance is not needed (the handwriting crosses it out).</div></li>
+      </ol>
+    </div></details>
+    <details class="more"><summary>Example 7 (slide 10) · Lecture 4: two blocks pulled at 60°</summary><div class="in">
+      <p>Two blocks (1.0 kg and 3.0 kg) connected by a string are pulled across a horizontal surface by a force applied to one of the blocks, at 60° above the horizontal. The coefficient of kinetic friction between the blocks and the surface is 0.25. If each block has an acceleration of 2.0 m/s² to the right, what is the magnitude F of the applied force?</p>
+      <ol class="steps">
+        <li>Treat both blocks as one body ($m_1 + m_2 = 4$ kg; the string's T is inside it). Up/down: $n + F\sin 60^\circ = (m_1 + m_2)g$ → $n = (m_1 + m_2)g - F\sin 60^\circ$</li>
+        <li>Friction: $f = \mu n = \mu[(m_1 + m_2)g - F\sin 60^\circ]$</li>
+        <li>Along the motion: $F\cos 60^\circ - f = (m_1 + m_2)a$ → $F\cos 60^\circ - \mu[(m_1 + m_2)g - F\sin 60^\circ] = (m_1 + m_2)a$</li>
+        <li>Solve for F: $$F = \frac{(m_1 + m_2)(a + \mu g)}{\cos 60^\circ + \mu\sin 60^\circ} = \frac{4(2 + 0.25 \times 9.8)}{0.5 + 0.25 \times 0.866} = \frac{17.8}{0.7165}$$ <span class="ans">F ≈ 24.84 N ≈ 25 N</span></li>
+      </ol>
+    </div></details>
+    <div class="qc" data-title="Topic 6">
+      <div class="qc-q"><p>Example 2: two objects start at the same instant and pass each other. What is the same for both at the meeting point?</p><ol>
+        <li data-why="One moves up and the other down, with different speeds.">their velocity</li>
+        <li data-ok data-why="Same instant and same place: the same t and the same height h, so (1) = (2).">the time t and the height h</li>
+        <li data-why="Their displacements differ: one moves h, the other 60 − h.">their displacement</li></ol></div>
+      <div class="qc-q"><p>Example 5: the mug leaves the counter horizontally. Just before it hits the floor, which part of its velocity is still 3.34 m/s?</p><ol>
+        <li data-ok data-why="$a_x = 0$, so $v_x$ never changes (Lecture 3).">$v_x$</li>
+        <li data-why="$v_y$ starts at 0 and grows to −4.11 m/s.">$v_y$</li>
+        <li data-why="The speed grows, because $v_y$ grows.">the speed</li></ol></div>
+    </div>
+  </section>
+
+  <!-- tutorial ─────────────────────────────── -->
+  <section class="topic" id="t-tutorial">
+  <h2><span class="tn">07</span>Tutorial 5 · step by step</h2>
+  <span class="src">Tutorial 5 · 5 problems</span>
+  <p class="muted">Try each one before opening its solution. The answer sheet opens in the viewer from the course list (left): <a class="src" data-drive="answers" href="#">Tutorial 5 answers ↗</a>. Final answers match the official answer sheet.</p>
+  <p class="muted">Each question shows how hard it is. <b>🧠 Solve it with me</b> walks through one question of each type step by step, and <b>✎ دورك · Your turn</b> gives you the same question with new numbers to try alone.</p>
+  <div class="note rev" data-kind="Question unclear" data-where="Tutorial 5 · source">This year's Tutorials folder has no Tutorial 5 yet. The questions and answers here come from the 2025 "Physics I tutorial 5 answer" sheet (the questions are printed on it). Please check them against this year's sheet when it is uploaded.</div>
+  <div class="note rev" data-kind="Unsure transcription" data-where="Tutorial 5 · figures (Q2, Q4)">Q4's figure (P4.40) is redrawn from the sheet; Q2 has no printed figure, so its drawing was made from the question and the answer sheet's sketch. Please compare them with the sheet.</div>
+  <div class="tip">In every question: $a_c = v^2/r$ points to the centre, $a_t$ lies along the tangent, and $|\vec a| = \sqrt{a_c^2 + a_t^2}$. Convert cm → m first.</div>
+  <div class="note rev" data-kind="Unsure transcription" data-where="Tutorial 5 · Arabic help">The Arabic words (physics/glossary.js) and the question translations are AI-assisted. Please check: "centripetal acceleration" → التسارع المركزي, "tangential acceleration" → التسارع المماسي, "radial acceleration" → التسارع القطري, "uniform circular motion" → الحركة الدائرية المنتظمة, "period" → الزمن الدوري, "frequency" → التردد, "angular velocity" → السرعة الزاوية, "revolutions" → دورات, "whirled" → يُدار.</div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">1</span><div>
+    <p>An automobile whose speed is increasing at a rate of 0.600 m/s² travels along a circular road of radius 20.0 m. When the instantaneous speed of the automobile is 4.00 m/s, find (a) the tangential acceleration component, (b) the centripetal acceleration component, and (c) the magnitude and direction of the total acceleration.</p>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li>(a) "Speed is increasing at a rate of 0.600 m/s²" is $\Delta v/\Delta t$, which is $a_t$ (slide 13): <span class="ans">a<sub>t</sub> = 0.600 m/s²</span>, along $\vec v$ (speeding up).
+        <div class="note fix" data-kind="Possible error in source" data-where="Tutorial 5 · Q1 (a), (c)">The answer sheet writes a<sub>t</sub> = 6 m/s² and uses "6" in (c); it should be 0.600 m/s². Its own results, a = 1 m/s² and 53.1°, are only right with 0.6 (√(0.6² + 0.8²) = 1 and tan⁻¹(0.8/0.6) = 53.1°).</div></li>
+      <li>(b) $a_c = \dfrac{v^2}{r} = \dfrac{4^2}{20}$ = <span class="ans">a<sub>c</sub> = 0.800 m/s²</span>, toward the centre</li>
+      <li>(c) $|\vec a| = \sqrt{a_t^2 + a_c^2} = \sqrt{0.6^2 + 0.8^2} = \sqrt{1}$ = <span class="ans">1.00 m/s²</span> <div class="mb" data-mb="squareRoot"></div></li>
+      <li>Direction: $\theta = \tan^{-1}\!\left(\dfrac{a_c}{a_t}\right) = \tan^{-1}\!\left(\dfrac{0.8}{0.6}\right)$ = <span class="ans">53.1° inward from the path</span> (measured from $\vec v$ toward the centre) <div class="mb" data-mb="trigBasics"></div></li>
+    </ol></details></div></div></div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">2</span><div>
+    <p>A ball swings in a vertical circle at the end of a rope 1.50 m long. When the ball is 36.9° past the lowest point on its way up, its total acceleration is $(-22.5\hat{\imath} + 20.2\hat{\jmath})$ m/s². At that instant, (a) sketch a vector diagram showing the components of its acceleration, (b) determine the magnitude of its radial acceleration, and (c) determine the speed and velocity of the ball.</p>
+    <figure class="qfig"><svg viewBox="0 0 260 180" role="img" aria-label="A rope hangs from a pivot; the ball is 36.9 degrees past the lowest point, to the right. Its acceleration points up and to the left." font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" stroke="currentColor"><defs><marker id="q2m5" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="currentColor" stroke="none"/></marker></defs><line x1="70" y1="18" x2="190" y2="18" stroke-width="1.4"/><circle cx="130" cy="18" r="3" stroke="none"/><path d="M44,90 A112,112 0 0 0 216,90" fill="none" stroke-dasharray="4 5" stroke-width="1" opacity=".6"/><line x1="130" y1="18" x2="130" y2="140" stroke-dasharray="3 3" stroke-width=".8" opacity=".7"/><line x1="130" y1="18" x2="197" y2="108" stroke-width="1.6"/><path d="M130,48 A30,30 0 0 0 148,42" fill="none" stroke-width="1"/><text x="136" y="64" stroke="none" font-size="10">36.9°</text><circle cx="197" cy="108" r="7" fill="none" stroke-width="1.6"/><line x1="197" y1="108" x2="158" y2="73" stroke-width="2" marker-end="url(#q2m5)"/><text x="150" y="94" stroke="none">a</text><text x="168" y="56" stroke="none" font-size="10">rope 1.50 m</text><text x="96" y="146" stroke="none" font-size="10">lowest point</text></svg><figcaption>Redrawn from the question and the answer sheet's sketch</figcaption></figure>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li>(a) The ball is 36.9° past the lowest point (on the right, going up). The radial direction is along the rope, toward the pivot (the centre): up and to the left, at 36.9° from the vertical. $a_c$ lies along the rope; $a_t$ lies along the tangent, at 90° to the rope.</li>
+      <li>(b) $a_c$ is the part of $\vec a$ along the rope. The ĵ part (20.2) makes 36.9° with the rope; the î part (22.5, pointing left) makes 53.1° with it: $$a_c = 22.5\cos 53.1^\circ + 20.2\cos 36.9^\circ = 13.5 + 16.2$$ <span class="ans">a<sub>c</sub> = 29.7 m/s²</span> <div class="mb" data-mb="trigBasics"></div>
+        <div class="note rev" data-kind="Answer missing steps" data-where="Tutorial 5 · Q2 (a), (b)">The sheet shows the projection only as a sketch with the angles 53.1° and 36.9°. The explanation of why these angles are used was added here. Its tangential part (not asked) would be 22.5 cos 36.9° − 20.2 cos 53.1° ≈ 5.9 m/s², pointing back along the path: the ball is slowing down on its way up.</div></li>
+      <li>(c) $a_c = \dfrac{v^2}{r}$ → $29.7 = \dfrac{v^2}{1.5}$ → $v = \sqrt{29.7 \times 1.5}$ = <span class="ans">v = 6.67 m/s</span> <div class="mb" data-mb="sqrtBothSides"></div></li>
+      <li>The velocity is tangent to the circle, at 90° to the rope: <span class="ans">6.67 m/s at 36.9° above the horizontal</span> (up and to the right).</li>
+    </ol></details></div></div></div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">3</span><div>
+    <p>A particle moves at a <b>constant speed</b> in a circular path with a radius of 2.06 cm. If the particle makes four revolutions each second, what is the magnitude of its acceleration?</p>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li>Constant speed → uniform: only $a_c$. Four revolutions each second: $f = 4$ Hz. $r = 2.06$ cm $= 2.06 \times 10^{-2}$ m <div class="mb" data-mb="unitConvert">1 cm = 10⁻² m, so 2.06 cm = 0.0206 m.</div></li>
+      <li>Angular speed: $\omega = 2\pi f = 2\pi \times 4 = 25.1$ rad/s (from $v = \omega r$ and $v = 2\pi r f$, slide 10)</li>
+      <li>$a_c = \dfrac{v^2}{r} = \dfrac{r^2\omega^2}{r} = \omega^2 r = (25.1)^2 \times 2.06 \times 10^{-2}$ = <span class="ans">13 m/s²</span></li>
+    </ol></details></div></div></div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">4</span><div>
+    <p>Figure P4.40 represents the total acceleration of a particle moving clockwise in a circle of radius 2.50 m at a certain instant of time. For that instant, find (a) the radial acceleration of the particle, (b) the speed of the particle, and (c) its tangential acceleration.</p>
+    <figure class="qfig"><svg viewBox="0 0 220 170" role="img" aria-label="A dashed circle of radius 2.50 m; at a point near the top the velocity points down-right and the total acceleration a = 15.0 m/s² makes 30 degrees with the radius" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" stroke="currentColor"><defs><marker id="q4m5" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="currentColor" stroke="none"/></marker></defs><circle cx="90" cy="100" r="60" fill="none" stroke-dasharray="4 5" stroke-width="1" opacity=".7"/><circle cx="90" cy="100" r="3" stroke="none"/><line x1="90" y1="100" x2="110.5" y2="43.6" stroke-width="1"/><circle cx="110.5" cy="43.6" r="4" stroke="none"/><line x1="110.5" y1="43.6" x2="152" y2="58.7" stroke-width="2" marker-end="url(#q4m5)"/><text x="156" y="62" stroke="none">v</text><line x1="110.5" y1="43.6" x2="120" y2="97" stroke-width="2" marker-end="url(#q4m5)"/><text x="124" y="92" stroke="none">a</text><path d="M104.5,60 A18,18 0 0 0 113.6,61.3" fill="none" stroke-width="1"/><text x="76" y="76" stroke="none" font-size="10">30.0°</text><text x="40" y="30" stroke="none" font-size="10">a = 15.0 m/s²</text><text x="36" y="118" stroke="none" font-size="10">2.50 m</text><text x="40" y="164" stroke="none" font-size="10">clockwise</text></svg><figcaption>Figure P4.40 (redrawn)</figcaption></figure>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li>(a) The radial part of $\vec a$ is along the radius, at 30° to $\vec a$ (as in slide 19): $a_c = a\cos\theta = 15\cos 30^\circ$ = <span class="ans">a<sub>c</sub> = 13 m/s²</span> (12.99) <div class="mb" data-mb="trigBasics"></div></li>
+      <li>(b) $a_c = \dfrac{v^2}{r}$ → $13 = \dfrac{v^2}{2.5}$ → $v = \sqrt{13 \times 2.5}$ = <span class="ans">v = 5.7 m/s</span> <div class="mb" data-mb="sqrtBothSides"></div></li>
+      <li>(c) $|\vec a| = \sqrt{a_t^2 + a_c^2}$ → $15^2 = a_t^2 + 13^2$ → $a_t = \sqrt{225 - 169} = \sqrt{56}$ = <span class="ans">a<sub>t</sub> = 7.5 m/s²</span>. The lecture's way gives the same: $a_t = a\sin 30^\circ = 15 \times 0.5 = 7.5$ m/s². <div class="mb" data-mb="moveAcross"></div></li>
+    </ol></details></div></div></div>
+
+  <div class="tq"><div class="tq-h"><span class="tq-n">5</span><div>
+    <p>A ball on the end of a string is whirled around in a horizontal circle of radius 0.300 m. The plane of the circle is 1.20 m above the ground. The string breaks and the ball lands 2.00 m (horizontally) away from the point on the ground directly beneath the ball's location when the string breaks. Find the radial acceleration of the ball during its circular motion.</p>
+    <details class="sol"><summary>Solution</summary><ol class="steps">
+      <li>When the string breaks, the ball leaves along the tangent, horizontally, with the speed $v$ it had on the circle (slide 3). After that it is a horizontal projectile (Lecture 3): $v_{yi} = 0$.</li>
+      <li>Time to fall 1.20 m: $y_f = v_{yi}t + \tfrac12 a_y t^2$ → $1.2 = 0 + \tfrac12 (9.8)t^2$ → $t = \sqrt{\dfrac{2 \times 1.2}{9.8}} = 0.495$ s <div class="mb" data-mb="sqrtBothSides"></div>
+        <div class="note rev" data-kind="Answer missing steps" data-where="Tutorial 5 · Q5">The sheet takes down as + here (1.2 = ½ × 9.8 t²). With the lecture's up = +, −1.2 = −½ × 9.8 t² gives the same t.</div></li>
+      <li>Across, $a_x = 0$: $v = v_x = \dfrac{x}{t} = \dfrac{2}{0.495} = 4.04$ m/s: this is the ball's speed on the circle.</li>
+      <li>$a_c = \dfrac{v^2}{r} = \dfrac{(4.04)^2}{0.3}$ = <span class="ans">a<sub>c</sub> = 54.4 m/s²</span></li>
+    </ol></details></div></div></div>
+
+  <details class="ai" style="margin-top:24px"><summary>Further details · Generated by AI <em>not from the lecture</em></summary><div class="body">
+    <p><b>Patterns in this sheet:</b> Q1 gives $a_t$ and $v$ → find $a_c$, then add them at 90°. Q2 and Q4 give the total $\vec a$ → split it into the part along the radius ($a_c$) and the part along the tangent ($a_t$), then $v = \sqrt{a_c r}$. Q3 gives the revolutions per second → $\omega = 2\pi f$, $a_c = \omega^2 r$. Q5 is two stages: a projectile tells you the speed, then $a_c = v^2/r$.</p>
+  </div></details>
+</section>
+
+</main>
+</div>
+</body>
+</html>
