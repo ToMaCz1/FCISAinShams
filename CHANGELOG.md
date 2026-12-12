@@ -2,6 +2,17 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · Calculus 1 Lecture 4 · Live animations & practicals backfill (2026-12-12)
+**Why:** First single-lecture visual backfill for review (`build-lectures.md` · "Visuals are REQUIRED"). Gives every topic in Calculus 1 Lecture 4 (Limits: Definitions, Laws & Techniques) its own focused visual in the Soft Slate white/grey/coral-red palette (no amber).
+- **2 new showreel animations** in `assets/labs.js` + `calc1/lecture-04/index.html`:
+  - **`Anim.limitApproach`** (Topic 01 · Limits & one-sided limits): one walker at a time approaches $x = 1$ from left and right to an open hole at $y = 2$ (ignoring the moved dot $f(1) = 3$), then approaches $x = 3$ where left $\to 4$ and right $\to 1$ (jump $\implies$ DNE). 5 caption stops (`01 / 05` … `05 / 05`).
+  - **`Anim.squeeze`** (Topic 03 · Squeeze Theorem): builds the outer parabola funnel $-x^2 \le g(x) \le +x^2$, draws the rapid oscillation $g(x) = x^2\sin(1/x)$ inside it, and pinches the vertical gap shut to $L = 0$ as $x \to 0$. 4 caption stops (`01 / 04` … `04 / 04`).
+- **2 new hands-on practicals** in `assets/labs.js` + `calc1/lecture-04/index.html`:
+  - **`Lab.limitExplorer`** (Topic 02 · `PRACTICAL 1`): slide $\Delta x = x - a$ across $0$ on three $0/0$ rational/conjugate limits from the slides/Section 4 plus the Slide 24–25 piecewise jump, with `Predict first` / `Reveal`, live left/right numeric approach readout, and open-hole highlight at $x = a$.
+  - **`Lab.asymptoteCheck`** (Topic 04 · `PRACTICAL 2`): test denominator zeros across 4 rational presets from Slides 39–43 & Section 4 (`(2−5x)/(x−3)`, `(x²−4x+3)/(x²−1)`, `(x−5)/(x²−25)`, `(x−2)/(x−1)³`) to compare $\text{nonzero}/0^\pm = \pm\infty$ vertical asymptotes against $0/0$ cancelled holes.
+
+**What to check:** https://fcis-ultimate.github.io/calc1/lecture-04/ — watch `Anim.limitApproach` (Topic 1) and `Anim.squeeze` (Topic 3), open Practical 1 (Topic 2) and Practical 2 (Topic 4), and check mobile width (375 px).
+
 ## `main` · Intro to CS Lecture 2 (Data Representation · Part 1) + Sheet 1 (Q1–Q3) (2026-12-12)
 **Why:** First numbering-systems lecture in Intro to Computer Science. Covers bits/bytes & storage units (KB–TB), Decimal/Binary/Hexadecimal conversions, 4-bit grouping (Hex ↔ Binary), ASCII text encoding, 24-bit RGB pixels, and solves Sheet 1 Q1–Q3.
 - **New page `ics/lecture-02/`**, course layout: 5 lecture topics + **Sheet 1 (Q1–Q3, all 14 conversions)** solved step by step.

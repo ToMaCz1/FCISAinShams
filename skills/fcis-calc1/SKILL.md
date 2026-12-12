@@ -61,6 +61,10 @@ Sections match lectures **by number** for Section 1 (checked). For the others, c
   - Physics' `Lab.tangentSlope` (any `x(t)`, tangent + secant) fits the derivative lectures (L6–L8).
   - `Lab.transformGraph` (L2): interactive $y = c\,f(a(x-b)) + d$ vs. base $f(x) \in \{x^2, |x|, \sqrt{x}, x^3\}$.
   - `Lab.unitCircle` (L3): interactive unit circle $(\cos\theta, \sin\theta)$ + live sine wave.
+  - `Anim.limitApproach` (L4): one-sided walkers approaching a hole + moved dot at $x = 1$ ($\lim = 2 \ne f(1) = 3$) and a jump at $x = 3$ ($4 \ne 1 \implies \text{DNE}$).
+  - `Lab.limitExplorer` (L4): drag $\Delta x = x - a$ across $0/0$ rational/conjugate holes and a piecewise jump.
+  - `Anim.squeeze` (L4): pinches $g(x) = x^2 \sin(1/x)$ inside the funnel $-x^2 \le g(x) \le +x^2$ down to $L = 0$.
+  - `Lab.asymptoteCheck` (L4): sign check $\text{nonzero}/0^\pm = \pm\infty$ and cancelled hole vs vertical asymptote.
   - `Anim.powerRule` (L6): reused with `data-opts='{"v":"x"}'`.
 - **All 9 Calculus 1 lectures (L1–L9) and Sections 1–9 are complete.** Course-wide Arabic glossary lives in `calc1/glossary.js`. Never place inline KaTeX (`$...$`) inside `<h2>` (causes mobile flex overflow).
 - Caption stops (key moments): a sign change at a root, a hole/denominator = 0, 2+ hits on one vertical line, the left and right limits agree or differ, $f' = 0$ at a max/min.

@@ -2639,6 +2639,418 @@
     el.addEventListener('input', draw); addEventListener('resize', draw); draw();
   };
 
+  /* ---------- limitApproach (Calculus 1 Lecture 4): one-sided approaches, hole + moved dot at x=1 vs jump DNE at x=3 ---------- */
+  Anim.limitApproach = function(cv, o){
+    // Matches Section 4 [1] & Slides 6, 12, 14: y = x + 1 on [0.2, 3) with hole at (1, 2) & dot f(1) = 3;
+    // at x = 3: left → 4, dot f(3) = 2, right branch y = 1 + 0.35(x − 3) → 1.
+    const CAP = [
+      'From the left (x → 1⁻): as x gets close to 1, f(x) climbs toward y = 2',
+      'From the right (x → 1⁺): f(x) also approaches 2. Left = right = 2, so lim_{x→1} f(x) = 2',
+      'The filled dot f(1) = 3 sits above the hole — it does NOT change the limit: lim_{x→1} f(x) = 2 ≠ f(1)',
+      'Now test x = 3 from the left (x → 3⁻): the upper branch approaches y = 4',
+      'From the right (x → 3⁺): the lower branch approaches y = 1. Since 4 ≠ 1 (a jump), lim_{x→3} f(x) DNE'
+    ];
+    const SEG = [
+      { k: 'walkL1', d: 2.2 }, { k: 'stop', d: 3.8, i: 0 },
+      { k: 'walkR1', d: 2.2 }, { k: 'stop', d: 4.2, i: 1 },
+      { k: 'dot1',   d: 1.0 }, { k: 'stop', d: 4.2, i: 2 },
+      { k: 'walkL3', d: 2.2 }, { k: 'stop', d: 3.8, i: 3 },
+      { k: 'walkR3', d: 2.2 }, { k: 'stop', d: 4.6, i: 4 },
+      { k: 'fade',   d: 0.7 }
+    ];
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0);
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg, u] = findSeg(SEG, t), idx = SEG.indexOf(seg), narrow = w < 560;
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      g.globalAlpha = seg.k === 'fade' ? 1 - u : 1;
+      const L = narrow ? 38 : 58, R = w - (narrow ? 18 : 34), TP = 44, BT = h - 40;
+      const xa = 0, xb = 4.35, ya = 0, yb = 4.6;
+      const PX = x => L + (R - L) * (x - xa) / (xb - xa), PY = y => BT - (BT - TP) * (y - ya) / (yb - ya);
+      // subtle grid + axes
+      g.strokeStyle = C.faint; g.lineWidth = 1;
+      for (let x = 1; x <= 4; x++){ g.beginPath(); g.moveTo(PX(x), TP); g.lineTo(PX(x), BT); g.stroke(); }
+      for (let y = 1; y <= 4; y++){ g.beginPath(); g.moveTo(L, PY(y)); g.lineTo(R, PY(y)); g.stroke(); }
+      g.strokeStyle = C.soft; g.lineWidth = 1.6;
+      g.beginPath(); g.moveTo(L, PY(0)); g.lineTo(R, PY(0)); g.moveTo(PX(0), TP); g.lineTo(PX(0), BT); g.stroke();
+      for (let x = 1; x <= 4; x++) txt(g, String(x), PX(x), PY(0) + 15, C.muted, 11, 'center', false, MONO);
+      for (let y = 1; y <= 4; y++) txt(g, String(y), PX(0) - 8, PY(y) + 4, C.muted, 11, 'right', false, MONO);
+      txt(g, 'x', R - 2, PY(0) - 7, C.muted, 12, 'right', true);
+      txt(g, 'y', PX(0) + 8, TP + 10, C.muted, 12, 'left', true);
+
+      const act3 = idx >= 6;
+      const focX = act3 ? 3 : 1;
+      g.save(); g.setLineDash([5, 5]); g.strokeStyle = 'rgba(196,205,215,.28)'; g.lineWidth = 1.2;
+      g.beginPath(); g.moveTo(PX(focX), TP); g.lineTo(PX(focX), PY(0)); g.stroke(); g.restore();
+
+      // graph branches (white)
+      g.strokeStyle = C.ink; g.lineWidth = 2.6; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(PX(0.2), PY(1.2)); g.lineTo(PX(0.985), PY(1.985)); g.stroke();
+      g.beginPath(); g.moveTo(PX(1.015), PY(2.015)); g.lineTo(PX(2.985), PY(3.985)); g.stroke();
+      g.beginPath(); g.moveTo(PX(3.015), PY(1.005)); g.lineTo(PX(4.2), PY(1 + 0.35 * 1.2)); g.stroke();
+
+      const hole = (x, y, col, rad=5.5) => {
+        g.beginPath(); g.arc(PX(x), PY(y), rad, 0, 7);
+        g.fillStyle = C.bg2; g.fill(); g.strokeStyle = col || C.ink; g.lineWidth = 2.2; g.stroke();
+      };
+      const dot = (x, y, col, rad=5.5, gl=0) => {
+        g.save(); if (gl){ g.shadowColor = col; g.shadowBlur = gl; }
+        g.fillStyle = col; g.beginPath(); g.arc(PX(x), PY(y), rad, 0, 7); g.fill(); g.restore();
+      };
+      hole(1, 2, !act3 ? C.red : C.ink);
+      hole(3, 4, act3 ? C.red : C.ink);
+      hole(3, 1, act3 ? C.red : C.ink);
+      const highlightDot1 = idx === 4 || idx === 5;
+      dot(1, 3, highlightDot1 ? C.red : C.ink, highlightDot1 ? 6.5 : 5, highlightDot1 ? 14 : 0);
+      dot(3, 2, C.ink, 5, 0);
+
+      const guide = (x, y, col, lab) => {
+        g.save(); g.setLineDash([4, 4]); g.strokeStyle = col; g.globalAlpha *= 0.65; g.lineWidth = 1.3;
+        g.beginPath(); g.moveTo(PX(x), PY(y)); g.lineTo(PX(0), PY(y));
+        g.moveTo(PX(x), PY(y)); g.lineTo(PX(x), PY(0)); g.stroke(); g.restore();
+        dot(x, y, col, 6.5, 14);
+        if (lab) txt(g, lab, PX(x), PY(y) - 13, col, narrow ? 11 : 12, 'center', true, MONO);
+      };
+
+      if (idx <= 5){
+        const xL = idx === 0 ? 0.25 + (0.93 - 0.25) * ease(u) : 0.93;
+        guide(xL, xL + 1, C.ink, idx <= 1 ? 'x → 1⁻' : '');
+        if (idx >= 2){
+          const xR = idx === 2 ? 1.85 - (1.85 - 1.07) * ease(u) : 1.07;
+          guide(xR, xR + 1, C.red, idx <= 3 ? 'x → 1⁺' : '');
+        }
+        if (idx >= 3){
+          txt(g, 'L = 2', PX(0) + 10, PY(2) - 7, C.red, narrow ? 11 : 13, 'left', true, MONO);
+        }
+        if (highlightDot1){
+          const p = idx === 4 ? ease(u) : 1;
+          g.save(); g.globalAlpha *= p;
+          txt(g, 'f(1) = 3', PX(1) + 12, PY(3) + 4, C.red, narrow ? 11 : 13, 'left', true, MONO);
+          txt(g, 'hole at y = 2', PX(1) + 12, PY(2) + 14, C.ink, narrow ? 10 : 12, 'left', false, MONO);
+          g.restore();
+        }
+      } else if (seg.k !== 'fade'){
+        const xL = idx === 6 ? 2.15 + (2.93 - 2.15) * ease(u) : 2.93;
+        guide(xL, xL + 1, C.ink, idx <= 7 ? 'x → 3⁻' : '');
+        txt(g, '4', PX(0) + 8, PY(4) - 6, C.ink, 12, 'left', true, MONO);
+        if (idx >= 8){
+          const xR = idx === 8 ? 4.05 - (4.05 - 3.07) * ease(u) : 3.07;
+          guide(xR, 1 + 0.35 * (xR - 3), C.red, 'x → 3⁺');
+          if (idx === 9){
+            const gx = PX(3) + (narrow ? 16 : 22);
+            arrow(g, gx, PY(2.5) - 6, gx, PY(4) + 5, C.red, 2.2);
+            arrow(g, gx, PY(2.5) + 6, gx, PY(1) - 5, C.red, 2.2);
+            txt(g, '4 ≠ 1 (jump)', gx + 8, PY(2.5) + 4, C.red, narrow ? 11 : 12, 'left', true, MONO);
+          }
+        }
+      }
+
+      g.globalAlpha = 1;
+      const stops = SEG.filter(s => s.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, narrow ? 'one-sided limits' : 'one-sided & two-sided limits', si >= 0 ? `0${si + 1} / 0${stops.length}` : '', t / TOTAL, '');
+      if (seg.k === 'stop') keyCard(g, w, CAP[seg.i]);
+    };
+  };
+
+  /* ---------- limitExplorer (Calculus 1 Lecture 4): drag x across a on 0/0 holes & piecewise jumps ---------- */
+  Lab.limitExplorer = function(el, o){
+    const PRESETS = [
+      {
+        label: '(x²+x−6)/(x−2) · a = 2', a: 2, dxMin: -1.5, dxMax: 1.5, win: [-0.5, 4.2, 1.5, 7.8],
+        fn: x => Math.abs(x - 2) < 1e-7 ? NaN : (x * x + x - 6) / (x - 2),
+        holes: [[2, 5]], dots: [], L: '5',
+        how: 'At x = 2 direct substitution gives 0/0. Factoring (x − 2)(x + 3)/(x − 2) = x + 3 (for x ≠ 2) leaves one open hole at (2, 5), so both sides approach L = 5.'
+      },
+      {
+        label: '(x²−6x+8)/(x²−4) · a = 2', a: 2, dxMin: -1.4, dxMax: 1.5, win: [0.2, 4.2, -1.6, 0.8],
+        fn: x => Math.abs(x - 2) < 1e-7 ? NaN : (x * x - 6 * x + 8) / (x * x - 4),
+        holes: [[2, -0.5]], dots: [], L: '−0.5 (−1/2)',
+        how: 'Slide 26 Ex 6a: 0/0 at x = 2. Factor (x − 2)(x − 4)/[(x − 2)(x + 2)] = (x − 4)/(x + 2) → (2 − 4)/(2 + 2) = −1/2.'
+      },
+      {
+        label: '(√x − 1)/(x − 1) · a = 1', a: 1, dxMin: -0.95, dxMax: 1.5, win: [0, 2.8, 0.2, 1.15],
+        fn: x => x < 0 || Math.abs(x - 1) < 1e-7 ? NaN : (Math.sqrt(x) - 1) / (x - 1),
+        holes: [[1, 0.5]], dots: [], L: '0.5 (1/2)',
+        how: 'Slide 28 Ex 6b: multiply by the conjugate (√x + 1)/(√x + 1) → (x − 1)/[(x − 1)(√x + 1)] = 1/(√x + 1) → 1/(1 + 1) = 1/2.'
+      },
+      {
+        label: 'Piecewise jump · a = 1', a: 1, dxMin: -1.4, dxMax: 1.5, win: [-0.6, 3.0, -0.4, 5.4],
+        fn: x => x <= 1 ? -2 * x + 4 : Math.sqrt(x - 1),
+        holes: [[1, 0]], dots: [[1, 2]], L: 'DNE (2 ≠ 0)',
+        how: 'Slides 24–25: from the left, −2(1) + 4 = 2; from the right, √(1 − 1) = 0. Because 2 ≠ 0, the two-sided limit at x = 1 does not exist.'
+      }
+    ];
+    let pi = 0;
+    const q = shell(el, `<div class="choices">${PRESETS.map((p, i) => `<button class="ghost" type="button" data-p="${i}">${p.label}</button>`).join('')}</div>
+      <canvas width="900" height="300" data-minh="240"></canvas>
+      <div class="ctrls">${slider('dx', 'offset Δx = x − a', -1.5, 1.5, 0.05, -0.35)}</div>
+      <div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>`);
+    const cv = q('canvas'), sl = q('[data-k=dx]');
+    function setP(i){
+      pi = i; const p = PRESETS[i];
+      sl.min = p.dxMin; sl.max = p.dxMax; sl.step = 0.05; sl.value = -0.35;
+    }
+    el.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { setP(+b.dataset.p); draw(); });
+    function draw(){
+      const p = PRESETS[pi];
+      el.querySelectorAll('[data-p]').forEach(b => b.classList.toggle('on', +b.dataset.p === pi));
+      const dx = +sl.value, x = +(p.a + dx).toFixed(4), atA = Math.abs(dx) < 1e-6;
+      q('[data-o=dx]').textContent = (dx >= 0 ? '+' : '') + dx.toFixed(2) + ` (x = ${x.toFixed(2)})`;
+      const [g, w, h] = fit(cv); g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      const narrow = w < 560, L = narrow ? 40 : 54, R = w - 20, T = 22, B = h - 32;
+      const [xa, xb, ya, yb] = p.win;
+      const PX = v => L + (R - L) * (v - xa) / (xb - xa), PY = v => B - (B - T) * (v - ya) / (yb - ya);
+      const ax = xa <= 0 && xb >= 0 ? PX(0) : L, ay = ya <= 0 && yb >= 0 ? PY(0) : B;
+      const sx = (xb - xa) > 3.5 ? 1 : 0.5, sy = (yb - ya) > 4 ? 1 : 0.5;
+      g.strokeStyle = C.faint; g.lineWidth = 1;
+      for (let v = Math.ceil(xa / sx) * sx; v <= xb + 1e-9; v += sx){ g.beginPath(); g.moveTo(PX(v), T); g.lineTo(PX(v), B); g.stroke(); }
+      for (let v = Math.ceil(ya / sy) * sy; v <= yb + 1e-9; v += sy){ g.beginPath(); g.moveTo(L, PY(v)); g.lineTo(R, PY(v)); g.stroke(); }
+      g.strokeStyle = C.soft; g.lineWidth = 1.5;
+      g.beginPath(); g.moveTo(L, ay); g.lineTo(R, ay); g.moveTo(ax, T); g.lineTo(ax, B); g.stroke();
+      for (let v = Math.ceil(xa / sx) * sx; v <= xb + 1e-9; v += sx){ if (Math.abs(v) > 1e-9) txt(g, +v.toFixed(1), PX(v), B + 15, C.muted, 10, 'center', false, MONO); }
+      for (let v = Math.ceil(ya / sy) * sy; v <= yb + 1e-9; v += sy){ if (Math.abs(v) > 1e-9) txt(g, +v.toFixed(1), L - 6, PY(v) + 4, C.muted, 10, 'right', false, MONO); }
+
+      g.save(); g.setLineDash([5, 5]); g.strokeStyle = 'rgba(196,205,215,.35)'; g.lineWidth = 1.2;
+      g.beginPath(); g.moveTo(PX(p.a), T); g.lineTo(PX(p.a), B); g.stroke(); g.restore();
+      txt(g, `a = ${p.a}`, PX(p.a) + 5, T + 12, C.muted, 11, 'left', false, MONO);
+
+      g.save(); g.beginPath(); g.rect(L, T, R - L, B - T); g.clip();
+      g.strokeStyle = C.ink; g.lineWidth = 2.5;
+      [[xa, p.a - 0.004], [p.a + 0.004, xb]].forEach(([s0, s1]) => {
+        if (s1 <= s0) return;
+        g.beginPath(); let pen = false;
+        for (let i = 0; i <= 200; i++){
+          const vx = s0 + (s1 - s0) * i / 200, vy = p.fn(vx);
+          if (!isFinite(vy) || vy < ya - 5 || vy > yb + 5){ pen = false; continue; }
+          pen ? g.lineTo(PX(vx), PY(vy)) : g.moveTo(PX(vx), PY(vy)); pen = true;
+        }
+        g.stroke();
+      });
+      g.restore();
+
+      p.holes.forEach(([hx, hy]) => {
+        g.save(); if (atA){ g.shadowColor = C.red; g.shadowBlur = 12; }
+        g.beginPath(); g.arc(PX(hx), PY(hy), 5.5, 0, 7);
+        g.fillStyle = C.bg2; g.fill(); g.strokeStyle = atA ? C.red : C.ink; g.lineWidth = 2.2; g.stroke(); g.restore();
+      });
+      p.dots.forEach(([dx0, dy0]) => {
+        g.fillStyle = C.ink; g.beginPath(); g.arc(PX(dx0), PY(dy0), 5.5, 0, 7); g.fill();
+      });
+
+      const fx = p.fn(x), ok = isFinite(fx);
+      if (ok && fx >= ya && fx <= yb){
+        g.save(); g.setLineDash([4, 4]); g.strokeStyle = 'rgba(231,119,111,.6)'; g.lineWidth = 1.2;
+        g.beginPath(); g.moveTo(PX(x), PY(fx)); g.lineTo(L, PY(fx));
+        g.moveTo(PX(x), PY(fx)); g.lineTo(PX(x), B); g.stroke(); g.restore();
+        g.save(); g.shadowColor = C.red; g.shadowBlur = 12; g.fillStyle = C.red;
+        g.beginPath(); g.arc(PX(x), PY(fx), 6, 0, 7); g.fill(); g.restore();
+      }
+      const fL = p.fn(p.a - 0.01), fR = p.fn(p.a + 0.01);
+      q('.readout').innerHTML = `<div><b>x</b>${x.toFixed(2)}</div>`
+        + `<div><b>f(x)</b><span style="color:${C.red}">${ok ? fx.toFixed(4) : '0/0 (undefined)'}</span></div>`
+        + `<div><b>f(${(p.a - 0.01).toFixed(2)}) → left</b>${fL.toFixed(4)}</div>`
+        + `<div><b>right ← f(${(p.a + 0.01).toFixed(2)})</b>${fR.toFixed(4)}</div>`
+        + `<div><b>lim<sub>x→${p.a}</sub> f(x)</b>${p.L}</div>`;
+      q('[data-verdict]').innerHTML = `<span class="tag">WHY</span><div>${p.how}</div>`;
+    }
+    setP(0); el.addEventListener('input', draw); addEventListener('resize', draw); draw();
+  };
+
+  /* ---------- squeeze (Calculus 1 Lecture 4): −x² ≤ x² sin(1/x) ≤ +x² pinching to 0 as x → 0 ---------- */
+  Anim.squeeze = function(cv, o){
+    const CAP = [
+      'Start from −1 ≤ sin(1/x) ≤ 1. Multiply by x² ≥ 0: the parabolas +x² and −x² form an outer funnel',
+      'g(x) = x² sin(1/x) (red) oscillates faster and faster near x = 0, yet never escapes ±x²',
+      'Slide x → 0 from both sides: the ceiling +x² → 0 and the floor −x² → 0 pinch the gap shut',
+      'Squeeze Theorem: trapped between two curves that both meet at 0, lim_{x→0} x² sin(1/x) = 0'
+    ];
+    const SEG = [
+      { k: 'bounds', d: 1.4 }, { k: 'stop', d: 3.8, i: 0 },
+      { k: 'osc',    d: 1.6 }, { k: 'stop', d: 4.0, i: 1 },
+      { k: 'pinch',  d: 2.8 }, { k: 'stop', d: 3.8, i: 2 },
+      { k: 'close',  d: 1.4 }, { k: 'stop', d: 4.4, i: 3 },
+      { k: 'fade',   d: 0.7 }
+    ];
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0);
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg, u] = findSeg(SEG, t), idx = SEG.indexOf(seg), narrow = w < 560;
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      g.globalAlpha = seg.k === 'fade' ? 1 - u : 1;
+      const L = narrow ? 36 : 56, R = w - (narrow ? 18 : 36), TP = 44, BT = h - 40;
+      const XM = 0.82, YM = 0.72;
+      const PX = x => L + (R - L) * (x + XM) / (2 * XM), PY = y => BT - (BT - TP) * (y + YM) / (2 * YM);
+      const ox = PX(0), oy = PY(0);
+
+      g.strokeStyle = C.faint; g.lineWidth = 1;
+      [-0.6, -0.3, 0.3, 0.6].forEach(x => { g.beginPath(); g.moveTo(PX(x), TP); g.lineTo(PX(x), BT); g.stroke(); });
+      [-0.5, -0.25, 0.25, 0.5].forEach(y => { g.beginPath(); g.moveTo(L, PY(y)); g.lineTo(R, PY(y)); g.stroke(); });
+      g.strokeStyle = C.soft; g.lineWidth = 1.5;
+      g.beginPath(); g.moveTo(L, oy); g.lineTo(R, oy); g.moveTo(ox, TP); g.lineTo(ox, BT); g.stroke();
+      txt(g, '−0.5', PX(-0.5), oy + 15, C.muted, 10, 'center', false, MONO);
+      txt(g, '0.5',  PX(0.5),  oy + 15, C.muted, 10, 'center', false, MONO);
+      txt(g, '0.5',  ox - 7,   PY(0.5) + 4, C.muted, 10, 'right', false, MONO);
+      txt(g, '−0.5', ox - 7,   PY(-0.5) + 4, C.muted, 10, 'right', false, MONO);
+
+      const bProg = idx === 0 ? ease(u) : 1, xLim = XM * bProg;
+      g.save();
+      g.fillStyle = 'rgba(196,205,215,.07)';
+      g.beginPath();
+      for (let i = 0; i <= 140; i++){ const x = -xLim + 2 * xLim * i / 140; i ? g.lineTo(PX(x), PY(x * x)) : g.moveTo(PX(x), PY(x * x)); }
+      for (let i = 140; i >= 0; i--){ const x = -xLim + 2 * xLim * i / 140; g.lineTo(PX(x), PY(-x * x)); }
+      g.closePath(); g.fill();
+      [1, -1].forEach(sgn => {
+        g.strokeStyle = C.ink; g.lineWidth = 2.2; g.beginPath();
+        for (let i = 0; i <= 140; i++){ const x = -xLim + 2 * xLim * i / 140, y = sgn * x * x; i ? g.lineTo(PX(x), PY(y)) : g.moveTo(PX(x), PY(y)); }
+        g.stroke();
+      });
+      g.restore();
+      if (bProg > 0.85){
+        txt(g, narrow ? '+x²' : 'h(x) = +x²', R - 6, PY(0.67) - 6, C.ink, narrow ? 11 : 12, 'right', true, MONO);
+        txt(g, narrow ? '−x²' : 'f(x) = −x²', R - 6, PY(-0.67) + 14, C.ink, narrow ? 11 : 12, 'right', true, MONO);
+      }
+
+      if (idx >= 2){
+        const oProg = idx === 2 ? ease(u) : 1, maxX = XM * oProg;
+        g.save(); g.strokeStyle = C.red; g.lineWidth = 2.1; g.beginPath();
+        const M = 900;
+        for (let i = 0; i <= M; i++){
+          const s = -1 + 2 * i / M;
+          const x = maxX * (0.25 * s + 0.75 * s * s * s);
+          const y = Math.abs(x) < 1e-5 ? 0 : x * x * Math.sin(1 / x);
+          i ? g.lineTo(PX(x), PY(y)) : g.moveTo(PX(x), PY(y));
+        }
+        g.stroke(); g.restore();
+      }
+
+      if (idx >= 4){
+        const c = idx === 4 ? 0.72 - (0.72 - 0.18) * ease(u) : idx === 5 ? 0.18 : idx === 6 ? 0.18 * (1 - ease(u)) : 0;
+        if (c > 0.01){
+          [-c, c].forEach(cx => {
+            g.save(); g.strokeStyle = 'rgba(231,119,111,.75)'; g.lineWidth = 2;
+            g.beginPath(); g.moveTo(PX(cx), PY(-cx * cx)); g.lineTo(PX(cx), PY(cx * cx)); g.stroke();
+            g.fillStyle = C.ink; g.beginPath(); g.arc(PX(cx), PY(cx * cx), 4, 0, 7); g.arc(PX(cx), PY(-cx * cx), 4, 0, 7); g.fill();
+            g.restore();
+          });
+          txt(g, `gap = ±${(c * c).toFixed(2)}`, ox, TP + 16, C.red, narrow ? 11 : 12, 'center', true, MONO);
+        } else {
+          g.save(); g.shadowColor = C.red; g.shadowBlur = 16;
+          g.fillStyle = C.red; g.beginPath(); g.arc(ox, oy, 6.5, 0, 7); g.fill();
+          g.strokeStyle = C.ink; g.lineWidth = 2; g.beginPath(); g.arc(ox, oy, 11, 0, 7); g.stroke();
+          g.restore();
+          txt(g, 'L = 0', ox + 16, oy - 10, C.red, 13, 'left', true, MONO);
+        }
+      }
+
+      g.globalAlpha = 1;
+      const stops = SEG.filter(s => s.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, narrow ? 'squeeze theorem' : 'squeeze theorem · −x² ≤ x² sin(1/x) ≤ x²', si >= 0 ? `0${si + 1} / 0${stops.length}` : '', t / TOTAL, '');
+      if (seg.k === 'stop') keyCard(g, w, CAP[seg.i]);
+    };
+  };
+
+  /* ---------- asymptoteCheck (Calculus 1 Lecture 4): sign check nonzero/0± = ±∞ & Hole vs Vertical Asymptote ---------- */
+  Lab.asymptoteCheck = function(el, o){
+    const PRESETS = [
+      {
+        label: '(2 − 5x)/(x − 3)', win: [-1, 7, -16, 16], x0: 2.6,
+        num: x => 2 - 5 * x, den: x => x - 3, vas: [3], holes: [],
+        summary: 'Denominator = 0 at x = 3, numerator = 2 − 15 = −13 ≠ 0. Left (x → 3⁻): (−13)/(0⁻) = +∞. Right (x → 3⁺): (−13)/(0⁺) = −∞ → vertical asymptote x = 3.'
+      },
+      {
+        label: '(x²−4x+3)/(x²−1) · hole + VA', win: [-4, 4, -8, 8], x0: 0.7,
+        num: x => x * x - 4 * x + 3, den: x => x * x - 1, vas: [-1], holes: [[1, -1]],
+        summary: 'Slide 43: factor (x − 1)(x − 3)/[(x − 1)(x + 1)] = (x − 3)/(x + 1). The (x − 1) cancels → OPEN HOLE at (1, −1) (NOT a VA!). Only x = −1 stays in the denominator → VA at x = −1.'
+      },
+      {
+        label: '(x − 5)/(x² − 25) · Section 4', win: [-9, 8, -1.5, 1.5], x0: -4.6,
+        num: x => x - 5, den: x => x * x - 25, vas: [-5], holes: [[5, 0.1]],
+        summary: 'Section 4 p. 7: factor (x − 5)/[(x − 5)(x + 5)] = 1/(x + 5) for x ≠ 5. At x = 5: hole with finite limit 1/10. At x = −5: vertical asymptote (1/0⁻ = −∞, 1/0⁺ = +∞).'
+      },
+      {
+        label: '(x − 2)/(x − 1)³ · Section 4', win: [-2, 4, -15, 15], x0: 0.65,
+        num: x => x - 2, den: x => Math.pow(x - 1, 3), vas: [1], holes: [],
+        summary: 'Section 4 p. 6: odd power (x − 1)³ keeps the sign of (x − 1), while numerator → −1 at x = 1. Left (1⁻): (−1)/(0⁻) = +∞; Right (1⁺): (−1)/(0⁺) = −∞ → VA at x = 1.'
+      }
+    ];
+    let pi = 0;
+    const q = shell(el, `<div class="choices">${PRESETS.map((p, i) => `<button class="ghost" type="button" data-p="${i}">${p.label}</button>`).join('')}</div>
+      <canvas width="900" height="300" data-minh="240"></canvas>
+      <div class="ctrls">${slider('x', 'test x', -4, 4, 0.05, 2.6)}</div>
+      <div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>`);
+    const cv = q('canvas'), sl = q('[data-k=x]');
+    function setP(i){
+      pi = i; const p = PRESETS[i];
+      sl.min = p.win[0]; sl.max = p.win[1]; sl.step = 0.05; sl.value = p.x0;
+    }
+    el.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { setP(+b.dataset.p); draw(); });
+    function draw(){
+      const p = PRESETS[pi];
+      el.querySelectorAll('[data-p]').forEach(b => b.classList.toggle('on', +b.dataset.p === pi));
+      const x = +sl.value; q('[data-o=x]').textContent = x.toFixed(2);
+      const [g, w, h] = fit(cv); g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      const narrow = w < 560, L = narrow ? 40 : 54, R = w - 20, T = 24, B = h - 32;
+      const [xa, xb, ya, yb] = p.win;
+      const PX = v => L + (R - L) * (v - xa) / (xb - xa), PY = v => B - (B - T) * (v - ya) / (yb - ya);
+      const ax = xa <= 0 && xb >= 0 ? PX(0) : L, ay = ya <= 0 && yb >= 0 ? PY(0) : B;
+      const sx = niceStep(xb - xa), sy = (yb - ya) <= 4 ? 0.5 : niceStep(yb - ya);
+      g.strokeStyle = C.faint; g.lineWidth = 1;
+      for (let v = Math.ceil(xa / sx) * sx; v <= xb + 1e-9; v += sx){ g.beginPath(); g.moveTo(PX(v), T); g.lineTo(PX(v), B); g.stroke(); }
+      for (let v = Math.ceil(ya / sy) * sy; v <= yb + 1e-9; v += sy){ g.beginPath(); g.moveTo(L, PY(v)); g.lineTo(R, PY(v)); g.stroke(); }
+      g.strokeStyle = C.soft; g.lineWidth = 1.5;
+      g.beginPath(); g.moveTo(L, ay); g.lineTo(R, ay); g.moveTo(ax, T); g.lineTo(ax, B); g.stroke();
+      for (let v = Math.ceil(xa / sx) * sx; v <= xb + 1e-9; v += sx){ if (Math.abs(v) > 1e-9) txt(g, +v.toFixed(1), PX(v), B + 15, C.muted, 10, 'center', false, MONO); }
+
+      p.vas.forEach(va => {
+        g.save(); g.setLineDash([6, 5]); g.strokeStyle = C.red; g.lineWidth = 1.6;
+        g.beginPath(); g.moveTo(PX(va), T); g.lineTo(PX(va), B); g.stroke(); g.restore();
+        txt(g, `VA x = ${va}`, PX(va) + 6, T + 13, C.red, 11, 'left', true, MONO);
+      });
+
+      const evalF = vx => {
+        const d = p.den(vx);
+        if (Math.abs(d) < 1e-7) return NaN;
+        return p.num(vx) / d;
+      };
+      const cuts = [xa, ...p.vas, ...p.holes.map(h0 => h0[0]), xb].sort((a, b) => a - b);
+      g.save(); g.beginPath(); g.rect(L, T, R - L, B - T); g.clip();
+      g.strokeStyle = C.ink; g.lineWidth = 2.4;
+      for (let k = 0; k < cuts.length - 1; k++){
+        const s0 = cuts[k] + (k > 0 ? 0.008 : 0), s1 = cuts[k + 1] - (k + 1 < cuts.length - 1 ? 0.008 : 0);
+        if (s1 <= s0) continue;
+        g.beginPath(); let pen = false;
+        for (let i = 0; i <= 220; i++){
+          const vx = s0 + (s1 - s0) * i / 220, vy = evalF(vx);
+          if (!isFinite(vy) || vy < ya - (yb - ya) || vy > yb + (yb - ya)){ pen = false; continue; }
+          pen ? g.lineTo(PX(vx), PY(vy)) : g.moveTo(PX(vx), PY(vy)); pen = true;
+        }
+        g.stroke();
+      }
+      g.restore();
+
+      p.holes.forEach(([hx, hy]) => {
+        g.beginPath(); g.arc(PX(hx), PY(hy), 5.5, 0, 7);
+        g.fillStyle = C.bg2; g.fill(); g.strokeStyle = C.ink; g.lineWidth = 2.2; g.stroke();
+        txt(g, `hole (${hx}, ${hy})`, PX(hx) - 8, PY(hy) - 10, C.ink, 11, 'right', true, MONO);
+      });
+
+      const numV = p.num(x), denV = p.den(x), fx = Math.abs(denV) < 1e-6 ? NaN : numV / denV;
+      if (isFinite(fx)){
+        const cy = Math.max(T + 6, Math.min(B - 6, PY(fx)));
+        g.save(); g.setLineDash([3, 4]); g.strokeStyle = 'rgba(231,119,111,.55)';
+        g.beginPath(); g.moveTo(PX(x), B); g.lineTo(PX(x), cy); g.stroke(); g.restore();
+        g.save(); g.shadowColor = C.red; g.shadowBlur = 12; g.fillStyle = C.red;
+        g.beginPath(); g.arc(PX(x), cy, 6, 0, 7); g.fill(); g.restore();
+      }
+      const sgnStr = v => Math.abs(v) < 1e-6 ? '0' : (v > 0 ? '+' : '−') + Math.abs(v).toFixed(2);
+      q('.readout').innerHTML = `<div><b>x</b>${x.toFixed(2)}</div>`
+        + `<div><b>numerator</b>${sgnStr(numV)}</div>`
+        + `<div><b>denominator</b>${sgnStr(denV)}</div>`
+        + `<div><b>f(x) = num/den</b><span style="color:${C.red}">${isFinite(fx) ? fx.toFixed(3) : (Math.abs(numV) < 1e-6 ? '0/0 (hole)' : '±∞ (VA)')}</span></div>`
+        + `<div><b>VA / hole</b>VA: x = ${p.vas.join(', ')}${p.holes.length ? ` · hole: x = ${p.holes[0][0]}` : ''}</div>`;
+      q('[data-verdict]').innerHTML = `<span class="tag">SIGN CHECK</span><div>${p.summary}</div>`;
+    }
+    setP(0); el.addEventListener('input', draw); addEventListener('resize', draw); draw();
+  };
+
   /* ---------- functionMachine: each input gets exactly one output ---------- */
   Anim.functionMachine = function(cv, o){
     const IN = {m2:{v:'−2', o:0, out:'4', oo:0}, p2:{v:'2', o:1, out:'4', oo:0}, p3:{v:'3', o:2, out:'9', oo:1}}, GI = 3;
@@ -3010,7 +3422,7 @@
     };
   };
 
-  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, functionMachine:300, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
+  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, functionMachine:300, limitApproach:340, squeeze:330, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
   Anim.mount = function(box, name, opts, extra){
     const hd = document.createElement('div'); hd.className = 'anim-head';
     hd.innerHTML = (box.dataset.title ? '<b>' + box.dataset.title + '</b>' : '') + (box.dataset.what ? '<span>' + box.dataset.what + '</span>' : '');
