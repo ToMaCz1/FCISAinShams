@@ -2045,6 +2045,69 @@
     };
   };
 
+  /* countSlots practical (P&S Lecture 2): visual slots for Permutation nPr, Repetition n^r, Combination nCr, Circular (n−1)!.
+     No amber (P&S rule): white = slots/choices, red = result/division. */
+  Lab.countSlots = function(el, o){
+    const grp = (opts) => `<div class="pick"><span>rule</span>` + opts.map(([v, s], i) => `<button type="button" class="ghost${i ? '' : ' on'}" data-m="${v}">${s}</button>`).join('') + '</div>';
+    const q = shell(el, `<div class="ctrls" style="margin-bottom:8px">${grp([['perm','Permutation nPr'],['rep','With repetition n^r'],['comb','Combination nCr'],['circ','Circular (n−1)!']])}</div>
+      <canvas width="900" height="290" data-minh="230"></canvas><div class="ctrls">
+      ${slider('n', 'objects n', 3, 10, 1, o.n ?? 5)}${slider('r', 'slots r', 1, 5, 1, o.r ?? 3)}</div>
+      <div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>`);
+    const cv = q('canvas'), fact = k => { let s = 1; for (let i = 2; i <= k; i++) s *= i; return s; };
+    let mode = 'perm';
+    function draw(){
+      const n = +q('[data-k=n]').value;
+      let r = +q('[data-k=r]').value;
+      if (mode !== 'rep' && mode !== 'circ' && r > n){ r = n; q('[data-k=r]').value = r; }
+      q('[data-o=n]').textContent = String(n); q('[data-o=r]').textContent = mode === 'circ' ? 'all n' : String(r);
+      el.querySelectorAll('[data-m]').forEach(b => b.classList.toggle('on', b.dataset.m === mode));
+      const [g, w, h] = fit(cv); g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      let ans = 0, expr = '', note = '';
+      if (mode === 'circ'){
+        ans = fact(n - 1); expr = `(${n} − 1)! = ${n - 1}!`;
+        const cx = w / 2, cy = h * .52, R = Math.min(w * .24, h * .34);
+        g.strokeStyle = '#596574'; g.lineWidth = 2; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.stroke();
+        for (let i = 0; i < n; i++){
+          const a = -Math.PI/2 + i * (2*Math.PI/n), sx = cx + R*Math.cos(a), sy = cy + R*Math.sin(a);
+          g.fillStyle = i === 0 ? C.red : '#222934'; g.strokeStyle = i === 0 ? C.red : C.ink; g.lineWidth = 1.6;
+          g.beginPath(); g.arc(sx, sy, 15, 0, 7); g.fill(); g.stroke();
+          txt(g, i === 0 ? 'fix' : String(n - i), sx, sy + 4, i === 0 ? '#171C23' : C.ink, 11, 'center', true, MONO);
+        }
+        txt(g, '1 fixed seat · remaining (n − 1) seats arranged in (n − 1)! ways', w/2, h - 16, C.muted, 11, 'center', false, MONO);
+        note = `Fix one object to remove rotations, then arrange the remaining ${n - 1} objects: (${n} − 1)! = <b>${ans.toLocaleString('en-US')}</b> ways.`;
+      } else {
+        const bw = Math.min(72, (w - 80) / r - 18), bh = 56, gap = 22, totW = r * bw + (r - 1) * gap, x0 = (w - totW) / 2, cy = h * .44;
+        const vals = [];
+        for (let i = 0; i < r; i++){
+          const v = mode === 'rep' ? n : n - i; vals.push(v);
+          const x = x0 + i * (bw + gap);
+          g.fillStyle = '#222934'; g.strokeStyle = C.ink; g.lineWidth = 1.6;
+          g.beginPath(); g.rect(x, cy - bh/2, bw, bh); g.fill(); g.stroke();
+          txt(g, String(v), x + bw/2, cy + 7, C.ink, 20, 'center', true, MONO);
+          txt(g, `slot ${i + 1}`, x + bw/2, cy - bh/2 - 10, C.muted, 10, 'center', false, MONO);
+          if (i < r - 1) txt(g, '×', x + bw + gap/2, cy + 6, C.muted, 16, 'center', true, MONO);
+        }
+        const prod = vals.reduce((a, b) => a * b, 1);
+        if (mode === 'perm'){
+          ans = prod; expr = `${n}P${r} = ${vals.join(' × ')}`;
+          note = `Order matters, no repetition: choices drop by 1 each slot (${vals.join(' × ')}) = <b>${ans.toLocaleString('en-US')}</b>.`;
+        } else if (mode === 'rep'){
+          ans = Math.pow(n, r); expr = `${n}^${r} = ${vals.join(' × ')}`;
+          note = `Order matters, repetition allowed: every slot keeps all ${n} choices → ${n}<sup>${r}</sup> = <b>${ans.toLocaleString('en-US')}</b>.`;
+        } else {
+          const rf = fact(r); ans = Math.round(prod / rf); expr = `${n}C${r} = ${prod} / ${r}!`;
+          g.strokeStyle = C.red; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x0, cy + bh/2 + 18); g.lineTo(x0 + totW, cy + bh/2 + 18); g.stroke();
+          txt(g, `÷ ${r}! = ${rf}  (order doesn't matter)`, w/2, cy + bh/2 + 40, C.red, 12, 'center', true, MONO);
+          note = `Order does NOT matter: divide the ${prod.toLocaleString('en-US')} ordered arrangements by ${r}! = ${rf} duplicate orderings → <b>${ans.toLocaleString('en-US')}</b>.`;
+        }
+      }
+      q('.readout').innerHTML = `<div><b>formula</b>${expr}</div><div><b>total ways</b>${ans.toLocaleString('en-US')}</div>`;
+      q('[data-verdict]').innerHTML = `<span class="tag">RESULT</span><div>${note}</div>`;
+    }
+    el.addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b){ mode = b.dataset.m; draw(); } });
+    el.addEventListener('input', draw); addEventListener('resize', draw); draw();
+  };
+
   /* ================= Calculus 1 ================= */
   const cfn = (src, arg) => { try { const f = new Function(arg, 'return ' + src); return v => { try { const r = f(v); return typeof r === 'number' ? r : NaN; } catch(e){ return NaN; } }; } catch(e){ return () => NaN; } };
   const niceStep = span => span > 40 ? 10 : span > 20 ? 5 : span > 10 ? 2 : 1;

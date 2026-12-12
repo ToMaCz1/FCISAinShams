@@ -2,6 +2,16 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · P&S Lecture 2 (Counting Sample Points) + Sections 2 & 3 (2026-12-12)
+**Why:** First remaining P&S lecture after completing all 9 Physics 1 lectures. Covers Counting Sample Points (Ch. 2.3) and solves both Section 2 (Counting I) and Section 3 (Counting II).
+- **New page `ps/lecture-02/`**, course layout: 4 topics (multiplication rule · permutations without &amp; with repetition · circular permutations · combinations &amp; multinomial coefficients) + **Section 2 (5 exercises)** and **Section 3 (13 exercises)** solved step by step. 7 quick-check questions in 4 quick checks, 2 tips.
+- **Tutorial learning support** (`ps/lecture-02/tutorial-data.js` + new course-wide `ps/glossary.js`): difficulty badges, Arabic translations, 3 "Solve it with me" cards (2.32, 2.45, 2.26), and 18 "Your turn" generators (each tested 2000× in Node, 0 NaNs).
+- **New in `assets/labs.js`:** practical `countSlots` (visual slots for $nPr$, $n^r$, $nCr$, and circular $(n-1)!$, using P&S white/red/grey palette with no amber).
+- `ps/course.js`, `assets/catalog.js`, and `AGENTS.md` updated.
+- Notes: **corrections** (2) — Section 2 Ex 2.30 multiplies $9 \times 2 = 18$ (should be $2^9 = 512$); Section 3 Ex 2.34(b) writes $6! = 5040$ (should be $720$). **Review notes** (2) — Slide 39 typo "selecting 5 from 2"; Section 3 Ex 2.40 treats 5 starting basketball positions as unordered $\binom{8}{5} = 56$ vs ordered ${}_8P_5 = 6720$.
+
+**What to check:** https://fcis-ultimate.github.io/ps/lecture-02/?review=1 — open Practical 1 (`countSlots`) in topic 4, try `عربي` and `Your turn` on 2.32, and check the two correction notes.
+
 ## `main` · Physics 1 Lecture 9 (Conservation of Energy (2) & Power, Ch. 8) (2026-12-12)
 **Why:** Completes all 9 Physics 1 lectures. Covers Dr. Amr Mahmoud's 68-slide Conservation of Energy (Part 2) &amp; Power deck (no Tutorial 10 in Drive yet; links to Tutorial 9 on Lecture 8).
 - **New page `physics/lecture-09/`**, course layout: 5 topics (energy transfers &amp; full system equation · isolated vs. nonisolated &amp; the 8 problem-solving hints · isolated system examples · kinetic friction &amp; internal energy $\Delta E_{\text{int}} = f_k d$ · Power: $P = dE/dt = \vec F \cdot \vec v$, Watts, hp, kWh) with all 10 worked examples in folded boxes, 10 quick-check questions across 5 quick checks, and 3 tips.

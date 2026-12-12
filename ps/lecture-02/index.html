@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probability &amp; Statistics · Lecture 2 · Counting Sample Points — FCIS Study Hub</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="../../assets/course.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../course.js"></script>
+<script defer src="../../assets/mathbasics.js"></script>
+<script defer src="../../assets/labs.js"></script>
+<script defer src="../../assets/lesson.js"></script>
+<script defer src="../../assets/course.js"></script>
+<link rel="stylesheet" href="../../assets/learn.css">
+<script defer src="../glossary.js"></script>
+<script defer src="tutorial-data.js"></script>
+<script defer src="../../assets/difficulty.js"></script>
+<script defer src="../../assets/glossary-ui.js"></script>
+<script defer src="../../assets/thinkcard.js"></script>
+<script defer src="../../assets/practice.js"></script>
+</head>
+<body data-lecture="2">
+
+<header class="top">
+  <a class="brand" href="../../" style="text-decoration:none">FCIS <b>/</b> Study Hub</a>
+  <div class="crumbs">Year 1 · <span>Probability &amp; Statistics</span> · Lecture 2</div>
+  <div class="ctools" style="margin-left:auto;display:flex;gap:8px"></div>
+</header>
+
+<div class="cwrap">
+<nav class="cside" aria-label="Course"></nav>
+
+<main class="cmain">
+
+  <div class="lhead">
+    <div><div class="kicker">Lecture 2 · Chapter 2 (2.3) · Dr. Soad Bakry</div><h1>Counting Sample Points</h1></div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="notes-intro"><h2>Key notes</h2><span>Only from the lecture slides + Sections 2 &amp; 3 · counting without listing every outcome · solved Sections 2 and 3</span></div>
+
+  <!-- 1 ─────────────────────────────── -->
+  <section class="topic" id="t-mult">
+    <h2><span class="tn">01</span>The multiplication rule</h2>
+    <span class="src">Slides 4–8</span>
+    <ul class="pts">
+      <li>Often we only need the <b>count</b> of outcomes in $S$, not the full list (slide 4).</li>
+      <li>If step 1 can be done in $n_1$ ways, step 2 in $n_2$ ways, …, step $k$ in $n_k$ ways, then doing <b>all $k$ steps together</b> ("and") can be done in:</li>
+    </ul>
+    <div class="eq"><div class="lbl">Multiplication rule (slide 8)</div>$$N = n_1 \times n_2 \times \cdots \times n_k$$</div>
+    <ul class="pts">
+      <li><b>Coin and die</b> (slide 5): $2 \times 6 = 12$ · <b>Home styles</b> (slide 6): $4 \text{ exteriors} \times 3 \text{ floor plans} = 12$ · <b>Computer parts</b> (slide 7): $2 \times 4 \times 3 \times 5 = 120$.</li>
+    </ul>
+    <div class="key"><span class="tag">KEY POINT</span><div><b>"And"</b> (steps done together) → <b>multiply</b>. <b>"Or"</b> (separate, mutually exclusive cases) → <b>add</b>.</div></div>
+    <div class="qc" data-title="Topic 1">
+      <div class="qc-q"><p>A buyer picks 1 of 4 exterior styles <b>and</b> 1 of 3 floor plans (slide 6). How many ways?</p><ol>
+        <li data-why="Adding is for separate 'or' cases; here both choices are made together.">4 + 3 = 7</li>
+        <li data-ok data-why="Multiplication rule: 4 × 3 = 12 ways (slide 6).">4 × 3 = 12</li>
+        <li data-why="4³ would be 3 slots each with 4 choices.">4³ = 64</li></ol></div>
+      <div class="qc-q"><p>Sam chooses chips (2), hard drive (4), memory (3), and accessories (5) (slide 7). How many ways?</p><ol>
+        <li data-why="Add is wrong when every part must be chosen together.">2 + 4 + 3 + 5 = 14</li>
+        <li data-ok data-why="2 × 4 × 3 × 5 = 120 ways (slide 7).">2 × 4 × 3 × 5 = 120</li>
+        <li data-why="Check the product: 2 × 4 = 8, 8 × 3 = 24, 24 × 5 = 120.">60</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 2 ─────────────────────────────── -->
+  <section class="topic" id="t-perm">
+    <h2><span class="tn">02</span>Permutations: without &amp; with repetition</h2>
+    <span class="src">Slides 9–34</span>
+    <ul class="pts">
+      <li>A <b>permutation</b> is an arrangement of objects in a <b>specific order</b> (slide 9): changing the order gives a <i>different</i> outcome.</li>
+      <li><b>Without repetition (all $n$ objects):</b> $n! = n \times (n-1) \times \cdots \times 1$, with $0! = 1$ (slides 10–11, 13). E.g. 3 letters $a,b,c \Rightarrow 3! = 6$; 5 letters $\Rightarrow 5! = 120$.</li>
+      <li><b>Without repetition ($r$ out of $n$):</b> ${}_nP_r = \dfrac{n!}{(n-r)!}$ (slides 12–14, 22–23). E.g. chair &amp; treasurer from 22 members: ${}_{22}P_2 = 22 \times 21 = 462$; 3 awards to 25 students: ${}_{25}P_3 = 13\,800$.</li>
+      <li><b>With repetition:</b> each of the $r$ slots can reuse any of the $n$ objects → $n^r$ (slides 32–34). E.g. pair of dice: $6^2 = 36$; 3-letter words from $\{e,m,r,o\}$: $4^3 = 64$.</li>
+    </ul>
+    <div class="eqrow">
+      <div class="eq"><div class="lbl">Without repetition (slide 13)</div>$${}_nP_r = \frac{n!}{(n - r)!}, \qquad {}_nP_n = n!$$</div>
+      <div class="eq"><div class="lbl">With repetition (slide 33)</div>$$N = n^r$$</div>
+    </div>
+    <details class="more"><summary>Slides 15–21: even 4-digit numbers from {0, 1, 2, 5, 6, 9} (two ways)</summary><div class="in">
+      <p>How many even 4-digit numbers can be formed from $\{0, 1, 2, 5, 6, 9\}$ if each digit is used at most once? (First digit cannot be 0.)</p>
+      <ol class="steps">
+        <li><b>Way 1 (split cases):</b>
+          <ul>
+            <li><b>Last digit is 0</b> (1 choice): first digit has 5 choices ($1,2,5,6,9$), then $4$, then $3 \implies 5 \times 4 \times 3 \times 1 = 60$.</li>
+            <li><b>Last digit is 2 or 6</b> (2 choices): first digit cannot be 0 or the last digit → 4 choices, then 4, then $3 \implies 4 \times 4 \times 3 \times 2 = 96$.</li>
+            <li><b>Total:</b> $60 + 96 =$ <span class="ans">156</span></li>
+          </ul>
+        </li>
+        <li><b>Way 2 (complement — total minus odd):</b>
+          <ul>
+            <li>All valid 4-digit numbers: $5 \times 5 \times 4 \times 3 = 300$.</li>
+            <li>Odd numbers (last digit $1, 5, 9$ → 3 choices; first digit not 0 → 4 choices): $4 \times 4 \times 3 \times 3 = 144$.</li>
+            <li><b>Even:</b> $300 - 144 =$ <span class="ans">156</span></li>
+          </ul>
+        </li>
+      </ol>
+    </div></details>
+    <details class="more"><summary>Slides 24–31: president &amp; treasurer from 50 members (4 restrictions)</summary><div class="in">
+      <ol class="steps">
+        <li><b>(a) No restrictions:</b> ${}_{50}P_2 = 50 \times 49 =$ <span class="ans">2450</span></li>
+        <li><b>(b) A serves only if president:</b> either A is president ($1 \times 49 = 49$) OR A is not chosen ($49 \times 48 = 2352$) $\implies 49 + 2352 =$ <span class="ans">2401</span></li>
+        <li><b>(c) B and C serve together or not at all:</b> together (${}_2P_2 = 2$) OR neither (${}_{48}P_2 = 2256$) $\implies 2 + 2256 =$ <span class="ans">2258</span></li>
+        <li><b>(d) D and E will NOT serve together:</b> total minus together $= 2450 - 2 =$ <span class="ans">2448</span> (or direct: $96 + 96 + 2256 = 2448$)</li>
+      </ol>
+    </div></details>
+    <div class="tip">When a restriction says "NOT together" or "at least one", the <b>complement shortcut</b> ($\text{Total} - \text{Opposite}$) is almost always faster and less error-prone!</div>
+    <div class="qc" data-title="Topic 2">
+      <div class="qc-q"><p>How many 3-letter words can be formed from $\{e, m, r, o\}$ if letters <b>can</b> be repeated (slide 34)?</p><ol>
+        <li data-why="4P3 = 24 is without repetition.">4 × 3 × 2 = 24</li>
+        <li data-ok data-why="With repetition: n^r = 4³ = 64 (slide 34).">4³ = 64</li>
+        <li data-why="3⁴ swaps n and r: there are 4 letters for 3 slots, so 4 × 4 × 4.">3⁴ = 81</li></ol></div>
+      <div class="qc-q"><p>Why did we split "last digit = 0" from "last digit = 2 or 6" when counting even 4-digit numbers?</p><ol>
+        <li data-ok data-why="Because 0 cannot be the first digit: using 0 at the end leaves 5 choices for the first digit, whereas using 2 or 6 leaves only 4 (slides 16–17).">Because 0 cannot be the first digit, so the two cases give different choices for the 1st slot</li>
+        <li data-why="0 IS an even digit.">Because 0 is not even</li>
+        <li data-why="Repetition was already forbidden in both cases.">Because 2 and 6 can repeat</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 3 ─────────────────────────────── -->
+  <section class="topic" id="t-circ">
+    <h2><span class="tn">03</span>Circular permutations: (n − 1)!</h2>
+    <span class="src">Slides 35–37</span>
+    <ul class="pts">
+      <li>Around a circle, rotating everyone by one seat gives the <b>same</b> relative arrangement.</li>
+      <li>Fix <b>1</b> object as the reference point, then arrange the remaining $n - 1$ objects in $(n - 1)!$ ways (slide 35).</li>
+      <li><b>Example (slide 37):</b> 5 people around a round table $\Rightarrow (5 - 1)! = 4! =$ <span class="ans">24</span> ways.</li>
+    </ul>
+    <div class="eq"><div class="lbl">Circular permutation (slide 35)</div>$$N_{\text{circle}} = (n - 1)!$$</div>
+    <div class="qc" data-title="Topic 3">
+      <div class="qc-q"><p>In how many ways can 5 different trees be planted in a circle?</p><ol>
+        <li data-why="5! = 120 is for a straight line; in a circle rotations are the same.">5! = 120</li>
+        <li data-ok data-why="Circular permutation: (5 − 1)! = 4! = 24 ways (slide 37).">(5 − 1)! = 24</li>
+        <li data-why="Check 4! = 4 × 3 × 2 × 1 = 24.">5</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 4 ─────────────────────────────── -->
+  <section class="topic" id="t-comb">
+    <h2><span class="tn">04</span>Combinations &amp; multinomial coefficients</h2>
+    <span class="src">Slides 38–43</span>
+    <ul class="pts">
+      <li><b>Combination:</b> selecting $r$ distinct objects from $n$ <b>without regard to order</b> (slide 38). Divide ${}_nP_r$ by $r!$ to remove duplicate orderings.</li>
+      <li><b>Multinomial coefficient (grouping / repeated letters):</b> partitioning $n$ objects into $k$ groups of sizes $n_1, n_2, \dots, n_k$ (with $n_1 + \dots + n_k = n$), or arranging $n$ letters with repeats (slides 40–43).</li>
+    </ul>
+    <div class="eqrow">
+      <div class="eq"><div class="lbl">Combination (slide 38)</div>$$\binom{n}{r} = {}_nC_r = \frac{n!}{r!(n - r)!}$$</div>
+      <div class="eq"><div class="lbl">Multinomial coefficient (slide 40)</div>$$\binom{n}{n_1, n_2, \dots, n_k} = \frac{n!}{n_1!\,n_2!\cdots n_k!}$$</div>
+    </div>
+    <div data-lab="countSlots" data-num="1" data-title="Slots lab: nPr vs. n^r vs. nCr vs. circular" data-what="Switch between the four counting rules and adjust n and r to see why permutations multiply dropping choices, combinations divide by r!, and circular fixes 1 seat." data-predict="For n = 5, r = 3, how many times larger is 5P3 than 5C3?" data-reveal="3! = 6 times larger (60 vs 10): every unordered group of 3 has 6 ordered arrangements."></div>
+    <details class="more"><summary>Slides 39, 41–43: Game Boy cartridges, football players, hotel rooms &amp; STATISTICS</summary><div class="in">
+      <ol class="steps">
+        <li><b>3 arcade (from 10) &amp; 2 sports (from 5)</b> (slide 39): $\binom{10}{3} \times \binom{5}{2} = 120 \times 10 =$ <span class="ans">1200</span>
+          <div class="note rev" data-kind="Possible error in source" data-where="Slide 39">Slide 39 prints "selecting 5 from 2: $\frac{5!}{5!(5-2)!} = 10$"; it means $\binom{5}{2} = \frac{5!}{2!(5-2)!} = 10$ (final $1200$ is right).</div></li>
+        <li><b>10 football players (1 Fr, 2 So, 4 Jr, 3 Sr)</b> (slide 41): $\dfrac{10!}{1!\,2!\,4!\,3!} =$ <span class="ans">12 600</span></li>
+        <li><b>7 students into 1 triple &amp; 2 double rooms</b> (slide 42): $\dfrac{7!}{3!\,2!\,2!} =$ <span class="ans">210</span></li>
+        <li><b>Letters of "STATISTICS"</b> (10 letters: 3 S, 3 T, 2 I, 1 A, 1 C, slide 43): $\dfrac{10!}{3!\,3!\,2!\,1!\,1!} =$ <span class="ans">50 400</span></li>
+      </ol>
+    </div></details>
+    <div class="tip">Quick test: ask <b>"If I swap two chosen items, is it a new outcome?"</b> Yes → Permutation (${}_nP_r$). No → Combination (${}_nC_r$). Splitting everyone into named groups → Multinomial.</div>
+    <div class="qc" data-title="Topic 4">
+      <div class="qc-q"><p>A teacher picks 10 students out of 20 to form one team (no roles). Which rule?</p><ol>
+        <li data-why="Roles aren't assigned, so order doesn't matter.">Permutation ${}_{20}P_{10}$</li>
+        <li data-ok data-why="Order does not matter → Combination C(20, 10) = 184 756 (Section 2 slide 14).">Combination $\binom{20}{10}$</li>
+        <li data-why="Circular is for seating around a circle.">(20 − 1)!</li></ol></div>
+      <div class="qc-q"><p>Why do we divide $10!$ by $3!\,3!\,2!$ for the word <b>STATISTICS</b>?</p><ol>
+        <li data-ok data-why="Swapping identical letters (3 S's, 3 T's, 2 I's) does not make a new word, so we divide out their repeats (slide 43).">To divide out duplicate arrangements of the repeated letters (3 S, 3 T, 2 I)</li>
+        <li data-why="Only 3, 3 and 2 letters repeat; A and C appear once (1! = 1).">Because there are 8 vowels</li>
+        <li data-why="Letters are arranged in a line, not a circle.">Because the word is in a circle</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 5 ─────────────────────────────── -->
+  <section class="topic" id="t-tutorial2">
+    <h2><span class="tn">05</span>Section 2 (Counting I) · step by step</h2>
+    <span class="src">Section 2 · 5 exercises</span>
+    <p class="muted">Sheets: <a class="src" href="https://drive.google.com/file/d/1vTZGtP5oXr0B6lJXvleh1UGpA360o1KF/view" target="_blank" rel="noopener">Section 2 PPT (with answers) ↗</a> · <a class="src" href="https://drive.google.com/file/d/1yhhHrypd2WdDG7kLrjbI062CWXV6Nrao/view" target="_blank" rel="noopener">Dr. Soad's handwritten ↗</a>.</p>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">2.33</span><div>
+      <p>A witness says a license plate had letters RLH followed by 3 digits, the first of which is 5. If the witness cannot recall the last 2 digits, but is certain all 3 digits are different, find the maximum number of plates police may have to check.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Digit 5 is already used, leaving $n = 9$ digits $\{0,1,2,3,4,6,7,8,9\}$ for $r = 2$ ordered slots without repetition.</li>
+        <li>${}_9P_2 = 9 \times 8 =$ <span class="ans">72</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">2.22</span><div>
+      <p>Patients are classified in 8 ways by blood type (AB+, AB−, A+, A−, B+, B−, O+, O−) and in 3 ways by blood pressure (low, normal, high). Find the number of ways to classify a patient.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Multiplication rule: $n_1 \times n_2 = 8 \times 3 =$ <span class="ans">24</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">2.26</span><div>
+      <p>There are 7 simple health rules. In how many ways can a person adopt 5 of these rules to follow (a) if he presently violates all 7 rules, (b) if he never drinks and always eats breakfast (already follows 2 rules)?</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(a)</b> Order doesn't matter: $\binom{7}{5} = \dfrac{7!}{5!\,2!} =$ <span class="ans">21</span></li>
+        <li><b>(b)</b> 2 rules already adopted → choose 3 more from the remaining 5: $\binom{5}{3} = \dfrac{5!}{3!\,2!} =$ <span class="ans">10</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">2.30</span><div>
+      <p>In how many different ways can a true–false test consisting of 9 questions be answered?</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Each of the 9 questions has 2 choices (T or F), with repetition allowed: $$2 \times 2 \times \cdots \times 2 = 2^9 =$$ <span class="ans">512</span></li>
+      </ol>
+      <div class="note fix" data-kind="Possible error in source" data-where="Section 2 · Ex 2.30 (slide 22)">The Section 2 PPT writes $9 \times 2 = 18$; each of the 9 questions independently has 2 choices, so the correct answer is $2^9 = 512$ ways.</div>
+      </details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">2.48</span><div>
+      <p>Nine people go on a skiing trip in 3 cars that hold at most 2, 4, and 5 passengers, respectively. In how many ways can the 9 people be transported using all 3 cars?</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>List every valid split $(r_1, r_2, r_3)$ with $r_1 + r_2 + r_3 = 9$, $1 \le r_1 \le 2$, $1 \le r_2 \le 4$, $1 \le r_3 \le 5$:
+          $$(1,4,4),\ (1,3,5),\ (2,4,3),\ (2,3,4),\ (2,2,5)$$</li>
+        <li>Sum the multinomial coefficients for the 5 cases:
+          $$\frac{9!}{1!4!4!} + \frac{9!}{1!3!5!} + \frac{9!}{2!4!3!} + \frac{9!}{2!3!4!} + \frac{9!}{2!2!5!} = 630 + 504 + 1260 + 1260 + 756 =$$ <span class="ans">4410</span></li>
+      </ol></details>
+    </div></div></div>
+  </section>
+
+  <!-- 6 ─────────────────────────────── -->
+  <section class="topic" id="t-tutorial">
+    <h2><span class="tn">06</span>Section 3 (Counting II) · step by step</h2>
+    <span class="src">Section 3 · 13 exercises</span>
+    <p class="muted">Sheets: <a class="src" href="https://drive.google.com/file/d/1maIyn9DzpLVl9UWE_Gdqcjzg8cmLc7Ry/view" target="_blank" rel="noopener">Section 3 PPT (with answers) ↗</a> · <a class="src" href="https://drive.google.com/file/d/17aUYtyyzfncJ4huJa18LqiS7PJcY9omM/view" target="_blank" rel="noopener">Dr. Soad's handwritten ↗</a>.</p>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">2.32</span><div>
+      <p>In how many ways can 6 people be lined up to get on a bus (a) with no restrictions, (b) if 3 specific people insist on following each other, (c) if 2 specific people refuse to follow each other?</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(a)</b> $6! =$ <span class="ans">720</span></li>
+        <li><b>(b)</b> Glue the 3 people into 1 block (arranged in $3!$ ways), then arrange the 4 items (block + 3 others) in $4!$ ways: $3! \times 4! = 6 \times 24 =$ <span class="ans">144</span></li>
+        <li><b>(c)</b> Complement: total minus "2 people together" ($2! \times 5! = 240$): $720 - 240 =$ <span class="ans">480</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">2.38</span><div>
+      <p>Four married couples buy 8 seats in a row. How many seating ways (a) with no restrictions, (b) if each couple sits together, (c) if all men sit together to the right of all women?</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(a)</b> $8! =$ <span class="ans">40 320</span></li>
+        <li><b>(b)</b> Arrange 4 couple blocks ($4!$) and 2 ways inside each couple ($(2!)^4 = 16$): $4! \times 16 = 24 \times 16 =$ <span class="ans">384</span></li>
+        <li><b>(c)</b> Women on the left ($4!$) and men on the right ($4!$): $4! \times 4! = 24 \times 24 =$ <span class="ans">576</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">2.37</span><div>
+      <p>In how many ways can 4 boys and 5 girls sit in a row if boys and girls must alternate?</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Only one pattern works: <code>G B G B G B G B G</code>. Arrange 5 girls ($5!$) and 4 boys ($4!$): $5! \times 4! = 120 \times 24 =$ <span class="ans">2880</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">2.48*</span><div>
+      <p>How many ways are there that no two students have the same birth date in a class of 60? <i>(Assuming 365 days/year.)</i></p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Ordered assignment of 60 distinct days from 365: ${}_{365}P_{60} =$ <span class="ans">365! / 305!</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">2.33*</span><div>
+      <p>A multiple-choice test has 5 questions, each with 4 answers (only 1 correct). In how many ways can a student (a) answer all 5 questions, (b) answer all 5 and get every answer wrong?</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(a)</b> $4^5 =$ <span class="ans">1024</span></li>
+        <li><b>(b)</b> 3 wrong choices per question: $3^5 =$ <span class="ans">243</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">2.40</span><div>
+      <p>In how many ways can 5 starting positions on a basketball team be filled with 8 men who can play any of the positions?</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Section 3 PPT selects 5 players without order: $\binom{8}{5} = \dfrac{8!}{5!\,3!} =$ <span class="ans">56</span></li>
+      </ol>
+      <div class="note rev" data-kind="Question unclear" data-where="Section 3 · Ex 2.40 (slide 18)">Section 3 PPT treats the 5 starting spots as an unordered team ($\binom{8}{5} = 56$). If the 5 positions (PG, SG, SF, PF, C) are treated as distinct ordered slots (as in Walpole's answer key), the answer is ${}_8P_5 = 6720$.</div>
+      </details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">2.41</span><div>
+      <p>Find the number of ways 6 teachers can be assigned to 4 sections of an introductory psychology course if no teacher is assigned to more than one section.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Sections are distinct, no repetition: ${}_6P_4 = \dfrac{6!}{2!} = 6 \times 5 \times 4 \times 3 =$ <span class="ans">360</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">2.42</span><div>
+      <p>Three lottery tickets for 1st, 2nd, and 3rd prizes are drawn from 40 tickets. How many sample points in $S$ if each contestant holds 1 ticket?</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Prizes are distinct (order matters), no repetition: ${}_{40}P_3 = 40 \times 39 \times 38 =$ <span class="ans">59 280</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">2.34</span><div>
+      <p>(a) How many distinct permutations can be made from the letters of the word "columns"? (b) How many of these start with the letter m?</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(a)</b> 7 distinct letters: $7! =$ <span class="ans">5040</span></li>
+        <li><b>(b)</b> Fix <code>m</code> first, arrange the remaining 6 letters: $6! =$ <span class="ans">720</span></li>
+      </ol>
+      <div class="note fix" data-kind="Possible error in source" data-where="Section 3 · Ex 2.34(b) (slide 21)">The Section 3 PPT writes $6! = 5040$ (copied from part a); $6! = 720$.</div>
+      </details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">2.45</span><div>
+      <p>How many distinct permutations can be made from the letters of the word "INFINITY"?</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>8 letters: 3 I's, 2 N's, 1 F, 1 T, 1 Y: $$\frac{8!}{3!\,2!\,1!\,1!\,1!} = \frac{40\,320}{12} =$$ <span class="ans">3360</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">2.21</span><div>
+      <p>Registrants at a convention are offered 6 sightseeing tours on each of 3 days. In how many ways can a person arrange to go on a sightseeing tour?</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Pick a day (3) and a tour (6): $3 \times 6 =$ <span class="ans">18</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">2.23</span><div>
+      <p>An experiment consists of throwing a die and then drawing a letter at random from the English alphabet. How many points are in the sample space?</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>6 die outcomes $\times$ 26 letters $= 6 \times 26 =$ <span class="ans">156</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">2.43</span><div>
+      <p>In how many ways can 5 different trees be planted in a circle?</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Circular permutation: $(5 - 1)! = 4! =$ <span class="ans">24</span></li>
+      </ol></details>
+    </div></div></div>
+
+  </section>
+
+</main>
+</div>
+
+</body>
+</html>
