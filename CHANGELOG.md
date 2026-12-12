@@ -2,6 +2,13 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## 2026-12-12 · Intro to CS Lecture 9: Loops (Part 1)
+- **New page** `ics/lecture-09/`: 5 topics (while, infinite loops, loops that solve problems, do … while, for) + 15 slide exercises solved step by step, with Arabic questions, 3 thinking cards and Your-turn generators.
+- **New visuals** in `assets/labs.js`: `Anim.forCycle` and `Lab.loopCompare` (while against do … while).
+- **Fix** in `assets/thinkcard.js`: the "Up = + · origin marked" caption now shows only on Physics drawings; a card with no picture says so instead. Physics pages are unchanged.
+- Added loop words to `ics/glossary.js`, and the lecture to `ics/course.js` and `assets/catalog.js`.
+- **To check:** correction notes for slide 12 (missing `;`) and slide 27 (repeated `<<`, curly quote). Review notes (🔍) for slides 26–27 and 36, and for the answers the slides don't print (11 years, 2550, 2027025).
+
 ## `main` · Intro to CS · Lecture 8 (Conditional Statements · Part 2) (2026-12-12)
 **Why:** adds Lecture 8: `++` / `--`, the `? :` operator, leap year and precedence, nested `if` traps, Boolean values, and all slide exercises step by step (19 questions).
 - New in `assets/labs.js`: `Anim.prePost` (`A = ++B` against `A = B++`) and `Lab.leapYear`.

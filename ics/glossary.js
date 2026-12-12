@@ -86,5 +86,19 @@ window.GLOSSARY = { terms: [
   { en:['equivalent'], ar:'متكافئ (يعطي نفس النتيجة)' },
   { en:['Boolean','bool'], ar:'قيمة منطقية (صح أو خطأ)' },
   { en:['semicolon'], ar:'الفاصلة المنقوطة ;' },
-  { en:['braces'], ar:'الأقواس المعقوفة { }' }
+  { en:['braces'], ar:'الأقواس المعقوفة { }' },
+  /* ---- Lecture 9 · Loops (Part 1) ---- */
+  { en:['loop','loops'], ar:'حلقة تكرارية' },
+  { en:['while loop'], ar:'حلقة while (تختبر الشرط أولًا)' },
+  { en:['for loop'], ar:'حلقة for (لعدد تكرارات معروف)' },
+  { en:['update'], ar:'تحديث العداد في كل دورة' },
+  { en:['average'], ar:'المتوسط' },
+  { en:['tuition'], ar:'الرسوم الدراسية' },
+  { en:['interest'], ar:'الفائدة' },
+  { en:['balance'], ar:'الرصيد' },
+  { en:['even'], ar:'زوجي' },
+  { en:['odd'], ar:'فردي' },
+  { en:['product'], ar:'حاصل الضرب' },
+  { en:['sum'], ar:'المجموع' },
+  { en:['output'], ar:'المخرجات (ما يطبعه البرنامج)' }
 ]};

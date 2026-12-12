@@ -5923,7 +5923,91 @@
     el.addEventListener('input', draw); draw();
   };
 
-  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, permVsComb:290, additiveRule:290, condShrink:270, pmfToCdf:290, balanceMean:280, binomialFormula:280, zStandardize:290, memorylessExp:290, marginalSum:280, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, chainPeel:310, mvtParallel:310, concavityInflect:310, lhopitalZoom:310, frictionBars:310, binaryDivision:290, twosCompFlip:290, flowchartTrace:310, loopTrace:300, cppBuild:290, switchFall:320, prePost:330, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
+  /* ---------- forCycle (ICS Lecture 9): init → test → body → update in a for loop (slide 22) ---------- */
+  Anim.forCycle = function(cv){
+    const SEG = [
+      { d:3.0, at:0, i:3, out:'', cap:'Initialization runs only once: i = 3.' },
+      { d:2.4, at:1, i:3, out:'', cap:'Test: 3 > 0 is true, so the body runs.' },
+      { d:2.2, at:2, i:3, out:'3', cap:'Body: print 3.' },
+      { d:2.4, at:3, i:2, out:'3', cap:'Update: i-- makes i = 2. Then test again.' },
+      { d:2.0, at:1, i:2, out:'3', cap:'Test: 2 > 0 is true.' },
+      { d:2.0, at:2, i:2, out:'3  2', cap:'Body: print 2.' },
+      { d:2.0, at:3, i:1, out:'3  2', cap:'Update: i = 1.' },
+      { d:1.8, at:1, i:1, out:'3  2', cap:'Test: 1 > 0 is true.' },
+      { d:1.8, at:2, i:1, out:'3  2  1', cap:'Body: print 1.' },
+      { d:2.0, at:3, i:0, out:'3  2  1', cap:'Update: i = 0.' },
+      { d:3.4, at:1, i:0, out:'3  2  1', no:true, cap:'Test: 0 > 0 is false. The loop stops here.' },
+      { d:3.4, at:4, i:0, out:'3  2  1  FIRE!!', cap:'After the loop, FIRE!! prints once.' }
+    ];
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0);
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg] = findSeg(SEG, t), narrow = w < 560;
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      const pad = narrow ? 18 : 60, gx = narrow ? 34 : 90, gy = 34, top = 40, outH = 56;
+      const bw = (w - 2*pad - gx) / 2, bh = Math.max(48, (h - top - outH - gy - 34) / 2);
+      const P = [[pad, top], [pad + bw + gx, top], [pad + bw + gx, top + bh + gy], [pad, top + bh + gy]];
+      const L = [['1 · initialization', 'int i = 3'], ['2 · condition', 'i > 0 ?'], ['3 · body', 'cout << i'], ['4 · update', 'i--']];
+      const line = (a, b, c, d, on) => arrow(g, a, b, c, d, on ? C.red : '#455060', on ? 2.4 : 1.6);
+      line(P[0][0] + bw + 4, top + bh/2, P[1][0] - 4, top + bh/2, seg.at === 1 && seg.i === 3);
+      line(P[1][0] + bw/2, top + bh + 3, P[1][0] + bw/2, P[2][1] - 3, seg.at === 2);
+      line(P[2][0] - 4, P[2][1] + bh/2, P[3][0] + bw + 4, P[2][1] + bh/2, seg.at === 3);
+      line(P[3][0] + bw*.8, P[3][1] - 3, P[1][0] + 6, top + bh + 3, seg.at === 1 && seg.i < 3);
+      L.forEach((l, k) => {
+        const [x, y] = P[k], on = seg.at === k;
+        box(g, x, y, bw, bh, '', on, C.red);
+        txt(g, l[0], x + bw/2, y + 17, C.muted, narrow ? 10 : 11, 'center', false, MONO);
+        txt(g, l[1], x + bw/2, y + bh/2 + 12, on ? C.red : C.ink, narrow ? 14 : 18, 'center', true, MONO);
+      });
+      const oy = P[2][1] + bh + 12;
+      g.fillStyle = '#192028'; g.fillRect(pad, oy, w - 2*pad, outH - 8); g.strokeStyle = seg.at === 4 ? C.red : '#37414F'; g.lineWidth = 1.2; g.strokeRect(pad, oy, w - 2*pad, outH - 8);
+      txt(g, 'i = ' + seg.i, w - pad - 10, oy + 30, seg.no ? C.red : C.ink, narrow ? 14 : 17, 'right', true, MONO);
+      txt(g, 'output', pad + 10, oy + 15, C.muted, 10, 'left', true, MONO);
+      txt(g, seg.out, pad + 10, oy + 37, C.ink, narrow ? 13 : 16, 'left', true, MONO);
+      frame(g, w, h, 'for loop', '', t / TOTAL, '');
+      keyCard(g, w, seg.cap, 20, 44);
+    };
+  };
+
+  /* ---------- loopCompare (ICS Lecture 9): step through while and do-while with any start value (slides 4–5, 14–15) ---------- */
+  Lab.loopCompare = function(el){
+    const q = shell(el, `<div class="choices"><button class="ghost" type="button" data-m="while">while</button><button class="ghost" type="button" data-m="do">do … while</button></div>
+      <div class="ctrls">${slider('s', 'start value of number', 1, 12, 1, 3)}</div>
+      <div class="choices"><button class="ghost" type="button" data-step>Step ▸</button><button class="ghost" type="button" data-all>Run to end</button><button class="ghost" type="button" data-reset>Restart</button></div>
+      <pre style="margin:8px 0;overflow-x:auto" data-code></pre>
+      <div class="readout"></div>
+      <div class="anim-cap on lab-cap" data-verdict></div>`);
+    let mode = 'while', k = 0, states = [];
+    function build(){
+      const s = +q('[data-k=s]').value; let n = s; const out = []; let runs = 0; states = [];
+      const push = (line, note) => states.push({ line, n, out: out.slice(), runs, note });
+      push(0, `number starts at ${s}.`);
+      const test = line => { const ok = n <= 5; push(line, `Test: ${n} <= 5 is ${ok}.`); return ok; };
+      const body = () => { runs++; out.push(n); push(2, `Body: print ${n}.`); n++; push(3, `++number makes it ${n}.`); };
+      if (mode === 'while'){ while (test(1)) body(); }
+      else { do { push(1, 'do: go into the body without testing.'); body(); } while (test(4)); }
+      out.push('Done'); push(5, `Loop over. Print Done. The body ran ${runs} time${runs === 1 ? '' : 's'}.`);
+    }
+    function show(){
+      el.querySelectorAll('[data-m]').forEach(b => b.classList.toggle('on', b.dataset.m === mode));
+      const s = +q('[data-k=s]').value, st = states[k]; q('[data-o=s]').textContent = s;
+      const code = mode === 'while'
+        ? [`int number = ${s};`, 'while (number <= 5) {', '   cout << number << endl;', '   ++number;', '}', 'cout << "Done \\n";']
+        : [`int number = ${s};`, 'do {', '   cout << number << endl;', '   ++number;', '} while (number <= 5);', 'cout << "Done \\n";'];
+      q('[data-code]').innerHTML = code.map((c, i) => `<span style="display:block;padding:0 6px;${i === st.line ? 'background:var(--redfill);color:var(--ink)' : ''}">${c.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</span>`).join('');
+      q('.readout').innerHTML = `<div><b>number</b>${st.n}</div><div><b>body runs</b>${st.runs}</div><div><b>output</b>${st.out.join(' ') || '—'}</div>`;
+      q('[data-verdict]').innerHTML = `<span class="tag">STEP ${k + 1} / ${states.length}</span><div>${st.note.replace(/<=/g, '&lt;=')}</div>`;
+      q('[data-step]').disabled = k === states.length - 1;
+    }
+    const restart = () => { k = 0; build(); show(); };
+    el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { mode = b.dataset.m; restart(); });
+    q('[data-step]').onclick = () => { if (k < states.length - 1) k++; show(); };
+    q('[data-all]').onclick = () => { k = states.length - 1; show(); };
+    q('[data-reset]').onclick = restart;
+    q('[data-k=s]').addEventListener('input', restart);
+    restart();
+  };
+
+  const MINH = { forCycle:340, projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, permVsComb:290, additiveRule:290, condShrink:270, pmfToCdf:290, balanceMean:280, binomialFormula:280, zStandardize:290, memorylessExp:290, marginalSum:280, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, chainPeel:310, mvtParallel:310, concavityInflect:310, lhopitalZoom:310, frictionBars:310, binaryDivision:290, twosCompFlip:290, flowchartTrace:310, loopTrace:300, cppBuild:290, switchFall:320, prePost:330, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
   Anim.mount = function(box, name, opts, extra){
     const hd = document.createElement('div'); hd.className = 'anim-head';
     hd.innerHTML = (box.dataset.title ? '<b>' + box.dataset.title + '</b>' : '') + (box.dataset.what ? '<span>' + box.dataset.what + '</span>' : '');

@@ -49,7 +49,9 @@ window.COURSE = {
       topics: [ ["t-incdec", "++ and −−"], ["t-ternary", "The ? : operator"], ["t-leap", "Leap year & precedence"], ["t-nested", "Nested if & traps"], ["t-bool", "Boolean values"], ["t-tutorial", "Slide exercises · step by step"] ] },
     { n: 9, title: "Loops · Part 1", ch: "C++",
       files: { video: ["1VLtAyat148wQVqNZ2rq4EyTZuHFGtgvs", "Recording (2026)"], slides: ["1AKaIwCWSTJ3BTXAtDo18XvdZXQQAccNB", "Slides"],
-               slides2: ["1egOvcHvqnT1OnZTtEhdTc9NBIOP-omhv", "Slides (with notes)"] } },
+               slides2: ["1egOvcHvqnT1OnZTtEhdTc9NBIOP-omhv", "Slides (with notes)"] },
+      page: "ics/lecture-09/",
+      topics: [ ["t-while", "The while loop"], ["t-infinite", "Infinite loops"], ["t-counter", "Loops that solve problems"], ["t-dowhile", "do … while"], ["t-for", "The for loop"], ["t-tutorial", "Slide exercises · step by step"] ] },
     { n: 10, title: "Loops · Part 2", ch: "C++",
       files: { video: ["1YUErqeGNtF6UGISOQfvrO2j3EaqAe4SE", "Recording (2026)"], slides: ["17S-CPynRluGXoW593MMj7SvjSOAL5xSv", "Slides"],
                slides2: ["1f48EWoMRCFgCd4uzZGDkAu1ssPomqbjv", "Slides (with notes)"] } }

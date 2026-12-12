@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intro to Computer Science · Lecture 9 · Loops (Part 1) — FCIS Study Hub</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="../../assets/course.css">
+<style>.topic,.topic .in,.tq,.tq-h>div,.qa>div,.key>div{min-width:0;max-width:100%}.topic pre{overflow-x:auto;max-width:100%;box-sizing:border-box}.topic p code,.topic li code{white-space:normal;word-break:break-word}@media(max-width:560px){.key{flex-direction:column;align-items:flex-start}}</style>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../course.js"></script>
+<script defer src="../glossary.js"></script>
+<script defer src="tutorial-data.js"></script>
+<script defer src="../../assets/mathbasics.js"></script>
+<script defer src="../../assets/labs.js"></script>
+<script defer src="../../assets/lesson.js"></script>
+<script defer src="../../assets/course.js"></script>
+<script defer src="../../assets/glossary-ui.js"></script>
+<script defer src="../../assets/difficulty.js"></script>
+<script defer src="../../assets/thinkcard.js"></script>
+<script defer src="../../assets/practice.js"></script>
+</head>
+<body data-lecture="9">
+
+<header class="top">
+  <a class="brand" href="../../" style="text-decoration:none">FCIS <b>/</b> Study Hub</a>
+  <div class="crumbs">Year 1 · <span>Intro to Computer Science</span> · Lecture 9</div>
+  <div class="ctools" style="margin-left:auto;display:flex;gap:8px"></div>
+</header>
+
+<div class="cwrap">
+<nav class="cside" aria-label="Course"></nav>
+
+<main class="cmain">
+
+  <div class="lhead">
+    <div><div class="kicker">Lecture 9 · C++</div><h1>Loops · Part 1</h1></div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="notes-intro"><h2>Key notes</h2><span>From the Lecture 9 slides and the doctor’s notes · 5 topics + step by step</span></div>
+
+  <!-- 1 ─────────────────────────────── -->
+  <section class="topic" id="t-while">
+    <h2><span class="tn">01</span>The while loop</h2>
+    <span class="src">Slides 2–6</span>
+
+    <p class="lead">A <b>loop</b> repeats statements <b>as long as a condition is true</b>. This is the third control structure, after sequence and selection.</p>
+    <div class="tablewrap"><table class="cmp">
+      <tr><th>Structure</th><th>What it does (slide 2)</th></tr>
+      <tr><td>Sequence</td><td>One statement runs after another.</td></tr>
+      <tr><td>Selection</td><td>Statements run or are skipped, depending on a condition.</td></tr>
+      <tr><td>Repetition</td><td>Statements run again and again while the condition is true: <code>while</code>, <code>do … while</code>, <code>for</code>.</td></tr>
+    </table></div>
+
+<pre><code>while (condition)
+   statement;          // the body
+
+while (condition) {
+   statement1;         // more than one line: use { }
+   statement2;
+}</code></pre>
+
+    <p><b>Trace</b> (slide 4): the condition is tested, then the body runs, then the condition is tested again.</p>
+<pre><code>int number = 1;             // initialization
+while (number &lt;= 5)         // condition
+{
+   cout &lt;&lt; number &lt;&lt; endl;  // body
+   ++number;                // update
+}
+cout &lt;&lt; "Done \n";</code></pre>
+
+    <div class="key"><span class="tag">KEY POINT</span><div>Every time the body runs once, that is one <b>iteration</b>. The loop above has 5 iterations and prints <code>1 2 3 4 5 Done</code>. If <code>number</code> starts at 10, the first test is false, so the body <b>never runs</b>: only <code>Done</code> prints (slide 5).</div></div>
+
+    <details class="more"><summary>Count down, then FIRE!! (slide 6)</summary><div>
+<pre><code>int num;
+cout &lt;&lt; "Enter start number:\n";
+cin &gt;&gt; num;
+while (num &gt; 0)          // or (num &gt;= 1)
+{
+   cout &lt;&lt; num &lt;&lt; '\t';
+   num--;
+}
+cout &lt;&lt; "FIRE!!\n";</code></pre>
+      <p>With input 3 it prints <code>3 2 1 FIRE!!</code>. With input 7 (the doctor’s run): <code>7 6 5 4 3 2 1 FIRE!!</code></p>
+    </div></details>
+
+    <div class="tip">A <code>while</code> loop needs three things: <b>start</b> the variable before it, <b>test</b> it in the condition, and <b>change</b> it inside the body.</div>
+
+    <div class="qc" data-title="Topic 1">
+      <div class="qc-q"><p><code>int number = 10; while (number &lt;= 5) { cout &lt;&lt; number; ++number; } cout &lt;&lt; "Done";</code> What prints?</p><ol>
+        <li data-why="The test 10 <= 5 is false, so the body never runs.">10 Done</li>
+        <li data-ok data-why="The condition is false at the first test, so only Done prints (slide 5).">Done</li>
+        <li data-why="Nothing adds numbers below 10; the loop never starts.">1 2 3 4 5 Done</li>
+      </ol></div>
+      <div class="qc-q"><p>In <code>while (num &gt; 0)</code> with <code>num--</code> inside, when does the loop stop?</p><ol>
+        <li data-ok data-why="0 > 0 is false, so the loop ends when num reaches 0 (slide 6).">When <code>num</code> becomes 0</li>
+        <li data-why="1 > 0 is still true, so it runs once more.">When <code>num</code> becomes 1</li>
+      </ol></div>
+    </div>
+  </section>
+
+  <!-- 2 ─────────────────────────────── -->
+  <section class="topic" id="t-infinite">
+    <h2><span class="tn">02</span>Infinite loops</h2>
+    <span class="src">Slides 7–8, 34–36</span>
+
+    <p class="lead">If the condition <b>always stays true</b>, the loop runs forever: an <b>infinite loop</b>. Only closing the program or restarting the computer stops it. The doctor calls it a <b>logical error</b>.</p>
+
+    <div class="qa">
+      <div><h4>Wrong direction</h4><pre><code>int i = 5;
+while (i &gt; 0) {
+   cout &lt;&lt; i &lt;&lt; " ";
+   i++;
+}</code></pre><code>i</code> only grows, so <code>i &gt; 0</code> is always true. The screen flashes <code>5 6 7 …</code></div>
+      <div><h4>Stray semicolon</h4><pre><code>int i = 5;
+while (i &gt; 0) ;
+{
+   cout &lt;&lt; i &lt;&lt; " ";
+   i--;
+}</code></pre>The <code>;</code> is an <b>empty body</b>. It runs forever and does nothing; the braces are not the loop body.</div>
+    </div>
+
+    <div class="key"><span class="tag">AVOID IT</span><div>(1) Know what <b>ends</b> the loop. (2) <b>Initialize</b> the condition before the first test. (3) <b>Update</b> it in every iteration, before it is tested again (slide 35).</div></div>
+
+    <p><b>Two traps to find and fix</b> (slides 36–37):</p>
+    <div class="tablewrap"><table class="cmp">
+      <tr><th>Code</th><th>What goes wrong</th></tr>
+      <tr><td><code>while (done = 'Y')</code></td><td>One <code>=</code> <b>stores</b> <code>'Y'</code> in <code>done</code> and counts as true, so the loop never ends. Use <code>==</code> to compare.</td></tr>
+      <tr><td><code>for (x = 0; x &lt; 100; x++) ;</code><br><code>cout &lt;&lt; x;</code></td><td>The <code>;</code> makes an empty loop. It runs 100 times doing nothing, then prints <code>100</code> once. Remove the <code>;</code> to print 0 to 99.</td></tr>
+    </table></div>
+
+    <div class="note rev" data-kind="Question unclear" data-where="Slide 36">The slide says the result of an assignment “is TRUE”. In C++ that depends on the value stored: <code>'Y'</code> is not zero, so here it is true. The page words it for this case only.</div>
+
+    <div class="tip">Never put <code>;</code> right after <code>while (…)</code> or <code>for (…)</code>, unless you really want an empty loop (slide 37).</div>
+
+    <div class="qc" data-title="Topic 2">
+      <div class="qc-q"><p><code>int i = 5; while (i &gt; 0) { cout &lt;&lt; i; i++; }</code> What happens?</p><ol>
+        <li data-why="i goes up, away from 0, so the condition never turns false.">It stops at 0</li>
+        <li data-ok data-why="i grows, so i > 0 stays true forever (slide 8).">It never ends</li>
+        <li data-why="The first test is true, so the body runs.">It prints nothing</li>
+      </ol></div>
+      <div class="qc-q"><p>Which line compares <code>done</code> with <code>'Y'</code>?</p><ol>
+        <li data-ok data-why="== compares (slide 36).">while (done == 'Y')</li>
+        <li data-why="A single = stores the value instead.">while (done = 'Y')</li>
+      </ol></div>
+    </div>
+  </section>
+
+  <!-- 3 ─────────────────────────────── -->
+  <section class="topic" id="t-counter">
+    <h2><span class="tn">03</span>Loops that solve problems</h2>
+    <span class="src">Slides 9–12</span>
+
+    <p class="lead">Loops replace <b>copy-pasted code</b>. To read 5 grades you don’t write 5 <code>cin</code> lines: you write one, inside a loop.</p>
+<pre><code>int grade;  float total, average;
+int counter = 1;        // initialize the counter
+total = 0;              // initialize the sum
+while (counter &lt;= 5)    // loop 5 times
+{
+   cout &lt;&lt; "Enter grade: ";
+   cin &gt;&gt; grade;
+   total = total + grade;   // add to the sum
+   counter++;               // count this turn
+}
+average = total / 5;
+cout &lt;&lt; "Class average is " &lt;&lt; average &lt;&lt; endl;</code></pre>
+
+    <div class="key"><span class="tag">COUNTER-CONTROLLED</span><div>Use it when you <b>know how many times</b> to repeat. Three steps: (A) set the counter before the loop, (B) test its final value, (C) update it inside the body (doctor’s note).</div></div>
+
+    <p><b>Unknown number of times</b> (slides 10–12): tuition is $10,000 and grows 7% every year. In how many years is it doubled or more? We can’t know the count beforehand, so we repeat <b>until the value is big enough</b>. The doctor calls this <b>sentinel-controlled</b>.</p>
+    <div class="eq"><div class="lbl">Each year</div>$$t_{\text{new}} = t + t\times 0.07 = t \times 1.07$$</div>
+    <div class="tablewrap"><table class="cmp">
+      <tr><th>After</th><th>Calculation</th><th>t ≥ 20000?</th></tr>
+      <tr><td>1 year</td><td>10000 + 10000 × 0.07 = 10700</td><td>no</td></tr>
+      <tr><td>2 years</td><td>10700 + 10700 × 0.07 = 11449</td><td>no</td></tr>
+      <tr><td>3 years</td><td>11449 + 11449 × 0.07 = 12250.43</td><td>no</td></tr>
+    </table></div>
+
+<pre><code>int year = 0;
+float tuition = 10000;
+while (tuition &lt; 20000)          // keep going while NOT yet doubled
+{
+   year++;
+   tuition = tuition + tuition * 0.07;   // same as tuition *= 1.07;
+}
+cout &lt;&lt; "Tuition will be doubled in " &lt;&lt; year &lt;&lt; " years" &lt;&lt; endl;
+cout &lt;&lt; "Tuition will be $" &lt;&lt; tuition &lt;&lt; " in " &lt;&lt; year &lt;&lt; " years" &lt;&lt; endl;</code></pre>
+
+    <div class="note fix" data-kind="Possible error in source" data-where="Slide 12">The line <code>tuition = tuition + tuition * 0.07</code> has no <code>;</code> on the slide, so it would not compile. The doctor added it in the notes version; the code above has it.</div>
+
+    <div class="key"><span class="tag">WHILE OR NOT?</span><div>The loop runs while the tuition is <code>&lt; 20000</code>, not <code>&gt;= 20000</code> (doctor’s note). The condition says when to <b>keep going</b>.</div></div>
+
+    <div class="qc" data-title="Topic 3">
+      <div class="qc-q"><p>Why is the class-average loop called counter-controlled?</p><ol>
+        <li data-ok data-why="We know it must run 5 times, and a counter tracks them (slide 9).">We know it runs 5 times</li>
+        <li data-why="The grades' values don't decide when it stops.">It stops at a special grade</li>
+      </ol></div>
+      <div class="qc-q"><p>In the tuition loop, what is <code>year</code> counting?</p><ol>
+        <li data-why="The limit 20000 is the tuition, not the years.">How much the tuition is</li>
+        <li data-ok data-why="year++ runs once per turn, so it counts the years passed.">How many times the loop ran</li>
+      </ol></div>
+    </div>
+  </section>
+
+  <!-- 4 ─────────────────────────────── -->
+  <section class="topic" id="t-dowhile">
+    <h2><span class="tn">04</span>The do … while loop</h2>
+    <span class="src">Slides 13–19</span>
+
+    <p class="lead">Here the condition is tested at the <b>end</b>. So the body runs <b>at least once</b>.</p>
+<pre><code>do {
+   statement1;
+   statement2;
+} while (condition);      // note the ; here</code></pre>
+
+    <div data-lab="loopCompare" data-num="1" data-title="while against do … while" data-what="Choose a start value and step through both loops. Try a start above 5."></div>
+
+    <div class="key"><span class="tag">AT LEAST ONCE</span><div>With <code>number = 10</code>, <code>do … while (number &lt;= 5)</code> prints <code>10</code> then <code>Done</code>. The <code>while</code> version prints only <code>Done</code> (slide 15).</div></div>
+
+    <details class="more"><summary>Count down with do … while (slide 16)</summary><div>
+<pre><code>int num;
+cout &lt;&lt; "Enter start number:\n";
+cin &gt;&gt; num;
+do {
+   cout &lt;&lt; num &lt;&lt; '\t';
+   num--;
+} while (num &gt; 0);
+cout &lt;&lt; "FIRE!!\n";</code></pre>
+      <p>With input 3: <code>3 2 1 FIRE!!</code></p>
+    </div></details>
+
+    <p><b>Problem: counting grades</b> (slides 17–19). Read grades until the user says stop, then show how many A, B, C, D and E. The number of students is unknown, but the program must ask at least once: a perfect <code>do … while</code>.</p>
+<pre><code>char grade, answer;
+int aCount=0, bCount=0, cCount=0, dCount=0, eCount=0;
+do {
+   cout &lt;&lt; "Enter student grade\n";
+   cin &gt;&gt; grade;
+   switch (grade) {
+      case 'A': case 'a': aCount++; break;
+      case 'B': case 'b': bCount++; break;
+      case 'C': case 'c': cCount++; break;
+      case 'D': case 'd': dCount++; break;
+      case 'E': case 'e': eCount++; break;
+      default: cout &lt;&lt; "Invalid Grade\n";
+   }
+   cout &lt;&lt; "Do you want to continue?\n";
+   cin &gt;&gt; answer;
+} while (answer == 'Y' || answer == 'y');
+
+cout &lt;&lt; aCount &lt;&lt; " students got an A \n";
+cout &lt;&lt; bCount &lt;&lt; " students got B \n";
+// … the same for cCount, dCount and eCount</code></pre>
+
+    <div class="tip"><code>case 'A':</code> has an empty body, so it falls through into <code>case 'a':</code>. That is how one branch accepts both small and capital letters (doctor’s note).</div>
+
+    <div class="qc" data-title="Topic 4">
+      <div class="qc-q"><p>Which loop always runs its body at least once?</p><ol>
+        <li data-why="for tests before the first run.">for</li>
+        <li data-why="while tests before the first run.">while</li>
+        <li data-ok data-why="do … while tests after the body (slide 13).">do … while</li>
+      </ol></div>
+      <div class="qc-q"><p>In the grade program, what does the answer <code>y</code> do?</p><ol>
+        <li data-ok data-why="The condition accepts 'Y' or 'y', so the loop goes again.">Read one more student</li>
+        <li data-why="Only other answers end the loop.">End the program</li>
+      </ol></div>
+    </div>
+  </section>
+
+  <!-- 5 ─────────────────────────────── -->
+  <section class="topic" id="t-for">
+    <h2><span class="tn">05</span>The for loop</h2>
+    <span class="src">Slides 20–34, 40</span>
+
+    <p class="lead">Use it to repeat a <b>specified number of times</b> (counter-controlled). The three parts of the header are separated by <code>;</code></p>
+<pre><code>for (initialization; condition; update) {
+   statement1;
+   statement2;
+}</code></pre>
+
+    <div data-anim="forCycle" data-title="One for loop, step by step" data-what="Follow i from 3 down to 0: the order is init, test, body, update, test…"></div>
+
+<pre><code>// same job with for and with while (slide 21)
+for (int counter = 1; counter &lt;= 5; counter++)
+   cout &lt;&lt; counter &lt;&lt; endl;
+
+int counter = 1;
+while (counter &lt;= 5) {
+   cout &lt;&lt; counter &lt;&lt; endl;
+   counter++;
+}</code></pre>
+
+    <div class="key"><span class="tag">SCOPE</span><div>A counter declared inside the header (<code>for (int i …)</code>) exists <b>only inside the loop</b>. To use it after the loop, declare it before (slide 28).</div></div>
+
+    <details class="more"><summary>More update actions (slide 25)</summary><div>
+      <p>The update need not be <code>+</code> or <code>−</code>, and the start need not be a constant.</p>
+<pre><code>int y = 4;
+for (double x = pow(y, 3.0); x &gt; 2.0; x = sqrt(x))
+   cout &lt;&lt; "x is now equal to " &lt;&lt; x &lt;&lt; endl;</code></pre>
+      <p>Start: <code>x</code> = 4³ = 64. Each update takes the square root: 64, then 8, then 2.82843. The next value is about 1.68, which is not <code>&gt; 2.0</code>, so it stops.</p>
+    </div></details>
+
+    <details class="more"><summary>Empty parts and for (;;) (slides 29–31)</summary><div>
+<pre><code>for ( ; n &lt; 10 ; n++)   // no initialization (n was set before)
+for ( ; n &lt; 10 ; )      // no initialization, no update
+for ( ; ; )  { }        // infinite loop
+while (true) { }        // the same, and clearer</code></pre>
+      <p>The two <code>;</code> are <b>always</b> needed. A missing condition counts as <code>true</code>.</p>
+    </div></details>
+
+    <p><b>Which loop should you pick?</b> (slides 33–34 and 40)</p>
+    <div class="tablewrap"><table class="cmp">
+      <tr><th></th><th>for</th><th>while</th><th>do … while</th></tr>
+      <tr><td>Condition checked</td><td>before the body</td><td>before the body</td><td>after the body</td></tr>
+      <tr><td>Fewest runs</td><td>0</td><td>0</td><td>1</td></tr>
+      <tr><td>Initialization</td><td>usually in header</td><td>before the loop</td><td>before the loop</td></tr>
+      <tr><td>Update</td><td>usually in header</td><td>inside</td><td>inside</td></tr>
+      <tr><td>Best when</td><td>count is known</td><td>depends on a condition (sentinel, e.g. read until −1)</td><td>must run at least once</td></tr>
+    </table></div>
+
+    <div class="qc" data-title="Topic 5">
+      <div class="qc-q"><p><code>for (int i = 3; i &gt; 0; i--) cout &lt;&lt; i &lt;&lt; " "; cout &lt;&lt; "FIRE";</code> What prints?</p><ol>
+        <li data-why="0 > 0 is false, so 0 is never printed.">3 2 1 0 FIRE</li>
+        <li data-ok data-why="The body runs for 3, 2, 1, then FIRE prints once (slide 22).">3 2 1 FIRE</li>
+        <li data-why="FIRE is outside the loop, so it prints once.">3 FIRE 2 FIRE 1 FIRE</li>
+      </ol></div>
+      <div class="qc-q"><p>You must read numbers until the user types −1. Best loop type (slide 34)?</p><ol>
+        <li data-why="for suits a known number of repetitions.">for</li>
+        <li data-ok data-why="The count depends on an input value: a sentinel (slide 34).">while</li>
+      </ol></div>
+    </div>
+  </section>
+
+  <!-- 6 ─────────────────────────────── -->
+  <section class="topic" id="t-tutorial">
+    <h2><span class="tn">06</span>Slide exercises · step by step</h2>
+    <span class="src">Slides 4–39</span>
+    <p>Lecture 9 has no sheet in the Drive, so these are the exercises and programs on the slides.</p>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q1</span><div>
+      <p>What is the output of this <code>while</code> loop (slide 4)? What if <code>number</code> starts at 10 (slide 5)?</p>
+<pre><code>int number = 1;
+while (number &lt;= 5) {
+   cout &lt;&lt; number &lt;&lt; endl;
+   ++number;
+}
+cout &lt;&lt; "Done \n";</code></pre>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><code>number</code> starts at 1, so the test <code>1 &lt;= 5</code> is true.</li>
+        <li>The body prints 1, then <code>++number</code> makes it 2.</li>
+        <li>The same happens for 2, 3, 4 and 5.</li>
+        <li>After printing 5, <code>number</code> is 6.</li>
+        <li><code>6 &lt;= 5</code> is false, so the loop stops.</li>
+        <li>The output is <span class="ans">1 2 3 4 5</span> (each on its own line), then <span class="ans">Done</span>.</li>
+        <li>With <code>number = 10</code>, the first test <code>10 &lt;= 5</code> is false.</li>
+        <li>So the body never runs and only <span class="ans">Done</span> prints.</li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q2</span><div>
+      <p>Count down from the user’s number to 1, then print FIRE!! (slide 6). What prints for input 7?</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Declare <code>int num;</code> and read it with <code>cin &gt;&gt; num;</code>.</li>
+        <li>Count down, so the condition is “still above 0”: <code>while (num &gt; 0)</code>.</li>
+        <li>Inside, print: <code>cout &lt;&lt; num &lt;&lt; '\t';</code></li>
+        <li>Then take 1 away, <code>num--;</code>, or the loop never ends.</li>
+        <li>After the loop: <code>cout &lt;&lt; "FIRE!!\n";</code></li>
+        <li>Input 7 prints 7, 6, 5, 4, 3, 2, 1 while <code>num &gt; 0</code>.</li>
+        <li>At <code>num = 0</code> the test fails.</li>
+        <li>Output: <span class="ans">7 6 5 4 3 2 1 FIRE!!</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q3</span><div>
+      <p>What goes wrong in each loop, and why (slide 8)?</p>
+<pre><code>(a) int i = 5;  while (i &gt; 0) { cout &lt;&lt; i &lt;&lt; " "; i++; }
+(b) int i = 5;  while (i &gt; 0) ; { cout &lt;&lt; i &lt;&lt; " "; i--; }</code></pre>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>In (a), <code>i</code> starts at 5, so <code>i &gt; 0</code> is true.</li>
+        <li><code>i++</code> makes <code>i</code> bigger every time.</li>
+        <li>So the condition never becomes false: <span class="ans">it prints 5 6 7 … forever</span>.</li>
+        <li>In (b), the <code>;</code> after the condition is an empty body.</li>
+        <li>So the loop only tests <code>i &gt; 0</code> again and again.</li>
+        <li><code>i</code> never changes: <span class="ans">infinite loop, no output</span>.</li>
+        <li>Fix (a) with <code>i--</code>; fix (b) by removing the <code>;</code>.</li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q4</span><div>
+      <p>Read the grades of 5 students and print the class average (slide 9). Grades: 80, 70, 90, 60, 100.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Start: <code>counter = 1</code> and <code>total = 0</code>.</li>
+        <li>Loop while <code>counter &lt;= 5</code>.</li>
+        <li>Read a grade and add it: <code>total = total + grade;</code></li>
+        <li>Count it: <code>counter++;</code></li>
+        <li>With these grades: 0 → 80 → 150 → 240 → 300 → 400.</li>
+        <li>After 5 turns <code>counter</code> is 6, so the loop stops.</li>
+        <li><code>average = total / 5;</code> gives 400 / 5 = <span class="ans">80</span>.</li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q5</span><div>
+      <p>Tuition is $10,000 and increases 7% every year. In how many years is it doubled or more (slides 10–12)?</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Doubled means <code>tuition &gt;= 20000</code>.</li>
+        <li>So keep looping while <code>tuition &lt; 20000</code>.</li>
+        <li>Each turn: <code>year++;</code> then <code>tuition *= 1.07;</code></li>
+        <li>After 1, 2, 3 years: 10700, 11449, 12250.43.</li>
+        <li>Carry on the same way: after 10 years it is about 19671.51, still below 20000.</li>
+        <li>After year 11 it is about 21048.52, so the loop stops.</li>
+        <li>Answer: <span class="ans">11 years</span>.</li>
+      </ol></details>
+      <div class="note rev" data-kind="Answer missing steps" data-where="Slides 10–12">The slides give the code and the first three years but no final answer. We ran the loop: year 11, about 21048.5.</div>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q6</span><div>
+      <p>What is printed by the <code>do … while</code> when <code>number = 1</code>, and when <code>number = 10</code> (slides 14–15)?</p>
+<pre><code>do {
+   cout &lt;&lt; number &lt;&lt; endl;
+   ++number;
+} while (number &lt;= 5);
+cout &lt;&lt; "Done \n";</code></pre>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>With 1: the body runs first and prints 1.</li>
+        <li>It keeps going while <code>number &lt;= 5</code>, so it prints 2 to 5.</li>
+        <li>Output: <span class="ans">1 2 3 4 5 Done</span></li>
+        <li>With 10: the body runs first, without any test, and prints 10.</li>
+        <li><code>number</code> becomes 11, and <code>11 &lt;= 5</code> is false.</li>
+        <li>Output: <span class="ans">10 Done</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q7</span><div>
+      <p>Counting grades (slides 17–19): read grades until the user wants to stop. Which variables are needed, and what is counted for grades <code>a</code>, <code>B</code>, <code>b</code>, <code>H</code> (answering y, y, y, n)?</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Variables: <code>char grade, answer;</code> and five counters, all starting at 0.</li>
+        <li>The user chooses when to stop, so use <code>do … while (answer == 'Y' || answer == 'y')</code>.</li>
+        <li>Inside, <code>switch (grade)</code> adds 1 to the matching counter.</li>
+        <li><code>a</code> matches <code>case 'a'</code>: <code>aCount</code> = 1.</li>
+        <li><code>B</code> then <code>b</code> both add to <code>bCount</code>, so it is 2.</li>
+        <li><code>H</code> matches no case: <code>default</code> prints “Invalid Grade”.</li>
+        <li>Answer <code>n</code> ends the loop.</li>
+        <li>Result: <span class="ans">A = 1, B = 2, C = D = E = 0</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q8</span><div>
+      <p>Calculate the sum of even integers from 2 to 100 (slide 23).</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Start the total at 0: <code>int sum = 0;</code></li>
+        <li>Start the counter at the first even number: <code>number = 2</code>.</li>
+        <li>Go up to 100: <code>number &lt;= 100</code>.</li>
+        <li>Jump to the next even number: <code>number += 2</code>.</li>
+        <li>Add each one: <code>sum += number;</code></li>
+        <li>So <code>for (int number = 2; number &lt;= 100; number += 2) sum += number;</code></li>
+        <li>It adds 2 + 4 + … + 100 = <span class="ans">2550</span>.</li>
+        <li>The doctor’s other way: step by 1 and add only if <code>number % 2 == 0</code>.</li>
+      </ol></details>
+      <div class="note rev" data-kind="Answer missing steps" data-where="Slide 23">The slide shows the code but no printed value; 2550 is our result.</div>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q9</span><div>
+      <p>Calculate the product of the odd numbers from 1 to 15 (slide 24).</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>For a product, start at 1: <code>int product = 1;</code> (starting at 0 would keep it 0).</li>
+        <li>Odd numbers: start <code>i = 1</code> and add 2 each time.</li>
+        <li>Stop after 15: <code>i &lt;= 15</code>.</li>
+        <li>Multiply: <code>product *= i;</code></li>
+        <li>It goes 1, 3, 15, 105, 945, 10395, 135135, 2027025.</li>
+        <li>Output: <span class="ans">Product: 2027025</span></li>
+      </ol></details>
+      <div class="note rev" data-kind="Answer missing steps" data-where="Slide 24">The slide shows the code but no printed value; 2027025 is our result.</div>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q10</span><div>
+      <p>$10000 is saved at 5% interest, all left in the account. Print the balance at the end of each of 10 years (slides 26–27).</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Start: <code>float balance = 10000.0;</code></li>
+        <li>Print the headings once, before the loop.</li>
+        <li>10 known turns, so: <code>for (int year = 1; year &lt;= 10; year++)</code></li>
+        <li>Each year: <code>balance = balance + balance * 0.05;</code> (same as <code>balance * 1.05</code>).</li>
+        <li>Print <code>year</code>, a tab, then <code>balance</code>.</li>
+        <li>Year 1: 10000 + 500 = <span class="ans">10500.00</span></li>
+        <li>Year 2: 10500 + 525 = <span class="ans">11025.00</span></li>
+        <li>… up to year 10: <span class="ans">16288.95</span></li>
+      </ol></details>
+<pre><code>float balance = 10000.0;
+cout &lt;&lt; "Year\t Balance" &lt;&lt; endl;
+for (int year = 1; year &lt;= 10; year++) {
+   balance = balance + balance * 0.05;
+   cout &lt;&lt; year &lt;&lt; '\t' &lt;&lt; balance &lt;&lt; endl;
+}</code></pre>
+      <div class="note fix" data-kind="Possible error in source" data-where="Slide 27">The heading line on the slide has <code>cout&lt;&lt; &lt;&lt;</code> (a repeated <code>&lt;&lt;</code>) and a curly closing quote <code>“</code>. Both are syntax errors; the code above fixes them.</div>
+      <div class="note rev" data-kind="Question unclear" data-where="Slides 26–27">The expected table shows two decimals, but the code sets no number format, so a real run may print the values with fewer decimals.</div>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q11</span><div>
+      <p>Trace and give the output (slide 32).</p>
+<pre><code>int k = 3;
+for (int j = 3; j &lt;= 10; j = j + 2)
+   k = k + j;
+k = k * 3;
+cout &lt;&lt; k;</code></pre>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>No braces, so only <code>k = k + j;</code> is the body.</li>
+        <li>j = 3: k = 3 + 3 = 6.</li>
+        <li>j = 5: k = 6 + 5 = 11.</li>
+        <li>j = 7: k = 11 + 7 = 18.</li>
+        <li>j = 9: k = 18 + 9 = 27.</li>
+        <li>j = 11: <code>11 &lt;= 10</code> is false, so the loop ends.</li>
+        <li>Then once: k = 27 × 3 = <span class="ans">81</span>.</li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q12</span><div>
+      <p>Same code, but with braces around both lines. What is the output (slide 33)?</p>
+<pre><code>int k = 3;
+for (int j = 3; j &lt;= 10; j = j + 2) {
+   k = k + j;
+   k = k * 3;
+}
+cout &lt;&lt; k;</code></pre>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Now both lines run in every turn.</li>
+        <li>j = 3: k = 3 + 3 = 6, then 6 × 3 = 18.</li>
+        <li>j = 5: k = 18 + 5 = 23, then 69.</li>
+        <li>j = 7: k = 69 + 7 = 76, then 228.</li>
+        <li>j = 9: k = 228 + 9 = 237, then 711.</li>
+        <li>j = 11 ends the loop.</li>
+        <li>Output: <span class="ans">711</span>. Braces change the result.</li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q13</span><div>
+      <p>“Why doesn’t my loop ever end?” (slide 36)</p>
+<pre><code>char done = 'Y';
+while (done = 'Y') {
+   //...
+   cout &lt;&lt; "Continue? (Y/N)";
+   cin &gt;&gt; done;
+}</code></pre>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Look at the condition: it has one <code>=</code>.</li>
+        <li>One <code>=</code> assigns: it puts <code>'Y'</code> into <code>done</code>.</li>
+        <li>That overwrites whatever the user typed.</li>
+        <li>The value is not zero, so the condition is true.</li>
+        <li>Correction: <span class="ans">while (done == 'Y')</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q14</span><div>
+      <p>“Why does it just output 100?” (slide 37)</p>
+<pre><code>int x;
+for (x = 0; x &lt; 100; x++) ;
+cout &lt;&lt; x;</code></pre>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>The <code>;</code> after the header is an empty statement: it is the whole loop body.</li>
+        <li>So the loop counts <code>x</code> from 0 to 99, doing nothing.</li>
+        <li>At <code>x = 100</code> the test <code>x &lt; 100</code> is false.</li>
+        <li><code>cout &lt;&lt; x;</code> is after the loop, so it runs once: <span class="ans">100</span>.</li>
+        <li>Remove the <code>;</code> and each value from 0 to 99 is printed.</li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q15</span><div>
+      <p>Basketball championship (slides 38–39): read 4 match results (goals of two teams). The winner gets 3 points; a tie gives each team 1. Display the winner. Try: 80–70, 60–65, 75–75, 90–85.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Variables: <code>int team1Goals, team2Goals, team1Points=0, team2Points=0;</code></li>
+        <li>4 matches is a known count: <code>for (int i=1; i&lt;=4; i++)</code>.</li>
+        <li>In each turn, read both goal numbers with <code>cin &gt;&gt; team1Goals &gt;&gt; team2Goals;</code>.</li>
+        <li>Equal goals: <code>team1Points++; ++team2Points;</code></li>
+        <li>Else the bigger side gets <code>+= 3</code>.</li>
+        <li>After the loop, compare the two totals and print “Team 1 wins”, “Team 2 wins” or “Tie”.</li>
+        <li>Matches 1–4: team 1 wins, team 2 wins, tie, team 1 wins.</li>
+        <li>Team 1: 3 + 0 + 1 + 3 = 7. Team 2: 0 + 3 + 1 + 0 = 4.</li>
+        <li>Output: <span class="ans">Team 1 wins</span></li>
+      </ol></details>
+<pre><code>int team1Goals, team2Goals, team1Points=0, team2Points=0;
+for (int i=1; i&lt;=4; i++) {
+   cout &lt;&lt; "Enter result of match number " &lt;&lt; i &lt;&lt; ": \n";
+   cin &gt;&gt; team1Goals &gt;&gt; team2Goals;
+   if (team1Goals == team2Goals) {
+      team1Points++;
+      ++team2Points;
+   } else if (team1Goals &gt; team2Goals)
+      team1Points += 3;
+   else
+      team2Points += 3;
+}
+if (team1Points &gt; team2Points)      cout &lt;&lt; "Team 1 wins\n";
+else if (team1Points &lt; team2Points) cout &lt;&lt; "Team 2 wins\n";
+else                                cout &lt;&lt; "Tie\n";</code></pre>
+    </div></div></div>
+  </section>
+</main>
+</div>
+
+</body>
+</html>

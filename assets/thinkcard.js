@@ -37,7 +37,11 @@
       case 0: return `<p class="tc-q">${qText}</p><ul class="tc-kw">` + (c.keywords || []).map(([ph, sy]) => `<li>“${esc(ph)}” → ${K(sy)}</li>`).join('') + '</ul>';
       case 1: return '<table class="tc-giv"><tr><th>Symbol</th><th>Value</th><th>Unit</th><th>What</th></tr>' + (c.givens || []).map(([s, v, u, w]) =>
           `<tr class="${v === '?' ? 'unk' : ''}"><td>${K(s)}</td><td>${v === '?' ? '<b>?</b>' : K(v)}</td><td>${esc(u)}</td><td>${esc(w)}</td></tr>`).join('') + '</table>';
-      case 2: return `<figure class="tc-fig">${c.diagram || ''}<figcaption>Up = + · origin marked</figcaption></figure>`;
+      case 2: { // the "Up = +" caption only fits a physics drawing
+        if (!c.diagram) return '<p>No picture is needed for this one.</p>';
+        const cap = /^phy/i.test(T.key || '') ? '<figcaption>Up = + · origin marked</figcaption>' : '';
+        return `<figure class="tc-fig">${c.diagram}${cap}</figure>`;
+      }
       case 3: {
         const ch = c.choose || {}, opts = ch.options || T.equations || [];
         return `<p>${ch.prompt || 'Which equation connects what you know with what you want?'}</p><div class="tc-opts">` + opts.map(o =>
