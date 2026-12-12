@@ -4016,6 +4016,150 @@
     setP(0); el.addEventListener('input', draw); addEventListener('resize', draw); draw();
   };
 
+  /* ---------- lhopitalZoom (Calculus 1 Lecture 9): zoom into (0, 0) on (3x − sin x) / x to see why f/g → f′/g′ ---------- */
+  Anim.lhopitalZoom = function(cv, o){
+    const CAP = [
+      'Both f(x) = 3x − sin x (white) and g(x) = x (grey) cross (0, 0), giving indeterminate form 0 / 0',
+      'Zoom in 4× around the origin: the curve f(x) straightens toward its red tangent line y = f′(0) x = 2x',
+      'Zoom in 12×: up close, f(x) ≈ 2x and g(x) = 1x behave like straight lines through (0, 0)',
+      'So the ratio f(x) / g(x) becomes the ratio of their slopes: f′(0) / g′(0) = 2 / 1 = 2 (L\'Hôpital\'s Rule!)'
+    ];
+    const SEG = [
+      { k: 'stop', d: 3.6, i: 0, z: 1 },
+      { k: 'zm1',  d: 1.8, from: 1, to: 4 }, { k: 'stop', d: 3.6, i: 1, z: 4 },
+      { k: 'zm2',  d: 1.8, from: 4, to: 12 }, { k: 'stop', d: 3.6, i: 2, z: 12 },
+      { k: 'stop', d: 4.0, i: 3, z: 12 },
+      { k: 'fade', d: 0.7, z: 12 }
+    ];
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0);
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg, u] = findSeg(SEG, t), idx = SEG.indexOf(seg), narrow = w < 560;
+      const zoom = seg.from !== undefined ? seg.from + (seg.to - seg.from) * ease(u) : seg.z;
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      g.globalAlpha = seg.k === 'fade' ? 1 - u : 1;
+      const L = narrow ? 36 : 52, R = w - (narrow ? 16 : 28), TP = 44, BT = h - 38;
+      const spanX = 3.2 / zoom, spanY = 7.2 / zoom;
+      const PX = x => L + (R - L) * (x + spanX) / (2 * spanX), PY = y => BT - (BT - TP) * (y + spanY) / (2 * spanY);
+      const ox = PX(0), oy = PY(0);
+
+      g.strokeStyle = C.soft; g.lineWidth = 1.5;
+      g.beginPath(); g.moveTo(L, oy); g.lineTo(R, oy); g.moveTo(ox, TP); g.lineTo(ox, BT); g.stroke();
+
+      g.save(); g.beginPath(); g.rect(L, TP, R - L, BT - TP); g.clip();
+      // g(x) = x (grey)
+      g.strokeStyle = '#788492'; g.lineWidth = 2.2; g.beginPath();
+      g.moveTo(PX(-spanX), PY(-spanX)); g.lineTo(PX(spanX), PY(spanX)); g.stroke();
+      // tangent y = 2x (red dashed)
+      if (idx >= 1){
+        g.setLineDash([6, 5]); g.strokeStyle = C.red; g.lineWidth = 2; g.beginPath();
+        g.moveTo(PX(-spanX), PY(-2 * spanX)); g.lineTo(PX(spanX), PY(2 * spanX)); g.stroke(); g.setLineDash([]);
+      }
+      // f(x) = 3x − sin x (white)
+      g.strokeStyle = C.ink; g.lineWidth = 2.6; g.beginPath();
+      for (let i = 0; i <= 160; i++){
+        const x = -spanX + 2 * spanX * i / 160, y = 3 * x - Math.sin(x);
+        i ? g.lineTo(PX(x), PY(y)) : g.moveTo(PX(x), PY(y));
+      }
+      g.stroke();
+      g.restore();
+
+      g.save(); g.shadowColor = C.red; g.shadowBlur = 12; g.fillStyle = C.bg2;
+      g.beginPath(); g.arc(ox, oy, 5.5, 0, 7); g.fill(); g.strokeStyle = C.red; g.lineWidth = 2.2; g.stroke(); g.restore();
+
+      txt(g, `zoom ${zoom.toFixed(1)}×`, L + 8, TP + 16, C.muted, 11, 'left', true, MONO);
+      txt(g, 'f(x) = 3x − sin x (slope 2)', R - 8, TP + 16, C.ink, narrow ? 10 : 12, 'right', true, MONO);
+      txt(g, 'g(x) = x (slope 1)', R - 8, TP + 32, '#8E99A7', narrow ? 10 : 12, 'right', false, MONO);
+      if (idx >= 4){
+        txt(g, 'f′(0) / g′(0) = 2 / 1 = 2', ox + 12, oy + 22, C.red, narrow ? 12 : 14, 'left', true, MONO);
+      }
+
+      g.globalAlpha = 1;
+      const stops = SEG.filter(s => s.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, narrow ? "L'Hôpital's Rule" : "L'Hôpital's Rule · zooming into 0 / 0", si >= 0 ? `0${si + 1} / 0${stops.length}` : '', t / TOTAL, '');
+      if (seg.k === 'stop') keyCard(g, w, CAP[seg.i]);
+    };
+  };
+
+  /* ---------- slantAsymptote (Calculus 1 Lecture 9): slant & horizontal asymptotes + symmetry (Section 9) ---------- */
+  Lab.slantAsymptote = function(el, o){
+    const PRESETS = [
+      {
+        label: 'x² / (x + 1) · Slant (Section 9)', win: [-8, 8, -10, 10], x0: 4.5,
+        fn: x => Math.abs(x + 1) < 1e-6 ? NaN : (x * x) / (x + 1),
+        asym: x => x - 1, asymLab: 'y = x − 1', vas: [-1], sym: 'Neither',
+        note: 'Section 9 [3]: long division gives x²/(x + 1) = (x − 1) + 1/(x + 1). As x → ±∞, the gap 1/(x + 1) → 0, so the curve hugs the red slant asymptote y = x − 1.'
+      },
+      {
+        label: '2x² / (x² − 1) · Even (Section 9)', win: [-6, 6, -6, 8], x0: 3.5,
+        fn: x => Math.abs(x * x - 1) < 1e-6 ? NaN : (2 * x * x) / (x * x - 1),
+        asym: x => 2, asymLab: 'y = 2 (HA)', vas: [-1, 1], sym: 'Even (y-axis)',
+        note: 'Section 9 [1]: f(−x) = f(x) (even symmetry), VAs at x = ±1, horizontal asymptote y = 2, and local maximum at (0, 0).'
+      },
+      {
+        label: 'x³ / (x² − 1) · Odd + Slant', win: [-6, 6, -8, 8], x0: 3.5,
+        fn: x => Math.abs(x * x - 1) < 1e-6 ? NaN : (x * x * x) / (x * x - 1),
+        asym: x => x, asymLab: 'y = x (Slant)', vas: [-1, 1], sym: 'Odd (origin)',
+        note: 'Slide 18–25 family: f(−x) = −f(x) (odd symmetry), VAs at x = ±1, and slant asymptote y = x (since x³/(x²−1) = x + x/(x²−1)).'
+      }
+    ];
+    let pi = 0;
+    const q = shell(el, `<div class="choices">${PRESETS.map((p, i) => `<button class="ghost" type="button" data-p="${i}">${p.label}</button>`).join('')}</div>
+      <canvas width="900" height="290" data-minh="230"></canvas>
+      <div class="ctrls">${slider('x', 'test x', -7.5, 7.5, 0.25, 4.5)}</div>
+      <div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>`);
+    const cv = q('canvas'), sl = q('[data-k=x]');
+    function setP(i){ pi = i; const p = PRESETS[i]; sl.min = p.win[0] + 0.5; sl.max = p.win[1] - 0.5; sl.step = 0.25; sl.value = p.x0; }
+    el.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { setP(+b.dataset.p); draw(); });
+    function draw(){
+      const p = PRESETS[pi];
+      el.querySelectorAll('[data-p]').forEach(b => b.classList.toggle('on', +b.dataset.p === pi));
+      const x = +sl.value; q('[data-o=x]').textContent = x.toFixed(2);
+      const [g, w, h] = fit(cv); g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      const narrow = w < 560, L = narrow ? 36 : 50, R = w - 20, T = 20, B = h - 30;
+      const [xa, xb, ya, yb] = p.win;
+      const PX = v => L + (R - L) * (v - xa) / (xb - xa), PY = v => B - (B - T) * (v - ya) / (yb - ya);
+      g.strokeStyle = C.faint; g.lineWidth = 1;
+      for (let v = Math.ceil(xa / 2) * 2; v <= xb; v += 2){ g.beginPath(); g.moveTo(PX(v), T); g.lineTo(PX(v), B); g.stroke(); }
+      g.strokeStyle = C.soft; g.lineWidth = 1.5;
+      g.beginPath(); g.moveTo(L, PY(0)); g.lineTo(R, PY(0)); g.moveTo(PX(0), T); g.lineTo(PX(0), B); g.stroke();
+
+      g.save(); g.beginPath(); g.rect(L, T, R - L, B - T); g.clip();
+      // vertical asymptotes (grey dashed)
+      g.setLineDash([4, 4]); g.strokeStyle = 'rgba(196,205,215,.4)'; g.lineWidth = 1.3;
+      p.vas.forEach(va => { g.beginPath(); g.moveTo(PX(va), T); g.lineTo(PX(va), B); g.stroke(); });
+      // slant / horizontal asymptote (red dashed)
+      g.setLineDash([6, 5]); g.strokeStyle = C.red; g.lineWidth = 1.8; g.beginPath();
+      g.moveTo(PX(xa), PY(p.asym(xa))); g.lineTo(PX(xb), PY(p.asym(xb))); g.stroke(); g.setLineDash([]);
+
+      // curve segments
+      const cuts = [xa, ...p.vas, xb].sort((a, b) => a - b);
+      g.strokeStyle = C.ink; g.lineWidth = 2.4;
+      for (let k = 0; k < cuts.length - 1; k++){
+        const s0 = cuts[k] + (k > 0 ? 0.04 : 0), s1 = cuts[k + 1] - (k + 1 < cuts.length - 1 ? 0.04 : 0);
+        g.beginPath(); let pen = false;
+        for (let i = 0; i <= 140; i++){
+          const vx = s0 + (s1 - s0) * i / 140, vy = p.fn(vx);
+          if (!isFinite(vy) || vy < ya - 5 || vy > yb + 5){ pen = false; continue; }
+          pen ? g.lineTo(PX(vx), PY(vy)) : g.moveTo(PX(vx), PY(vy)); pen = true;
+        }
+        g.stroke();
+      }
+      g.restore();
+
+      const y = p.fn(x), yaVal = p.asym(x), gap = isFinite(y) ? Math.abs(y - yaVal) : NaN;
+      if (isFinite(y) && y >= ya && y <= yb){
+        g.save(); g.shadowColor = C.red; g.shadowBlur = 12; g.fillStyle = C.red;
+        g.beginPath(); g.arc(PX(x), PY(y), 6, 0, 7); g.fill(); g.restore();
+      }
+      q('.readout').innerHTML = `<div><b>x</b>${x.toFixed(2)}</div><div><b>f(x)</b>${isFinite(y) ? y.toFixed(3) : 'VA'}</div>`
+        + `<div><b>asymptote (${p.asymLab})</b>${yaVal.toFixed(3)}</div>`
+        + `<div><b>vertical gap</b><span style="color:${C.red}">${isFinite(gap) ? gap.toFixed(3) : '—'}</span></div>`
+        + `<div><b>symmetry</b>${p.sym}</div>`;
+      q('[data-verdict]').innerHTML = `<span class="tag">ASYMPTOTE</span><div>${p.note}</div>`;
+    }
+    setP(0); el.addEventListener('input', draw); addEventListener('resize', draw); draw();
+  };
+
   /* ---------- functionMachine: each input gets exactly one output ---------- */
   Anim.functionMachine = function(cv, o){
     const IN = {m2:{v:'−2', o:0, out:'4', oo:0}, p2:{v:'2', o:1, out:'4', oo:0}, p3:{v:'3', o:2, out:'9', oo:1}}, GI = 3;
@@ -4387,7 +4531,7 @@
     };
   };
 
-  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, chainPeel:310, mvtParallel:310, concavityInflect:310, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
+  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, chainPeel:310, mvtParallel:310, concavityInflect:310, lhopitalZoom:310, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
   Anim.mount = function(box, name, opts, extra){
     const hd = document.createElement('div'); hd.className = 'anim-head';
     hd.innerHTML = (box.dataset.title ? '<b>' + box.dataset.title + '</b>' : '') + (box.dataset.what ? '<span>' + box.dataset.what + '</span>' : '');

@@ -2,6 +2,14 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · Calculus 1 Lecture 9 · Live animation & practical backfill (2026-12-12)
+**Why:** Completes the visual backfill for **all 9 Calculus 1 lectures (L1–L9)**! Adds a L'Hôpital zoom animation and a slant-asymptote/symmetry practical to Lecture 9.
+- **New showreel animation `Anim.lhopitalZoom`** (Topic 03): zooms 12× into $(0, 0)$ on $(3x - \sin x)/x$ to show why the $0/0$ ratio becomes the slope ratio $f'(0)/g'(0) = 2/1$.
+- **New hands-on practical `Lab.slantAsymptote`** (Topic 02 · `PRACTICAL 1`): explores Section 9's rational curves ($x^2/(x+1)$, $2x^2/(x^2-1)$, $x^3/(x^2-1)$) and watches the vertical gap to the slant/horizontal asymptote shrink to 0.
+- Fixed raw `a_m / b_n` in Topic 2 quick-check explanation into proper KaTeX subscripts.
+
+**What to check:** https://fcis-ultimate.github.io/calc1/lecture-09/ — watch `Anim.lhopitalZoom`, open Practical 1, and check 375 px mobile layout.
+
 ## `main` · Calculus 1 Lecture 8 · Live animations & practical backfill (2026-12-12)
 **Why:** Adds MVT & concavity animations plus a First/Second Derivative sign explorer to Calculus 1 Lecture 8.
 - **2 new showreel animations** in `assets/labs.js` + `calc1/lecture-08/index.html`:

@@ -73,6 +73,8 @@
       <li><b>Slant (oblique) asymptote (slides 11, 23 · Section 9 p. 1, 7):</b> for a rational function where $\deg(\text{num}) = \deg(\text{den}) + 1$, divide numerator by denominator via <b>long division</b>: $f(x) = (mx + c) + \frac{r(x)}{q(x)} \implies$ slant asymptote is $y = mx + c$.</li>
     </ul>
 
+    <div data-lab="slantAsymptote" data-num="1" data-title="Slant Asymptotes &amp; Symmetry Explorer" data-what="Switch between Section 9's rational curves and slide x toward ±∞ to watch the vertical gap between the white curve and the red dashed asymptote shrink toward 0." data-predict="For f(x) = x² / (x + 1), what line does the curve hug as x → ±∞?" data-reveal="Long division gives x²/(x + 1) = (x − 1) + 1/(x + 1), so the slant asymptote is y = x − 1." data-opts="{}"></div>
+
     <details class="ex"><summary><span class="ex-n">Slide 18–25</span>Example 3: $f(x) = \dfrac{10x^3}{x^2 - 1}$ — slant asymptote &amp; extrema</summary><div class="ex-body">
       <p>Odd function, domain $\mathbb{R}\setminus\{\pm 1\}$, VAs $x = \pm 1$. Long division gives $f(x) = 10x + \dfrac{10x}{x^2 - 1} \implies$ <b>slant asymptote $y = 10x$</b>.</p>
       <p>$f'(x) = \dfrac{10x^2(x^2-3)}{(x^2-1)^2} \implies$ local max $(-\sqrt{3}, -15\sqrt{3})$, local min $(\sqrt{3}, 15\sqrt{3})$, inflection point $(0, 0)$.</p>
@@ -80,7 +82,7 @@
 
     <div class="qc" data-title="Topic 2">
       <div class="qc-q"><p>When does a rational function $P(x)/Q(x)$ have a <b>slant asymptote</b>?</p><ol>
-        <li data-why="Equal degrees give a horizontal asymptote y = a_m / b_n.">When $\deg(P) = \deg(Q)$</li>
+        <li data-why="Equal degrees give a horizontal asymptote $y = a_m / b_n$.">When $\deg(P) = \deg(Q)$</li>
         <li data-ok data-why="When deg(P) = deg(Q) + 1, polynomial long division yields a linear quotient y = mx + c.">When $\deg(P) = \deg(Q) + 1$</li>
         <li data-why="When deg(P) < deg(Q), the horizontal asymptote is y = 0.">When $\deg(P) &lt; \deg(Q)$</li></ol></div>
     </div>
@@ -90,12 +92,17 @@
   <section class="topic" id="t-lhop">
     <h2><span class="tn">03</span>L'Hôpital's Rule: 0/0 and ∞/∞</h2>
     <span class="src">Slides 26–32 · Section 9 p. 9–10</span>
-    <div class="eqs">
-      <div class="eq"><b>Theorems 4.12–4.13 (L'Hôpital's Rule)</b>$$\text{If } \frac{f(x)}{g(x)} \to \frac{0}{0} \text{ or } \frac{\pm\infty}{\pm\infty}, \quad \lim_{x\to a}\frac{f(x)}{g(x)} = \lim_{x\to a}\frac{f'(x)}{g'(x)}$$</div>
+    <div class="pair">
+      <div>
+        <div class="eqs">
+          <div class="eq"><b>Theorems 4.12–4.13 (L'Hôpital's Rule)</b>$$\text{If } \frac{f(x)}{g(x)} \to \frac{0}{0} \text{ or } \frac{\pm\infty}{\pm\infty}, \quad \lim_{x\to a}\frac{f(x)}{g(x)} = \lim_{x\to a}\frac{f'(x)}{g'(x)}$$</div>
+        </div>
+        <ul class="pts">
+          <li>Differentiate top and bottom <b>separately</b> (NOT the quotient rule!). Always check that the form is still $0/0$ or $\infty/\infty$ before applying L'Hôpital's Rule a second time.</li>
+        </ul>
+      </div>
+      <figure><div data-anim="lhopitalZoom" data-title="Why L'Hôpital's Rule works: zooming into 0 / 0" data-what="Both f(x) = 3x − sin x and g(x) = x hit (0, 0). Watch the camera zoom in 12× until both curves look like straight lines, turning f(x)/g(x) into the slope ratio f′(0)/g′(0) = 2/1."></div><figcaption>white = f(x) · grey = g(x) · red dashed = tangent line y = 2x</figcaption></figure>
     </div>
-    <ul class="pts">
-      <li>Differentiate top and bottom <b>separately</b> (NOT the quotient rule!). Always check that the form is still $0/0$ or $\infty/\infty$ before applying L'Hôpital's Rule a second time.</li>
-    </ul>
 
     <details class="ex"><summary><span class="ex-n">Slide 30 &amp; 32</span>Examples 1 &amp; 3: single and repeated L'Hôpital's Rule</summary><div class="ex-body">
       <p><b>Ex 1a:</b> $\lim_{x\to 1}\dfrac{x^3+x^2-2x}{x-1} \stackrel{0/0}{=} \lim_{x\to 1}\dfrac{3x^2+2x-2}{1} = 3$.</p>
