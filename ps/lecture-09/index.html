@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probability &amp; Statistics · Lecture 9 · Uniform &amp; Exponential Distributions — FCIS Study Hub</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="../../assets/course.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../course.js"></script>
+<script defer src="../../assets/mathbasics.js"></script>
+<script defer src="../../assets/labs.js"></script>
+<script defer src="../../assets/lesson.js"></script>
+<script defer src="../../assets/course.js"></script>
+<link rel="stylesheet" href="../../assets/learn.css">
+<script defer src="../glossary.js"></script>
+<script defer src="../../assets/glossary-ui.js"></script>
+</head>
+<body data-lecture="9">
+
+<header class="top">
+  <a class="brand" href="../../" style="text-decoration:none">FCIS <b>/</b> Study Hub</a>
+  <div class="crumbs">Year 1 · <span>Probability &amp; Statistics</span> · Lecture 9</div>
+  <div class="ctools" style="margin-left:auto;display:flex;gap:8px"></div>
+</header>
+
+<div class="cwrap">
+<nav class="cside" aria-label="Course"></nav>
+
+<main class="cmain">
+
+  <div class="lhead">
+    <div><div class="kicker">Lecture 9 · Chapter 6 · Dr. Soad Bakry</div><h1>Uniform &amp; Exponential Distributions</h1></div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="notes-intro"><h2>Key notes</h2><span>Only from the lecture slides · continuous uniform U(a, b), exponential Exp(λ), and the memoryless property (no tutorial sheet in Drive)</span></div>
+
+  <!-- 1 ─────────────────────────────── -->
+  <section class="topic" id="t-unif">
+    <h2><span class="tn">01</span>Continuous uniform distribution U(a, b)</h2>
+    <span class="src">Slides 3–6</span>
+    <ul class="pts">
+      <li>A <b>continuous uniform</b> r.v. $X \sim U(a, b)$ has constant density on $[a, b]$ — every sub-interval of the same length inside $[a, b]$ has the exact same probability (slides 3, 9).</li>
+    </ul>
+    <div class="eqs">
+      <div class="eq"><b>PDF ($a \le x \le b$)</b>$$f(x) = \frac{1}{b - a}$$</div>
+      <div class="eq"><b>CDF ($a \le x &lt; b$)</b>$$F(x) = \frac{x - a}{b - a}$$</div>
+    </div>
+    <div class="eqs">
+      <div class="eq"><b>Mean</b>$$E(X) = \frac{a + b}{2}$$</div>
+      <div class="eq"><b>Variance &amp; SD</b>$$\text{Var}(X) = \frac{(b - a)^2}{12}, \quad \sigma = \frac{b - a}{\sqrt{12}}$$</div>
+    </div>
+    <ul class="pts">
+      <li><b>Simulation role (slide 6):</b> $U(0, 1)$ is the starting point for all random number generators (`random()` in Python/R/MATLAB) — other distributions are built from $U(0, 1)$ by transformations (inverse transform, acceptance-rejection).</li>
+    </ul>
+
+    <div class="qc" data-title="Topic 1">
+      <div class="qc-q"><p>For $X \sim U(2, 8)$ (slide 9), what are the mean $E(X)$ and variance $\text{Var}(X)$?</p><ol>
+        <li data-why="Var(X) = (b − a)² / 12 = 36 / 12 = 3, not 6.">$\mu = 5,\; \sigma^2 = 6$</li>
+        <li data-ok data-why="E(X) = (2 + 8)/2 = 5 and Var(X) = (8 − 2)²/12 = 36/12 = 3.">$\mu = 5,\; \sigma^2 = 3$</li>
+        <li data-why="Mean is the midpoint (a + b)/2 = 5, not (b − a)/2 = 3.">$\mu = 3,\; \sigma^2 = 3$</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 2 ─────────────────────────────── -->
+  <section class="topic" id="t-unif-ex">
+    <h2><span class="tn">02</span>Worked uniform examples</h2>
+    <span class="src">Slides 7–17</span>
+
+    <details class="ex"><summary><span class="ex-n">Slide 7–9</span>Random number $X \sim U(2, 8)$ — PDF, intervals, mean &amp; SD</summary><div class="ex-body">
+      <p><b>(i)</b> $f(x) = \frac{1}{6}$ on $[2, 8]$ ($0$ otherwise).</p>
+      <p><b>(ii)</b> $P(2 &lt; X &lt; 3) = \frac{3 - 2}{6} = \frac{1}{6}$ · <b>(iii)</b> $P(3 &lt; X &lt; 5) = \frac{5 - 3}{6} = \frac{2}{6} = \frac{1}{3}$.</p>
+      <p><b>(iv–v)</b> $E(X) = \frac{2+8}{2} = 5$, $\text{Var}(X) = \frac{(8-2)^2}{12} = 3$, $\sigma = \sqrt{3} \approx 1.732$.</p>
+    </div></details>
+
+    <details class="ex"><summary><span class="ex-n">Slide 10–11</span>Conference length $X \sim U(0, 4)$ — lasts at least 3 hours</summary><div class="ex-body">
+      <p>$f(x) = \frac{1}{4}$ on $[0, 4]$:</p>
+      $$P(X \ge 3) = \int_3^4 \frac{1}{4}\,dx = \frac{4 - 3}{4} = \frac{1}{4} = 0.25$$
+    </div></details>
+
+    <details class="ex" open><summary><span class="ex-n">Slide 12–17</span>Bus every 20 min (7:00, 7:20, 7:40); passenger arrives $U(0, 30)$ — wait $&gt; 5$ min</summary><div class="ex-body">
+      <p>Let $X \sim U(0, 30)$ be minutes after 7:00 ($f(x) = \frac{1}{30}$). Split into three cases:</p>
+      <ul>
+        <li>$0 &lt; X &lt; 15$ (7:00–7:15): next bus at 7:20 $\implies$ wait $&gt; 5\text{ min}$ ✓</li>
+        <li>$15 \le X \le 20$ (7:15–7:20): wait $\le 5\text{ min}$ ✗</li>
+        <li>$20 &lt; X &lt; 30$ (7:20–7:30): next bus at 7:40 $\implies$ wait $&gt; 5\text{ min}$ ✓</li>
+      </ul>
+      $$P(\text{wait} &gt; 5) = P(0 &lt; X &lt; 15) + P(20 &lt; X &lt; 30)$$
+      $$= \frac{15}{30} + \frac{10}{30} = \frac{25}{30} = \frac{5}{6} \approx 0.833$$
+    </div></details>
+
+    <div class="qc" data-title="Topic 2">
+      <div class="qc-q"><p>If $X \sim U(0, 10)$, what is $P(2 &lt; X &lt; 7)$?</p><ol>
+        <li data-why="Divide the interval length (7 − 2 = 5) by the total width (10 − 0 = 10).">0.7</li>
+        <li data-ok data-why="P(2 < X < 7) = (7 − 2) / (10 − 0) = 5 / 10 = 0.5.">0.5</li>
+        <li data-why="Width is 7 − 2 = 5, not 2.">0.2</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 3 ─────────────────────────────── -->
+  <section class="topic" id="t-exp">
+    <h2><span class="tn">03</span>Exponential distribution Exp(λ)</h2>
+    <span class="src">Slides 18–21</span>
+    <ul class="pts">
+      <li>An <b>exponential</b> r.v. $X \sim \text{Exp}(\lambda)$ ($\lambda &gt; 0$) models the <b>waiting time</b> between Poisson arrivals or the lifetime of a component with constant failure rate $\lambda$ (slides 19–21).</li>
+      <li>Larger $\lambda$ means events happen faster (shorter average wait $1/\lambda$); smaller $\lambda$ means slower events (longer average wait).</li>
+    </ul>
+    <div class="eqs">
+      <div class="eq"><b>PDF ($x \ge 0$)</b>$$f(x) = \lambda e^{-\lambda x}$$</div>
+      <div class="eq"><b>CDF &amp; survival ($x \ge 0$)</b>$$F(x) = 1 - e^{-\lambda x}, \quad P(X &gt; x) = e^{-\lambda x}$$</div>
+    </div>
+    <div class="eqs">
+      <div class="eq"><b>Mean</b>$$E(X) = \frac{1}{\lambda}$$</div>
+      <div class="eq"><b>Variance &amp; SD</b>$$\text{Var}(X) = \frac{1}{\lambda^2}, \quad \sigma = \frac{1}{\lambda}$$</div>
+    </div>
+
+    <div class="qc" data-title="Topic 3">
+      <div class="qc-q"><p>An exponential lifetime has rate $\lambda = 0.2$ per hour. What are its mean $E(X)$ and variance $\text{Var}(X)$?</p><ol>
+        <li data-why="E(X) = 1/λ = 5 hr, not λ = 0.2.">$\mu = 0.2,\; \sigma^2 = 0.04$</li>
+        <li data-ok data-why="E(X) = 1/0.2 = 5 hr and Var(X) = 1/0.2² = 25 hr².">$\mu = 5,\; \sigma^2 = 25$</li>
+        <li data-why="For Exponential, Var(X) = 1/λ² = 25, not 1/λ = 5.">$\mu = 5,\; \sigma^2 = 5$</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 4 ─────────────────────────────── -->
+  <section class="topic" id="t-mem">
+    <h2><span class="tn">04</span>Memoryless property &amp; lamp examples</h2>
+    <span class="src">Slides 21–27</span>
+    <ul class="pts">
+      <li>The exponential distribution is the <b>only continuous distribution</b> with the <b>memoryless property</b>: how long you have already waited has zero effect on how much longer you will wait (slides 21, 27).</li>
+    </ul>
+    <div class="eqs">
+      <div class="eq"><b>Memoryless property</b>$$P(X &gt; s + t \mid X &gt; s) = P(X &gt; t) = e^{-\lambda t}$$</div>
+    </div>
+
+    <details class="ex"><summary><span class="ex-n">Slide 22–26</span>Industrial lamp ($\lambda = 1/3$ per 1000 hr) — mean, variance &amp; probabilities</summary><div class="ex-body">
+      <p><b>Mean &amp; variance:</b> $E(X) = \frac{1}{1/3} = 3$ ($3000\text{ hr}$), $\text{Var}(X) = \frac{1}{(1/3)^2} = 9$.</p>
+      <p><b>(i) Lasts longer than its mean life ($X &gt; 3$):</b></p>
+      $$P(X &gt; 3) = 1 - F(3) = e^{-\frac{1}{3}(3)} = e^{-1} \approx 0.368 \text{ (36.8\%)}$$
+      <p><b>(ii) Lasts between 2000 and 3000 hr ($2 \le X \le 3$):</b></p>
+      $$P(2 \le X \le 3) = F(3) - F(2) = e^{-2/3} - e^{-1} \approx 0.513 - 0.368 = 0.145$$
+    </div></details>
+
+    <details class="ex" open><summary><span class="ex-n">Slide 27</span>Memoryless lamp — lasts another 1000 hr given it already ran 2500 hr</summary><div class="ex-body">
+      $$P(X &gt; 3.5 \mid X &gt; 2.5) = P(X &gt; 1) = e^{-\frac{1}{3}(1)} \approx 0.717 \text{ (71.7\%)}$$
+      <p>A used exponential component is "as good as new": the chance of surviving one more unit of time is the same as a brand-new lamp surviving 1000 hours.</p>
+    </div></details>
+
+    <div class="qc" data-title="Topic 4">
+      <div class="qc-q"><p>Wait time $X \sim \text{Exp}(\lambda)$ has $P(X &gt; 4) = 0.45$. Given you have already waited 10 minutes, what is $P(X &gt; 14 \mid X &gt; 10)$?</p><ol>
+        <li data-ok data-why="By the memoryless property, P(X > 10 + 4 | X > 10) = P(X > 4) = 0.45.">0.45</li>
+        <li data-why="The 10 minutes already waited drop out completely.">0.14</li>
+        <li data-why="You don't subtract from 1 — it directly equals P(X > 4).">0.55</li></ol></div>
+    </div>
+  </section>
+
+</main>
+</div>
+
+</body>
+</html>

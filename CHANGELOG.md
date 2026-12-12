@@ -2,6 +2,13 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · P&S Lecture 9 (Uniform & Exponential Distributions) (2026-12-12)
+**Why:** Next P&S lecture in sequence. Covers Ch. 6 continuous Uniform $U(a, b)$ and Exponential $\text{Exp}(\lambda)$ distributions plus the memoryless property (no tutorial sheet in Drive).
+- **New page `ps/lecture-09/`**, course layout: 4 topics (continuous uniform · worked uniform examples incl. bus arrival · exponential distribution · memoryless property &amp; lamp examples). 4 quick checks, 5 worked slide examples.
+- `ps/course.js`, `ps/glossary.js` (+3 terms), and `assets/catalog.js` updated.
+
+**What to check:** https://fcis-ultimate.github.io/ps/lecture-09/?review=1 — answer a quick check, try `عربي`, and check the mobile layout.
+
 ## `main` · P&S Lecture 8 (Normal Distribution) (2026-12-12)
 **Why:** Next P&S lecture in sequence. Covers Ch. 6 (normal curve $N(x; \mu, \sigma)$, $Z$-score standardisation, $Z$-table rules, reverse lookup, and all 7 worked slide questions).
 - **New page `ps/lecture-08/`**, course layout: 4 topics (normal curve · standardising to $Z$ · reverse lookup · worked applications). 3 quick checks, 7 worked slide questions (no tutorial sheet in Drive).

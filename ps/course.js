@@ -42,7 +42,10 @@ window.COURSE = {
       files: { slides: ["1HLRXBqWkVod1R3TjiPY-5nlQSrqEMXxS", "Slides"] },
       topics: [ ["t-norm", "The normal curve N(x; μ, σ)"], ["t-zscore", "Standardising to Z & Z-table"],
                 ["t-inverse", "Reverse lookup: finding k or x"], ["t-apps", "Worked normal applications"] ] },
-    { n: 9, title: "Uniform Distribution", ch: "Ch. 6", files: { slides: ["1VND9SF5xrnY-IkkUexXI3reC0M2Lwphs", "Slides"] } },
+    { n: 9, title: "Uniform & Exponential Distributions", ch: "Ch. 6", page: "ps/lecture-09/",
+      files: { slides: ["1VND9SF5xrnY-IkkUexXI3reC0M2Lwphs", "Slides"] },
+      topics: [ ["t-unif", "Continuous uniform distribution U(a, b)"], ["t-unif-ex", "Worked uniform examples"],
+                ["t-exp", "Exponential distribution Exp(λ)"], ["t-mem", "Memoryless property & lamp examples"] ] },
     { n: 10, title: "Joint Probability Distributions", ch: "Ch. 3", files: { slides: ["1myngPvl54upFOWULRjhbBypt7OLOmXGQ", "Slides"] } }
   ],
   pastExams: [ ["1nuGeXH8NeUIoGYDdwDep5zcBA-UKwQFj", "Midterm · Fall 2024 (A)"], ["1nP_DHHicTPzT0XumBaXlTqEXN1py7mH-", "Midterm · Fall 2025"] ],   // no official answers in the Drive

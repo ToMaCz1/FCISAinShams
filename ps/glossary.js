@@ -75,5 +75,9 @@ window.GLOSSARY = { terms: [
   /* ---- Lecture 8 · Normal Distribution ---- */
   { en:['normal distribution','normal curve'], ar:'التوزيع الطبيعي', sym:'N(x; \\mu, \\sigma)' },
   { en:['standard normal distribution','standard normal'], ar:'التوزيع الطبيعي القياسي', sym:'Z \\sim N(0, 1)' },
-  { en:['Z-score','standardise','standardising'], ar:'الدرجة المعيارية', sym:'z = \\frac{x - \\mu}{\\sigma}' }
+  { en:['Z-score','standardise','standardising'], ar:'الدرجة المعيارية', sym:'z = \\frac{x - \\mu}{\\sigma}' },
+  /* ---- Lecture 9 · Uniform & Exponential Distributions ---- */
+  { en:['uniform distribution','continuous uniform'], ar:'التوزيع المنتظم', sym:'U(a, b)' },
+  { en:['exponential distribution','exponential'], ar:'التوزيع الأسي', sym:'\\text{Exp}(\\lambda)' },
+  { en:['memoryless property','memoryless'], ar:'خاصية عدم الذاكرة', sym:'P(X>s+t \\mid X>s) = P(X>t)' }
 ] };
