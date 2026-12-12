@@ -2,6 +2,15 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · Calculus 1 Lecture 2 (Representing Functions) + Section 2 (2026-12-12)
+**Why:** First new Calculus 1 lecture in sequence. Covers Ch. 1.2 (function families, exponentials &amp; logarithms, composite functions &amp; domains, graph transformations) and solves Section 2.
+- **New page `calc1/lecture-02/`**, course layout: 4 lecture topics + **Section 2 (all 6 problem sets)** solved step by step. 4 quick checks.
+- **New interactive practical `transformGraph`** in `assets/labs.js`: pick a base curve ($x^2, |x|, \sqrt{x}, x^3$) and drag $a, b, c, d$ to see $y = c\,f(a(x-b)) + d$ transform live (white/red/grey palette, no amber).
+- **New course-wide Arabic glossary `calc1/glossary.js`** (21 terms) + **Section 2 learning support** (`calc1/lecture-02/tutorial-data.js`: 6 generators tested 2000× in Node, 1 "Solve it with me" card on composite domains).
+- `calc1/course.js` and `assets/catalog.js` updated.
+
+**What to check:** https://fcis-ultimate.github.io/calc1/lecture-02/?review=1 — test the Graph Transformations Explorer, answer a quick check, try `عربي` and `Your turn`, and check the mobile layout.
+
 ## `main` · P&S Lecture 10 (Joint Probability Distributions) (2026-12-12)
 **Why:** Final P&S lecture in sequence! Completes all 10 Probability &amp; Statistics lectures for Year 1 · Term 1. Covers Ch. 3.4 (joint PMF &amp; PDF, marginal distributions $g(x)$ &amp; $h(y)$, conditional distributions, statistical independence; no tutorial sheet in Drive).
 - **New page `ps/lecture-10/`**, course layout: 4 topics (joint PMF &amp; PDF · marginal distributions · conditional distributions · statistical independence). 4 quick checks, 7 worked slide examples.

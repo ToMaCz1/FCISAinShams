@@ -2463,6 +2463,65 @@
     setPreset(pi); el.addEventListener('input', draw); addEventListener('resize', draw); draw();
   };
 
+  /* ---------- transformGraph (Calculus 1 Lecture 2): y = c f(a(x - b)) + d vs base f(x) (white/red/grey, no amber) ---------- */
+  Lab.transformGraph = function(el, o){
+    const FNS = [
+      { label: 'x²', fn: x => x * x },
+      { label: '|x|', fn: x => Math.abs(x) },
+      { label: '√x', fn: x => x >= 0 ? Math.sqrt(x) : NaN },
+      { label: 'x³', fn: x => x * x * x * .25 }
+    ];
+    let fi = 0;
+    const q = shell(el, `<div class="choices" style="margin-bottom:8px">${FNS.map((f,i)=>`<button class="ghost" type="button" data-f="${i}">f(x) = ${f.label}</button>`).join('')}</div>
+      <canvas width="900" height="300" data-minh="240"></canvas><div class="ctrls">
+      ${slider('a', 'horiz scale a', -2, 2, .5, o.a ?? 1)}${slider('b', 'horiz shift b', -4, 4, .5, o.b ?? 2)}
+      ${slider('c', 'vert scale c', -2, 2, .5, o.c ?? 1)}${slider('d', 'vert shift d', -4, 4, .5, o.d ?? -1)}</div>
+      <div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>`);
+    const cv = q('canvas');
+    function draw(){
+      el.querySelectorAll('[data-f]').forEach(b => b.classList.toggle('on', +b.dataset.f === fi));
+      let a = +q('[data-k=a]').value, b = +q('[data-k=b]').value, c = +q('[data-k=c]').value, d = +q('[data-k=d]').value;
+      if (a === 0) a = .5; if (c === 0) c = .5;
+      q('[data-o=a]').textContent = a; q('[data-o=b]').textContent = b; q('[data-o=c]').textContent = c; q('[data-o=d]').textContent = d;
+      const fn = FNS[fi].fn;
+      const [g, w, h] = fit(cv); g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      const L = 40, R = w - 20, T = 20, B = h - 30, xa = -8, xb = 8, ya = -6, yb = 8;
+      const PX = x => L + (R - L) * (x - xa) / (xb - xa), PY = y => B - (B - T) * (y - ya) / (yb - ya);
+      g.strokeStyle = C.faint; g.lineWidth = 1;
+      for (let x = -8; x <= 8; x += 2){ g.beginPath(); g.moveTo(PX(x), T); g.lineTo(PX(x), B); g.stroke(); }
+      for (let y = -6; y <= 8; y += 2){ g.beginPath(); g.moveTo(L, PY(y)); g.lineTo(R, PY(y)); g.stroke(); }
+      g.strokeStyle = C.soft; g.lineWidth = 1.5;
+      g.beginPath(); g.moveTo(L, PY(0)); g.lineTo(R, PY(0)); g.moveTo(PX(0), T); g.lineTo(PX(0), B); g.stroke();
+      for (let x = -6; x <= 6; x += 2){ if (x) txt(g, String(x), PX(x), PY(0) + 14, C.muted, 10, 'center', false, MONO); }
+      for (let y = -4; y <= 6; y += 2){ if (y) txt(g, String(y), PX(0) - 6, PY(y) + 4, C.muted, 10, 'right', false, MONO); }
+      function plot(evalY, col, wd, dash){
+        g.save(); g.beginPath(); g.rect(L, T, R - L, B - T); g.clip();
+        g.strokeStyle = col; g.lineWidth = wd; if (dash) g.setLineDash(dash); g.beginPath();
+        let pen = false;
+        for (let i = 0; i <= 320; i++){
+          const x = xa + (xb - xa) * i / 320, y = evalY(x);
+          if (!isFinite(y) || y < ya - 10 || y > yb + 10){ pen = false; continue; }
+          pen ? g.lineTo(PX(x), PY(y)) : g.moveTo(PX(x), PY(y)); pen = true;
+        }
+        g.stroke(); g.restore();
+      }
+      plot(fn, '#788492', 1.8, [6, 5]);
+      plot(x => c * fn(a * (x - b)) + d, C.red, 2.6, null);
+      txt(g, 'dashed grey = f(x) · red = c f(a(x − b)) + d', L + 6, T + 14, C.muted, 11, 'left', false, MONO);
+      const parts = [];
+      if (a < 0) parts.push('reflect across y-axis');
+      if (Math.abs(a) !== 1) parts.push(Math.abs(a) > 1 ? `horiz compress (|a|=${Math.abs(a)})` : `horiz stretch (|a|=${Math.abs(a)})`);
+      if (b !== 0) parts.push(`shift ${b > 0 ? 'right' : 'left'} ${Math.abs(b)}`);
+      if (c < 0) parts.push('reflect across x-axis');
+      if (Math.abs(c) !== 1) parts.push(Math.abs(c) > 1 ? `vert stretch (|c|=${Math.abs(c)})` : `vert compress (|c|=${Math.abs(c)})`);
+      if (d !== 0) parts.push(`shift ${d > 0 ? 'up' : 'down'} ${Math.abs(d)}`);
+      q('.readout').innerHTML = `<div><b>base</b>f(x) = ${FNS[fi].label}</div><div><b>a, b</b>${a}, ${b}</div><div><b>c, d</b>${c}, ${d}</div>`;
+      q('[data-verdict]').innerHTML = `<span class="tag">TRANSFORMATIONS</span><div>${parts.length ? parts.join(' → ') : 'No transformation (original graph).'}</div>`;
+    }
+    el.addEventListener('click', e => { const btn = e.target.closest('[data-f]'); if (btn){ fi = +btn.dataset.f; draw(); } });
+    el.addEventListener('input', draw); addEventListener('resize', draw); draw();
+  };
+
   /* ---------- functionMachine: each input gets exactly one output ---------- */
   Anim.functionMachine = function(cv, o){
     const IN = {m2:{v:'−2', o:0, out:'4', oo:0}, p2:{v:'2', o:1, out:'4', oo:0}, p3:{v:'3', o:2, out:'9', oo:1}}, GI = 3;
