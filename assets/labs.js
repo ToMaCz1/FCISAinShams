@@ -1690,6 +1690,147 @@
     el.addEventListener('input', draw); addEventListener('resize', draw); draw();
   };
 
+  /* ================= Physics 1 · Conservation of Energy (Lecture 8, Ch. 8) ================= */
+
+  /* energySwap (slides 13–14): a 2 kg ball slides on a smooth U-track from h = 5 m (U_g = 98 J, K = 0)
+     to the bottom (U_g = 0, K = 98 J, v = 9.9 m/s) and up to h = 5 m on the other side. E = K + U_g stays 98 J. */
+  Anim.energySwap = function(cv, o){
+    const CAP = [
+      'Top left (h = 5 m, v = 0): all energy is potential — U_g = mgh = 2 × 9.8 × 5 = 98 J, K = 0, E = 98 J',
+      'Halfway down (h = 2.5 m): U_g = 49 J and K = 49 J (v = 7.0 m/s). Total E = 49 + 49 = 98 J',
+      'Bottom (h = 0): all U_g became kinetic — U_g = 0, K = 98 J, v = √(2gh) = 9.9 m/s. E is still 98 J',
+      'Top right (h = 5 m, v = 0): with no friction, it climbs back to the exact same height h = 5 m' ];
+    const SEG = [
+      {k:'stop', d:4.2, p0:-1, p1:-1, i:0}, {k:'move', d:1.2, p0:-1, p1:-.5},
+      {k:'stop', d:4.2, p0:-.5, p1:-.5, i:1}, {k:'move', d:1.2, p0:-.5, p1:0},
+      {k:'stop', d:4.6, p0:0, p1:0, i:2}, {k:'move', d:1.8, p0:0, p1:1},
+      {k:'stop', d:4.4, p0:1, p1:1, i:3}, {k:'fade', d:.7, p0:1, p1:1} ];
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0);
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg, u] = findSeg(SEG, t), narrow = w < 560;
+      const p = seg.p0 + (seg.p1 - seg.p0)*(seg.k === 'move' ? ease(u) : 1);
+      const yFrac = p * p, hm = 5 * yFrac, Ug = 2 * 9.8 * hm, K = 98 - Ug, v = Math.sqrt(K);
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h); g.globalAlpha = seg.k === 'fade' ? 1 - u : 1;
+      // U-shaped smooth track on left 64%
+      const tx0 = narrow ? 28 : 44, tx1 = narrow ? w*.62 : w*.60, tcx = (tx0 + tx1)/2, tw = (tx1 - tx0)/2;
+      const tyBot = h*.76, tyTop = h*.26, th = tyBot - tyTop;
+      dashLine(g, [tx0 - 8, tyBot], [tx1 + 10, tyBot], '#3E4957', 1);
+      txt(g, 'h = 0 (ground)', tx0, tyBot + 16, C.muted, 10, 'left', false, MONO);
+      dashLine(g, [tx0 - 8, tyTop], [tx1 + 10, tyTop], '#2C3643', 1);
+      txt(g, 'h = 5 m', tx0, tyTop - 8, C.muted, 10, 'left', false, MONO);
+      g.strokeStyle = '#9DA8B5'; g.lineWidth = 2.4; g.beginPath();
+      for (let i = -30; i <= 30; i++){
+        const s = i/30, px = tcx + s*tw, py = tyBot - s*s*th;
+        i === -30 ? g.moveTo(px, py) : g.lineTo(px, py);
+      }
+      g.stroke();
+      const bx = tcx + p*tw, by = tyBot - yFrac*th - 9;
+      ballAt(g, [bx, by], 8);
+      txt(g, `v = ${f1(v, 1)} m/s`, bx, by - 16, C.red, 11, 'center', true, MONO);
+      // Energy bars on right: K, U_g, E
+      const bx0 = narrow ? w*.69 : w*.68, bw = narrow ? 22 : 30, gap = narrow ? 12 : 20, by0 = h*.24, bh = h*.52;
+      [[K, C.red, 'K'], [Ug, C.ink, 'U_g'], [98, FGREY, 'E']].forEach(([val, col, lb], i) => {
+        const x = bx0 + i*(bw + gap), barH = (val/98)*bh;
+        g.fillStyle = '#28313C'; g.fillRect(x, by0, bw, bh);
+        g.fillStyle = col; g.fillRect(x, by0 + bh - barH, bw, barH);
+        txt(g, lb, x + bw/2, by0 + bh + 16, col, 11, 'center', true, MONO);
+        txt(g, f1(val, 0), x + bw/2, by0 - 6, col, 10, 'center', true, MONO);
+      });
+      const stops = SEG.filter(x => x.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, 'E = K + U_g = const', si >= 0 ? `${String(si+1).padStart(2,'0')} / ${String(stops.length).padStart(2,'0')}` : '', t/TOTAL, '');
+      if (seg.k === 'stop') keyCard(g, w, CAP[seg.i], 14, 14);
+      g.globalAlpha = 1;
+    };
+  };
+
+  /* pendulumEnergy practical (slides 7, 21–22): simple pendulum released from angle θ.
+     h = L(1 − cos θ), U_g = mgh, v_B = √(2gh). Defaults match Lecture 8 Problem 3 (L = 2 m, θ = 54°, m = 0.6 kg → v_B = 4.0 m/s). */
+  Lab.pendulumEnergy = function(el, o){
+    const q = shell(el, `<canvas width="900" height="360" data-minh="270"></canvas><div class="ctrls">
+      ${slider('th', 'release angle θ', 10, 90, 1, o.th ?? 54)}${slider('L', 'string L', .5, 4, .1, o.L ?? 2)}${slider('m', 'mass m', .2, 4, .2, o.m ?? .6)}</div>
+      <div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>`);
+    const cv = q('canvas');
+    function draw(){
+      const th = +q('[data-k=th]').value, L = +q('[data-k=L]').value, m = +q('[data-k=m]').value;
+      q('[data-o=th]').textContent = th + '°'; q('[data-o=L]').textContent = f1(L, 1) + ' m'; q('[data-o=m]').textContent = f1(m, 1) + ' kg';
+      const rad = th*D2R, hh = L*(1 - Math.cos(rad)), Ug = m*9.8*hh, vB = Math.sqrt(2*9.8*hh);
+      const [g, w, h] = fit(cv); g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      const piv = [w*.48, 28], Lp = Math.min(h - 90, w*.36), bot = [piv[0], piv[1] + Lp];
+      const A = [piv[0] + Lp*Math.sin(rad), piv[1] + Lp*Math.cos(rad)];
+      // ceiling & vertical reference
+      g.strokeStyle = '#596574'; g.lineWidth = 2; g.beginPath(); g.moveTo(piv[0] - 50, piv[1]); g.lineTo(piv[0] + 50, piv[1]); g.stroke();
+      dashLine(g, piv, bot, '#596574', 1.2);
+      // swing arc
+      g.save(); g.setLineDash([4, 4]); g.strokeStyle = '#3E4957'; g.lineWidth = 1.2;
+      g.beginPath(); g.arc(piv[0], piv[1], Lp, Math.PI/2 - rad, Math.PI/2); g.stroke(); g.restore();
+      // string to A and height h
+      g.strokeStyle = '#9DA8B5'; g.lineWidth = 1.8; g.beginPath(); g.moveTo(...piv); g.lineTo(...A); g.stroke();
+      dashLine(g, [piv[0], A[1]], A, '#3E4957', 1);
+      dashLine(g, bot, [A[0] + 18, bot[1]], '#3E4957', 1);
+      if (bot[1] - A[1] > 14){
+        force(g, [A[0] + 14, bot[1]], [A[0] + 14, A[1]], C.ink, `h = ${f1(hh, 2)} m`, [A[0] + 22, (A[1] + bot[1])/2 + 4, 'left'], 0, 1, 1.8);
+      }
+      arcDeg(g, piv, 34, 270, 270 + th, C.muted, 1.2);
+      txt(g, th + '°', piv[0] + 18, piv[1] + 50, C.muted, 11, 'left', true, MONO);
+      // bottom ghost & v_B arrow
+      g.save(); g.setLineDash([3, 3]); g.strokeStyle = '#788492'; g.lineWidth = 1.4; g.beginPath(); g.arc(bot[0], bot[1], 8, 0, 7); g.stroke(); g.restore();
+      txt(g, 'B (U_g = 0)', bot[0], bot[1] + 24, C.muted, 11, 'center', true, MONO);
+      force(g, [bot[0] - 10, bot[1]], [bot[0] - 58, bot[1]], C.red, `v_B = ${f1(vB, 2)} m/s`, [bot[0] - 64, bot[1] + 4, 'right'], 0, 1, 2.5);
+      ballAt(g, A, 8);
+      txt(g, 'A (v = 0)', A[0], A[1] - 16, C.ink, 11, 'center', true, MONO);
+      q('.readout').innerHTML = `<div><b>height h = L(1 − cos θ)</b>${f1(hh, 2)} m</div><div><b>U<sub>g</sub> at A = mgh</b>${f1(Ug, 2)} J</div><div><b>speed at bottom v<sub>B</sub></b>${f1(vB, 2)} m/s</div>`;
+      q('[data-verdict]').innerHTML = `<span class="tag">RESULT</span><div>h = ${f1(L,1)}(1 − cos ${th}°) = ${f1(hh,2)} m. By E<sub>A</sub> = E<sub>B</sub>: mgh = ½mv<sub>B</sub>² → <b>v<sub>B</sub> = √(2gh) = ${f1(vB,2)} m/s</b>. Change mass m: U<sub>g</sub> changes, but v<sub>B</sub> stays identical (the mass cancels!).</div>`;
+    }
+    el.addEventListener('input', draw); addEventListener('resize', draw); draw();
+  };
+
+  /* rampFriction practical (slides 15, 19–20): crate slides down a rough ramp of height h and length d_r,
+     then across a rough floor until it stops. Defaults match Lecture 8 Problem 2 (m = 3 kg, h = 0.5 m, d_r = 1 m, f = 5 N → v = 2.54 m/s, d_f = 1.93 m). */
+  Lab.rampFriction = function(el, o){
+    const q = shell(el, `<canvas width="900" height="330" data-minh="250"></canvas><div class="ctrls">
+      ${slider('f', 'friction f', 0, 14, .5, o.f ?? 5)}${slider('h', 'ramp height h', .3, 2, .1, o.h ?? .5)}${slider('m', 'mass m', 1, 8, .5, o.m ?? 3)}</div>
+      <div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>`);
+    const cv = q('canvas');
+    function draw(){
+      const f = +q('[data-k=f]').value, h0 = +q('[data-k=h]').value, m = +q('[data-k=m]').value;
+      const dr = h0 / Math.sin(30 * D2R); // 30° ramp (for h = 0.5 m → dr = 1.0 m)
+      q('[data-o=f]').textContent = f1(f, 1) + ' N'; q('[data-o=h]').textContent = f1(h0, 1) + ' m'; q('[data-o=m]').textContent = f1(m, 1) + ' kg';
+      const Ei = m * 9.8 * h0, lossRamp = f * dr, Kbot = Ei - lossRamp;
+      const stuck = Kbot <= 0, vbot = stuck ? 0 : Math.sqrt(2 * Kbot / m);
+      const dfloor = stuck ? 0 : (f > 0 ? Kbot / f : Infinity);
+      const [g, w, h] = fit(cv); g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      const fy = h * .76, rx0 = 36, rx1 = w * .38, ryTop = fy - Math.min(h * .50, 40 + h0 * 52);
+      // ramp + floor
+      g.strokeStyle = '#9DA8B5'; g.lineWidth = 2; g.beginPath(); g.moveTo(rx0, ryTop); g.lineTo(rx1, fy); g.lineTo(w - 24, fy); g.stroke();
+      floorLine(g, rx1, w - 24, fy);
+      txt(g, `h = ${f1(h0,1)} m`, rx0 - 2, (ryTop + fy)/2, C.muted, 11, 'left', true, MONO);
+      // ghost at top, block at stop point
+      block(g, rx0 + 18, ryTop - 8, 28, 18, 'i', 30*D2R);
+      if (!stuck){
+        const maxD = 8, stopX = f === 0 ? w - 42 : rx1 + Math.min(1, dfloor/maxD)*(w - 48 - rx1);
+        block(g, stopX, fy - 11, 28, 18, f === 0 ? '→' : 'stop');
+        if (f > 0) force(g, [rx1, fy + 22], [stopX, fy + 22], C.ink, `d = ${f1(dfloor, 2)} m`, [(rx1 + stopX)/2, fy + 38, 'center'], 0, 1, 1.8);
+      } else {
+        txt(g, 'friction is too large — crate never reaches the bottom!', w*.66, h*.44, C.red, 12, 'center', true, MONO);
+      }
+      // Energy bar breakdown at top right
+      const bx = w*.52, bw = w*.42, by = 36;
+      txt(g, `E_i = mgh = ${f1(Ei, 1)} J`, bx, by - 8, C.muted, 11, 'left', true, MONO);
+      g.fillStyle = '#28313C'; g.fillRect(bx, by, bw, 14);
+      const lFrac = Math.min(1, lossRamp/Ei);
+      g.fillStyle = C.red; g.fillRect(bx, by, bw*lFrac, 14);
+      g.fillStyle = C.ink; g.fillRect(bx + bw*lFrac, by, bw*(1 - lFrac), 14);
+      txt(g, `ramp friction: −${f1(Math.min(Ei, lossRamp), 1)} J`, bx, by + 30, C.red, 11, 'left', false, MONO);
+      txt(g, `K at bottom: ${f1(Math.max(0, Kbot), 1)} J`, bx + bw, by + 30, C.ink, 11, 'right', false, MONO);
+      q('.readout').innerHTML = `<div><b>E<sub>i</sub> = mgh</b>${f1(Ei, 1)} J</div><div><b>v at bottom</b>${f1(vbot, 2)} m/s</div><div><b>floor slide d</b>${f === 0 ? '∞ (no friction)' : f1(dfloor, 2) + ' m'}</div>`;
+      const msg = stuck ? `Friction loss on the 30° ramp (${f1(lossRamp,1)} J) exceeds E<sub>i</sub> = ${f1(Ei,1)} J, so the crate cannot slide down.`
+        : f === 0 ? `No friction: all E<sub>i</sub> = ${f1(Ei,1)} J turns into K at the bottom (v = ${f1(vbot,2)} m/s), and it slides forever on the smooth floor.`
+        : `On the ramp (d = ${f1(dr,2)} m): K<sub>bot</sub> = E<sub>i</sub> − f d = ${f1(Ei,1)} − ${f1(lossRamp,1)} = ${f1(Kbot,1)} J → <b>v = ${f1(vbot,2)} m/s</b>. On the floor: 0 − K<sub>bot</sub> = −f d<sub>floor</sub> → <b>d<sub>floor</sub> = ${f1(dfloor,2)} m</b>.`;
+      q('[data-verdict]').innerHTML = `<span class="tag">RESULT</span><div>${msg}</div>`;
+    }
+    el.addEventListener('input', draw); addEventListener('resize', draw); draw();
+  };
+
   /* ================= Probability & Statistics ================= */
   function die(g, cx, cy, s, n, col){ // small die face with n pips
     const r = s*.18, x = cx-s/2, y = cy-s/2; g.save(); g.strokeStyle = col; g.lineWidth = 1.4; g.fillStyle = '#101419';
@@ -2436,7 +2577,7 @@
     };
   };
 
-  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, functionMachine:300, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360 };
+  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, functionMachine:300, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
   Anim.mount = function(box, name, opts, extra){
     const hd = document.createElement('div'); hd.className = 'anim-head';
     hd.innerHTML = (box.dataset.title ? '<b>' + box.dataset.title + '</b>' : '') + (box.dataset.what ? '<span>' + box.dataset.what + '</span>' : '');

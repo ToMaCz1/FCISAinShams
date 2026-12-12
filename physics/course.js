@@ -52,7 +52,13 @@ window.COURSE = {
       topics: [ ["t-work", "Work by a constant force: W = F Δr cos θ"], ["t-gravity", "Work done by gravity: horizontal, vertical & incline"],
                 ["t-varying", "Work by a varying force: area & integration"], ["t-spring", "Hooke's law & work done by a spring"],
                 ["t-ke", "Kinetic energy & the Work–Kinetic Energy Theorem"], ["t-tutorial", "Tutorial 8 · step by step"] ] },
-    { n: 8, title: "Not uploaded yet", files: {} },
+    { n: 8, title: "Conservation of Energy", ch: "Ch. 8", page: "physics/lecture-08/",
+      files: { video: ["1bgo9UWIoeE-tGW7s4VIE12zBUTBGb8pz", "Recording (2025)"], slides: ["1glpu5Tps4zJFGY689tl5GUpj5zyCQcck", "Slides (with notes)"],
+               tutorial: ["1DLUqvc9h6CwP3egq7d5txvM9iFC7h42U", "Tutorial 9"], answers: ["1QrH6BMJIrWG-tU_nLLS7U2DCY066-lle", "Tutorial 9 answers"],
+               bank: ["1CxTFS9BsqCkHqclQ5ZgytUsvReCEkfCf", "Test bank · Ch. 8"], bankAns: ["1N4Uo4IVJPIJVxv8se9tjZ7M8yOEDCNZA", "Test bank · Ch. 8 answers"] },
+      topics: [ ["t-pe", "Energy & potential energy (gravitational & elastic)"], ["t-systems", "Systems & conservative vs. non-conservative forces"],
+                ["t-isolated", "Isolated systems: energy conserved"], ["t-nonisolated", "Non-isolated systems: friction & external force"],
+                ["t-tutorial", "Tutorial 9 · step by step"] ] },
     { n: 9, title: "Not uploaded yet", files: {} }
   ],
   pastExams: []    // none in the course Drive yet — add [id, label] when found

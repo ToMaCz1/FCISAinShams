@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics 1 · Lecture 8 · Conservation of Energy — FCIS Study Hub</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="../../assets/course.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../course.js"></script>
+<script defer src="../../assets/mathbasics.js"></script>
+<script defer src="../../assets/labs.js"></script>
+<script defer src="../../assets/lesson.js"></script>
+<script defer src="../../assets/course.js"></script>
+<link rel="stylesheet" href="../../assets/learn.css">
+<script defer src="../glossary.js"></script>
+<script defer src="tutorial-data.js"></script>
+<script defer src="../../assets/difficulty.js"></script>
+<script defer src="../../assets/glossary-ui.js"></script>
+<script defer src="../../assets/thinkcard.js"></script>
+<script defer src="../../assets/practice.js"></script>
+</head>
+<body data-lecture="8">
+
+<header class="top">
+  <a class="brand" href="../../" style="text-decoration:none">FCIS <b>/</b> Study Hub</a>
+  <div class="crumbs">Year 1 · <span>Physics 1</span> · Lecture 8</div>
+  <div class="ctools" style="margin-left:auto;display:flex;gap:8px"></div>
+</header>
+
+<div class="cwrap">
+<nav class="cside" aria-label="Course"></nav>
+
+<main class="cmain">
+
+  <div class="lhead">
+    <div><div class="kicker">Lecture 8 · Chapter 8</div><h1>Conservation of Energy</h1></div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="notes-intro"><h2>Key notes</h2><span>Only from the lecture slides · potential energy (U<sub>g</sub> and U<sub>s</sub>), isolated vs. non-isolated systems · solved Tutorial 9</span></div>
+  <p class="muted">Slide numbers are the page numbers of the viewer ("Slides (with notes)", 34 pages; the title slide prints "Lecture 9" from last year's numbering, but this is Lecture 8).</p>
+
+  <!-- 1 ─────────────────────────────── -->
+  <section class="topic" id="t-pe">
+    <h2><span class="tn">01</span>Energy &amp; potential energy: U<sub>g</sub> and U<sub>s</sub></h2>
+    <span class="src">Slides 3–10</span>
+    <ul class="pts">
+      <li><b>Energy</b> is the ability to cause change or do work. Unit: <b>Joule</b> ($\text{J} = \text{N}\cdot\text{m} = \text{kg}\cdot\text{m}^2/\text{s}^2$, slide 3).</li>
+      <li><b>Potential energy ($PE$ or $U$)</b> is energy stored in an object due to its <b>position</b> (scalar, in Joules, slide 4). We study two types:
+        <b>gravitational</b> ($U_g$) and <b>elastic</b> ($U_s$).</li>
+      <li><b>Gravitational PE ($U_g$)</b> depends <b>only on the vertical height $h$</b> above your chosen ground level ($U_g = 0$ at ground level, slides 5–7):
+        on a ramp of distance $x$ at angle $\theta$, $h = x\sin\theta$ · on a pendulum of length $L$ at angle $\theta$, $h = L(1 - \cos\theta)$.</li>
+      <li><b>Elastic PE ($U_s$)</b> happens <b>only in a spring</b> (slide 8): $U_s = 0$ at the normal (equilibrium) position $x = 0$, and $U_s = \tfrac12 kx^2$ whether stretched or compressed.</li>
+      <li><b>Mass–spring systems</b> (slides 9–10): on a <b>horizontal</b> floor, $U_g = 0$ always and $U = \tfrac12 kx^2$. On a <b>vertical</b> spring, include <b>both</b> $U_g + U_s$: at the normal state ($y = x$ above lowest point) $U_A = mgx + 0$; stretched down by $x$ ($y = 0$) $U_B = 0 + \tfrac12 kx^2$.</li>
+    </ul>
+    <div class="eqrow">
+      <div class="eq"><div class="lbl">Gravitational PE (slides 5–7)</div>$$U_g = mgh \qquad \big(\text{pendulum: } h = L(1 - \cos\theta)\big)$$</div>
+      <div class="eq"><div class="lbl">Elastic PE (slide 8)</div>$$U_s = \frac{1}{2}kx^2 \qquad (\text{spring only})$$</div>
+    </div>
+    <div class="key"><span class="tag">KEY POINT</span><div>Choose the <b>lowest point of the motion</b> as your ground level ($h = 0 \Rightarrow U_g = 0$, slide 16). That keeps every height positive and drops one term to zero right away.</div></div>
+    <div class="tip">Because $x$ is squared in $U_s = \tfrac12 kx^2$, elastic potential energy is <b>always positive or zero</b> — both stretching ($+x$) and compressing ($-x$) store positive energy.</div>
+    <div class="qc" data-title="Topic 1">
+      <div class="qc-q"><p>A pendulum of length $L = 2.0$ m swings out to $\theta = 60^\circ$ from the vertical. How high is the bob above its lowest point?</p><ol>
+        <li data-why="L cos 60° = 1.0 m is the vertical distance below the ceiling, not the height above the lowest point (slide 7).">$2.0\sin 60^\circ = 1.73$ m</li>
+        <li data-ok data-why="h = L(1 − cos θ) = 2.0(1 − cos 60°) = 2.0(0.5) = 1.0 m (slide 7).">$2.0(1 - \cos 60^\circ) = 1.0$ m</li>
+        <li data-why="h = L only when the string is horizontal (θ = 90°).">$2.0$ m</li></ol></div>
+      <div class="qc-q"><p>A spring is compressed by $x = -0.10$ m. Its elastic potential energy $U_s = \tfrac12 kx^2$ is…</p><ol>
+        <li data-ok data-why="Squaring x = −0.10 gives +0.01, so U_s is positive whether stretched or compressed (slide 8).">positive</li>
+        <li data-why="The spring force F_s = −kx changes sign, not U_s = ½kx².">negative</li>
+        <li data-why="U_s = 0 only at the normal position x = 0.">zero</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 2 ─────────────────────────────── -->
+  <section class="topic" id="t-systems">
+    <h2><span class="tn">02</span>Systems &amp; conservative vs. non-conservative forces</h2>
+    <span class="src">Slides 11–13</span>
+    <ul class="pts">
+      <li>Energy cannot be created or destroyed; a system's energy changes only when energy crosses its boundary via work or heat (slide 11).</li>
+      <li><b>Mechanical energy ($E$)</b> is the sum of kinetic energy and all potential energies (slide 13): $E = K + U = K + U_g + U_s$.</li>
+    </ul>
+    <div class="tablewrap"><table class="cmp">
+      <thead><tr><th>Force type</th><th>Total mechanical energy</th><th>Path?</th><th>Examples (slide 12)</th></tr></thead>
+      <tbody>
+        <tr><td><b>Conservative</b></td><td>Stays constant ($E_i = E_f$)</td><td><b>Path independent</b></td><td>Gravity · Spring (elastic) force</td></tr>
+        <tr><td><b>Non-conservative</b></td><td>Changes ($E_f - E_i = W_{\text{nc}}$)</td><td><b>Path dependent</b> (longer path = more loss)</td><td>Friction · Air resistance · External push $F$</td></tr>
+      </tbody>
+    </table></div>
+    <div class="eq"><div class="lbl">Mechanical energy (slide 13)</div>$$E = K + U = \frac{1}{2}mv^2 + mgh + \frac{1}{2}kx^2$$</div>
+    <div class="key"><span class="tag">KEY POINT</span><div>Read the question for keywords (slides 14–15): <b>"frictionless, no external force"</b> → isolated system ($E_i = E_f$). <b>"rough / friction / air resistance / external force"</b> → non-isolated system ($E_f - E_i = (F - f)s$).</div></div>
+    <div class="qc" data-title="Topic 2">
+      <div class="qc-q"><p>Why is friction called a <b>non-conservative</b> force?</p><ol>
+        <li data-why="Gravity is conservative, even though it acts downward.">Because it always points downward</li>
+        <li data-ok data-why="Slide 12: friction is path dependent (a longer path loses more energy) and changes the total mechanical energy.">Because its work depends on the path length and changes mechanical energy</li>
+        <li data-why="Friction does work W_f = −fs ≠ 0 whenever the object slides.">Because it does zero work</li></ol></div>
+      <div class="qc-q"><p>In a closed vs. isolated system (slide 11), which one allows <b>no</b> mass transfer and <b>no</b> heat/energy transfer across its boundary?</p><ol>
+        <li data-why="An open system allows both mass and heat transfer.">Open system</li>
+        <li data-why="A closed system blocks mass transfer but still allows heat transfer.">Closed system</li>
+        <li data-ok data-why="Slide 11: an isolated system allows neither mass nor heat/energy transfer, so its total energy stays constant.">Isolated system</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 3 ─────────────────────────────── -->
+  <section class="topic" id="t-isolated">
+    <h2><span class="tn">03</span>Isolated systems: E<sub>i</sub> = E<sub>f</sub></h2>
+    <span class="src">Slides 14, 16–18, 21–22, 24–27, 32–33</span>
+    <ul class="pts">
+      <li>When only conservative forces (gravity and/or springs) act, mechanical energy is conserved (slide 14): $E_i = E_f$, or equivalently $\Delta K = -\Delta U$ (any PE lost becomes KE gained).</li>
+    </ul>
+    <div class="eq"><div class="lbl">Isolated system (slide 14)</div>$$E_i = E_f \iff (K + U_g + U_s)_i = (K + U_g + U_s)_f$$$$\Delta K = -\Delta U$$</div>
+    <div class="pair">
+      <div>
+        <div class="ex"><div class="ex-h"><b>6 steps for every energy problem</b><span>slide 16</span></div><div class="ex-b"><ol class="steps">
+          <li>Set a proper <b>ground level</b> (lowest level of the motion → $U_g = 0$).</li>
+          <li>Write $E_i = (K + U_g + U_s)_i$ (cross out zero terms).</li>
+          <li>Write $E_f = (K + U_g + U_s)_f$ (cross out zero terms).</li>
+          <li><b>Conservative</b> (no friction / push) → set $E_i = E_f$.</li>
+          <li><b>Non-conservative</b> (friction or push $F$) → set $E_f - E_i = (F - f)s$.</li>
+          <li>Solve for the unknown (usually $v$, $h$, $x$ or $\theta$).</li>
+        </ol></div></div>
+      </div>
+      <figure><div data-anim="energySwap" data-title="U<sub>g</sub> and K trade places while E stays constant" data-what="A 2 kg ball slides on a frictionless track from h = 5 m (U<sub>g</sub> = 98 J, K = 0) down to h = 0 (K = 98 J, v = 9.9 m/s) and up the other side. Watch the K and U<sub>g</sub> bars swap while total E stays 98 J."></div><figcaption>red = kinetic K · white = potential U<sub>g</sub> · grey = total E</figcaption></figure>
+    </div>
+    <div data-lab="pendulumEnergy" data-num="1" data-title="Pendulum energy: height &amp; bottom speed" data-what="Starts with Problem 3 (L = 2.0 m, m = 0.6 kg, θ = 54° → v<sub>B</sub> = 4.0 m/s). Change θ, L or m to see h = L(1 − cos θ) and notice that mass m cancels out of v<sub>B</sub>." data-predict="If you double the bob's mass from 0.6 kg to 1.2 kg at the same release angle, what happens to its speed at the bottom?" data-reveal="Nothing! m cancels in mgh = ½mv², so v_B = √(2gh) stays the same."></div>
+
+    <details class="more"><summary>Problem 1 (slides 17–18): ball thrown from a 30-m building</summary><div class="in">
+      <p>A $0.04$-kg ball is thrown from the top of a $30$-m tall building (A) at an unknown angle, rises $10$ m above the building, and hits the ground at B. Neglecting air resistance, find $K_B - K_A$.</p>
+      <ol class="steps">
+        <li>Gravity is conservative (path independent — the $10$ m rise above the roof doesn't matter!). Set ground at B ($h_B = 0, h_A = 30$ m).</li>
+        <li>$E_A = E_B \implies K_A + mgh_A = K_B + 0 \implies K_B - K_A = mgh_A = (0.04)(9.8)(30) = 11.76 \approx$ <span class="ans">12 J</span></li>
+      </ol>
+    </div></details>
+
+    <details class="more"><summary>Problem 3 (slides 21–22): pendulum maximum angle</summary><div class="in">
+      <p>A $0.60$-kg object hangs on a $2.0$-m string. At the lowest point B its speed is $4.0$ m/s. Find the maximum angle $\theta$ it reaches (at A, $v_A = 0$).</p>
+      <ol class="steps">
+        <li>Set ground at B ($h_B = 0$). Height at A: $h = L(1 - \cos\theta)$.</li>
+        <li>$E_A = E_B \implies 0 + \cancel{m}gL(1 - \cos\theta) = \tfrac12\cancel{m}v_B^2 + 0 \implies 2(9.8)(2)(1 - \cos\theta) = 4^2 = 16$.</li>
+        <li>$1 - \cos\theta = 16/39.2 = 0.408 \implies \cos\theta = 0.592 \implies \theta = 53.7^\circ \approx$ <span class="ans">54°</span></li>
+      </ol>
+    </div></details>
+
+    <details class="more"><summary>Problem 5 (slides 24–25): 2M on smooth table + hanging M + spring</summary><div class="in">
+      <p>Two blocks ($M_1 = 2M = 9$ kg on a smooth table attached to a spring $k = 400$ N/m, and hanging $M_2 = M = 4.5$ kg) are released from rest with the spring unstretched. Find the maximum extension $x$ of the spring ($v_f = 0$).</p>
+      <ol class="steps">
+        <li>Set ground at $M_2$'s lowest position B (dropped by $x$). $M_1$ never changes height ($U_{g1} = 0$ always). Both start and end at rest ($K_A = K_B = 0$).</li>
+        <li>$E_A = E_B \implies m_2 gx = \tfrac12 k x^2 \implies x = \dfrac{2m_2 g}{k} = \dfrac{2(4.5)(9.8)}{400} =$ <span class="ans">0.22 m</span></li>
+      </ol>
+    </div></details>
+
+    <details class="more"><summary>Problem 6 (slides 26–27): 20-kg mass on pulley attached to a vertical spring</summary><div class="in">
+      <p>A $20$-kg mass is fastened to a light spring ($k = 380$ N/m) over a frictionless pulley and released from rest when unstretched. Find its speed after dropping $x = 0.40$ m.</p>
+      <ol class="steps">
+        <li>Set ground at the lower position B. As $m$ drops $x = 0.4$ m, the spring stretches by $x = 0.4$ m.</li>
+        <li>$E_A = E_B \implies mgx = \tfrac12 m v_B^2 + \tfrac12 k x^2 \implies v_B = \sqrt{\dfrac{2mgx - kx^2}{m}}$.</li>
+        <li>$v_B = \sqrt{\dfrac{2(20)(9.8)(0.4) - 380(0.4)^2}{20}} = \sqrt{\dfrac{156.8 - 60.8}{20}} = \sqrt{4.8} =$ <span class="ans">2.2 m/s</span></li>
+      </ol>
+      <div class="note rev" data-kind="Possible error in source" data-where="Slide 27 · Problem 6">In the handwritten solution on slide 27, the line $V_B^2 = \left(\frac{2mgx - kx^2}{m}\right)^{1/2}$ keeps the square on $V_B^2$ after taking the square root; the next line drops the square and gets the right answer $2.2$ m/s.</div>
+    </div></details>
+
+    <details class="more"><summary>Problem 9 (slides 32–33): spring-loaded toy gun fired straight up</summary><div class="in">
+      <p>A toy gun's spring is compressed $x = 0.120$ m and fires a $35.0$-g ($0.035$-kg) projectile vertically to a max height $h = 20.0$ m above its starting position A. Find (a) $k$, and (b) speed $v_B$ at equilibrium B ($x_B = 0.120$ m above A).</p>
+      <ol class="steps">
+        <li>Set ground at A ($h_A = 0$). At A: $K_A = 0, U_{gA} = 0, U_{sA} = \tfrac12 kx^2$.</li>
+        <li><b>(a) $E_A = E_C$</b> (at top C, $v_C = 0, U_{sC} = 0$): $\tfrac12 k x^2 = mgh \implies k = \dfrac{2(0.035)(9.8)(20)}{0.12^2} =$ <span class="ans">953 N/m</span></li>
+        <li><b>(b) $E_A = E_B$</b> (at B, $h_B = 0.12$ m, $U_{sB} = 0$): $\tfrac12 k x^2 = \tfrac12 m v_B^2 + mgx \implies 6.86 = 0.0175\,v_B^2 + 0.0412 \implies v_B =$ <span class="ans">19.7 m/s</span></li>
+      </ol>
+    </div></details>
+
+    <div class="tip">Notice Problem 5: $M_1 = 2M = 9$ kg never appeared in the final answer $x = 2m_2 g/k$ because $K_A = K_B = 0$ and $M_1$ stays on the flat table!</div>
+    <div class="qc" data-title="Topic 3">
+      <div class="qc-q"><p>In Problem 1 (ball thrown up from a 30-m roof, rising 10 m above it before hitting the ground), why did we ignore the extra 10 m rise when finding $K_B - K_A$?</p><ol>
+        <li data-ok data-why="Gravity is conservative (path independent): K_B − K_A depends only on the height difference between A and B (30 m), not the path (slides 12, 18).">Because gravity is path independent: only the height difference between A and B (30 m) matters</li>
+        <li data-why="The ball's kinetic energy does change by +12 J from A to B.">Because kinetic energy stays constant</li>
+        <li data-why="Air resistance was neglected in Problem 1.">Because air resistance cancelled the 10 m rise</li></ol></div>
+      <div class="qc-q"><p>At the maximum extension of a spring (like Problem 5), what is the speed $v_f$ of the blocks?</p><ol>
+        <li data-ok data-why="Slide 24: at maximum extension the blocks momentarily stop before reversing, so v_f = 0 (K_f = 0).">$v_f = 0$</li>
+        <li data-why="Speed is maximum near equilibrium, not at maximum stretch.">Maximum speed</li>
+        <li data-why="Not enough? Actually maximum extension always means the turning point where v = 0.">Cannot be determined</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 4 ─────────────────────────────── -->
+  <section class="topic" id="t-nonisolated">
+    <h2><span class="tn">04</span>Non-isolated systems: E<sub>f</sub> − E<sub>i</sub> = (F − f)s</h2>
+    <span class="src">Slides 15–16, 19–20, 23, 28–31</span>
+    <ul class="pts">
+      <li>When friction $f$ and/or an external push $F$ acts over a distance $s$, mechanical energy is <b>not</b> conserved (slide 15):</li>
+    </ul>
+    <div class="eq"><div class="lbl">Non-isolated system (slides 15–16)</div>$$E_f - E_i = W_{\text{nc}} = (F - f)s \iff \Delta K + \Delta U = W_{\text{nc}}$$</div>
+    <ul class="pts">
+      <li>If only friction acts (no external push $F$): $E_f - E_i = -f s$ (mechanical energy <b>decreases</b> by $fs$).</li>
+    </ul>
+    <div data-lab="rampFriction" data-num="2" data-title="Rough ramp + rough floor (Problem 2)" data-what="Starts with Problem 2 (m = 3 kg, 30° ramp of height 0.5 m and length 1 m, f = 5 N → v = 2.54 m/s at bottom, stops after 1.93 m on the floor). Slide f to 0 to compare with the isolated case." data-predict="What happens to the floor stopping distance if you double the friction force f?" data-reveal="It drops by more than half: more energy is lost on the ramp AND the floor stops it faster!"></div>
+
+    <details class="more"><summary>Problem 2 (slides 19–20): 3-kg crate down a rough ramp &amp; across a rough floor</summary><div class="in">
+      <p>A $3$-kg crate starts from rest at the top of a $1$-m long, $30.0^\circ$ ramp ($y_i = 0.500$ m) with constant friction $f = 5.00$ N. Find (a) its speed at the bottom, and (b) how far it slides on the rough horizontal floor ($f = 5.00$ N) before stopping.</p>
+      <ol class="steps">
+        <li><b>(a) Ramp:</b> $E_i = mgy_i = 3(9.8)(0.5) = 14.7$ J, $E_f = \tfrac12 m v_f^2$.
+          $$E_f - E_i = -fd \implies \tfrac12(3)v_f^2 - 14.7 = -(5)(1) \implies 1.5 v_f^2 = 9.7 \implies v_f =$$ <span class="ans">2.54 m/s</span></li>
+        <li><b>(b) Floor</b> ($U_g = 0$ everywhere, stops at $v = 0$):
+          $$0 - \tfrac12(3)(2.54)^2 = -5d \implies -9.68 = -5d \implies d =$$ <span class="ans">1.93 m</span></li>
+      </ol>
+    </div></details>
+
+    <details class="more"><summary>Problem 4 (slide 23): ΔK = +25 J and ΔU = −10 J</summary><div class="in">
+      <p>A particle's kinetic energy increases by $25$ J while its potential energy decreases by $10$ J. Find the work of the non-conservative forces.</p>
+      <ol class="steps">
+        <li>$W_{\text{nc}} = E_f - E_i = \Delta K + \Delta U = 25 + (-10) =$ <span class="ans">15 J</span></li>
+      </ol>
+    </div></details>
+
+    <details class="more"><summary>Problem 7 (slides 28–29): stretched spring on a rough floor (= Tutorial 9 Q10)</summary><div class="in">
+      <p>A $0.50$-kg block is released from rest when a spring ($k = 50$ N/m) is stretched $d = 10$ cm $= 0.10$ m on a rough horizontal floor ($\mu_k = 0.25$). Find its speed when it first reaches $x = 0$.</p>
+      <ol class="steps">
+        <li>$E_A = \tfrac12 k d^2 = \tfrac12(50)(0.10)^2 = 0.25$ J · $E_B = \tfrac12 m v_B^2$ · $f = \mu_k mg = 0.25(0.5)(9.8) = 1.225$ N.</li>
+        <li>$E_B - E_A = -fd \implies \tfrac12(0.5)v_B^2 - 0.25 = -1.225(0.10) = -0.1225 \implies 0.25 v_B^2 = 0.1275 \implies v_B =$ <span class="ans">0.71 m/s</span></li>
+      </ol>
+    </div></details>
+
+    <details class="more"><summary>Problem 8 (slides 30–31): two blocks on a rough table</summary><div class="in">
+      <p>$m_1 = 2.0$ kg sits on a rough horizontal table; $m_2 = 3.0$ kg hangs over a pulley. Released from rest; after $m_2$ drops $d = 1.5$ m, both move at $v_B = 3.8$ m/s. Find $W_f$.</p>
+      <ol class="steps">
+        <li>$E_A = m_2 g d = 3(9.8)(1.5) = 44.1$ J.</li>
+        <li>$E_B = \tfrac12(m_1 + m_2)v_B^2 = \tfrac12(2 + 3)(3.8)^2 = 36.1$ J (both masses move at the same speed!).</li>
+        <li>$W_f = E_B - E_A = 36.1 - 44.1 =$ <span class="ans">−8 J</span></li>
+      </ol>
+    </div></details>
+
+    <div class="tip">In two-mass pulley problems (Problem 8, Tutorial 9 Q2 &amp; Q6), <b>both</b> masses have the same speed $v$, so always write $K = \tfrac12(m_1 + m_2)v^2$!</div>
+    <div class="qc" data-title="Topic 4">
+      <div class="qc-q"><p>If a system's kinetic energy increases by $25$ J and its potential energy drops by $10$ J, what happened to its total mechanical energy $E$?</p><ol>
+        <li data-ok data-why="ΔE = ΔK + ΔU = 25 − 10 = +15 J, so non-conservative forces did +15 J of work (slide 23).">It increased by $15$ J ($W_{\text{nc}} = +15$ J)</li>
+        <li data-why="If mechanical energy were conserved, ΔK would equal −ΔU (+10 J, not +25 J).">It stayed constant</li>
+        <li data-why="25 + (−10) = +15 J, not −15 J.">It decreased by $15$ J</li></ol></div>
+      <div class="qc-q"><p>In Problem 8, $E_A = 44.1$ J and $E_B = 36.1$ J. Why is $W_f = -8$ J negative?</p><ol>
+        <li data-ok data-why="W_f = E_f − E_i = 36.1 − 44.1 = −8 J: friction removed 8 J of mechanical energy (slide 31).">Because friction removed $8$ J of mechanical energy from the system</li>
+        <li data-why="Friction always does negative work (opposes motion), regardless of direction.">Because $m_2$ moved downward</li>
+        <li data-why="Kinetic energy at B was +36.1 J, not negative.">Because $K_B$ was negative</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 5 ─────────────────────────────── -->
+  <section class="topic" id="t-tutorial">
+    <h2><span class="tn">05</span>Tutorial 9 · step by step</h2>
+    <span class="src">Tutorial 9 · 10 problems</span>
+    <p class="muted">Try each one before opening its solution. Sheets: <a class="src" href="https://drive.google.com/file/d/1DLUqvc9h6CwP3egq7d5txvM9iFC7h42U/view" target="_blank" rel="noopener">Tutorial 9 ↗</a> · <a class="src" href="https://drive.google.com/file/d/1QrH6BMJIrWG-tU_nLLS7U2DCY066-lle/view" target="_blank" rel="noopener">Tutorial 9 answers ↗</a>. Final answers match the official answer sheet (Q2(b) was omitted on the sheet and is worked out here).</p>
+    <p class="muted">Each question shows how hard it is. <b>🧠 Solve it with me</b> walks through one question of each type step by step, and <b>✎ دورك · Your turn</b> gives you the same question with new numbers to try alone.</p>
+    <div class="note rev" data-kind="Unsure transcription" data-where="Tutorial 9 · figures (Q2, Q4, Q6, Q7, Q9, Q10)">The figures for Q2, Q4, Q6, Q7, Q9 and Q10 are redrawn from the printed Tutorial 9 sheet. Please compare them with the PDF.</div>
+    <div class="note rev" data-kind="Question unclear" data-where="Tutorial 9 · Arabic terms">New Arabic terms added to the glossary (طاقة الوضع, طاقة الوضع الجاذبية, طاقة الوضع المرونية, الطاقة الميكانيكية, حفظ الطاقة, نظام معزول, قوة محافظة, قوة غير محافظة). Please check that they match the wording used in lectures.</div>
+
+    <!-- Q1 -->
+    <div class="tq"><div class="tq-h"><span class="tq-n">1</span><div>
+      <p>A $400$-N child is in a swing that is attached to ropes $2.00$ m long. Find the gravitational potential energy of the child–Earth system relative to the child's lowest position when (a) the ropes are horizontal, (b) the ropes make a $30.0^\circ$ angle with the vertical, and (c) the child is at the bottom of the circular arc.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Weight $mg = 400$ N, rope length $L = 2.00$ m. Set $y = 0$ at the lowest position.</li>
+        <li><b>(a) Horizontal ropes</b> ($\theta = 90^\circ \Rightarrow h = L = 2.00$ m): $U_g = mgy = 400 \times 2.00 =$ <span class="ans">800 J</span></li>
+        <li><b>(b) $\theta = 30.0^\circ$</b>: $h = L(1 - \cos 30.0^\circ) = 2.00 - 2.00\cos 30.0^\circ = 0.268$ m: $$U_g = 400(2.00 - 2.00\cos 30.0^\circ) =$$ <span class="ans">107 J</span></li>
+        <li><b>(c) Bottom</b> ($y = 0$): $U_g =$ <span class="ans">0 J</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <!-- Q2 -->
+    <div class="tq"><div class="tq-h"><span class="tq-n">2</span><div>
+      <p>Two objects ($m_1 = 5.00$ kg at $h = 4.00$ m above the ground, $m_2 = 3.00$ kg on the ground) are connected by a light string over a light frictionless pulley. Released from rest. Using conservation of energy, (a) find the speed of the $3.00$-kg object just as the $5.00$-kg object hits the ground, and (b) find the maximum height to which the $3.00$-kg object rises.</p>
+      <figure class="qfig">
+        <svg viewBox="0 0 210 135" width="210" height="135" role="img" style="max-width:100%;height:auto" font-family="JetBrains Mono, monospace" font-size="9.5" fill="currentColor" stroke="currentColor">
+          <line x1="65" y1="10" x2="145" y2="10" stroke-width="2"/><line x1="105" y1="10" x2="105" y2="26" stroke-width="1.4"/>
+          <circle cx="105" cy="34" r="10" fill="none" stroke-width="1.6"/>
+          <line x1="95" y1="34" x2="95" y2="106" stroke-width="1.3"/><rect x="85" y="106" width="20" height="18" fill="none" stroke-width="1.5"/>
+          <text x="12" y="118" stroke="none">m₂ = 3 kg</text>
+          <line x1="115" y1="34" x2="115" y2="62" stroke-width="1.3"/><rect x="105" y="62" width="20" height="22" fill="none" stroke-width="1.5"/>
+          <text x="130" y="76" stroke="none">m₁ = 5 kg</text>
+          <line x1="35" y1="124" x2="185" y2="124" stroke-width="1.6"/>
+          <line x1="145" y1="84" x2="145" y2="124" stroke-dasharray="3 2" stroke-width="1"/><text x="150" y="108" stroke="none">h = 4 m</text>
+        </svg>
+        <figcaption>Figure P8.13 (redrawn)</figcaption>
+      </figure>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(a)</b> No friction → $E_i = E_f$: as $m_1$ drops $h = 4.00$ m, $m_2$ rises $4.00$ m and both reach speed $v$:
+          $$m_1 g h = m_2 g h + \frac{1}{2}(m_1 + m_2)v^2$$$$(m_1 - m_2)gh = \frac{1}{2}(m_1 + m_2)v^2$$</li>
+        <li>$(5.00 - 3.00)(9.8)(4.00) = \tfrac12(5.00 + 3.00)v^2 \implies 78.4 = 4v^2 \implies v = \sqrt{19.6} =$ <span class="ans">4.43 m/s</span></li>
+        <li><b>(b)</b> Once $m_1$ hits the floor, the string goes slack. Now $m_2$ is at $h = 4.00$ m moving up at $v = 4.43$ m/s and coasts upward by $\Delta y$:
+          $$\frac{1}{2}\cancel{m_2}v^2 = \cancel{m_2}g\Delta y \implies \Delta y = \frac{v^2}{2g} = \frac{19.6}{2(9.8)} = 1.00\text{ m}$$</li>
+        <li>Maximum height: $y_{\max} = 4.00 + 1.00 =$ <span class="ans">5.00 m</span></li>
+      </ol>
+      <div class="note rev" data-kind="Answer missing steps" data-where="Tutorial 9 · Q2">The official sheet writes $V^2 = \sqrt{19.6} = 4.43$ m/s (minor typo for $V$) in part (a), and omits part (b) altogether. Part (b) is worked out here ($5.00$ m, matching Serway P8.13).</div>
+      </details>
+    </div></div></div>
+
+    <!-- Q3 -->
+    <div class="tq"><div class="tq-h"><span class="tq-n">3</span><div>
+      <p>A $20.0$-kg cannon ball is fired with muzzle speed $1\,000$ m/s at $37.0^\circ$ above the horizontal. A second ball is fired at $90.0^\circ$. Use conservation of energy to find (a) the maximum height reached by each ball and (b) the total mechanical energy at the maximum height for each ball. Let $y = 0$ at the cannon.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(a)</b> At launch ($y = 0$): $K_i = \tfrac12 m(v_{xi}^2 + v_{yi}^2)$. At max height: $v_{yf} = 0$ and $v_{xf} = v_{xi}$ (horizontal speed is constant), so $\tfrac12 m v_{xi}^2$ cancels from both sides:
+          $$\frac{1}{2}\cancel{m}v_{yi}^2 = \cancel{m}g y_f \implies y_f = \frac{(v_i\sin\theta)^2}{2g}$$</li>
+        <li><b>Ball 1 ($37.0^\circ$):</b> $y_1 = \dfrac{(1000\sin 37.0^\circ)^2}{2(9.8)} =$ <span class="ans">1.85 × 10⁴ m</span></li>
+        <li><b>Ball 2 ($90.0^\circ$):</b> $y_2 = \dfrac{(1000)^2}{2(9.8)} =$ <span class="ans">5.10 × 10⁴ m</span></li>
+        <li><b>(b)</b> Mechanical energy is conserved, so at max height $E = E_i = \tfrac12 m v_i^2$ for <b>both</b> balls:
+          $$E = \frac{1}{2}(20.0)(1000)^2 =$$ <span class="ans">1.00 × 10⁷ J</span> (same for both)</li>
+      </ol></details>
+    </div></div></div>
+
+    <!-- Q4 -->
+    <div class="tq"><div class="tq-h"><span class="tq-n">4</span><div>
+      <p>A particle of mass $m = 5.00$ kg is released from rest at point A ($5.00$ m high) and slides on the frictionless track through B ($3.20$ m) and C ($2.00$ m). Determine (a) the particle's speed at B and C, and (b) the net work done by gravity from A to C.</p>
+      <figure class="qfig">
+        <svg viewBox="0 0 250 110" width="250" height="110" role="img" style="max-width:100%;height:auto" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" stroke="currentColor">
+          <line x1="16" y1="96" x2="236" y2="96" stroke-width="1.4"/>
+          <path d="M26,22 C56,22 70,74 96,74 C118,74 126,48 144,48 C162,48 170,68 188,68 C206,68 214,60 228,88" fill="none" stroke-width="2"/>
+          <circle cx="32" cy="18" r="4" stroke="none"/><text x="20" y="14" stroke="none">A (5.0 m)</text>
+          <circle cx="144" cy="48" r="3" stroke="none"/><text x="134" y="38" stroke="none">B (3.2 m)</text>
+          <circle cx="188" cy="68" r="3" stroke="none"/><text x="178" y="84" stroke="none">C (2.0 m)</text>
+        </svg>
+        <figcaption>Figure P8.24 (redrawn)</figcaption>
+      </figure>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(a)</b> Smooth track → $E_A = E_B$: $\cancel{m}gh_A = \cancel{m}gh_B + \tfrac12\cancel{m}v_B^2 \implies v_B = \sqrt{2g(h_A - h_B)}$:
+          $$v_B = \sqrt{2(9.8)(5.00 - 3.20)} = \sqrt{35.28} =$$ <span class="ans">5.94 m/s</span></li>
+        <li>Similarly from A to C: $v_C = \sqrt{2(9.8)(5.00 - 2.00)} = \sqrt{58.8} =$ <span class="ans">7.67 m/s</span></li>
+        <li><b>(b)</b> Work done by gravity: $W_g = mg(h_A - h_C) = 5.00(9.8)(5.00 - 2.00) =$ <span class="ans">147 J</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <!-- Q5 -->
+    <div class="tq"><div class="tq-h"><span class="tq-n">5</span><div>
+      <p>A $1.50$-kg object is held $1.20$ m above a relaxed massless vertical spring ($k = 320$ N/m) and dropped onto it. (a) How far does it compress the spring? (b) What if the same experiment is performed on the Moon ($g = 1.63$ m/s²)? (c) Repeat (a) with a constant air-resistance force of $0.700$ N acting during the fall.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Set ground at the maximum compression point ($y_f = 0, v_f = 0$). Total drop distance is $h + x = 1.20 + x$.</li>
+        <li><b>(a) Earth ($g = 9.8$):</b> $mg(1.20 + x) = \tfrac12 k x^2 \implies 1.50(9.8)(1.20 + x) = 160 x^2$:
+          $$160 x^2 - 14.7 x - 17.64 = 0$$
+          <div class="mb" data-mb="quadratic">These decimals do not factorise into neat brackets, so use the quadratic formula and pick the positive root ($x > 0$).</div>
+          $$x = \frac{14.7 + \sqrt{14.7^2 + 4(160)(17.64)}}{320} = \frac{14.7 + 107.3}{320} =$$ <span class="ans">0.381 m</span></li>
+        <li><b>(b) Moon ($g = 1.63$):</b> $1.50(1.63)(1.20 + x) = 160 x^2 \implies 160 x^2 - 2.445 x - 2.934 = 0$:
+          $$x = \frac{2.445 + \sqrt{2.445^2 + 4(160)(2.934)}}{320} =$$ <span class="ans">0.143 m</span></li>
+        <li><b>(c) Earth + air resistance ($f = 0.700$ N):</b> $mg(1.20 + x) - f(1.20 + x) = \tfrac12 k x^2 \implies (14.7 - 0.7)(1.20 + x) = 160 x^2$:
+          $$160 x^2 - 14.0 x - 16.8 = 0 \implies x = \frac{14.0 + \sqrt{14.0^2 + 4(160)(16.8)}}{320} =$$ <span class="ans">0.371 m</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <!-- Q6 -->
+    <div class="tq"><div class="tq-h"><span class="tq-n">6</span><div>
+      <p>The coefficient of kinetic friction between the $3.00$-kg block on the table and the surface is $0.400$. The system starts from rest with a $5.00$-kg hanging ball. What is the speed of the $5.00$-kg ball when it has fallen $1.50$ m?</p>
+      <figure class="qfig">
+        <svg viewBox="0 0 210 115" width="210" height="115" role="img" style="max-width:100%;height:auto" font-family="JetBrains Mono, monospace" font-size="9.5" fill="currentColor" stroke="currentColor">
+          <polyline points="20,42 132,42 132,108" fill="none" stroke-width="1.8"/>
+          <rect x="44" y="20" width="32" height="22" fill="none" stroke-width="1.6"/><text x="42" y="14" stroke="none">3.00 kg</text>
+          <circle cx="138" cy="36" r="8" fill="none" stroke-width="1.5"/>
+          <line x1="76" y1="30" x2="136" y2="28" stroke-width="1.3"/><line x1="146" y1="36" x2="146" y2="74" stroke-width="1.3"/>
+          <circle cx="146" cy="86" r="12" fill="none" stroke-width="1.6"/><text x="162" y="90" stroke="none">5.00 kg</text>
+        </svg>
+        <figcaption>Figure P8.31 (redrawn)</figcaption>
+      </figure>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>$E_i = m_2 g h = 5.00(9.8)(1.50) = 73.5$ J · $E_f = \tfrac12(m_1 + m_2)v^2 = 4v^2$.</li>
+        <li>Friction on $m_1$: $f_k = \mu_k m_1 g$, over distance $h = 1.50$ m: $W_f = -(0.400)(3.00)(9.8)(1.50) = -17.64$ J.</li>
+        <li>$E_f - E_i = W_f \implies 4v^2 - 73.5 = -17.64 \implies 4v^2 = 55.86 \implies v =$ <span class="ans">3.74 m/s</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <!-- Q7 -->
+    <div class="tq"><div class="tq-h"><span class="tq-n">7</span><div>
+      <p>A $5.00$-kg block is set into motion up a $30.0^\circ$ incline with initial speed $8.00$ m/s and comes to rest after traveling $3.00$ m along the plane. Determine (a) $\Delta K$, (b) $\Delta U$, (c) the friction force $f_k$, and (d) $\mu_k$.</p>
+      <figure class="qfig">
+        <svg viewBox="0 0 220 110" width="220" height="110" role="img" style="max-width:100%;height:auto" font-family="JetBrains Mono, monospace" font-size="9.5" fill="currentColor" stroke="currentColor">
+          <defs><marker id="l8m1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" stroke="none"/></marker></defs>
+          <line x1="24" y1="96" x2="206" y2="96" stroke-width="1.4"/><line x1="24" y1="96" x2="188" y2="20" stroke-width="1.8"/>
+          <g transform="translate(88,66) rotate(-24.8)">
+            <rect x="-14" y="-20" width="28" height="20" fill="none" stroke-width="1.6"/>
+            <line x1="-10" y1="-28" x2="28" y2="-28" stroke-width="1.8" marker-end="url(#l8m1)"/>
+            <text x="-8" y="-34" stroke="none">v_i = 8 m/s</text>
+          </g>
+          <text x="64" y="92" stroke="none">30°</text><text x="128" y="34" stroke="none">d = 3.00 m</text>
+        </svg>
+        <figcaption>Tutorial 9 · Q7 (redrawn)</figcaption>
+      </figure>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(a)</b> Comes to rest ($v_f = 0$): $\Delta K = 0 - \tfrac12(5.00)(8.00)^2 =$ <span class="ans">−160 J</span></li>
+        <li><b>(b)</b> Height gained: $\Delta y = d\sin 30.0^\circ = 3.00(0.5) = 1.50$ m: $\Delta U = mg\Delta y = 5.00(9.8)(1.50) =$ <span class="ans">73.5 J</span></li>
+        <li><b>(c)</b> $\Delta K + \Delta U = -f_k d \implies -160 + 73.5 = -3.00\,f_k \implies 86.5 = 3.00\,f_k \implies f_k =$ <span class="ans">28.8 N</span></li>
+        <li><b>(d)</b> $f_k = \mu_k n = \mu_k mg\cos 30.0^\circ \implies \mu_k = \dfrac{28.83}{5.00(9.8)\cos 30.0^\circ} =$ <span class="ans">0.679</span></li>
+      </ol>
+      <div class="note rev" data-kind="Possible error in source" data-where="Tutorial 9 · Q7(a)">The official sheet writes $-\tfrac12 \times 5 \times 8 = -160$ J (leaving off the square on $8^2$ visually while evaluating $8^2 = 64$ correctly).</div>
+      </details>
+    </div></div></div>
+
+    <!-- Q8 -->
+    <div class="tq"><div class="tq-h"><span class="tq-n">8</span><div>
+      <p>An $80.0$-kg skydiver jumps out of a balloon at an altitude of $1\,000$ m and opens the parachute at $200$ m. (a) Assuming constant retarding force $50.0$ N with chute closed and $3\,600$ N with chute open, what is his landing speed? (b) Will he be injured? Explain. (c) At what height should he open the chute to land at $5.00$ m/s?</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(a)</b> Falls $d_1 = 800$ m closed ($f_1 = 50$ N) and $d_2 = 200$ m open ($f_2 = 3600$ N). Set ground at $y = 0$:
+          $$mgy_i - f_1 d_1 - f_2 d_2 = \frac{1}{2}m v_f^2$$</li>
+        <li>$80(9.8)(1000) - 50(800) - 3600(200) = 784\,000 - 40\,000 - 720\,000 = 24\,000 = 40 v_f^2 \implies v_f = \sqrt{600} =$ <span class="ans">24.5 m/s</span></li>
+        <li><b>(b)</b> <span class="ans">Yes, far too fast</span> ($24.5$ m/s $\approx 88$ km/h, like jumping from a 30-m roof!).</li>
+        <li><b>(c)</b> Let opening height be $h$ (closed fall $= 1000 - h$, open fall $= h$), and $v_f = 5.00$ m/s:
+          $$784\,000 - 50(1000 - h) - 3600 h = \frac{1}{2}(80)(5)^2 = 1000$$</li>
+        <li>$734\,000 - 3550 h = 1000 \implies 3550 h = 733\,000 \implies h =$ <span class="ans">206 m</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <!-- Q9 -->
+    <div class="tq"><div class="tq-h"><span class="tq-n">9</span><div>
+      <p>A $10.0$-kg block is released from rest at A ($h = 3.00$ m). The track is frictionless except for the flat section BC ($d = 6.00$ m). The block hits a spring ($k = 2\,250$ N/m) and compresses it $0.300$ m before momentarily stopping. Find $\mu_k$ between B and C.</p>
+      <figure class="qfig">
+        <svg viewBox="0 0 250 96" width="250" height="96" role="img" style="max-width:100%;height:auto" font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" stroke="currentColor">
+          <path d="M36,16 Q38,76 92,76 L234,76 L234,54" fill="none" stroke-width="1.8"/>
+          <rect x="38" y="14" width="16" height="14" fill="none" stroke-width="1.4"/><text x="16" y="24" stroke="none">A</text>
+          <text x="14" y="54" stroke="none">3 m</text>
+          <line x1="106" y1="76" x2="168" y2="76" stroke-dasharray="3 2" stroke-width="3"/>
+          <text x="102" y="90" stroke="none">B</text><text x="164" y="90" stroke="none">C</text><text x="122" y="66" stroke="none">6.00 m</text>
+          <polyline points="234,68 224,68 220,62 214,74 208,62 202,74 196,68 188,68" fill="none" stroke-width="1.4"/>
+        </svg>
+        <figcaption>Figure P8.57 (redrawn)</figcaption>
+      </figure>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Starts at rest at A ($E_i = mgh = 10(9.8)(3.00) = 294$ J) and stops at max compression ($E_f = \tfrac12 k x^2 = \tfrac12(2250)(0.300)^2 = 101.25$ J).</li>
+        <li>$E_f - E_i = -\mu_k mg d_{BC} \implies 101.25 - 294 = -\mu_k(10.0)(9.8)(6.00) \implies -192.75 = -588\,\mu_k$:
+          $$\mu_k = \frac{192.75}{588} =$$ <span class="ans">0.328</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <!-- Q10 -->
+    <div class="tq"><div class="tq-h"><span class="tq-n">10</span><div>
+      <p>A block ($m = 0.50$ kg) on a rough horizontal surface ($\mu_k = 0.25$) is released from rest when a spring ($k = 50$ N/m) is stretched $d = 10$ cm. Find the speed of the block when it first passes through the unstretched position. <i>(Same as Lecture 8 Problem 7.)</i></p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Convert $d = 10\text{ cm} = 0.10$ m. $E_i = \tfrac12 k d^2 = \tfrac12(50)(0.10)^2 = 0.25$ J; $E_f = \tfrac12 m v_f^2$.</li>
+        <li>$E_f - E_i = -\mu_k mg d \implies \tfrac12(0.50)v_f^2 - 0.25 = -(0.25)(0.50)(9.8)(0.10) = -0.1225$.</li>
+        <li>$0.25 v_f^2 = 0.1275 \implies v_f = \sqrt{0.51} =$ <span class="ans">0.71 m/s</span></li>
+      </ol></details>
+    </div></div></div>
+
+  </section>
+
+</main>
+</div>
+
+</body>
+</html>

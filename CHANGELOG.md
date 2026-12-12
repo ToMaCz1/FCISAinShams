@@ -2,6 +2,17 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · Physics 1 Lecture 8 (Conservation of Energy, Ch. 8) + Tutorial 9 (2026-12-12)
+**Why:** Lecture 8 (Conservation of Energy) was the next Physics lecture, paired with Tutorial 9 (Ch. 8).
+- **New page `physics/lecture-08/`**, course layout: 4 lecture topics (energy &amp; potential energy $U_g, U_s$ · systems &amp; conservative vs. non-conservative forces · isolated systems $E_i = E_f$ · non-isolated systems $E_f - E_i = (F - f)s$) with all 9 lecture problems in folded boxes, 8 quick-check questions in 4 quick checks, and 5 tips.
+- **Tutorial 9 solved step by step** (10 problems, Q10 = Lecture 8 Problem 7) matching the official handwritten answer sheet, with direct Drive links to both sheets.
+- **Tutorial learning support** (`physics/lecture-08/tutorial-data.js`): difficulty badges, Arabic translations, 6 "Solve it with me" cards (Q2, Q4, Q5, Q6, Q7, Q9) and 10 "Your turn" generators (each run 2000 times, no NaN). 20 new words/phrases in `physics/glossary.js` (طاقة الوضع, الطاقة الميكانيكية, حفظ الطاقة, نظام معزول, قوة محافظة/غير محافظة; التسارع rule kept).
+- **New in `assets/labs.js`:** animation `energySwap` (2 kg ball on a smooth U-track from $h = 5$ m with live $K, U_g, E$ bars); practicals `pendulumEnergy` ($L, \theta, m \to h, U_g, v_B$, defaulting to Problem 3) and `rampFriction` ($f, h, m$ on a 30° ramp + floor, defaulting to Problem 2).
+- `physics/course.js` (Lecture 8 page, topics, 2025 recording, slides with notes, Tutorial 9 + answers, Ch. 8 test bank + answers), `assets/catalog.js`, `AGENTS.md`, and `skills/fcis-physics1/SKILL.md` updated.
+- Notes: **review notes** (5) — Slide 27 Problem 6 $V_B^2 = (\dots)^{1/2}$ slip; Tutorial 9 Q2(a) $V^2$ typo &amp; Q2(b) omitted on official sheet (worked out here: $5.00$ m); Q7(a) missing square visually; redrawn figures (Q2, Q4, Q6, Q7, Q9); Arabic terms.
+
+**What to check:** https://fcis-ultimate.github.io/physics/lecture-08/?review=1 — watch `energySwap` in topic 3, open Practicals 1 and 2, answer a quick check, turn on عربي, and try "Your turn" on Q2.
+
 ## `main` · Physics 1 Lecture 7 (Work and Energy, Ch. 7) + L5 sheet link fix (2026-12-11)
 **Why:** Lecture 7 (Work and Energy) was the next Physics lecture, paired with Tutorial 8 (since Tutorial 7 is the Ch. 6 sheet on Lecture 6). Also finishes the Lecture 5 broken "Tutorial 5 answers" link fix.
 - **New page `physics/lecture-07/`**, course layout: 5 topics (work by a constant force $W = F\Delta r\cos\theta$ · work done by gravity: horizontal, vertical &amp; incline · work by a varying force: area &amp; integration · Hooke's law &amp; work done by a spring · kinetic energy &amp; the Work–Kinetic Energy Theorem, with the slide-25 "read only" proof folded) and all 9 lecture examples in folded boxes. 10 quick-check questions in 5 quick checks, 5 tips.

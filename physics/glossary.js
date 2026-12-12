@@ -263,5 +263,26 @@ window.GLOSSARY = { title: 'Physics 1 · words', terms: [
   { en:['ramp'], ar:'مستوى مائل', also:'منحدر' },
   { en:['energy lost'], ar:'الطاقة المفقودة', sym:'W_f < 0' },
   { en:['outer wall'], ar:'الجدار الخارجي' },
-  { en:['extra work'], ar:'الشغل الإضافي', sym:'\\tfrac12 k(x_2^2 - x_1^2)' }
+  { en:['extra work'], ar:'الشغل الإضافي', sym:'\\tfrac12 k(x_2^2 - x_1^2)' },
+  /* ---- Lecture 8 · Conservation of Energy (Ch. 8) + Tutorial 9 ---- */
+  { en:['potential energy'], ar:'طاقة الوضع', sym:'U = U_g + U_s' },
+  { en:['gravitational potential energy'], ar:'طاقة الوضع الجاذبية', sym:'U_g = mgh' },
+  { en:['elastic potential energy'], ar:'طاقة الوضع المرونية', sym:'U_s = \\tfrac12 kx^2' },
+  { en:['mechanical energy'], ar:'الطاقة الميكانيكية', sym:'E = K + U' },
+  { en:['conservation of energy'], ar:'حفظ الطاقة', sym:'E_i = E_f' },
+  { en:['isolated system'], ar:'نظام معزول', sym:'E_i = E_f', note:'No energy crosses the boundary.' },
+  { en:['non-isolated system'], ar:'نظام غير معزول', sym:'E_f - E_i = W_{\\text{nc}}' },
+  { en:['conservative force','conservative forces'], ar:'قوة محافظة', note:'Path independent (gravity, spring).' },
+  { en:['non-conservative force','non-conservative forces','nonconservative forces'], ar:'قوة غير محافظة', note:'Path dependent (friction, air resistance).' },
+  { en:['air resistance','retarding force'], ar:'مقاومة الهواء', also:'قوة إعاقة', sym:'f' },
+  { en:['simple pendulum','pendulum'], ar:'البندول البسيط', sym:'h = L(1 - \\cos\\theta)' },
+  { en:['swing'], ar:'أرجوحة' },
+  { en:['cannon ball','cannonball'], ar:'قذيفة مدفع' },
+  { en:['muzzle speed'], ar:'سرعة الإطلاق', sym:'v_i' },
+  { en:['skydiver'], ar:'مظلي' },
+  { en:['parachute'], ar:'مظلة هبوط' },
+  { en:['toy gun'], ar:'مسدس لعبة' },
+  { en:['maximum extension'], ar:'أقصى استطالة', sym:'v_f = 0' },
+  { en:['maximum compression'], ar:'أقصى انضغاط', sym:'v_f = 0' },
+  { en:['momentarily'], ar:'لحظيًا', sym:'v_f = 0' }
 ] };

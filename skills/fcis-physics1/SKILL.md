@@ -35,7 +35,8 @@ Always use this together with **`skills/fcis-lesson/SKILL.md`**, which has the b
 | 5 | Ch. 4 | Circular motion (Ch. 4) + Revision (done: `physics/lecture-05/`) | Ch. 4 |
 | 6 | Ch. 6 | Newton's laws in circular motion (done: `physics/lecture-06/`; Tutorials 6 + 7) | none for Ch. 6 |
 | 7 | Ch. 7 | Work and Energy (done: `physics/lecture-07/`; Tutorial 8) | Ch. 7 |
-| 8–9 | Ch. 8 | Conservation of Energy (slides in Drive; Tutorial 9 is in Tutorials folder) | — |
+| 8 | Ch. 8 | Conservation of Energy (done: `physics/lecture-08/`; Tutorial 9) | Ch. 8 |
+| 9 | Ch. 8 | Conservation of Energy (2) (68-slide deck in Drive; no Tutorial 10 yet) | Ch. 8 |
 
 `physics/course.js` already holds every file ID found so far. Update it as new files appear.
 
@@ -128,3 +129,11 @@ Always use this together with **`skills/fcis-lesson/SKILL.md`**, which has the b
 - Components: animations `workAngle` (10 N over 4 m at 0°, 60°, 90°, 180° showing F cos θ and W bar) and `workKE` (2 kg block: +6 N pull over 2 m raises K 4 → 16 J; −6 N friction over 2 m lowers K 16 → 4 J); practicals `workArea` (Example 3 signed area + Example 4 trapezoid, drag x_i and x_f) and `springWork` (k, x_i, x_f → F_s = −kx, W_s = ½k(x_i² − x_f²), defaults match Example 5).
 - Notes: **fix** (1) — Tutorial 8 Q7(e) official answer stops at K_f = 159.5 J without solving for speed v_f = 5.65 m/s. **Review** (6) — slide 26 Example 6 blank solution worked out here (1.20 J, 5.00 m/s, 6.30 J); Q2(b) 36.86° vs 36.87°; Q5 official flips both sides' signs (same 23.6 J); Q8 sketch writes 20° and x_f² − x_i² (answers use 60° and match); Q9(c) rounded μ = 0.15 → 2.3 vs 2.29 rev; redrawn figures; Arabic terms.
 - Board answers: Ex 1 → 31.9 J, 0, 0, 31.9 J; Ex 2 → 175 J; Ex 3 → −26 J; Ex 4 → 30 J; Ex 5 → 1.2 J; Ex 6 → 1.20 J, 5.00 m/s, 6.30 J; Ex 7 → −68 J; Ex 8 → 0.6 m/s; Ex 9 → −3.3 J.
+
+## Lecture 8 decisions (Conservation of Energy, Ch. 8)
+- Slides (with notes) `1glpu5Tps4zJFGY689tl5GUpj5zyCQcck`, 34 pages (title slide prints "Lecture 9" from 2025 numbering). Recording (2025) `1bgo9UWIoeE-tGW7s4VIE12zBUTBGb8pz`. Test bank Ch. 8 (`1CxTFS9BsqCkHqclQ5ZgytUsvReCEkfCf`) + answers (`1N4Uo4IVJPIJVxv8se9tjZ7M8yOEDCNZA`).
+- 4 lecture topics + Tutorial 9: Energy & PE ($U_g, U_s$, 3–10) · Systems & conservative vs. non-conservative forces (11–13) · Isolated systems $E_i = E_f$ (14, 16–18, 21–22, 24–27, 32–33) · Non-isolated systems $E_f - E_i = (F - f)s$ (15–16, 19–20, 23, 28–31). 8 quick-check questions in 4 quick checks, 5 tips.
+- **Tutorial 9** (`1DLUqvc9h6CwP3egq7d5txvM9iFC7h42U`) + official handwritten answers (`1QrH6BMJIrWG-tU_nLLS7U2DCY066-lle`): 10 problems (Q10 = Lecture 8 Problem 7). Figures for Q2, Q4, Q6, Q7, Q9 redrawn. 10 generators, 6 thinking cards (Q2, Q4, Q5, Q6, Q7, Q9).
+- Components: animation `energySwap` (2 kg ball on smooth U-track, $h = 5$ m, live $K, U_g, E$ bars); practicals `pendulumEnergy` ($L, \theta, m \to h, U_g, v_B$, defaults match Problem 3) and `rampFriction` ($f, h, m$ on $30^\circ$ ramp + floor, defaults match Problem 2).
+- Notes: **review** — Slide 27 Problem 6 $V_B^2 = (\dots)^{1/2}$ slip; Tutorial 9 Q2(a) $V^2$ typo and Q2(b) missing on official sheet (worked out here: $5.00$ m); Q7(a) missing square visually; redrawn figures; Arabic terms.
+- Board answers: P1 → 12 J; P2 → 2.54 m/s, 1.93 m; P3 → 54°; P4 → 15 J; P5 → 0.22 m; P6 → 2.2 m/s; P7 → 0.71 m/s; P8 → −8 J; P9 → 953 N/m, 19.7 m/s.
