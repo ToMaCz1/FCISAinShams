@@ -36,5 +36,11 @@ window.GLOSSARY = { terms: [
   { en:['conjugate'], ar:'المرافق' },
   { en:['indeterminate'], ar:'صيغة غير معينة', sym:'0/0' },
   { en:['Squeeze Theorem'], ar:'نظرية الحصر' },
-  { en:['vertical asymptote','vertical asymptotes'], ar:'خط تقارب رأسي', sym:'x = a' }
+  { en:['vertical asymptote','vertical asymptotes'], ar:'خط تقارب رأسي', sym:'x = a' },
+  /* ---- Lecture 5 · Limits at Infinity & Continuity ---- */
+  { en:['horizontal asymptote','horizontal asymptotes'], ar:'خط تقارب أفقي', sym:'y = L' },
+  { en:['leading term'], ar:'الحد الرئيسي (أعلى أس)' },
+  { en:['continuous','continuity'], ar:'مستمرة / الاستمرارية', sym:'\\lim_{x\\to a} f(x) = f(a)' },
+  { en:['discontinuity','discontinuities'], ar:'انقطاع / عدم استمرارية' },
+  { en:['Intermediate Value Theorem','IVT'], ar:'نظرية القيمة المتوسطة' }
 ] };

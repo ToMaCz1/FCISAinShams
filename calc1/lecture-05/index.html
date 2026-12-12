@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculus 1 · Lecture 5 · Limits at Infinity &amp; Continuity — FCIS Study Hub</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="../../assets/course.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../course.js"></script>
+<script defer src="../../assets/mathbasics.js"></script>
+<script defer src="../../assets/labs.js"></script>
+<script defer src="../../assets/lesson.js"></script>
+<script defer src="../../assets/course.js"></script>
+<link rel="stylesheet" href="../../assets/learn.css">
+<script defer src="../glossary.js"></script>
+<script defer src="tutorial-data.js"></script>
+<script defer src="../../assets/difficulty.js"></script>
+<script defer src="../../assets/glossary-ui.js"></script>
+<script defer src="../../assets/thinkcard.js"></script>
+<script defer src="../../assets/practice.js"></script>
+</head>
+<body data-lecture="5">
+
+<header class="top">
+  <a class="brand" href="../../" style="text-decoration:none">FCIS <b>/</b> Study Hub</a>
+  <div class="crumbs">Year 1 · <span>Calculus 1</span> · Lecture 5</div>
+  <div class="ctools" style="margin-left:auto;display:flex;gap:8px"></div>
+</header>
+
+<div class="cwrap">
+<nav class="cside" aria-label="Course"></nav>
+
+<main class="cmain">
+
+  <div class="lhead">
+    <div><div class="kicker">Lecture 5 · Chapter 2 (2.5–2.6)</div><h1>Limits at Infinity &amp; Continuity</h1></div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="notes-intro"><h2>Key notes</h2><span>Only from the lecture slides + Section 5 · limits at ±∞, horizontal asymptotes, continuity checklist, root intervals &amp; Intermediate Value Theorem · solved Section 5</span></div>
+
+  <!-- 1 ─────────────────────────────── -->
+  <section class="topic" id="t-inf">
+    <h2><span class="tn">01</span>Limits at infinity &amp; horizontal asymptotes</h2>
+    <span class="src">Slides 3–14 · Section 5 p. 1–3</span>
+    <ul class="pts">
+      <li>If $\lim_{x \to \infty} f(x) = L$ or $\lim_{x \to -\infty} f(x) = M$, the horizontal line $y = L$ (or $y = M$) is a <b>horizontal asymptote</b> (slide 4).</li>
+      <li><b>Key rule (Theorem 2.6, slide 7):</b> for any $n &gt; 0$, $\lim_{x\to\pm\infty} \dfrac{c}{x^n} = 0$. For a polynomial $p(x)$, end behavior is controlled solely by its <b>leading term</b> $a_n x^n$ (remember the sign of $a_n$!).</li>
+      <li><b>Rational functions $f(x) = p(x)/q(x)$ (Theorem 2.7, slide 12):</b>
+        $\deg p &lt; \deg q \implies \lim = 0$ (HA $y = 0$);
+        $\deg p = \deg q \implies \lim = \dfrac{a_m}{b_n}$ (ratio of leading coefficients);
+        $\deg p &gt; \deg q \implies \lim = \pm\infty$ (no HA).</li>
+      <li><b>Even-root trap as $x \to -\infty$ (slides 13–14):</b> $\sqrt{x^6} = |x^3|$, which equals $+x^3$ for $x &gt; 0$ and <b>$-x^3$</b> for $x &lt; 0$!</li>
+    </ul>
+
+    <details class="ex"><summary><span class="ex-n">Slide 13–14</span>Example 5: two horizontal asymptotes for $\dfrac{10x^3 - 3x^2 + 8}{\sqrt{25x^6 + x^4 + 2}}$</summary><div class="ex-body">
+      <p>As $x \to +\infty$, divide by $x^3 = +\sqrt{x^6}$: limit $= \dfrac{10}{\sqrt{25}} = 2$.</p>
+      <p>As $x \to -\infty$, divide by $-x^3 = +\sqrt{x^6}$: limit $= \dfrac{-10}{\sqrt{25}} = -2$.</p>
+      <p>So the graph has <b>two</b> horizontal asymptotes: $y = 2$ and $y = -2$.</p>
+    </div></details>
+
+    <div class="qc" data-title="Topic 1">
+      <div class="qc-q"><p>What is the horizontal asymptote of $f(x) = \dfrac{40x^4 + 4x^2 - 1}{10x^4 + 8x^2 + 1}$ (slide 10)?</p><ol>
+        <li data-why="Degrees are equal (both 4), so take the ratio of leading coefficients 40/10 = 4.">$y = 0$</li>
+        <li data-ok data-why="deg(num) = deg(den) = 4 ⇒ HA is y = 40/10 = 4.">$y = 4$</li>
+        <li data-why="A horizontal asymptote exists whenever deg(num) ≤ deg(den).">No horizontal asymptote</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 2 ─────────────────────────────── -->
+  <section class="topic" id="t-cont">
+    <h2><span class="tn">02</span>Continuity at a point &amp; discontinuities</h2>
+    <span class="src">Slides 15–24 · Section 5 p. 4–5</span>
+    <ul class="pts">
+      <li><b>Continuity checklist at $x = a$ (slide 16):</b> all three must hold — <b>(1)</b> $f(a)$ is defined, <b>(2)</b> $\lim_{x \to a} f(x)$ exists, and <b>(3)</b> $\lim_{x \to a} f(x) = f(a)$.</li>
+      <li><b>Three types of discontinuity (slide 18):</b>
+        <b>Removable</b> (hole: $f(a)$ undefined or $\lim f(x) \ne f(a)$);
+        <b>Jump</b> ($\lim_{x\to a^-} f(x) \ne \lim_{x\to a^+} f(x)$);
+        <b>Infinite</b> ($\lim_{x\to a} f(x) = \pm\infty$).</li>
+      <li>Polynomials are continuous on $\mathbb{R}$; rational functions $p/q$ are continuous wherever $q(x) \ne 0$; trig functions are continuous on their domains; compositions of continuous functions are continuous (Theorems 2.9–2.11).</li>
+    </ul>
+
+    <div class="qc" data-title="Topic 2">
+      <div class="qc-q"><p>For $f(x) = \dfrac{x^2 - 1}{x - 1}$ ($x \ne 1$) with $f(1) = 3$ (Section 5 p. 4), what happens at $x = 1$?</p><ol>
+        <li data-why="lim_{x→1} (x+1) = 2 ≠ f(1) = 3, so condition (3) fails.">Continuous at $x = 1$</li>
+        <li data-ok data-why="Both f(1) = 3 and lim = 2 exist, but 2 ≠ 3 → removable discontinuity.">Removable discontinuity ($\lim = 2 \ne f(1) = 3$)</li>
+        <li data-why="Left and right limits both equal 2, so it is not a jump.">Jump discontinuity</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 3 ─────────────────────────────── -->
+  <section class="topic" id="t-int">
+    <h2><span class="tn">03</span>Continuity on intervals &amp; roots</h2>
+    <span class="src">Slides 25–31 · Section 5 p. 5–7</span>
+    <ul class="pts">
+      <li>A function is continuous on $[a, b]$ if it is continuous on $(a, b)$, <b>right-continuous</b> at $a$ ($\lim_{x\to a^+} f(x) = f(a)$), and <b>left-continuous</b> at $b$ ($\lim_{x\to b^-} f(x) = f(b)$) (slides 25–26).</li>
+      <li><b>Roots (Theorem 2.13, slide 28):</b> for $[f(x)]^{1/n}$, if $n$ is <b>odd</b>, it is continuous wherever $f$ is continuous; if $n$ is <b>even</b>, it is continuous where $f(x) &gt; 0$ (plus one-sided checks at endpoints where $f(x) = 0$, e.g., $\sqrt{9-x^2}$ on $[-3, 3]$).</li>
+    </ul>
+
+    <div class="qc" data-title="Topic 3">
+      <div class="qc-q"><p>Where is $g(x) = \sqrt{9 - x^2}$ continuous (slide 29)?</p><ol>
+        <li data-why="At x = ±3, one-sided limits equal g(±3) = 0, so the endpoints ARE included.">$(-3, 3)$</li>
+        <li data-ok data-why="9 − x² ≥ 0 on [−3, 3], continuous on (−3, 3) and one-sided continuous at ±3."> $[-3, 3]$</li>
+        <li data-why="For |x| > 3, 9 − x² is negative under an even root.">$\mathbb{R}$</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 4 ─────────────────────────────── -->
+  <section class="topic" id="t-ivt">
+    <h2><span class="tn">04</span>Intermediate Value Theorem (IVT)</h2>
+    <span class="src">Slides 32–33 · Section 5 p. 8</span>
+    <ul class="pts">
+      <li><b>Theorem 2.16 (IVT):</b> if $f$ is <b>continuous on $[a, b]$</b> and $L$ lies strictly between $f(a)$ and $f(b)$, then $f(c) = L$ for at least one $c \in (a, b)$.</li>
+      <li><b>Root-finding check:</b> if $f$ is continuous on $[a, b]$ and $f(a), f(b)$ have <b>opposite signs</b> ($0$ lies between them), then $f(x) = 0$ has at least one root in $(a, b)$.</li>
+    </ul>
+
+    <details class="ex"><summary><span class="ex-n">Slide 33</span>Show $f(x) = x^5 + 2x^4 - 6x^3 + 2x - 3$ has 3 zeros in $[-4, 2]$</summary><div class="ex-body">
+      <p>$f$ is a polynomial (continuous on $\mathbb{R}$). Evaluate at integers: $f(-4)=-139,\; f(-3)=72,\; f(-1)=2,\; f(0)=-3,\; f(1)=-4,\; f(2)=17$.</p>
+      <p>Three sign changes $\implies$ at least one zero in each of $(-4, -3)$, $(-1, 0)$, and $(1, 2)$.</p>
+    </div></details>
+
+    <div class="qc" data-title="Topic 4">
+      <div class="qc-q"><p>For $f(x) = 2x^3 + x - 2$ on $[-1, 1]$ (Section 5 p. 8), $f(-1) = -5$ and $f(1) = 1$. What does IVT guarantee?</p><ol>
+        <li data-ok data-why="f is continuous on [−1, 1] and f(−1) = −5 < 0 < 1 = f(1), so f(c) = 0 for some c ∈ (−1, 1).">At least one root $c \in (-1, 1)$ with $f(c) = 0$</li>
+        <li data-why="IVT guarantees at least one root, not necessarily x = 0 (here f(0) = −2).">$f(0) = 0$</li>
+        <li data-why="Polynomials are continuous everywhere, so IVT applies.">IVT does not apply</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 5 ─────────────────────────────── -->
+  <section class="topic" id="t-section">
+    <h2><span class="tn">05</span>Section 5 · step by step</h2>
+    <span class="src">Section 5 · 5 problem sets (pages 2–8)</span>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">S5.1</span><div>
+      <p><b>[1] Limits at infinity (p. 2):</b> (1) $\lim_{x\to\infty}\frac{4x^2+2x+3}{x^2+3}$, (2) $\lim_{x\to\infty}(5+\frac{1}{x}+\frac{10}{x^2})$, (3) $\lim_{x\to\infty}\frac{\cos x}{x^2}$, (4) $\lim_{x\to -\infty} 3x^{11}$, (5) $\lim_{x\to\infty}(3x^{12}-9x^7)$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(1)</b> Leading ratio $4/1 =$ <span class="ans">4</span> · <b>(2)</b> $5 + 0 + 0 =$ <span class="ans">5</span></li>
+        <li><b>(3)</b> Squeeze: $-\frac{1}{x^2} \le \frac{\cos x}{x^2} \le \frac{1}{x^2} \implies$ <span class="ans">0</span></li>
+        <li><b>(4)</b> Odd power at $-\infty \implies$ <span class="ans">−∞</span> · <b>(5)</b> Leading term $3x^{12} \implies$ <span class="ans">+∞</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">S5.2</span><div>
+      <p><b>[2] Horizontal asymptotes (p. 3):</b> find the HA (if any) of (1) $f(x) = \dfrac{3x^2 - 7}{x^2 + 5x}$ and (2) $f(x) = \dfrac{40x^5 + x^2}{16x^4 + 2x}$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(1)</b> Equal degrees ($2 = 2$): $\lim_{x\to\pm\infty} f(x) = 3/1 = 3 \implies$ <span class="ans">HA: y = 3</span></li>
+        <li><b>(2)</b> $\deg(N)=5 &gt; \deg(D)=4$: $\lim_{x\to+\infty} = +\infty$, $\lim_{x\to-\infty} = -\infty \implies$ <span class="ans">No HA</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">S5.3</span><div>
+      <p><b>[3] Continuity at a point (p. 4):</b> test (1) $\frac{2x^2+3x+1}{x^2+5x}$ at $a=5$; (2) $\frac{x^2-1}{x-1}$ ($x\ne 1$), $3$ ($x=1$) at $a=1$; (3) $\frac{x^2-x-2}{x-2}$ ($x\ne 2$), $3$ ($x=2$) at $a=2$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(1)</b> $f(5) = \lim_{x\to 5} f(x) = \frac{66}{50} \implies$ <span class="ans">continuous at x = 5</span></li>
+        <li><b>(2)</b> $f(1) = 3$ vs. $\lim_{x\to 1}(x+1) = 2 \implies 2 \ne 3 \implies$ <span class="ans">not continuous at x = 1</span></li>
+        <li><b>(3)</b> $f(2) = 3$ and $\lim_{x\to 2}\frac{(x-2)(x+1)}{x-2} = 3 \implies$ <span class="ans">continuous at x = 2</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">S5.4</span><div>
+      <p><b>[4] Continuity intervals &amp; roots (p. 5–7):</b> (1) $4x^5-3x^2+1$; (2) $\frac{x^5+6x+17}{x^2-9}$; (3) $\lim_{x\to\pi/2}\frac{\sin x - 1}{\sqrt{\sin x}-1}$ &amp; interval; (4) $\sqrt{2x^2-16}$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(1)</b> Polynomial $\implies$ <span class="ans">ℝ</span> · <b>(2)</b> $x^2-9 \ne 0 \implies$ <span class="ans">ℝ − {−3, 3}</span></li>
+        <li><b>(3)</b> Factor $\frac{(\sqrt{\sin x}-1)(\sqrt{\sin x}+1)}{\sqrt{\sin x}-1} \to \sqrt{1}+1 =$ <span class="ans">2</span>; continuous where $\sin x \ge 0$ and $\sin x \ne 1$: <span class="ans">[2kπ, π/2+2kπ) ∪ (π/2+2kπ, (2k+1)π]</span></li>
+        <li><b>(4)</b> $2x^2 - 16 \ge 0 \implies |x| \ge 2\sqrt{2}$ (plus one-sided checks at $\pm 2\sqrt{2}$) $\implies$ <span class="ans">(−∞, −2√2] ∪ [2√2, ∞)</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">S5.5</span><div>
+      <p><b>[5] Intermediate Value Theorem (p. 8):</b> show $2x^3 + x - 2 = 0$ has a solution in $(-1, 1)$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Let $f(x) = 2x^3 + x - 2$ (polynomial $\implies$ continuous on $[-1, 1]$).</li>
+        <li>$f(-1) = -5 &lt; 0$ and $f(1) = 1 &gt; 0$. Since $0 \in (-5, 1)$, by IVT there is a root $c \in (-1, 1)$. <span class="ans">Proved by IVT</span></li>
+      </ol></details>
+    </div></div></div>
+
+  </section>
+
+</main>
+</div>
+
+</body>
+</html>
