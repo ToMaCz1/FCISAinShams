@@ -4452,6 +4452,109 @@
     };
   };
 
+  /* ---------- pmfToCdf (P&S Lecture 5): stacking PMF bars (1/7, 4/7, 2/7) into the CDF staircase F(x) ---------- */
+  Anim.pmfToCdf = function(cv, o){
+    const P = [1 / 7, 4 / 7, 2 / 7], CF = [1 / 7, 5 / 7, 1];
+    const CAP = [
+      'Start with the discrete PMF (Slide 18): f(0) = 1/7, f(1) = 4/7, f(2) = 2/7 (total = 1)',
+      'At x = 0, accumulate the first bar: F(0) = P(X ≤ 0) = 1/7',
+      'At x = 1, add f(1) = 4/7 on top: F(1) = 1/7 + 4/7 = 5/7',
+      'At x = 2, add f(2) = 2/7: F(2) = 5/7 + 2/7 = 1 — every CDF climbs from 0 to 1'
+    ];
+    const SEG = [
+      { k: 'stop', d: 3.2, i: 0, s: 0 },
+      { k: 's1', d: 0.9 }, { k: 'stop', d: 3.2, i: 1, s: 1 },
+      { k: 's2', d: 0.9 }, { k: 'stop', d: 3.4, i: 2, s: 2 },
+      { k: 's3', d: 0.9 }, { k: 'stop', d: 4.0, i: 3, s: 3 },
+      { k: 'fade', d: 0.7, s: 3 }
+    ];
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0);
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg, u] = findSeg(SEG, t), idx = SEG.indexOf(seg), narrow = w < 560;
+      const step = seg.k === 's1' ? 1 : seg.k === 's2' ? 2 : seg.k === 's3' ? 3 : seg.s;
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      g.globalAlpha = seg.k === 'fade' ? 1 - u : 1;
+
+      const base = h - 50, maxH = h - 118, bw = narrow ? 44 : 62, gap = narrow ? 28 : 54;
+      const x0 = w / 2 - (3 * bw + 2 * gap) / 2;
+      g.strokeStyle = C.soft; g.lineWidth = 1.5;
+      g.beginPath(); g.moveTo(x0 - 24, base); g.lineTo(x0 + 3 * bw + 2 * gap + 24, base); g.stroke();
+
+      // 1.0 reference line
+      g.save(); g.setLineDash([4, 4]); g.strokeStyle = 'rgba(196,205,215,.3)';
+      g.beginPath(); g.moveTo(x0 - 24, base - maxH); g.lineTo(x0 + 3 * bw + 2 * gap + 24, base - maxH); g.stroke(); g.restore();
+      txt(g, '1.0', x0 - 28, base - maxH + 4, C.muted, 10, 'right', false, MONO);
+
+      const labs = ['1/7', '4/7', '2/7'], cLabs = ['1/7', '5/7', '7/7 = 1'];
+      for (let i = 0; i < 3; i++){
+        const bx = x0 + i * (bw + gap), hP = P[i] * maxH;
+        // white PMF bar
+        g.fillStyle = 'rgba(196,205,215,.22)'; g.strokeStyle = C.ink; g.lineWidth = 1.8;
+        g.fillRect(bx, base - hP, bw, hP); g.strokeRect(bx, base - hP, bw, hP);
+        txt(g, `x = ${i}`, bx + bw / 2, base + 17, C.muted, 11, 'center', false, MONO);
+        if (step <= i) txt(g, labs[i], bx + bw / 2, base - hP - 7, C.ink, 11, 'center', true, MONO);
+
+        // red CDF step bar if reached
+        if (step > i){
+          const hC = CF[i] * maxH;
+          g.save(); g.strokeStyle = C.red; g.lineWidth = 3;
+          g.beginPath(); g.moveTo(bx - 6, base - hC); g.lineTo(bx + bw + (i < 2 ? gap : 12), base - hC); g.stroke();
+          g.fillStyle = C.red; g.beginPath(); g.arc(bx, base - hC, 5, 0, 7); g.fill(); g.restore();
+          txt(g, `F(${i})=${cLabs[i]}`, bx + bw / 2, base - hC - 9, C.red, narrow ? 10 : 11, 'center', true, MONO);
+        }
+      }
+
+      g.globalAlpha = 1;
+      const stops = SEG.filter(s => s.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, narrow ? 'PMF → CDF' : 'building the CDF staircase F(x)', si >= 0 ? `0${si + 1} / 0${stops.length}` : '', t / TOTAL, '');
+      if (seg.k === 'stop') keyCard(g, w, CAP[seg.i]);
+    };
+  };
+
+  /* ---------- pdfArea (P&S Lecture 5): interactive continuous PDF area ∫_a^b f(x) dx = F(b) − F(a) ---------- */
+  Lab.pdfArea = function(el, o){
+    const PRESETS = [
+      { label: 'f(x) = x²/3 on (−1, 2) · Slide 26', dom: [-1, 2], ymax: 1.5, a0: 0, b0: 1, fn: x => x * x / 3, cdf: x => (x * x * x + 1) / 9, note: 'Slide 26–27: ∫₀¹ (x²/3) dx = [x³/9]₀¹ = 1/9 ≈ 0.1111. Total area on (−1, 2) is (8 − (−1))/9 = 1.' },
+      { label: 'f(x) = 3x² on (0, 1) · Slide 34', dom: [0, 1], ymax: 3.3, a0: 0.2, b0: 0.8, fn: x => 3 * x * x, cdf: x => x * x * x, note: 'Notice f(1) = 3 > 1! A continuous PDF can exceed 1 — only its TOTAL AREA ∫₀¹ 3x² dx = 1 must equal 1.' }
+    ];
+    let pi = 0;
+    const q = shell(el, `<div class="choices">${PRESETS.map((p, i) => `<button class="ghost" type="button" data-p="${i}">${p.label}</button>`).join('')}</div>
+      <canvas width="900" height="270" data-minh="220"></canvas>
+      <div class="ctrls">${slider('a', 'lower bound a', -1, 2, 0.1, 0)}${slider('b', 'upper bound b', -1, 2, 0.1, 1)}</div>
+      <div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>`);
+    const cv = q('canvas'), sa = q('[data-k=a]'), sb = q('[data-k=b]');
+    function setP(i){ pi = i; const p = PRESETS[i]; sa.min = sb.min = p.dom[0]; sa.max = sb.max = p.dom[1]; sa.step = sb.step = 0.05; sa.value = p.a0; sb.value = p.b0; }
+    el.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { setP(+b.dataset.p); draw(); });
+    function draw(){
+      const p = PRESETS[pi];
+      el.querySelectorAll('[data-p]').forEach(b => b.classList.toggle('on', +b.dataset.p === pi));
+      const a = Math.min(+sa.value, +sb.value), b = Math.max(+sa.value, +sb.value);
+      q('[data-o=a]').textContent = (+sa.value).toFixed(2); q('[data-o=b]').textContent = (+sb.value).toFixed(2);
+      const [g, w, h] = fit(cv); g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      const L = 42, R = w - 20, T = 20, B = h - 30, [xa, xb] = p.dom;
+      const PX = x => L + (R - L) * (x - xa) / (xb - xa), PY = y => B - (B - T) * y / p.ymax;
+      g.strokeStyle = C.soft; g.lineWidth = 1.5;
+      g.beginPath(); g.moveTo(L, B); g.lineTo(R, B); g.moveTo(L, T); g.lineTo(L, B); g.stroke();
+
+      // shaded area between a and b
+      g.fillStyle = 'rgba(231,119,111,.32)'; g.beginPath(); g.moveTo(PX(a), B);
+      for (let i = 0; i <= 100; i++){ const x = a + (b - a) * i / 100; g.lineTo(PX(x), PY(p.fn(x))); }
+      g.lineTo(PX(b), B); g.closePath(); g.fill();
+
+      // PDF curve
+      g.strokeStyle = C.ink; g.lineWidth = 2.5; g.beginPath();
+      for (let i = 0; i <= 140; i++){ const x = xa + (xb - xa) * i / 140; i ? g.lineTo(PX(x), PY(p.fn(x))) : g.moveTo(PX(x), PY(p.fn(x))); }
+      g.stroke();
+
+      txt(g, String(xa), PX(xa), B + 15, C.muted, 10, 'center', false, MONO);
+      txt(g, String(xb), PX(xb), B + 15, C.muted, 10, 'center', false, MONO);
+      const prob = p.cdf(b) - p.cdf(a);
+      q('.readout').innerHTML = `<div><b>interval</b>[${a.toFixed(2)}, ${b.toFixed(2)}]</div><div><b>F(b) − F(a)</b>${p.cdf(b).toFixed(4)} − ${p.cdf(a).toFixed(4)}</div><div><b>P(a &lt; X &lt; b)</b><span style="color:${C.red}">${prob.toFixed(4)}</span></div>`;
+      q('[data-verdict]').innerHTML = `<span class="tag">AREA = PROBABILITY</span><div>${p.note}</div>`;
+    }
+    setP(0); el.addEventListener('input', draw); addEventListener('resize', draw); draw();
+  };
+
   /* ---------- functionMachine: each input gets exactly one output ---------- */
   Anim.functionMachine = function(cv, o){
     const IN = {m2:{v:'−2', o:0, out:'4', oo:0}, p2:{v:'2', o:1, out:'4', oo:0}, p3:{v:'3', o:2, out:'9', oo:1}}, GI = 3;
@@ -4823,7 +4926,7 @@
     };
   };
 
-  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, permVsComb:290, additiveRule:290, condShrink:270, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, chainPeel:310, mvtParallel:310, concavityInflect:310, lhopitalZoom:310, frictionBars:310, binaryDivision:290, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
+  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, permVsComb:290, additiveRule:290, condShrink:270, pmfToCdf:290, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, chainPeel:310, mvtParallel:310, concavityInflect:310, lhopitalZoom:310, frictionBars:310, binaryDivision:290, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
   Anim.mount = function(box, name, opts, extra){
     const hd = document.createElement('div'); hd.className = 'anim-head';
     hd.innerHTML = (box.dataset.title ? '<b>' + box.dataset.title + '</b>' : '') + (box.dataset.what ? '<span>' + box.dataset.what + '</span>' : '');

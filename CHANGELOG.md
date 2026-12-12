@@ -2,6 +2,13 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · P&S Lecture 5 · Live animation & practical backfill (2026-12-12)
+**Why:** Adds `Anim.pmfToCdf` and `Lab.pdfArea` to P&S Lecture 5 (Random Variables & Probability Distributions).
+- **New showreel animation `Anim.pmfToCdf`** (Topic 02): stacks Slide 18's PMF bars ($1/7, 4/7, 2/7$) into the cumulative staircase $F(x)$ climbing to $1$.
+- **New hands-on practical `Lab.pdfArea`** (Topic 03 · `PRACTICAL 1`): interactive area explorer for $f(x) = x^2/3$ (Slide 26) and $f(x) = 3x^2$ (Slide 34).
+
+**What to check:** https://fcis-ultimate.github.io/ps/lecture-05/ — watch `Anim.pmfToCdf`, open Practical 1, and check 375 px mobile layout.
+
 ## `main` · P&S Lecture 4 · Live animation backfill (2026-12-12)
 **Why:** Adds `Anim.condShrink` to P&S Lecture 4 alongside its existing `Lab.bayesTree` practical.
 - **New showreel animation `Anim.condShrink`** (Topic 01): animates Slide 9's employment table ($900 \to 600$ Employed, $460$ Male) to show why $P(M \mid E) = 460/600$.

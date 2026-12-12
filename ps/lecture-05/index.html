@@ -64,11 +64,16 @@
   <section class="topic" id="t-pmf">
     <h2><span class="tn">02</span>Discrete probability distributions (PMF)</h2>
     <span class="src">Slides 15–16, 18–25</span>
-    <ul class="pts">
-      <li>For a discrete r.v. $X$, $f(x) = P(X = x)$ is the <b>probability mass function (PMF)</b>.</li>
-      <li><b>Two validity conditions</b> (slide 16): (1) $0 \le f(x) \le 1$ for every $x$, and (2) $\displaystyle\sum_x f(x) = 1$.</li>
-    </ul>
-    <div class="eq"><div class="lbl">Discrete PMF (slide 16)</div>$$0 \le f(x) \le 1, \qquad \sum_x f(x) = 1, \qquad P(X = x) = f(x)$$</div>
+    <div class="pair">
+      <div>
+        <ul class="pts">
+          <li>For a discrete r.v. $X$, $f(x) = P(X = x)$ is the <b>probability mass function (PMF)</b>.</li>
+          <li><b>Two validity conditions</b> (slide 16): (1) $0 \le f(x) \le 1$ for every $x$, and (2) $\displaystyle\sum_x f(x) = 1$.</li>
+        </ul>
+        <div class="eq"><div class="lbl">Discrete PMF (slide 16)</div>$$0 \le f(x) \le 1, \qquad \sum_x f(x) = 1, \qquad P(X = x) = f(x)$$</div>
+      </div>
+      <figure><div data-anim="pmfToCdf" data-title="From PMF bars to the CDF staircase F(x)" data-what="Watch Slide 18's PMF bars (1/7, 4/7, 2/7) stack left-to-right into the red cumulative staircase F(x) = P(X ≤ x), climbing from 0 to 1."></div><figcaption>white bars = PMF f(x) · red steps = CDF F(x)</figcaption></figure>
+    </div>
     <details class="more"><summary>Slides 18–25: worked PMF examples (urn balls, 3 helmets, 20 laptops, finding c)</summary><div class="in">
       <ol class="steps">
         <li><b>2 balls without replacement from 4R, 3B</b> ($Y$ = red balls, slide 18): $f(0) = \tfrac{1}{7}$, $f(1) = \tfrac{4}{7}$, $f(2) = \tfrac{2}{7}$ (sum $= 1$).</li>
@@ -94,6 +99,7 @@
       <li>For a continuous r.v. $X$, probabilities are <b>areas under the curve</b> of the <b>probability density function (PDF)</b> $f(x)$:</li>
     </ul>
     <div class="eq"><div class="lbl">Continuous PDF (slide 17)</div>$$f(x) \ge 0, \qquad \int_{-\infty}^{\infty} f(x)\,dx = 1, \qquad P(a < X < b) = \int_a^b f(x)\,dx$$</div>
+    <div data-lab="pdfArea" data-num="1" data-title="Continuous PDF Area Explorer" data-what="Drag bounds a and b on Slide 26's f(x) = x²/3 or Slide 34's f(x) = 3x² to see probability as shaded area ∫ f(x) dx = F(b) − F(a)." data-predict="For f(x) = x²/3 on (−1, 2), what is the area P(0 < X < 1)?" data-reveal="F(1) − F(0) = 2/9 − 1/9 = 1/9 ≈ 0.1111." data-opts="{}"></div>
     <div class="note rev" data-kind="Possible error in source" data-where="Slide 17 & Section 6 page 1">Both slide 17 and Section 6 page 1 write $0 \le f(x) \le 1$ for a continuous PDF; the true condition is $f(x) \ge 0$ (a density can exceed 1 on a narrow interval, like $f(x) = 3x^2$ on $(0,1)$ reaching $3$ on slide 34 — only the <i>integral</i> must equal 1).</div>
     <details class="more"><summary>Slides 26–29: temperature error f(x) = x²/3 &amp; DOE bid constant b</summary><div class="in">
       <ol class="steps">
