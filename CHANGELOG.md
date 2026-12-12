@@ -2,6 +2,14 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · P&S Lecture 8 (Normal Distribution) (2026-12-12)
+**Why:** Next P&S lecture in sequence. Covers Ch. 6 (normal curve $N(x; \mu, \sigma)$, $Z$-score standardisation, $Z$-table rules, reverse lookup, and all 7 worked slide questions).
+- **New page `ps/lecture-08/`**, course layout: 4 topics (normal curve · standardising to $Z$ · reverse lookup · worked applications). 3 quick checks, 7 worked slide questions (no tutorial sheet in Drive).
+- **New interactive practical `normalCurve`** in `assets/labs.js`: sliders for $\mu, \sigma, a, b$ draw the bell curve, shade $P(a < X < b)$ in red, and compute $z_1, z_2$, left/right tails, and interval probability live (white/red/grey palette, no amber).
+- `ps/course.js`, `ps/glossary.js` (+3 terms), and `assets/catalog.js` updated.
+
+**What to check:** https://fcis-ultimate.github.io/ps/lecture-08/?review=1 — drag the $\mu, \sigma, a, b$ sliders in the Normal Curve Explorer, answer a quick check, and check the mobile layout.
+
 ## `main` · P&S Lecture 7 (Some Discrete Probability Distributions) + Section 8 (2026-12-12)
 **Why:** Next P&S lecture in sequence. Covers Ch. 5 (Bernoulli process &amp; distribution, Binomial distribution, Poisson distribution &amp; process) and solves Section 8.
 - **New page `ps/lecture-07/`**, course layout: 3 lecture topics (Bernoulli · Binomial · Poisson &amp; Poisson process) + **Section 8 (12 exercises)** solved step by step. 3 quick checks.

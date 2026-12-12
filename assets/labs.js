@@ -2208,6 +2208,63 @@
     el.addEventListener('input', draw); addEventListener('resize', draw); draw();
   };
 
+  /* normalCurve practical (P&S Lecture 8): interactive N(μ, σ) bell curve with z-scores and shaded area P(a < X < b) (white/red/grey, no amber). */
+  Lab.normalCurve = function(el, o){
+    const q = shell(el, `<canvas width="900" height="290" data-minh="230"></canvas><div class="ctrls">
+      ${slider('mu', 'mean μ', 20, 80, 5, o.mu ?? 50)}${slider('sd', 'std dev σ', 4, 20, 1, o.sd ?? 10)}
+      ${slider('a', 'lower bound a', 0, 100, 1, o.a ?? 45)}${slider('b', 'upper bound b', 0, 100, 1, o.b ?? 62)}</div>
+      <div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>`);
+    const cv = q('canvas');
+    function erf(x){
+      const s = x < 0 ? -1 : 1; x = Math.abs(x);
+      const t = 1 / (1 + .3275911 * x);
+      const y = 1 - (((((1.061405429*t - 1.453152027)*t) + 1.421413741)*t - .284496736)*t + .254829592)*t * Math.exp(-x*x);
+      return s * y;
+    }
+    const phi = z => .5 * (1 + erf(z / Math.SQRT2));
+    const pdf = (x, mu, sd) => Math.exp(-.5 * Math.pow((x - mu) / sd, 2)) / (sd * Math.sqrt(2 * Math.PI));
+    function draw(){
+      const mu = +q('[data-k=mu]').value, sd = +q('[data-k=sd]').value;
+      let a = +q('[data-k=a]').value, b = +q('[data-k=b]').value;
+      if (a > b){ const tmp = a; a = b; b = tmp; }
+      q('[data-o=mu]').textContent = mu; q('[data-o=sd]').textContent = sd;
+      q('[data-o=a]').textContent = a; q('[data-o=b]').textContent = b;
+      const z1 = (a - mu) / sd, z2 = (b - mu) / sd;
+      const p1 = phi(z1), p2 = phi(z2), pMid = Math.max(0, p2 - p1);
+      const [g, w, h] = fit(cv); g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      const L = 34, R = w - 24, T = 28, B = h - 38, pw = R - L, ph = B - T;
+      const xmin = 0, xmax = 100, peak = pdf(mu, mu, sd), ymax = Math.max(peak, 1 / (6 * Math.sqrt(2 * Math.PI))) * 1.12;
+      const X = x => L + ((x - xmin) / (xmax - xmin)) * pw;
+      const Y = y => B - (y / ymax) * ph;
+      // shaded region [a, b]
+      g.fillStyle = 'rgba(231,119,111,.28)'; g.beginPath(); g.moveTo(X(a), B);
+      for (let i = 0; i <= 120; i++){ const x = a + (b - a) * (i / 120); g.lineTo(X(x), Y(pdf(x, mu, sd))); }
+      g.lineTo(X(b), B); g.closePath(); g.fill();
+      // axis
+      g.strokeStyle = C.soft; g.lineWidth = 1.5; g.beginPath(); g.moveTo(L, B); g.lineTo(R, B); g.stroke();
+      for (let x = 0; x <= 100; x += 20){ txt(g, String(x), X(x), B + 18, C.muted, 10, 'center', false, MONO); }
+      // bell curve
+      g.strokeStyle = C.ink; g.lineWidth = 2.4; g.beginPath();
+      for (let i = 0; i <= 200; i++){ const x = xmin + (xmax - xmin) * (i / 200), px = X(x), py = Y(pdf(x, mu, sd)); i ? g.lineTo(px, py) : g.moveTo(px, py); }
+      g.stroke();
+      // mean dashed line
+      g.save(); g.strokeStyle = C.ink; g.lineWidth = 1.4; g.setLineDash([5, 4]);
+      g.beginPath(); g.moveTo(X(mu), T); g.lineTo(X(mu), B); g.stroke(); g.restore();
+      txt(g, `μ = ${mu}`, X(mu), T - 8, C.ink, 11, 'center', true, MONO);
+      // boundary lines a and b
+      [a, b].forEach((val, idx) => {
+        const px = X(val), py = Y(pdf(val, mu, sd));
+        g.strokeStyle = C.red; g.lineWidth = 1.8; g.beginPath(); g.moveTo(px, B); g.lineTo(px, py); g.stroke();
+        txt(g, idx === 0 ? `a=${val}` : `b=${val}`, px, B + 30, C.red, 10, 'center', true, MONO);
+      });
+      q('.readout').innerHTML = `<div><b>z<sub>1</sub> = (a−μ)/σ</b>${z1.toFixed(2)}</div><div><b>z<sub>2</sub> = (b−μ)/σ</b>${z2.toFixed(2)}</div>`
+        + `<div><b>P(X &lt; a)</b>${p1.toFixed(4)}</div><div><b>P(X &lt; b)</b>${p2.toFixed(4)}</div>`
+        + `<div><b>P(a &lt; X &lt; b)</b><span style="color:${C.red}">${pMid.toFixed(4)}</span></div><div><b>P(X &gt; b)</b>${(1 - p2).toFixed(4)}</div>`;
+      q('[data-verdict]').innerHTML = `<span class="tag">RESULT</span><div>Standardise: z<sub>1</sub> = (${a} − ${mu})/${sd} = <b>${z1.toFixed(2)}</b>, z<sub>2</sub> = (${b} − ${mu})/${sd} = <b>${z2.toFixed(2)}</b>. Shaded area: P(${a} &lt; X &lt; ${b}) = P(Z &lt; ${z2.toFixed(2)}) − P(Z &lt; ${z1.toFixed(2)}) = ${p2.toFixed(4)} − ${p1.toFixed(4)} = <b>${pMid.toFixed(4)}</b>.</div>`;
+    }
+    el.addEventListener('input', draw); addEventListener('resize', draw); draw();
+  };
+
   /* ================= Calculus 1 ================= */
   const cfn = (src, arg) => { try { const f = new Function(arg, 'return ' + src); return v => { try { const r = f(v); return typeof r === 'number' ? r : NaN; } catch(e){ return NaN; } }; } catch(e){ return () => NaN; } };
   const niceStep = span => span > 40 ? 10 : span > 20 ? 5 : span > 10 ? 2 : 1;

@@ -71,5 +71,9 @@ window.GLOSSARY = { terms: [
   { en:['Poisson process'], ar:'عملية بواسون', sym:'\\frac{e^{-\\lambda t}(\\lambda t)^x}{x!}' },
   { en:['success'], ar:'نجاح', sym:'p' },
   { en:['failure'], ar:'فشل', sym:'q = 1 - p' },
-  { en:['rate','average rate'], ar:'معدل الحدوث', sym:'\\lambda' }
+  { en:['rate','average rate'], ar:'معدل الحدوث', sym:'\\lambda' },
+  /* ---- Lecture 8 · Normal Distribution ---- */
+  { en:['normal distribution','normal curve'], ar:'التوزيع الطبيعي', sym:'N(x; \\mu, \\sigma)' },
+  { en:['standard normal distribution','standard normal'], ar:'التوزيع الطبيعي القياسي', sym:'Z \\sim N(0, 1)' },
+  { en:['Z-score','standardise','standardising'], ar:'الدرجة المعيارية', sym:'z = \\frac{x - \\mu}{\\sigma}' }
 ] };
