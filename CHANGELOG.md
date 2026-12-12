@@ -2,6 +2,13 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · P&S Lecture 10 · Live animation & practical backfill (2026-12-12)
+**Why:** Completes visual backfills across **all 10 P&S lectures (L1–L10)** — meaning Physics 1 (L1–L9), Calculus 1 (L1–L9), P&S (L1–L10), and Intro to CS (L1–L2) all meet the ≥1 animation + ≥1 practical requirement!
+- **New showreel animation `Anim.marginalSum`** (Topic 02): sums Slide 8–18's ballpoint pens joint table across rows for $g(x)$, down columns for $h(y)$, and tests independence at cell $(2, 2)$.
+- **New hands-on practical `Lab.jointTableLab`** (Topic 02 · `PRACTICAL 1`): toggle independent vs. dependent $2 \times 2$ tables and click any cell $(x, y)$ to inspect $f(y \mid x)$ and $g(x)h(y)$.
+
+**What to check:** https://fcis-ultimate.github.io/ps/lecture-10/ — watch `Anim.marginalSum`, open Practical 1, and check 375 px mobile layout.
+
 ## `main` · P&S Lecture 9 · Live animation & practical backfill (2026-12-12)
 **Why:** Adds `Anim.memorylessExp` and `Lab.unifExpLab` to P&S Lecture 9 (Uniform & Exponential Distributions).
 - **New showreel animation `Anim.memorylessExp`** (Topic 03): slices off $[0, 1]$ from $\text{Exp}(1)$ and rescales the remaining tail back onto the original $e^{-x}$ curve to show the memoryless property visually.

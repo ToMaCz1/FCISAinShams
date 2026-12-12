@@ -80,13 +80,20 @@
   <section class="topic" id="t-marg">
     <h2><span class="tn">02</span>Marginal distributions g(x) &amp; h(y)</h2>
     <span class="src">Slides 14–20</span>
-    <ul class="pts">
-      <li>To get the individual (<b>marginal</b>) distribution of one variable, sum or integrate out the <b>other</b> variable (slides 14–16):</li>
-    </ul>
-    <div class="eqs">
-      <div class="eq"><b>Discrete marginals</b>$$g(x) = \sum_y f(x, y), \qquad h(y) = \sum_x f(x, y)$$</div>
-      <div class="eq"><b>Continuous marginals</b>$$g(x) = \int_y f(x, y)\,dy, \qquad h(y) = \int_x f(x, y)\,dx$$</div>
+    <div class="pair">
+      <div>
+        <ul class="pts">
+          <li>To get the individual (<b>marginal</b>) distribution of one variable, sum or integrate out the <b>other</b> variable (slides 14–16):</li>
+        </ul>
+        <div class="eqs">
+          <div class="eq"><b>Discrete marginals</b>$$g(x) = \sum_y f(x, y), \qquad h(y) = \sum_x f(x, y)$$</div>
+          <div class="eq"><b>Continuous marginals</b>$$g(x) = \int_y f(x, y)\,dy, \qquad h(y) = \int_x f(x, y)\,dx$$</div>
+        </div>
+      </div>
+      <figure><div data-anim="marginalSum" data-title="From joint table f(x, y) to marginals g(x) &amp; h(y)" data-what="Watch Slide 8–18's ballpoint pens table sum across rows for g(x), sum down columns for h(y), and test independence at cell (2, 2)."></div><figcaption>white = joint cells · red = row/column marginals &amp; independence test</figcaption></figure>
     </div>
+
+    <div data-lab="jointTableLab" data-num="1" data-title="Joint Table: Marginals, Conditional f(y | x) &amp; Independence" data-what="Switch between an independent and a dependent 2×2 table with the same marginals, and click any cell (x, y) to compare f(x, y) against g(x) h(y)." data-predict="Can two joint tables have the exact same marginals g(x) and h(y), yet one is independent and the other is dependent?" data-reveal="Yes! Switch between the two presets: both have g = (0.40, 0.60) and h = (0.30, 0.70), but only the first satisfies f(x, y) = g(x) h(y) in every cell." data-opts="{}"></div>
 
     <details class="ex"><summary><span class="ex-n">Slide 17–18</span>Discrete marginals for the ballpoint pens problem</summary><div class="ex-body">
       <p>Summing rows/columns of $f(x, y)$:</p>

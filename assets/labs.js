@@ -4872,6 +4872,134 @@
     setMode('unif'); el.addEventListener('input', draw); addEventListener('resize', draw); draw();
   };
 
+  /* ---------- marginalSum (P&S Lecture 10): Slide 8–18 pens joint table → row marginals g(x), col marginals h(y), independence ---------- */
+  Anim.marginalSum = function(cv, o){
+    const TAB = [['3/28', '6/28', '1/28'], ['9/28', '6/28', '0'], ['3/28', '0', '0']];
+    const GX = ['10/28', '15/28', '3/28'], HY = ['15/28', '12/28', '1/28'];
+    const CAP = [
+      'Joint PMF table f(x, y) for 2 pens (Slide 8–10): all 9 cells sum to 28/28 = 1',
+      'Sum ACROSS each row (over y) to get the marginal g(x): 10/28, 15/28, 3/28',
+      'Sum DOWN each column (over x) to get the marginal h(y): 15/28, 12/28, 1/28',
+      'Check independence at (2, 2): f(2, 2) = 0 ≠ g(2) h(2) = (3/28)(1/28) → X and Y are NOT independent!'
+    ];
+    const SEG = [
+      { k: 'tab',  d: 0.9 }, { k: 'stop', d: 3.4, i: 0 },
+      { k: 'rows', d: 1.0 }, { k: 'stop', d: 3.6, i: 1 },
+      { k: 'cols', d: 1.0 }, { k: 'stop', d: 3.6, i: 2 },
+      { k: 'ind',  d: 0.9 }, { k: 'stop', d: 4.2, i: 3 },
+      { k: 'fade', d: 0.7 }
+    ];
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0);
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg, u] = findSeg(SEG, t), idx = SEG.indexOf(seg), narrow = w < 560;
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      g.globalAlpha = seg.k === 'fade' ? 1 - u : 1;
+
+      const cw = narrow ? 58 : 78, ch = 34, cols = 4, rows = 4;
+      const x0 = w / 2 - (cols * cw) / 2 + 12, y0 = 66;
+      const showG = idx >= 2, showH = idx >= 4, checkInd = idx >= 6;
+
+      // headers
+      ['y=0', 'y=1', 'y=2'].forEach((lb, j) => txt(g, lb, x0 + j * cw + cw / 2, y0 - 10, C.muted, 10, 'center', true, MONO));
+      if (showG) txt(g, 'g(x)', x0 + 3 * cw + cw / 2, y0 - 10, C.red, 11, 'center', true, MONO);
+      ['x=0', 'x=1', 'x=2'].forEach((lb, i) => txt(g, lb, x0 - 10, y0 + i * ch + 21, C.muted, 10, 'right', true, MONO));
+      if (showH) txt(g, 'h(y)', x0 - 10, y0 + 3 * ch + 21, C.red, 11, 'right', true, MONO);
+
+      for (let i = 0; i < 3; i++){
+        for (let j = 0; j < 3; j++){
+          const x = x0 + j * cw, y = y0 + i * ch;
+          const isBad = checkInd && i === 2 && j === 2;
+          g.fillStyle = isBad ? 'rgba(231,119,111,.28)' : '#1D242D';
+          g.strokeStyle = isBad ? C.red : '#3E4957'; g.lineWidth = isBad ? 2 : 1.2;
+          g.fillRect(x, y, cw, ch); g.strokeRect(x, y, cw, ch);
+          txt(g, TAB[i][j], x + cw / 2, y + 21, isBad ? C.red : C.ink, narrow ? 11 : 13, 'center', isBad, MONO);
+        }
+        if (showG){
+          const x = x0 + 3 * cw, y = y0 + i * ch;
+          g.fillStyle = 'rgba(231,119,111,.14)'; g.strokeStyle = C.red; g.lineWidth = 1.6;
+          g.fillRect(x, y, cw, ch); g.strokeRect(x, y, cw, ch);
+          txt(g, GX[i], x + cw / 2, y + 21, C.red, narrow ? 11 : 13, 'center', true, MONO);
+        }
+      }
+      if (showH){
+        for (let j = 0; j < 3; j++){
+          const x = x0 + j * cw, y = y0 + 3 * ch;
+          g.fillStyle = 'rgba(231,119,111,.14)'; g.strokeStyle = C.red; g.lineWidth = 1.6;
+          g.fillRect(x, y, cw, ch); g.strokeRect(x, y, cw, ch);
+          txt(g, HY[j], x + cw / 2, y + 21, C.red, narrow ? 11 : 13, 'center', true, MONO);
+        }
+        txt(g, '1', x0 + 3 * cw + cw / 2, y0 + 3 * ch + 21, C.ink, 13, 'center', true, MONO);
+      }
+
+      g.globalAlpha = 1;
+      const stops = SEG.filter(s => s.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, narrow ? 'joint → marginals' : 'joint table → marginals g(x) & h(y)', si >= 0 ? `0${si + 1} / 0${stops.length}` : '', t / TOTAL, '');
+      if (seg.k === 'stop') keyCard(g, w, CAP[seg.i]);
+    };
+  };
+
+  /* ---------- jointTableLab (P&S Lecture 10): interactive 2×2 joint table — marginals, conditional f(y|x), independence ---------- */
+  Lab.jointTableLab = function(el, o){
+    const TABLES = [
+      { label: 'Independent table', cells: [[0.12, 0.28], [0.18, 0.42]], ind: true, note: 'Every cell equals g(x) · h(y) (e.g. 0.40 × 0.30 = 0.12), so X and Y are INDEPENDENT and f(y | x) = h(y).' },
+      { label: 'Dependent table',   cells: [[0.20, 0.20], [0.10, 0.50]], ind: false, note: 'Same marginals g(x) = (0.40, 0.60) and h(y) = (0.30, 0.70), yet f(0, 0) = 0.20 ≠ 0.40 × 0.30 = 0.12 → DEPENDENT!' }
+    ];
+    let ti = 0, sel = [0, 0];
+    const q = shell(el, `<div class="choices">${TABLES.map((t, i) => `<button class="ghost" type="button" data-t="${i}">${t.label}</button>`).join('')}</div>
+      <canvas width="900" height="230" data-minh="200"></canvas>
+      <div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>`);
+    const cv = q('canvas');
+    el.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { ti = +b.dataset.t; draw(); });
+    function draw(){
+      const T = TABLES[ti];
+      el.querySelectorAll('[data-t]').forEach(b => b.classList.toggle('on', +b.dataset.t === ti));
+      const gx = [T.cells[0][0] + T.cells[0][1], T.cells[1][0] + T.cells[1][1]];
+      const hy = [T.cells[0][0] + T.cells[1][0], T.cells[0][1] + T.cells[1][1]];
+      const [g, w, h] = fit(cv); g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      const narrow = w < 560, cw = narrow ? 72 : 104, ch = 40;
+      const x0 = w / 2 - (3 * cw) / 2 + 16, y0 = 56;
+      txt(g, 'Click any cell (x, y) to inspect f(y | x) and g(x) h(y)', w / 2, 20, C.muted, narrow ? 10 : 11, 'center', false, MONO);
+      ['y = 0', 'y = 1', 'g(x)'].forEach((lb, j) => txt(g, lb, x0 + j * cw + cw / 2, y0 - 10, j === 2 ? C.red : C.muted, 11, 'center', true, MONO));
+      ['x = 0', 'x = 1', 'h(y)'].forEach((lb, i) => txt(g, lb, x0 - 10, y0 + i * ch + 24, i === 2 ? C.red : C.muted, 11, 'right', true, MONO));
+
+      const boxes = [];
+      for (let i = 0; i < 2; i++){
+        for (let j = 0; j < 2; j++){
+          const x = x0 + j * cw, y = y0 + i * ch, isSel = sel[0] === i && sel[1] === j;
+          boxes.push({ x, y, w: cw, h: ch, i, j });
+          g.fillStyle = isSel ? 'rgba(231,119,111,.24)' : '#1D242D';
+          g.strokeStyle = isSel ? C.red : '#4B5766'; g.lineWidth = isSel ? 2.2 : 1.3;
+          g.fillRect(x, y, cw, ch); g.strokeRect(x, y, cw, ch);
+          txt(g, T.cells[i][j].toFixed(2), x + cw / 2, y + 25, isSel ? C.red : C.ink, 14, 'center', true, MONO);
+        }
+        g.fillStyle = 'rgba(231,119,111,.10)'; g.strokeStyle = C.soft; g.fillRect(x0 + 2 * cw, y0 + i * ch, cw, ch); g.strokeRect(x0 + 2 * cw, y0 + i * ch, cw, ch);
+        txt(g, gx[i].toFixed(2), x0 + 2 * cw + cw / 2, y0 + i * ch + 25, C.red, 13, 'center', true, MONO);
+      }
+      for (let j = 0; j < 2; j++){
+        g.fillStyle = 'rgba(231,119,111,.10)'; g.strokeStyle = C.soft; g.fillRect(x0 + j * cw, y0 + 2 * ch, cw, ch); g.strokeRect(x0 + j * cw, y0 + 2 * ch, cw, ch);
+        txt(g, hy[j].toFixed(2), x0 + j * cw + cw / 2, y0 + 2 * ch + 25, C.red, 13, 'center', true, MONO);
+      }
+      txt(g, '1.00', x0 + 2 * cw + cw / 2, y0 + 2 * ch + 25, C.ink, 13, 'center', true, MONO);
+      cv._boxes = boxes;
+
+      const [si, sj] = sel, fxy = T.cells[si][sj], prod = gx[si] * hy[sj], cond = fxy / gx[si];
+      q('.readout').innerHTML = `<div><b>cell (x, y)</b>(${si}, ${sj})</div><div><b>f(${si}, ${sj})</b>${fxy.toFixed(2)}</div>`
+        + `<div><b>g(${si}) · h(${sj})</b>${gx[si].toFixed(2)} × ${hy[sj].toFixed(2)} = ${prod.toFixed(2)}</div>`
+        + `<div><b>f(y=${sj} | x=${si})</b><span style="color:${C.red}">${cond.toFixed(3)}</span></div>`
+        + `<div><b>independent?</b><span style="color:${T.ind ? C.ink : C.red}">${T.ind ? 'Yes ✓' : 'No ✗'}</span></div>`;
+      q('[data-verdict]').innerHTML = `<span class="tag">INDEPENDENCE</span><div>${T.note}</div>`;
+    }
+    cv.style.cursor = 'pointer';
+    cv.addEventListener('click', e => {
+      if (!cv._boxes) return;
+      const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+      for (const b of cv._boxes){
+        if (mx >= b.x && mx <= b.x + b.w && my >= b.y && my <= b.y + b.h){ sel = [b.i, b.j]; draw(); break; }
+      }
+    });
+    addEventListener('resize', draw); draw();
+  };
+
   /* ---------- functionMachine: each input gets exactly one output ---------- */
   Anim.functionMachine = function(cv, o){
     const IN = {m2:{v:'−2', o:0, out:'4', oo:0}, p2:{v:'2', o:1, out:'4', oo:0}, p3:{v:'3', o:2, out:'9', oo:1}}, GI = 3;
@@ -5243,7 +5371,7 @@
     };
   };
 
-  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, permVsComb:290, additiveRule:290, condShrink:270, pmfToCdf:290, balanceMean:280, binomialFormula:280, zStandardize:290, memorylessExp:290, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, chainPeel:310, mvtParallel:310, concavityInflect:310, lhopitalZoom:310, frictionBars:310, binaryDivision:290, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
+  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, permVsComb:290, additiveRule:290, condShrink:270, pmfToCdf:290, balanceMean:280, binomialFormula:280, zStandardize:290, memorylessExp:290, marginalSum:280, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, chainPeel:310, mvtParallel:310, concavityInflect:310, lhopitalZoom:310, frictionBars:310, binaryDivision:290, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
   Anim.mount = function(box, name, opts, extra){
     const hd = document.createElement('div'); hd.className = 'anim-head';
     hd.innerHTML = (box.dataset.title ? '<b>' + box.dataset.title + '</b>' : '') + (box.dataset.what ? '<span>' + box.dataset.what + '</span>' : '');
