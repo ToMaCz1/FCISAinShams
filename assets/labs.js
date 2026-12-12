@@ -2108,6 +2108,38 @@
     el.addEventListener('input', draw); addEventListener('resize', draw); draw();
   };
 
+  /* bayesTree practical (P&S Lecture 4): 2-cause probability tree → Total Probability P(D) → Bayes reversal P(C|D).
+     Defaults match Section 5 Ex 2.101/2.103 (P(C) = 0.05, P(D|C) = 0.78, P(D|C') = 0.06 → P(D) = 0.096, P(C|D) = 0.406). */
+  Lab.bayesTree = function(el, o){
+    const q = shell(el, `<canvas width="900" height="310" data-minh="240"></canvas><div class="ctrls">
+      ${slider('pc', 'prior P(C)', .01, .50, .01, o.pc ?? .05)}${slider('pdc', 'P(D | C)', .10, .99, .01, o.pdc ?? .78)}${slider('pdnc', "P(D | C')", .01, .50, .01, o.pdnc ?? .06)}</div>
+      <div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>`);
+    const cv = q('canvas');
+    function draw(){
+      const pc = +q('[data-k=pc]').value, pdc = +q('[data-k=pdc]').value, pdnc = +q('[data-k=pdnc]').value;
+      const pnc = 1 - pc, b1 = pc * pdc, b2 = pnc * pdnc, pd = b1 + b2, post = b1 / pd;
+      q('[data-o=pc]').textContent = pc.toFixed(2); q('[data-o=pdc]').textContent = pdc.toFixed(2); q('[data-o=pdnc]').textContent = pdnc.toFixed(2);
+      const [g, w, h] = fit(cv); g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      const narrow = w < 560, x0 = 26, x1 = w * .30, x2 = w * .62, yMid = h * .50, y1 = h * .28, y2 = h * .72;
+      // root → C and C'
+      g.strokeStyle = C.red; g.lineWidth = 2.4; g.beginPath(); g.moveTo(x0, yMid); g.lineTo(x1, y1); g.lineTo(x2, y1); g.stroke();
+      g.strokeStyle = '#788492'; g.lineWidth = 1.8; g.beginPath(); g.moveTo(x0, yMid); g.lineTo(x1, y2); g.lineTo(x2, y2); g.stroke();
+      [[x0, yMid, C.ink], [x1, y1, C.red], [x2, y1, C.red], [x1, y2, '#9DA8B5'], [x2, y2, '#9DA8B5']].forEach(([px, py, col]) => {
+        g.fillStyle = col; g.beginPath(); g.arc(px, py, 4.5, 0, 7); g.fill();
+      });
+      txt(g, `C (${pc.toFixed(2)})`, (x0 + x1)/2 - 4, (yMid + y1)/2 - 8, C.red, narrow ? 11 : 12, 'center', true, MONO);
+      txt(g, `C' (${pnc.toFixed(2)})`, (x0 + x1)/2 - 4, (yMid + y2)/2 + 16, C.muted, narrow ? 11 : 12, 'center', true, MONO);
+      txt(g, `P(D|C) = ${pdc.toFixed(2)}`, (x1 + x2)/2, y1 - 10, C.red, narrow ? 11 : 12, 'center', true, MONO);
+      txt(g, `P(D|C') = ${pdnc.toFixed(2)}`, (x1 + x2)/2, y2 - 10, C.muted, narrow ? 11 : 12, 'center', true, MONO);
+      txt(g, `P(C ∩ D) = ${b1.toFixed(4)}`, x2 + 10, y1 + 4, C.red, narrow ? 11 : 12, 'left', true, MONO);
+      txt(g, `P(C' ∩ D) = ${b2.toFixed(4)}`, x2 + 10, y2 + 4, C.ink, narrow ? 11 : 12, 'left', true, MONO);
+      txt(g, `red branch ÷ (red + grey) = P(C | D) = ${(post * 100).toFixed(1)}%`, w/2, h - 16, C.red, narrow ? 11 : 12, 'center', true, MONO);
+      q('.readout').innerHTML = `<div><b>P(C ∩ D)</b>${b1.toFixed(4)}</div><div><b>total P(D)</b>${pd.toFixed(4)}</div><div><b>posterior P(C | D)</b>${post.toFixed(4)} (${(post*100).toFixed(1)}%)</div>`;
+      q('[data-verdict]').innerHTML = `<span class="tag">RESULT</span><div>Total probability: P(D) = ${b1.toFixed(4)} + ${b2.toFixed(4)} = <b>${pd.toFixed(4)}</b>. Reversing with Bayes' rule: P(C | D) = ${b1.toFixed(4)} / ${pd.toFixed(4)} = <b>${post.toFixed(4)}</b> (${(post*100).toFixed(1)}%). Notice how even a small false-positive rate P(D | C') can outweigh a rare prior P(C)!</div>`;
+    }
+    el.addEventListener('input', draw); addEventListener('resize', draw); draw();
+  };
+
   /* ================= Calculus 1 ================= */
   const cfn = (src, arg) => { try { const f = new Function(arg, 'return ' + src); return v => { try { const r = f(v); return typeof r === 'number' ? r : NaN; } catch(e){ return NaN; } }; } catch(e){ return () => NaN; } };
   const niceStep = span => span > 40 ? 10 : span > 20 ? 5 : span > 10 ? 2 : 1;

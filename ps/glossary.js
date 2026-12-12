@@ -36,5 +36,16 @@ window.GLOSSARY = { terms: [
   { en:['at least one'], ar:'واحد على الأقل', sym:'P(A \\cup B)' },
   { en:['neither'], ar:'لا هذا ولا ذاك', sym:"1 - P(A \\cup B)" },
   { en:['loaded die'], ar:'حجر نرد غير متزن' },
-  { en:['defective'], ar:'تالف / معيب' }
+  { en:['defective'], ar:'تالف / معيب' },
+  /* ---- Lecture 4 · Conditional Probability & Bayes + Section 5 ---- */
+  { en:['conditional probability'], ar:'الاحتمال الشرطي', sym:'P(B|A) = \\frac{P(A \\cap B)}{P(A)}' },
+  { en:['given that','given'], ar:'علمًا بأن / بشرط أن', sym:'|' },
+  { en:['product rule'], ar:'قاعدة الضرب الشرطية', sym:'P(A \\cap B) = P(A)P(B|A)' },
+  { en:['total probability'], ar:'الاحتمال الكلي', sym:'P(B) = \\sum P(A_j)P(B|A_j)' },
+  { en:["Bayes' rule","Bayes' theorem"], ar:'قاعدة بايز / نظرية بايز', sym:'P(A_i|B) = \\frac{P(A_i)P(B|A_i)}{P(B)}' },
+  { en:['prior probability','prior'], ar:'الاحتمال القبلي', sym:'P(A_j)' },
+  { en:['posterior probability','posterior'], ar:'الاحتمال البعدي', sym:'P(A_j|B)' },
+  { en:['hypertension'], ar:'ارتفاع ضغط الدم' },
+  { en:['diagnosis','diagnoses','diagnosed'], ar:'تشخيص' },
+  { en:['radar trap','radar traps'], ar:'كمين رادار' }
 ] };

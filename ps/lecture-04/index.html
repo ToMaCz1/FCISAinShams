@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probability &amp; Statistics · Lecture 4 · Conditional Probability &amp; Bayes' Rule — FCIS Study Hub</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="../../assets/course.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../course.js"></script>
+<script defer src="../../assets/mathbasics.js"></script>
+<script defer src="../../assets/labs.js"></script>
+<script defer src="../../assets/lesson.js"></script>
+<script defer src="../../assets/course.js"></script>
+<link rel="stylesheet" href="../../assets/learn.css">
+<script defer src="../glossary.js"></script>
+<script defer src="tutorial-data.js"></script>
+<script defer src="../../assets/difficulty.js"></script>
+<script defer src="../../assets/glossary-ui.js"></script>
+<script defer src="../../assets/thinkcard.js"></script>
+<script defer src="../../assets/practice.js"></script>
+</head>
+<body data-lecture="4">
+
+<header class="top">
+  <a class="brand" href="../../" style="text-decoration:none">FCIS <b>/</b> Study Hub</a>
+  <div class="crumbs">Year 1 · <span>Probability &amp; Statistics</span> · Lecture 4</div>
+  <div class="ctools" style="margin-left:auto;display:flex;gap:8px"></div>
+</header>
+
+<div class="cwrap">
+<nav class="cside" aria-label="Course"></nav>
+
+<main class="cmain">
+
+  <div class="lhead">
+    <div><div class="kicker">Lecture 4 · Chapter 2 (2.6–2.7) · Dr. Soad Bakry</div><h1>Conditional Probability &amp; Bayes' Rule</h1></div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="notes-intro"><h2>Key notes</h2><span>Only from the lecture slides + Section 5 · conditional probability, product rule, total probability &amp; Bayes' theorem · solved Section 5</span></div>
+
+  <!-- 1 ─────────────────────────────── -->
+  <section class="topic" id="t-cond">
+    <h2><span class="tn">01</span>Conditional probability &amp; independence</h2>
+    <span class="src">Slides 3–13</span>
+    <ul class="pts">
+      <li><b>Conditional probability $P(B \mid A)$</b> is the probability that $B$ occurs <b>given that $A$ has already occurred</b> (slide 7). Knowing $A$ happened shrinks the sample space to $A$.</li>
+      <li><b>Independence test</b> (slides 4, 8): $A$ and $B$ are independent iff $P(A \cap B) = P(A)\,P(B)$, which is the same as $P(B \mid A) = P(B)$ (knowing $A$ doesn't change $B$'s chance).</li>
+    </ul>
+    <div class="eqrow">
+      <div class="eq"><div class="lbl">Conditional probability (slide 7)</div>$$P(B \mid A) = \frac{P(A \cap B)}{P(A)}, \qquad P(A) \neq 0$$</div>
+      <div class="eq"><div class="lbl">Independent events (slides 4, 8)</div>$$P(A \cap B) = P(A)\,P(B) \iff P(B \mid A) = P(B)$$</div>
+    </div>
+    <details class="more"><summary>Slides 5, 9–13: fire engine, employment table, flights (a–d) &amp; cloth defects</summary><div class="in">
+      <ol class="steps">
+        <li><b>Fire engine ($0.98$) &amp; ambulance ($0.92$) independent</b> (slide 5): $P(F \cap A) = 0.98 \times 0.92 =$ <span class="ans">0.9016</span></li>
+        <li><b>Employment table</b> ($460$ employed males out of $600$ employed, slide 9): $P(M \mid E) = \dfrac{460/900}{600/900} =$ <span class="ans">460/600</span></li>
+        <li><b>Flight times</b> ($P(D)=0.83, P(A)=0.82, P(D \cap A)=0.78$, slides 10–12):
+          (a) $P(A \mid D) = \tfrac{0.78}{0.83} =$ <span class="ans">0.94</span> ·
+          (b) $P(D \mid A) = \tfrac{0.78}{0.82} =$ <span class="ans">0.95</span> ·
+          (c) $P(A' \mid D') = \dfrac{1 - P(A \cup D)}{1 - P(D)} = \dfrac{0.13}{0.17} =$ <span class="ans">0.7647</span> ·
+          (d) $P(A \mid D') = \dfrac{P(A) - P(A \cap D)}{1 - P(D)} = \dfrac{0.04}{0.17} =$ <span class="ans">0.2353</span></li>
+        <li><b>Cloth defects</b> ($P(L)=0.10, P(T)=0.05, P(L \cap T)=0.008$, slide 13): $P(T \mid L) = \tfrac{0.008}{0.10} =$ <span class="ans">0.08</span></li>
+      </ol>
+    </div></details>
+    <div class="tip">Always put the <b>"given"</b> event on the <b>bottom</b> of the fraction: $P(\text{asked} \mid \text{given}) = \dfrac{P(\text{both})}{P(\text{given})}$.</div>
+    <div class="qc" data-title="Topic 1">
+      <div class="qc-q"><p>If $P(D) = 0.83$, $P(A) = 0.82$, and $P(D \cap A) = 0.78$ (slide 10), what is $P(A \mid D)$?</p><ol>
+        <li data-ok data-why="Given D goes in the denominator: 0.78 / 0.83 ≈ 0.94 (slide 10).">0.78 / 0.83 = 0.94</li>
+        <li data-why="0.78 / 0.82 is P(D | A), not P(A | D).">0.78 / 0.82 = 0.95</li>
+        <li data-why="You divide the intersection by P(D), not multiply.">0.82 × 0.83 = 0.68</li></ol></div>
+      <div class="qc-q"><p>When are two events $A$ and $B$ independent (slide 8)?</p><ol>
+        <li data-ok data-why="Independence means knowing A happened does not change B's probability: P(B | A) = P(B) (slide 8).">When $P(B \mid A) = P(B)$</li>
+        <li data-why="P(A ∩ B) = 0 means mutually exclusive, not independent.">When $P(A \cap B) = 0$</li>
+        <li data-why="P(A) + P(B) = 1 only means their probabilities sum to 1 (e.g. complements).">When $P(A) + P(B) = 1$</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 2 ─────────────────────────────── -->
+  <section class="topic" id="t-prod">
+    <h2><span class="tn">02</span>The product rule &amp; two-stage trees</h2>
+    <span class="src">Slides 14–17</span>
+    <ul class="pts">
+      <li>Rearranging the conditional formula gives the <b>product rule</b> (slide 14): multiply along a tree branch to get the intersection!</li>
+    </ul>
+    <div class="eq"><div class="lbl">Product rule (slide 14)</div>$$P(A \cap B) = P(A)\,P(B \mid A)$$</div>
+    <details class="more"><summary>Slides 15–17: transferring one ball from Bag 1 to Bag 2</summary><div class="in">
+      <p>Bag 1 has 4W, 3B (7 total); Bag 2 has 3W, 5B (8 total). One ball is moved unseen from Bag 1 into Bag 2, then a ball is drawn from Bag 2. Find $P(\text{2nd ball is B})$.</p>
+      <ol class="steps">
+        <li><b>Branch 1 (moved B, $3/7$):</b> Bag 2 becomes 3W, 6B (9 total) $\Rightarrow P(B_1 \cap B_2) = \tfrac{3}{7} \times \tfrac{6}{9} = \tfrac{2}{7}$.</li>
+        <li><b>Branch 2 (moved W, $4/7$):</b> Bag 2 becomes 4W, 5B (9 total) $\Rightarrow P(W_1 \cap B_2) = \tfrac{4}{7} \times \tfrac{5}{9} = \tfrac{20}{63}$.</li>
+        <li><b>Add both mutually exclusive branches:</b> $P(B_2) = \tfrac{2}{7} + \tfrac{20}{63} = \tfrac{18 + 20}{63} =$ <span class="ans">38/63</span></li>
+      </ol>
+    </div></details>
+    <div class="qc" data-title="Topic 2">
+      <div class="qc-q"><p>In the two-bag problem (slide 16), if the transferred ball from Bag 1 is White, what is $P(\text{2nd ball is Black} \mid W_1)$?</p><ol>
+        <li data-why="6/9 is when a Black ball was transferred to Bag 2.">6/9</li>
+        <li data-ok data-why="Bag 2 now has 4W and 5B (9 total), so P(B₂ | W₁) = 5/9 (slide 16).">5/9</li>
+        <li data-why="Bag 2 now has 9 balls, not 8.">5/8</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 3 ─────────────────────────────── -->
+  <section class="topic" id="t-bayes">
+    <h2><span class="tn">03</span>Total probability &amp; Bayes' rule</h2>
+    <span class="src">Slides 18–24 · Section 5 pages 8–9</span>
+    <ul class="pts">
+      <li>Suppose $A_1, A_2, \dots, A_k$ partition the sample space (the "causes" with known <b>prior</b> probabilities $P(A_j)$), and event $B$ (the "effect") can happen through any of them with known $P(B \mid A_j)$.</li>
+      <li><b>Total probability</b> (slide 20): add every branch that ends in $B$.</li>
+      <li><b>Bayes' rule</b> (slide 21): reverse the tree to find the <b>posterior</b> probability of cause $A_i$ given effect $B$ happened — divide branch $i$ by the total!</li>
+    </ul>
+    <div class="eqrow">
+      <div class="eq"><div class="lbl">Total probability (slide 20)</div>$$P(B) = \sum_{j=1}^k P(A_j)\,P(B \mid A_j)$$</div>
+      <div class="eq"><div class="lbl">Bayes' rule (slide 21)</div>$$P(A_i \mid B) = \frac{P(A_i)\,P(B \mid A_i)}{\sum_{j=1}^k P(A_j)\,P(B \mid A_j)}$$</div>
+    </div>
+    <div data-lab="bayesTree" data-num="1" data-title="Bayes' tree: reversing a medical test" data-what="Starts with Section 5 Ex 2.101/2.103 (5% cancer rate, 78% true positive, 6% false positive → P(D) = 0.096, P(C | D) = 40.6%). Slide the prior and false-positive rate to see how the posterior updates." data-predict="If a disease affects 5% of people and the test is 78% accurate on sick people (6% false positive), is a positive test more than 50% likely to be cancer?" data-reveal="No! Only 40.6%: because 95% of people are healthy, even a 6% false-positive rate (0.057) beats the true positives (0.039)."></div>
+    <details class="more"><summary>Slides 22–24: three machines M₁, M₂, M₃ making defective parts</summary><div class="in">
+      <p>Machines $M_1, M_2, M_3$ make $30\%, 45\%, 25\%$ of products with defect rates $2\%, 3\%, 2\%$. Find (a) $P(D)$, (b) $P(M_3 \mid D)$.</p>
+      <ol class="steps">
+        <li>$P(M_1 \cap D) = (0.30)(0.02) = 0.006$ · $P(M_2 \cap D) = (0.45)(0.03) = 0.0135$ · $P(M_3 \cap D) = (0.25)(0.02) = 0.005$.</li>
+        <li><b>(a) Total probability:</b> $P(D) = 0.006 + 0.0135 + 0.005 =$ <span class="ans">0.0245</span></li>
+        <li><b>(b) Bayes' rule:</b> $P(M_3 \mid D) = \dfrac{0.005}{0.0245} = \dfrac{10}{49} \approx$ <span class="ans">0.204</span></li>
+      </ol>
+    </div></details>
+    <div class="qc" data-title="Topic 3">
+      <div class="qc-q"><p>In the 3-machine example (slide 24), once you have $P(D) = 0.0245$, how do you compute $P(M_3 \mid D)$?</p><ol>
+        <li data-ok data-why="Bayes' rule divides the M₃ branch (0.25 × 0.02 = 0.005) by the sum of all branches P(D) = 0.0245 (slide 24).">0.005 / 0.0245 = 0.204</li>
+        <li data-why="0.02 is P(D | M₃), the forward conditional probability, not P(M₃ | D).">0.02</li>
+        <li data-why="0.25 is the prior P(M₃) before knowing the part is defective.">0.25</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 4 ─────────────────────────────── -->
+  <section class="topic" id="t-tutorial">
+    <h2><span class="tn">04</span>Section 5 (Conditional Probability &amp; Bayes) · step by step</h2>
+    <span class="src">Section 5 · 9 exercises</span>
+    <p class="muted">Sheet: <a class="src" href="https://drive.google.com/file/d/1ZaNGCSGK9KWZFulp6px3wSdyMaZbY-VZ/view" target="_blank" rel="noopener">Section 5 · Conditional probability + Bayes ↗</a>. Final answers match the official sheet.</p>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">2.80</span><div>
+      <p>Data for 180 individuals: Hypertension (H): 21 Non-Smokers (NS), 36 Moderate (MS), 30 Heavy (HS); Non-Hypertension (NH): 48 NS, 26 MS, 19 HS. Find (a) $P(H \mid HS)$, (b) $P(NS \mid NH)$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(a)</b> Heavy smokers total $= 30 + 19 = 49$: $P(H \mid HS) = \dfrac{30}{49} =$ <span class="ans">30/49</span> ($0.6122$)</li>
+        <li><b>(b)</b> Non-hypertension total $= 48 + 26 + 19 = 93$: $P(NS \mid NH) = \dfrac{48}{93} =$ <span class="ans">48/93</span> ($0.5161$)</li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">2.85</span><div>
+      <p>$P(M) = 0.4$ (husband watches show), $P(W) = 0.5$ (wife watches), $P(M \mid W) = 0.7$. Find (a) $P(M \cap W)$, (b) $P(W \mid M)$, (c) $P(M \cup W)$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(a)</b> $P(M \cap W) = P(M \mid W)\,P(W) = (0.7)(0.5) =$ <span class="ans">0.35</span></li>
+        <li><b>(b)</b> $P(W \mid M) = \dfrac{P(M \cap W)}{P(M)} = \dfrac{0.35}{0.4} =$ <span class="ans">0.875</span></li>
+        <li><b>(c)</b> $P(M \cup W) = 0.4 + 0.5 - 0.35 =$ <span class="ans">0.55</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">2.86</span><div>
+      <p>Bond referendum voting: $P(H) = 0.21$, $P(W) = 0.28$, $P(H \cap W) = 0.15$. Find (a) $P(H \cup W)$, (b) $P(W \mid H)$, (c) $P(H \mid W')$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(a)</b> $P(H \cup W) = 0.21 + 0.28 - 0.15 =$ <span class="ans">0.34</span></li>
+        <li><b>(b)</b> $P(W \mid H) = \dfrac{0.15}{0.21} =$ <span class="ans">0.7143</span></li>
+        <li><b>(c)</b> $P(H \mid W') = \dfrac{P(H) - P(H \cap W)}{1 - P(W)} = \dfrac{0.21 - 0.15}{1 - 0.28} = \dfrac{0.06}{0.72} =$ <span class="ans">0.0833</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">2.89</span><div>
+      <p>A doctor diagnoses an illness correctly with probability $0.7$. Given an incorrect diagnosis, the probability the patient sues is $0.9$. Find the probability of an incorrect diagnosis and a lawsuit.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>$P(C') = 1 - 0.7 = 0.3$, $P(S \mid C') = 0.9$.</li>
+        <li>$P(C' \cap S) = P(S \mid C')\,P(C') = (0.9)(0.3) =$ <span class="ans">0.27</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">2.93</span><div>
+      <p>A town has 2 fire engines operating independently, each available with probability $0.96$. Find (a) $P(\text{neither available})$, (b) $P(\text{at least one available})$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(a)</b> Independent: $P(F' \cap S') = (1 - 0.96)(1 - 0.96) = (0.04)^2 =$ <span class="ans">0.0016</span></li>
+        <li><b>(b)</b> Complement: $1 - 0.0016 =$ <span class="ans">0.9984</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">2.101</span><div>
+      <p>Probability an adult over 40 has cancer is $P(C) = 0.05$. Doctor correctly diagnoses cancer with $P(D \mid C) = 0.78$, and falsely diagnoses a healthy person with $P(D \mid C') = 0.06$. Find $P(D)$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>$P(C') = 0.95$. By Total Probability:
+          $$P(D) = P(D \mid C)P(C) + P(D \mid C')P(C') = (0.78)(0.05) + (0.06)(0.95) = 0.039 + 0.057 =$$ <span class="ans">0.096</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">2.103</span><div>
+      <p>Referring to Exercise 2.101, find the probability that a person diagnosed as having cancer actually has it: $P(C \mid D)$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Bayes' rule: $P(C \mid D) = \dfrac{P(C \cap D)}{P(D)} = \dfrac{0.039}{0.096} =$ <span class="ans">0.4063</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">2.102</span><div>
+      <p>Radar traps at locations $L_1, L_2, L_3, L_4$ operate $40\%, 30\%, 20\%, 30\%$ of the time. A speeding commuter passes through these locations with probabilities $0.2, 0.1, 0.5, 0.2$. Find $P(R)$, the probability he gets a speeding ticket.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Total probability: $P(R) = \sum P(L_i)\,P(R \mid L_i) = (0.2)(0.4) + (0.1)(0.3) + (0.5)(0.2) + (0.2)(0.3) = 0.08 + 0.03 + 0.10 + 0.06 =$ <span class="ans">0.27</span></li>
+      </ol>
+      <div class="note rev" data-kind="Possible error in source" data-where="Section 5 · Ex 2.102 (page 12)">In the handwritten notes, the labels of $P(L_i)$ ($0.2, 0.1, 0.5, 0.2$) and $P(R \mid L_i)$ ($0.4, 0.3, 0.2, 0.3$) are swapped, though every product $P(L_i)P(R \mid L_i)$ and the final answers ($0.27$ and $0.111$) are identical.</div>
+      </details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">2.104</span><div>
+      <p>In Exercise 2.102, given the commuter received a speeding ticket ($R$), find the probability he passed through location $L_2$: $P(L_2 \mid R)$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Bayes' rule: $P(L_2 \mid R) = \dfrac{P(L_2 \cap R)}{P(R)} = \dfrac{(0.1)(0.3)}{0.27} = \dfrac{0.03}{0.27} =$ <span class="ans">0.111</span></li>
+      </ol></details>
+    </div></div></div>
+
+  </section>
+
+</main>
+</div>
+
+</body>
+</html>

@@ -2,6 +2,16 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · P&S Lecture 4 (Conditional Probability & Bayes' Rule) + Section 5 (2026-12-12)
+**Why:** Next P&S lecture in sequence. Covers Ch. 2.6–2.7 (conditional probability, independence, product rule, total probability &amp; Bayes' rule) and solves Section 5.
+- **New page `ps/lecture-04/`**, course layout: 3 lecture topics (conditional probability &amp; independence · product rule &amp; two-stage trees · total probability &amp; Bayes' rule with `bayesTree` practical) + **Section 5 (9 exercises)** solved step by step. 4 quick-check questions in 3 quick checks, 1 tip.
+- **Tutorial learning support** (`ps/lecture-04/tutorial-data.js` + `ps/glossary.js` +10 terms): difficulty badges, Arabic translations, 2 "Solve it with me" cards (2.103, 2.86), and 9 "Your turn" generators (each tested 2000× in Node, 0 NaNs).
+- **New in `assets/labs.js`:** practical `bayesTree` (2-branch probability tree showing $P(C \cap D)$, $P(C' \cap D)$, total $P(D)$, and Bayes reversal $P(C \mid D)$; defaults match Section 5 Ex 2.101/2.103).
+- `ps/course.js`, `assets/catalog.js`, and `AGENTS.md` updated.
+- Notes: **review note** (1) — Section 5 Ex 2.102 swaps the labels of $P(L_i)$ and $P(R \mid L_i)$ in the handwritten notes (products and final answers $0.27$ and $0.111$ are unchanged).
+
+**What to check:** https://fcis-ultimate.github.io/ps/lecture-04/?review=1 — open Practical 1 (`bayesTree`), answer a quick check, try `عربي` and `Your turn` on 2.103.
+
 ## `main` · P&S Lecture 3 (Probability of an Event & Additive Rules) + Section 4 (2026-12-12)
 **Why:** Next P&S lecture in sequence. Covers Ch. 2.4–2.5 (probability rules, Venn identities, sampling with &amp; without replacement) and solves Section 4.
 - **New page `ps/lecture-03/`**, course layout: 3 lecture topics (probability $P(A) = n/N$ &amp; loaded die · additive rules &amp; Venn identities with `vennDie` practical · sampling with &amp; without replacement) + **Section 4 (6 exercises)** solved step by step. 5 quick-check questions in 3 quick checks, 1 tip.
