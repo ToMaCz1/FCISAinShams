@@ -74,5 +74,17 @@ window.GLOSSARY = { terms: [
   { en:['fall through','fall-through'], ar:'الاستمرار إلى الحالة التالية لعدم وجود break' },
   { en:['gross pay'], ar:'الأجر الإجمالي' },
   { en:['overtime'], ar:'ساعات العمل الإضافي' },
-  { en:['uninitialized'], ar:'متغير بلا قيمة ابتدائية' }
+  { en:['uninitialized'], ar:'متغير بلا قيمة ابتدائية' },
+  /* ---- Lecture 8 · Conditional statements 2 ---- */
+  { en:['unary operator','unary operators'], ar:'عامل أحادي (يعمل على متغير واحد)' },
+  { en:['operand','operands'], ar:'المُعامَل (ما يعمل عليه العامل)' },
+  { en:['prefix'], ar:'قبل المتغير (++x): زيادة ثم استخدام' },
+  { en:['suffix'], ar:'بعد المتغير (x++): استخدام ثم زيادة' },
+  { en:['conditional operator','ternary operator'], ar:'العامل الشرطي الثلاثي ?:' },
+  { en:['leap year'], ar:'سنة كبيسة' },
+  { en:['divisible by'], ar:'يقبل القسمة على (الباقي 0)' },
+  { en:['equivalent'], ar:'متكافئ (يعطي نفس النتيجة)' },
+  { en:['Boolean','bool'], ar:'قيمة منطقية (صح أو خطأ)' },
+  { en:['semicolon'], ar:'الفاصلة المنقوطة ;' },
+  { en:['braces'], ar:'الأقواس المعقوفة { }' }
 ]};

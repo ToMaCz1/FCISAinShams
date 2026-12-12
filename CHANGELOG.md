@@ -2,6 +2,15 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · Intro to CS · Lecture 8 (Conditional Statements · Part 2) (2026-12-12)
+**Why:** adds Lecture 8: `++` / `--`, the `? :` operator, leap year and precedence, nested `if` traps, Boolean values, and all slide exercises step by step (19 questions).
+- New in `assets/labs.js`: `Anim.prePost` (`A = ++B` against `A = B++`) and `Lab.leapYear`.
+- Added `tutorial-data.js`, glossary words, course and catalog entries.
+- Fix note: slides 13 and 15 have a curly quote inside the code; the page uses straight quotes.
+- Review note: slide 31 asks what happens without `default` and prints no answer; ours uses Lecture 7.
+
+**What to check:** open Intro to CS Lecture 8; try the animation, the leap-year practical and Q11.
+
 ## `main` · Intro to CS · Lecture 7 (Conditional Statements · Part 1) (2026-12-12)
 **Why:** adds Lecture 7: error types, if / if … else, logical operators, the else if ladder with `pow`, `switch`, and all slide exercises step by step (17 questions).
 - New in `assets/labs.js`: `Anim.switchFall` (with and without `break`) and `Lab.ifLadder` (ladder vs separate ifs).

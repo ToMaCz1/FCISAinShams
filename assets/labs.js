@@ -5864,7 +5864,66 @@
     el.addEventListener('input', draw); draw();
   };
 
-  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, permVsComb:290, additiveRule:290, condShrink:270, pmfToCdf:290, balanceMean:280, binomialFormula:280, zStandardize:290, memorylessExp:290, marginalSum:280, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, chainPeel:310, mvtParallel:310, concavityInflect:310, lhopitalZoom:310, frictionBars:310, binaryDivision:290, twosCompFlip:290, flowchartTrace:310, loopTrace:300, cppBuild:290, switchFall:320, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
+  /* ---------- prePost (ICS Lecture 8): A = ++B against A = B++ (slide 4) ---------- */
+  Anim.prePost = function(cv){
+    const SEG = [
+      { d:2.4, p:0, a:null, b:3, cap:"Start: B = 3. First line: A = ++B;" },
+      { d:2.4, p:0, a:null, b:4, hot:"b", cap:"++B: add 1 first. B is now 4." },
+      { d:3.0, p:0, a:4, b:4, hot:"a", cap:"Then copy B into A. A = 4, B = 4." },
+      { d:2.4, p:1, a:null, b:3, cap:"Start again: B = 3. Now: A = B++;" },
+      { d:2.6, p:1, a:3, b:3, hot:"a", cap:"B++: copy the old value first. A gets 3." },
+      { d:3.4, p:1, a:3, b:4, hot:"b", cap:"Then add 1 to B. A = 3, B = 4." }
+    ];
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0);
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg] = findSeg(SEG, t), narrow = w < 560;
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      const pad = narrow ? 14 : 32, top = 36, gap = 14;
+      const pw = narrow ? w - 2*pad : (w - 2*pad - gap) / 2, ph = narrow ? (h - top - 16 - gap) / 2 : h - top - 20;
+      [['A = ++B;', 'add, then copy'], ['A = B++;', 'copy, then add']].forEach((r, i) => {
+        const x = narrow ? pad : pad + i*(pw + gap), y = narrow ? top + i*(ph + gap) : top, act = seg.p === i;
+        const done = seg.p > i, a = act ? seg.a : done ? 4 : null, b = act ? seg.b : done ? 4 : 3;
+        g.globalAlpha = act ? 1 : .45;
+        g.fillStyle = '#192028'; g.fillRect(x, y, pw, ph); g.strokeStyle = act ? '#5A6778' : '#37414F'; g.lineWidth = 1.2; g.strokeRect(x, y, pw, ph);
+        txt(g, r[0], x + pw/2, y + 24, C.ink, narrow ? 16 : 20, 'center', true, MONO);
+        txt(g, r[1], x + pw/2, y + 42, C.muted, 12, 'center', false, SANS);
+        const bw = Math.min(96, pw*.3), bh = Math.max(34, Math.min(96, ph - 82)), by = y + 50 + (ph - 50 - bh - 22)/2;
+        [['B', b, x + pw*.28, 'b'], ['A', a, x + pw*.72, 'a']].forEach(([nm, v, cx, id]) => {
+          const hot = act && seg.hot === id;
+          box(g, cx - bw/2, by, bw, bh, '', hot, C.red);
+          txt(g, v == null ? '?' : String(v), cx, by + bh/2 + 9, hot ? C.red : C.ink, narrow ? 24 : 32, 'center', true, MONO);
+          txt(g, nm, cx, by + bh + 17, C.muted, 13, 'center', true, MONO);
+        });
+        g.globalAlpha = 1;
+      });
+      frame(g, w, h, 'prefix or suffix', '', t / TOTAL, '');
+      keyCard(g, w, seg.cap, 20, 44);
+    };
+  };
+
+  /* ---------- leapYear (ICS Lecture 8): each part of the leap-year condition (slide 14) ---------- */
+  Lab.leapYear = function(el){
+    const q = shell(el, `<div class="choices">${[2024, 2023, 1900, 2000].map(y => `<button class="ghost" type="button" data-y="${y}">${y}</button>`).join('')}</div>
+      <div class="ctrls">${slider('yr', 'year', 1890, 2030, 1, 2024)}</div>
+      <div data-rows style="display:grid;gap:6px;margin-top:10px;font-family:var(--mono);font-size:13px"></div>
+      <div class="anim-cap on lab-cap" data-verdict></div>`);
+    el.querySelectorAll('[data-y]').forEach(b => b.onclick = () => { q('[data-k=yr]').value = b.dataset.y; draw(); });
+    function draw(){
+      const y = +q('[data-k=yr]').value; q('[data-o=yr]').textContent = y;
+      el.querySelectorAll('[data-y]').forEach(b => b.classList.toggle('on', +b.dataset.y === y));
+      const a = y % 4 === 0, b = y % 100 !== 0, c = y % 400 === 0, leap = (a && b) || c;
+      q('[data-rows]').innerHTML = [['year%4 == 0', a], ['year%100 != 0', b], ['both (&amp;&amp;)', a && b], ['year%400 == 0', c], ['whole condition (||)', leap]].map(([s, v]) =>
+        `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:7px 10px;border:1px solid ${v ? 'var(--red)' : 'var(--rule)'}"><span>${s}</span><span style="color:${v ? 'var(--red)' : 'var(--muted)'}">${v}</span></div>`).join('');
+      q('[data-verdict]').innerHTML = `<span class="tag">${leap ? 'LEAP YEAR' : 'NOT LEAP'}</span><div>${
+        c ? y + ' divides by 400, so || makes the condition true.'
+        : leap ? y + ' divides by 4 and not by 100.'
+        : a ? y + ' divides by 100 but not by 400.'
+        : y + ' does not divide by 4.'}</div>`;
+    }
+    el.addEventListener('input', draw); draw();
+  };
+
+  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, permVsComb:290, additiveRule:290, condShrink:270, pmfToCdf:290, balanceMean:280, binomialFormula:280, zStandardize:290, memorylessExp:290, marginalSum:280, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, chainPeel:310, mvtParallel:310, concavityInflect:310, lhopitalZoom:310, frictionBars:310, binaryDivision:290, twosCompFlip:290, flowchartTrace:310, loopTrace:300, cppBuild:290, switchFall:320, prePost:330, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
   Anim.mount = function(box, name, opts, extra){
     const hd = document.createElement('div'); hd.className = 'anim-head';
     hd.innerHTML = (box.dataset.title ? '<b>' + box.dataset.title + '</b>' : '') + (box.dataset.what ? '<span>' + box.dataset.what + '</span>' : '');

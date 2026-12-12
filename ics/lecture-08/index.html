@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intro to Computer Science · Lecture 8 · Conditional Statements (Part 2) — FCIS Study Hub</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="../../assets/course.css">
+<style>.topic,.topic .in,.tq,.tq-h>div,.qa>div,.key>div{min-width:0;max-width:100%}.topic pre{overflow-x:auto;max-width:100%;box-sizing:border-box}.topic p code,.topic li code{white-space:normal;word-break:break-word}@media(max-width:560px){.key{flex-direction:column;align-items:flex-start}}</style>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../course.js"></script>
+<script defer src="../glossary.js"></script>
+<script defer src="tutorial-data.js"></script>
+<script defer src="../../assets/mathbasics.js"></script>
+<script defer src="../../assets/labs.js"></script>
+<script defer src="../../assets/lesson.js"></script>
+<script defer src="../../assets/course.js"></script>
+<script defer src="../../assets/glossary-ui.js"></script>
+<script defer src="../../assets/difficulty.js"></script>
+<script defer src="../../assets/thinkcard.js"></script>
+<script defer src="../../assets/practice.js"></script>
+</head>
+<body data-lecture="8">
+
+<header class="top">
+  <a class="brand" href="../../" style="text-decoration:none">FCIS <b>/</b> Study Hub</a>
+  <div class="crumbs">Year 1 · <span>Intro to Computer Science</span> · Lecture 8</div>
+  <div class="ctools" style="margin-left:auto;display:flex;gap:8px"></div>
+</header>
+
+<div class="cwrap">
+<nav class="cside" aria-label="Course"></nav>
+
+<main class="cmain">
+
+  <div class="lhead">
+    <div><div class="kicker">Lecture 8 · C++</div><h1>Conditional Statements · Part 2</h1></div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="notes-intro"><h2>Key notes</h2><span>From the Lecture 8 slides and the doctor’s notes · 5 topics + step by step</span></div>
+
+  <!-- 1 ─────────────────────────────── -->
+  <section class="topic" id="t-incdec">
+    <h2><span class="tn">01</span>++ and −−</h2>
+    <span class="src">Slides 2–6</span>
+
+    <p class="lead"><code>++</code> adds 1 to a variable and <code>--</code> takes 1 away. They are <b>unary</b> operators: they work on <b>one</b> operand.</p>
+<pre><code>x++;  x = x + 1;  x += 1;   // all the same: add 1
+x--;  x = x - 1;  x -= 1;   // all the same: take 1</code></pre>
+
+    <div class="qa">
+      <div><h4>Prefix (pre-increment)</h4><pre><code>++x</code></pre>Adds 1 <b>first</b>, then the new value is used.</div>
+      <div><h4>Suffix (post-increment)</h4><pre><code>x++</code></pre>The <b>old</b> value is used first, then 1 is added.</div>
+    </div>
+
+    <div class="key"><span class="tag">KEY POINT</span><div>Alone on a line, <code>++x;</code> and <code>x++;</code> do the same thing. The difference shows only when the value is <b>used in the same line</b>.</div></div>
+
+    <div data-anim="prePost" data-title="Before or after?" data-what="Follow B = 3 through A = ++B and then A = B++."></div>
+
+    <div class="tip"><b>Stuck on a line with <code>++</code>?</b> Rewrite it as two lines. <code>10 * i++</code> is “use <code>i</code>, then add 1”; <code>10 * ++i</code> is “add 1, then use <code>i</code>” (slide 6).</div>
+
+    <div class="qc" data-title="Topic 1">
+      <div class="qc-q"><p><code>x = 5; cout &lt;&lt; x++;</code> What prints, and what is <code>x</code> after it?</p><ol>
+        <li data-ok data-why="x++ gives the old value 5 to cout, then x becomes 6 (slide 5).">Prints 5, x is 6</li>
+        <li data-why="That is ++x, which adds 1 before printing.">Prints 6, x is 6</li>
+        <li data-why="x does change: ++ always adds 1.">Prints 5, x is 5</li>
+      </ol></div>
+      <div class="qc-q"><p><code>B = 3; A = ++B;</code> What is <code>A</code>?</p><ol>
+        <li data-why="That would be A = B++.">3</li>
+        <li data-ok data-why="B is increased before its value is copied to A (slide 4).">4</li>
+      </ol></div>
+    </div>
+  </section>
+
+  <!-- 2 ─────────────────────────────── -->
+  <section class="topic" id="t-ternary">
+    <h2><span class="tn">02</span>The conditional operator ? :</h2>
+    <span class="src">Slides 7–11</span>
+
+    <p class="lead">A short way to write a simple <code>if … else</code>. It is the only <b>ternary</b> operator in C++: it works on <b>three</b> operands.</p>
+<pre><code>y = (BooleanExpression) ? expression1 : expression2;</code></pre>
+    <div class="qa">
+      <div><h4>Short form</h4><pre><code>y = (x &gt; 0) ? 1 : -1;</code></pre>Condition true: <code>y</code> gets <code>1</code>. False: <code>y</code> gets <code>-1</code>.</div>
+      <div><h4>Same thing</h4><pre><code>if (x &gt; 0)
+   y = 1;
+else
+   y = -1;</code></pre></div>
+    </div>
+
+    <div class="key"><span class="tag">SAME TYPE</span><div>The two choices must match. <code>(x &gt; 10) ? 100 : "Hello"</code> <b>will not compile</b>: one is a number, the other is text (slide 9).</div></div>
+
+    <div class="tip">Each side of <code>:</code> may also be a <code>cout</code>: <code>(x &gt; 10) ? cout &lt;&lt; "Good" : cout &lt;&lt; "Bad";</code>. But a <code>cout</code> on one side and a <code>cin</code> on the other is wrong (doctor’s note, slide 9).</div>
+
+    <div class="qc" data-title="Topic 2">
+      <div class="qc-q"><p><code>int a = 3, b = 8; int c = (a &gt; b) ? 25 : 45;</code> What is <code>c</code>?</p><ol>
+        <li data-why="3 > 8 is false, so the part after : is used.">25</li>
+        <li data-ok data-why="The condition is false, so c gets the second choice.">45</li>
+        <li data-why="c gets one of the two choices, not a or b.">8</li>
+      </ol></div>
+    </div>
+  </section>
+
+  <!-- 3 ─────────────────────────────── -->
+  <section class="topic" id="t-leap">
+    <h2><span class="tn">03</span>Leap years &amp; precedence</h2>
+    <span class="src">Slides 12–17</span>
+
+    <p class="lead">A year is a <b>leap year</b> (February has 29 days) if it is divisible by 4 <b>but not</b> by 100, <b>or</b> if it is divisible by 400.</p>
+<pre><code>if ((year%4 == 0 &amp;&amp; year%100 != 0) || (year%400 == 0))
+   cout &lt;&lt; year &lt;&lt; " is a leap year" &lt;&lt; endl;
+else
+   cout &lt;&lt; year &lt;&lt; " is a not leap year" &lt;&lt; endl;</code></pre>
+
+    <div class="lab" data-lab="leapYear" data-num="1" data-title="Is it a leap year?" data-what="Pick a year and watch each part of the condition turn true or false."></div>
+
+    <details class="more"><summary>Two other ways to write it (slides 13 and 15)</summary><div>
+<pre><code>if (year%4 == 0 &amp;&amp; year%100 != 0)
+   cout &lt;&lt; year &lt;&lt; " is a leap year" &lt;&lt; endl;
+else if (year%400 == 0)
+   cout &lt;&lt; year &lt;&lt; " is a leap year" &lt;&lt; endl;
+else
+   cout &lt;&lt; year &lt;&lt; " is a not leap year" &lt;&lt; endl;</code></pre>
+<pre><code>((year%4 == 0 &amp;&amp; year%100 != 0) || (year%400 == 0)) ?
+   cout &lt;&lt; "Leap Year\n" : cout &lt;&lt; "Ordinary Year\n";</code></pre>
+      <div class="note fix" data-kind="Possible error in source" data-where="Slides 13 and 15">One string on each slide opens or closes with a curly quote (“ ”). C++ only accepts the straight quote <code>"</code>, so copying it as printed gives a syntax error. The code here uses straight quotes.</div>
+    </div></details>
+
+    <p><b>Precedence</b> is the order in which operators are done (slide 16), highest first:</p>
+    <div class="tablewrap"><table class="cmp">
+      <tr><th>Order</th><th>Operators</th></tr>
+      <tr><td>1</td><td><code>++</code> <code>--</code> <code>!</code></td></tr>
+      <tr><td>2</td><td><code>*</code> <code>/</code> <code>%</code></td></tr>
+      <tr><td>3</td><td><code>+</code> <code>-</code></td></tr>
+      <tr><td>4</td><td><code>&lt;</code> <code>&gt;</code> <code>&lt;=</code> <code>&gt;=</code></td></tr>
+      <tr><td>5</td><td><code>==</code> <code>!=</code></td></tr>
+      <tr><td>6</td><td><code>&amp;&amp;</code></td></tr>
+      <tr><td>7</td><td><code>||</code></td></tr>
+    </table></div>
+
+    <div class="key"><span class="tag">&amp;&amp; FIRST</span><div><code>p || q &amp;&amp; r</code> means <code>p || (q &amp;&amp; r)</code>. To do <code>||</code> first, use brackets: <code>(p || q) &amp;&amp; r</code>.</div></div>
+
+    <div class="qc" data-title="Topic 3">
+      <div class="qc-q"><p>Is 1900 a leap year?</p><ol>
+        <li data-why="1900 divides by 4, but it also divides by 100 and not by 400.">Yes</li>
+        <li data-ok data-why="Divisible by 100 and not by 400, so it is not a leap year (slide 12).">No</li>
+      </ol></div>
+      <div class="qc-q"><p>Which is done first in <code>p || q &amp;&amp; r</code>?</p><ol>
+        <li data-why="|| is last in the table.">p || q</li>
+        <li data-ok data-why="&& has higher precedence than || (slide 17).">q &amp;&amp; r</li>
+      </ol></div>
+    </div>
+  </section>
+
+  <!-- 4 ─────────────────────────────── -->
+  <section class="topic" id="t-nested">
+    <h2><span class="tn">04</span>Nested if and two traps</h2>
+    <span class="src">Slides 18–24</span>
+
+    <p class="lead">A <b>nested if</b> is an <code>if</code> inside another one. The inner one is checked only when the outer one is true.</p>
+    <div class="tablewrap"><table class="cmp">
+      <tr><th>Shape (slide 22)</th><th>Which conditions are checked?</th></tr>
+      <tr><td><code>if … if … if</code></td><td>All of them. They do not depend on each other.</td></tr>
+      <tr><td><code>if … else if …</code></td><td>The next one only when those before it are false.</td></tr>
+      <tr><td><code>if { if … else … }</code></td><td>The inner one only when the outer one is true.</td></tr>
+    </table></div>
+
+    <div class="key"><span class="tag">TRAP 1</span><div><code>if (radius &gt;= 0);</code> The <code>;</code> makes an <b>empty body</b>. The block under it then runs every time. It is a <b>logic error</b> (slide 23).</div></div>
+
+    <div class="key"><span class="tag">TRAP 2</span><div><code>else</code> belongs to the <b>nearest</b> <code>if</code> before it, whatever the indentation shows. To give it to the outer <code>if</code>, put braces <code>{ }</code> around the inner one (slides 23–24).</div></div>
+
+    <div class="tip">For more than one statement, always use <code>{ }</code>. Without braces only the first line belongs to the <code>if</code> (slide 19).</div>
+
+    <div class="qc" data-title="Topic 4">
+      <div class="qc-q"><p><code>int i = 1, j = 2, k = 3; if (i &gt; j) if (i &gt; k) cout &lt;&lt; "A"; else cout &lt;&lt; "B";</code> What prints?</p><ol>
+        <li data-why="The else belongs to the inner if, which is never reached.">B</li>
+        <li data-ok data-why="i > j is false, so the inner if and its else are both skipped (slide 23).">Nothing</li>
+        <li data-why="i > j is false, so A cannot print.">A</li>
+      </ol></div>
+    </div>
+  </section>
+
+  <!-- 5 ─────────────────────────────── -->
+  <section class="topic" id="t-bool">
+    <h2><span class="tn">05</span>Boolean values</h2>
+    <span class="src">Slides 25–29</span>
+
+    <div class="qa">
+      <div><h4>bool → number</h4><code>true</code> becomes <b>1</b>, <code>false</code> becomes <b>0</b>. So <code>cout &lt;&lt; true;</code> prints 1.</div>
+      <div><h4>number → bool</h4><b>0</b> is false. <b>Any other number</b>, even a negative one, is true.</div>
+    </div>
+
+<pre><code>int score = 10;
+bool bonus = true;
+int total = score + (score &gt; 5) + bonus;   // 10 + 1 + 1
+cout &lt;&lt; total;                             // 12</code></pre>
+
+    <div class="key"><span class="tag">SHORTER</span><div>A <code>bool</code> is already true or false, so write <code>if (even)</code> instead of <code>if (even == true)</code> (slide 25).</div></div>
+
+    <div class="qc" data-title="Topic 5">
+      <div class="qc-q"><p><code>bool b = -5; cout &lt;&lt; b;</code> What prints?</p><ol>
+        <li data-why="A bool only stores true or false, so it cannot print -5.">-5</li>
+        <li data-ok data-why="-5 is not zero, so it is true, which prints as 1 (slide 29).">1</li>
+        <li data-why="Only 0 gives false.">0</li>
+      </ol></div>
+    </div>
+  </section>
+
+  <!-- 6 ─────────────────────────────── -->
+  <section class="topic" id="t-tutorial">
+    <h2><span class="tn">06</span>Slide exercises · step by step</h2>
+    <span class="src">Slides 5–31</span>
+    <p>Lecture 8 has no sheet in the Drive, so these are the exercises and programs on the slides.</p>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q1</span><div>
+      <p><code>x = 5</code>. What does <code>cout &lt;&lt; ++x;</code> print? And, starting again from 5, what does <code>cout &lt;&lt; x++;</code> print (slide 5)?</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><code>++x</code> is prefix, so <code>x</code> is increased before it is used.</li>
+        <li>So <code>x</code> becomes 6, and then <span class="ans">6</span> is printed.</li>
+        <li><code>x++</code> is suffix, so the old value is used first.</li>
+        <li>So <span class="ans">5</span> is printed.</li>
+        <li>Only after that <code>x</code> becomes 6.</li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q2</span><div>
+      <p><code>int i = 10;</code> Find <code>newNum</code> and <code>i</code> after <code>int newNum = 10 * i++;</code> and, on a fresh <code>i = 10</code>, after <code>int newNum = 10 * ++i;</code> (slide 6).</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><code>10 * i++</code> uses the old <code>i</code> first: it is the same as <code>newNum = 10 * i;</code> then <code>i = i + 1;</code>.</li>
+        <li>So <code>newNum</code> = 10 × 10 = <span class="ans">100</span>.</li>
+        <li>Then <code>i</code> becomes <span class="ans">11</span>.</li>
+        <li><code>10 * ++i</code> increases first: it is the same as <code>i = i + 1;</code> then <code>newNum = 10 * i;</code>.</li>
+        <li>So <code>i</code> becomes <span class="ans">11</span>.</li>
+        <li>Then <code>newNum</code> = 10 × 11 = <span class="ans">110</span>.</li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q3</span><div>
+      <p>Why does this program not compile (slide 9)?</p>
+<pre><code>int x = 5;
+int y = (x &gt; 10) ? 100 : "Hello";
+cout &lt;&lt; y &lt;&lt; endl;</code></pre>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Look at the two choices around the <code>:</code>.</li>
+        <li>The first choice, <code>100</code>, is an integer.</li>
+        <li>The second, <code>"Hello"</code>, is text.</li>
+        <li>Both expressions in a conditional statement must match.</li>
+        <li>So the compiler stops: a <span class="ans">syntax error</span> (the slide says it won’t compile).</li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q4</span><div>
+      <p>Problem 2: read two integers and display the greater one using <code>?:</code> (slides 10–11).</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Declare three integers: <code>int num1, num2, greater;</code></li>
+        <li>Ask for the input: <code>cout &lt;&lt; "Enter two numbers:\n";</code></li>
+        <li>Read both: <code>cin &gt;&gt; num1 &gt;&gt; num2;</code></li>
+        <li>Compare them inside <code>?:</code> and store the winner: <code>greater = (num1 &gt;= num2) ? num1 : num2;</code></li>
+        <li>Print it: <code>cout &lt;&lt; "Greater is: " &lt;&lt; greater &lt;&lt; endl;</code></li>
+        <li>Another solution (slide 11) prints straight away: <code>(num1 &gt;= num2) ? cout &lt;&lt; num1 : cout &lt;&lt; num2;</code></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q5</span><div>
+      <p>Problem 3: let the user enter a year and check whether it is a leap year (slides 12–15). Test it on 1900 and 2024.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Read the year: <code>int year; cin &gt;&gt; year;</code></li>
+        <li>“Divisible by 4” means the remainder is 0: <code>year%4 == 0</code>.</li>
+        <li>“But not by 100” is added with <code>&amp;&amp;</code>: <code>year%4 == 0 &amp;&amp; year%100 != 0</code>.</li>
+        <li>“Or divisible by 400” is added with <code>||</code>: <code>… || year%400 == 0</code>.</li>
+        <li>Put it in <code>if … else</code> and print one message in each part.</li>
+        <li>1900: 1900%4 = 0 but 1900%100 = 0, so the first bracket is false.</li>
+        <li>1900%400 = 300, not 0, so it is <span class="ans">not a leap year</span>.</li>
+        <li>2024: 2024%4 = 0 and 2024%100 = 24, so the first bracket is true: <span class="ans">leap year</span>.</li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q6</span><div>
+      <p>Are these two equivalent? Take <code>p = true</code> and <code>r = false</code> (slide 17).</p>
+<pre><code>(a) if (p || q &amp;&amp; r)   cout &lt;&lt; "Valid."; else cout &lt;&lt; "Invalid.";
+(b) if ((p || q) &amp;&amp; r) cout &lt;&lt; "Valid."; else cout &lt;&lt; "Invalid.";</code></pre>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>In (a), <code>&amp;&amp;</code> is done first: <code>q &amp;&amp; r</code>.</li>
+        <li><code>r</code> is false, so <code>q &amp;&amp; r</code> is false, whatever <code>q</code> is.</li>
+        <li>Then <code>p || false</code> is true, because <code>p</code> is true: (a) prints <span class="ans">Valid.</span></li>
+        <li>In (b), the brackets come first: <code>p || q</code> is true.</li>
+        <li>Then <code>true &amp;&amp; r</code> is false, because <code>r</code> is false: (b) prints <span class="ans">Invalid.</span></li>
+        <li>The outputs differ, so they are <span class="ans">not equivalent</span>.</li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q7</span><div>
+      <p>Problem 4: read two numbers and the user’s result of their subtraction, then say whether it is correct (slide 18). What prints for 5, 2 and the answer 4?</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Declare them: <code>int number1, number2, answer;</code></li>
+        <li>Ask for the two numbers and read them: <code>cin &gt;&gt; number1 &gt;&gt; number2;</code></li>
+        <li>Ask for the user’s result and read it: <code>cin &gt;&gt; answer;</code></li>
+        <li>Test it: <code>if (number1 - number2 == answer)</code>. The subtraction is done before <code>==</code> (slide 16).</li>
+        <li>If true: <code>cout &lt;&lt; "You are correct!\n";</code></li>
+        <li>Else: <code>cout &lt;&lt; "Wrong answer" &lt;&lt; endl &lt;&lt; number1 &lt;&lt; "-" &lt;&lt; number2 &lt;&lt; "=" &lt;&lt; number1 - number2 &lt;&lt; endl;</code></li>
+        <li>With 5, 2, 4: 5 − 2 = 3, and 3 == 4 is false.</li>
+        <li>So it prints <span class="ans">Wrong answer</span> and then <span class="ans">5-2=3</span>.</li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q8</span><div>
+      <p>Which block is wrong, and why (slide 19)?</p>
+<pre><code>(a) if (radius &gt;= 0)
+       area = radius * radius * PI;
+       cout &lt;&lt; "The area " &lt;&lt; " is " &lt;&lt; area;
+
+(b) if (radius &gt;= 0){ area = radius * radius * PI;  cout &lt;&lt; "The area " &lt;&lt; " is " &lt;&lt; area; }</code></pre>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Without braces, only the <b>first</b> statement belongs to the <code>if</code>.</li>
+        <li>In (a) that is the <code>area =</code> line.</li>
+        <li>So the <code>cout</code> line runs even when <code>radius</code> is negative.</li>
+        <li>In (b), the braces put both statements inside the <code>if</code>.</li>
+        <li>So <span class="ans">(a) is wrong</span> and (b) is correct.</li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q9</span><div>
+      <p>Write a program that finds the minimum of three numbers (slides 20–21). Use <code>n1 = 7, n2 = 3, n3 = 9</code>.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Read them: <code>int n1, n2, n3; cin &gt;&gt; n1 &gt;&gt; n2 &gt;&gt; n3;</code></li>
+        <li><b>Nested way:</b> first compare two, <code>if (n1 &lt; n2)</code>.</li>
+        <li>Inside it, compare <code>n1</code> with <code>n3</code>: the smaller one is the minimum.</li>
+        <li>In the <code>else</code> (here <code>n2 &lt;= n1</code>), compare <code>n2</code> with <code>n3</code> the same way.</li>
+        <li>With 7, 3, 9: <code>7 &lt; 3</code> is false, so go to <code>else</code>.</li>
+        <li>There <code>3 &lt; 9</code> is true: minimum is <span class="ans">3</span>.</li>
+        <li><b>Ladder way:</b> <code>if (n1 &lt;= n2 &amp;&amp; n1 &lt;= n3)</code>, <code>else if (n2 &lt;= n1 &amp;&amp; n2 &lt;= n3)</code>, <code>else</code> (it is <code>n3</code>). It gives the same 3.</li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q10</span><div>
+      <p><code>radius = -2</code>. What does this do (slide 23)?</p>
+<pre><code>if (radius &gt;= 0);
+{
+   area = radius * radius * PI;
+   cout &lt;&lt; "The area " &lt;&lt; " is " &lt;&lt; area;
+}</code></pre>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>The <code>;</code> right after the condition is a whole (empty) statement.</li>
+        <li>So the <code>if</code> owns that empty body only.</li>
+        <li>The block <code>{ }</code> is not part of the <code>if</code>.</li>
+        <li>It runs every time, even though <code>-2 &gt;= 0</code> is false.</li>
+        <li>So it <span class="ans">prints an area anyway</span>: a logic error.</li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q11</span><div>
+      <p><code>int i = 1, j = 2, k = 3;</code> What prints in (a) and (b) (slides 23–24)?</p>
+<pre><code>(a) if (i &gt; j)
+      if (i &gt; k)
+         cout &lt;&lt; "A";
+    else
+         cout &lt;&lt; "B";
+
+(b) if (i &gt; j)
+    {
+      if (i &gt; k)
+         cout &lt;&lt; "A";
+    }
+    else
+      cout &lt;&lt; "B";</code></pre>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>In (a), <code>else</code> belongs to the nearest <code>if</code>, which is <code>if (i &gt; k)</code>.</li>
+        <li>The indentation does not change that.</li>
+        <li>The outer test <code>1 &gt; 2</code> is false, so everything inside is skipped.</li>
+        <li>So (a) prints <span class="ans">nothing</span>.</li>
+        <li>In (b), braces close the inner <code>if</code>.</li>
+        <li>So the <code>else</code> now belongs to <code>if (i &gt; j)</code>.</li>
+        <li><code>1 &gt; 2</code> is false, so the <code>else</code> runs: it prints <span class="ans">B</span>.</li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q12</span><div>
+      <p>Which is better, and why (slide 25)?</p>
+<pre><code>(a) if (even == true) cout &lt;&lt; "It is even.";
+(b) if (even)         cout &lt;&lt; "It is even.";</code></pre>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><code>even</code> is a <code>bool</code>, so it already is true or false.</li>
+        <li>If <code>even</code> is true, <code>even == true</code> is also true.</li>
+        <li>If it is false, <code>even == true</code> is also false.</li>
+        <li>So the two are equivalent, and <span class="ans">(b) is better</span>: the <code>== true</code> test repeats what <code>even</code> already says.</li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q13</span><div>
+      <p>What is the output (slide 27)?</p>
+<pre><code>int a = true;
+int b = false;
+cout &lt;&lt; a &lt;&lt; " " &lt;&lt; b;</code></pre>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><code>true</code> converted to <code>int</code> becomes 1.</li>
+        <li><code>false</code> becomes 0.</li>
+        <li>So it prints <span class="ans">1 0</span>.</li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q14</span><div>
+      <p>What is the output (slide 28)?</p>
+<pre><code>int score = 10;
+bool bonus = true;
+int total = score + (score &gt; 5) + bonus;
+cout &lt;&lt; total;</code></pre>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><code>(score &gt; 5)</code> is <code>10 &gt; 5</code>, which is true, so it counts as 1.</li>
+        <li><code>bonus</code> is true, so it counts as 1.</li>
+        <li>10 + 1 + 1 = <span class="ans">12</span>.</li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q15</span><div>
+      <p>What is the output (slide 29)?</p>
+<pre><code>bool b1 = 42;
+bool b2 = -5;
+bool b3 = 0;
+cout &lt;&lt; b1 &lt;&lt; " " &lt;&lt; b2 &lt;&lt; " " &lt;&lt; b3;</code></pre>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>42 is not zero, so <code>b1</code> is true.</li>
+        <li>-5 is not zero either, so <code>b2</code> is true.</li>
+        <li>0 is false, so <code>b3</code> is false.</li>
+        <li>True prints as 1 and false as 0: <span class="ans">1 1 0</span>.</li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q16</span><div>
+      <p>True or False (slide 30)? (1) <code>||</code> is true if either or both operands are true. (2) The <code>default</code> case is required in <code>switch</code>. (3) <code>*</code>, <code>/</code> and <code>%</code> have the same precedence. (4) <code>&amp;&amp;</code> and <code>||</code> have the same precedence. (5) <code>break</code> jumps to the start of the next case. (6) Any <code>if … else</code> can be written with <code>switch case</code>.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>(1) OR needs only one true side: <span class="ans">True</span>.</li>
+        <li>(2) <code>default</code> is optional: <span class="ans">False</span>.</li>
+        <li>(3) They are on the same line of the precedence table: <span class="ans">True</span>.</li>
+        <li>(4) <code>&amp;&amp;</code> is done before <code>||</code>: <span class="ans">False</span>.</li>
+        <li>(5) <code>break</code> leaves the <code>switch</code> completely: <span class="ans">False</span>.</li>
+        <li>(6) <code>case</code> takes constants only, not ranges or variables (Lecture 7): <span class="ans">False</span>.</li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q17</span><div>
+      <p>Are these statements equivalent (slide 31)? (a) <code>if (isBool = true)</code> and <code>if (isBool)</code>. (b) <code>if (x = 7)</code> and <code>if (x == 7)</code>.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>One <code>=</code> <b>stores</b> a value; it does not compare.</li>
+        <li>(a) <code>isBool = true</code> stores true, so that <code>if</code> always runs.</li>
+        <li><code>if (isBool)</code> runs only when <code>isBool</code> is already true: <span class="ans">not equivalent</span>.</li>
+        <li>(b) <code>x = 7</code> stores 7, and 7 is not zero, so it is always true.</li>
+        <li><code>x == 7</code> is true only when <code>x</code> is 7: <span class="ans">not equivalent</span>.</li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q18</span><div>
+      <p>What is the output (slide 31)?</p>
+<pre><code>int x = 5, y = 3;
+if (1 &lt; x &lt; y)
+   cout &lt;&lt; "valid\n";
+else
+   cout &lt;&lt; "Invalid\n";</code></pre>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>C++ reads the chain from the left: first <code>1 &lt; x</code>.</li>
+        <li><code>1 &lt; 5</code> is true, so it becomes 1.</li>
+        <li>Then it checks <code>1 &lt; y</code>, which is <code>1 &lt; 3</code>.</li>
+        <li>That is true, so it prints <span class="ans">valid</span>, although 5 is not less than 3.</li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q19</span><div>
+      <p>What happens when you omit the <code>default</code> case (slide 31)?</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><code>default</code> is optional, so the program still compiles.</li>
+        <li><code>switch</code> looks for a <code>case</code> that matches the value.</li>
+        <li>If none matches, there is nothing to run, so the <span class="ans">whole switch is skipped</span>.</li>
+      </ol></details>
+      <div class="note rev" data-kind="Answer missing steps" data-where="Slide 31">The slide asks this question but prints no answer. This one is ours, using “default is optional” from Lecture 7 (slide 40).</div>
+    </div></div></div>
+  </section>
+</main>
+</div>
+
+</body>
+</html>
