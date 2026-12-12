@@ -5521,7 +5521,73 @@
     el.addEventListener('input', draw); addEventListener('resize', draw); draw();
   };
 
-  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, permVsComb:290, additiveRule:290, condShrink:270, pmfToCdf:290, balanceMean:280, binomialFormula:280, zStandardize:290, memorylessExp:290, marginalSum:280, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, chainPeel:310, mvtParallel:310, concavityInflect:310, lhopitalZoom:310, frictionBars:310, binaryDivision:290, twosCompFlip:290, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
+  /* ---------- flowchartTrace (ICS Lecture 4): Slide 35 temperature IF-ELSE IF ladder trace for temp = 20 ---------- */
+  Anim.flowchartTrace = function(cv){
+    const ROWS = [
+      { cond: 'IF temp <= 0',   act: 'WRITE "Frozen"',  res: '20 <= 0  →  FALSE' },
+      { cond: 'ELSE IF temp <= 12', act: 'WRITE "Cold"', res: '20 <= 12  →  FALSE' },
+      { cond: 'ELSE IF temp <= 25', act: 'WRITE "Warm"', res: '20 <= 25  →  TRUE!' },
+      { cond: 'ELSE IF temp <= 75', act: 'WRITE "Hot"',  res: 'SKIPPED (bypassed)' },
+      { cond: 'ELSE',            act: 'WRITE "Burning"', res: 'SKIPPED (bypassed)' }
+    ];
+    const CAP = [
+      'Input temp = 20 enters the top of the IF – ELSE IF ladder',
+      'Check 1: temp <= 0 → 20 <= 0 is FALSE — fall down to the next branch',
+      'Check 2: temp <= 12 → 20 <= 12 is FALSE — fall down to the next branch',
+      'Check 3: temp <= 25 → 20 <= 25 is TRUE! Execute WRITE "Warm" and SKIP the rest of the ladder'
+    ];
+    const SEG = [
+      { k:'s0', d:2.6, i:0 }, { k:'s1', d:3.4, i:1 }, { k:'s2', d:3.4, i:2 }, { k:'s3', d:4.6, i:3 }, { k:'fade', d:0.6 }
+    ];
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0);
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg, u] = findSeg(SEG, t), idx = SEG.indexOf(seg), narrow = w < 560;
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      g.globalAlpha = seg.k === 'fade' ? 1 - u : 1;
+
+      const x0 = narrow ? 16 : 36, bw = narrow ? w * 0.50 : w * 0.36;
+      const ax = x0 + bw + (narrow ? 14 : 28), aw = w - ax - (narrow ? 14 : 30);
+      const topY = 58, rowH = (h - topY - 26) / 5;
+
+      // Input pill
+      txt(g, 'temp = 20', x0, 44, C.red, narrow ? 12 : 14, 'left', true, MONO);
+
+      for (let i = 0; i < 5; i++){
+        const ry = topY + i * rowH, bh = rowH - 8, cy = ry + bh / 2;
+        const checked = (idx === 1 && i === 0) || (idx === 2 && i <= 1) || (idx >= 3 && i <= 2);
+        const active = (idx === 1 && i === 0) || (idx === 2 && i === 1) || (idx >= 3 && i === 2);
+        const matched = idx >= 3 && i === 2;
+        const skipped = idx >= 3 && i > 2;
+
+        g.save();
+        if (skipped) g.globalAlpha *= 0.35;
+        g.fillStyle = matched ? 'rgba(231,119,111,.18)' : active ? 'rgba(196,205,215,.10)' : '#1D242D';
+        g.strokeStyle = matched ? C.red : active ? C.ink : '#455060';
+        g.lineWidth = matched || active ? 2 : 1.2;
+        g.fillRect(x0, ry, bw, bh); g.strokeRect(x0, ry, bw, bh);
+        txt(g, ROWS[i].cond, x0 + 10, cy + 4, matched ? C.red : C.ink, narrow ? 10 : 12, 'left', matched || active, MONO);
+
+        // Action box on the right
+        g.fillStyle = matched ? 'rgba(231,119,111,.16)' : '#192028';
+        g.strokeStyle = matched ? C.red : '#37414F';
+        g.fillRect(ax, ry, aw, bh); g.strokeRect(ax, ry, aw, bh);
+        const label = matched ? `${ROWS[i].act}  ✓` : skipped ? 'SKIP' : (checked ? 'FALSE ↓' : ROWS[i].act);
+        txt(g, label, ax + aw / 2, cy + 4, matched ? C.red : (checked ? C.muted : '#788492'), narrow ? 10 : 12, 'center', matched, MONO);
+        g.restore();
+
+        // Down arrow when false
+        if (i < 4 && ((idx === 1 && i === 0) || (idx === 2 && i <= 1) || (idx >= 3 && i < 2))){
+          g.strokeStyle = C.ink; g.lineWidth = 1.6;
+          g.beginPath(); g.moveTo(x0 + bw / 2, ry + bh); g.lineTo(x0 + bw / 2, ry + rowH); g.stroke();
+        }
+      }
+      g.globalAlpha = 1;
+      frame(g, w, h, 'if-else ladder', seg.i != null ? `0${seg.i + 1} / 04` : '', t / TOTAL, '');
+      if (seg.i != null) keyCard(g, w, CAP[seg.i], 20, 44);
+    };
+  };
+
+  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, permVsComb:290, additiveRule:290, condShrink:270, pmfToCdf:290, balanceMean:280, binomialFormula:280, zStandardize:290, memorylessExp:290, marginalSum:280, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, chainPeel:310, mvtParallel:310, concavityInflect:310, lhopitalZoom:310, frictionBars:310, binaryDivision:290, twosCompFlip:290, flowchartTrace:310, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
   Anim.mount = function(box, name, opts, extra){
     const hd = document.createElement('div'); hd.className = 'anim-head';
     hd.innerHTML = (box.dataset.title ? '<b>' + box.dataset.title + '</b>' : '') + (box.dataset.what ? '<span>' + box.dataset.what + '</span>' : '');

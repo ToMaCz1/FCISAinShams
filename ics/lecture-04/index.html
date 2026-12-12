@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intro to Computer Science · Lecture 4 · Problem Solving (Part 1) — FCIS Study Hub</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="../../assets/course.css">
+<style>.topic,.topic .in,.tq,.tq-h>div,.qa>div,.key>div{min-width:0;max-width:100%}.topic pre{overflow-x:auto;max-width:100%;box-sizing:border-box}.topic p code,.topic li code{white-space:normal;word-break:break-word}@media(max-width:560px){.key{flex-direction:column;align-items:flex-start}}</style>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../course.js"></script>
+<script defer src="../glossary.js"></script>
+<script defer src="tutorial-data.js"></script>
+<script defer src="../../assets/mathbasics.js"></script>
+<script defer src="../../assets/labs.js"></script>
+<script defer src="../../assets/lesson.js"></script>
+<script defer src="../../assets/course.js"></script>
+<script defer src="../../assets/glossary-ui.js"></script>
+<script defer src="../../assets/difficulty.js"></script>
+<script defer src="../../assets/thinkcard.js"></script>
+<script defer src="../../assets/practice.js"></script>
+</head>
+<body data-lecture="4">
+
+<header class="top">
+  <a class="brand" href="../../" style="text-decoration:none">FCIS <b>/</b> Study Hub</a>
+  <div class="crumbs">Year 1 · <span>Intro to Computer Science</span> · Lecture 4</div>
+  <div class="ctools" style="margin-left:auto;display:flex;gap:8px"></div>
+</header>
+
+<div class="cwrap">
+<nav class="cside" aria-label="Course"></nav>
+
+<main class="cmain">
+
+  <div class="lhead">
+    <div><div class="kicker">Lecture 4 · Problem solving</div><h1>Problem Solving · Part 1</h1></div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="notes-intro"><h2>Key notes</h2><span>Only from Lecture 4 slides, doctor's notes, and Sheet 2 Part A · 6 topics + step by step</span></div>
+
+  <!-- 1 ─────────────────────────────── -->
+  <section class="topic" id="t-steps">
+    <h2><span class="tn">01</span>Problem solving &amp; algorithms</h2>
+    <span class="src">Slides 7–14 · Notes Slides 12–14</span>
+    <p class="lead"><b>Problem solving</b> means analyzing what you have (<b>Inputs</b>), what you want (<b>Outputs</b>), and efficiently designing instructions to turn inputs into outputs (<b>Processing</b>).</p>
+
+    <ul class="pts">
+      <li><b>Efficiency matters (slides 8–11):</b> Two solutions can both be correct, yet differ in cost (Solution A took <b>6 steps</b>, Solution B took <b>3 steps</b> — fewer steps means less fuel/resources and faster arrival).</li>
+      <li><b>Algorithm (slide 13):</b> A sequence of steps taken to solve a problem. It is <b>independent of any programming language</b>, which facilitates communication between programmers.</li>
+    </ul>
+
+    <div class="eq"><div class="lbl">The 6 steps of problem solving (slide 12)</div>1. Define problem (Inputs &amp; Outputs) → 2. Design solution (Algorithm) → 3. Test on sample data (<b>trace</b>) → 4. Implement (e.g. C++) → 5. Test on real data (<b>run</b>) → 6. Modify &amp; enhance</div>
+
+    <div class="qa">
+      <div><h4>1. Flowchart (graphical)</h4>A visual diagram using standardized shapes connected by arrows to show the order of steps.</div>
+      <div><h4>2. Pseudocode (text-based)</h4>English-like informal statements that precisely describe the steps of an algorithm ("false code" — language-independent).</div>
+    </div>
+  </section>
+
+  <!-- 2 ─────────────────────────────── -->
+  <section class="topic" id="t-flow">
+    <h2><span class="tn">02</span>Flowchart symbols &amp; pseudocode rules</h2>
+    <span class="src">Slides 15–19 · Notes Slides 15, 18–19, 23</span>
+
+    <div class="tablewrap"><table class="cmp">
+      <tr><th>Symbol</th><th>Shape</th><th>Purpose (Slide 15)</th></tr>
+      <tr><td><b>Terminal</b></td><td>Oval</td><td>Start (<code>START</code>) or end (<code>END</code> / <code>STOP</code>) of a flowchart.</td></tr>
+      <tr><td><b>Input / Output</b></td><td>Parallelogram</td><td>Read input from user (<code>Read</code>) or display output to user (<code>Print</code>).</td></tr>
+      <tr><td><b>Process</b></td><td>Rectangle</td><td>Calculation or assignment (e.g. <code>area = length * width</code>).</td></tr>
+      <tr><td><b>Decision</b></td><td>Diamond</td><td>Yes/No (True/False) condition with <b>two exit points</b>.</td></tr>
+      <tr><td><b>Connector</b></td><td>Small circle</td><td>Connects breaks (across pages, or upward flow &gt; 3 symbols).</td></tr>
+      <tr><td><b>Flow Lines</b></td><td>Arrows</td><td>Show the exact direction and order of execution (arrows, not plain lines).</td></tr>
+    </table></div>
+
+    <div class="lab" data-lab="sorter" data-num="1" data-title="Match each step to its flowchart shape" data-what="Read the step on the card and click which standard flowchart shape holds it (Slides 15–29)." data-opts='{"presets":[{"label":"Flowchart symbols","how":"Click the flowchart shape for each algorithm step.","bins":["Terminal (Oval)","Input / Output","Process (Rect)","Decision (Diamond)"],"items":[["START",0],["END / STOP",0],["Read lFeet",1],["Print area",1],["lCm = lFeet * 30",2],["score = sum / 4",2],["Hours > 40?",3],["score < 60?",3]]}]}'></div>
+
+    <div class="qa">
+      <div><h4>7 Flowchart rules (slides 16–17)</h4>
+        • Always start and end with a <b>Terminal</b>.<br>
+        • Connect shapes with <b>arrows</b> (not lines).<br>
+        • Entry point is at the <b>top</b>; exit is at the <b>bottom</b> (except Decision, which has <b>two exits</b>).<br>
+        • Flows top to bottom; upward flow allowed up to <b>3 symbols</b>, otherwise use a <b>Connector</b>.
+      </div>
+      <div><h4>Pseudocode rules &amp; keywords (slides 18–19)</h4>
+        • <b>Input:</b> <code>READ</code>, <code>GET</code>, <code>ACCEPT</code> · <b>Init:</b> <code>SET</code>, <code>INIT</code><br>
+        • <b>Process:</b> <code>COMPUTE</code>, <code>CALCULATE</code>, <code>SET</code>, <code>INCREMENT</code><br>
+        • <b>Output:</b> <code>PRINT</code>, <code>DISPLAY</code>, <code>SHOW</code>, <code>WRITE</code><br>
+        • One statement per line · Capitalize keywords · Indent hierarchy · End multiline blocks (<code>ENDIF</code>) · Language independent.
+      </div>
+    </div>
+
+    <div class="key"><span class="tag">QUOTES</span><div>If variable <code>lcm = 300</code>: <code>print lcm</code> outputs <b>300</b> (variable value), <code>print "lcm"</code> outputs <b>lcm</b> (literal text inside quotes), and <code>print "lcm", lcm</code> outputs <b>lcm 300</b> (Notes Slide 23).</div></div>
+  </section>
+
+  <!-- 3 ─────────────────────────────── -->
+  <section class="topic" id="t-seq">
+    <h2><span class="tn">03</span>Control structures &amp; Sequence</h2>
+    <span class="src">Slides 20–23 · Notes Slides 20, 22, 24</span>
+    <p class="lead">A <b>control structure</b> determines the order in which statements execute: <b>Sequence</b> (one after another), <b>Selection / Decision</b> (execute or skip based on a condition), and <b>Repetition</b> (repeat while/until a condition holds — Lecture 5).</p>
+
+    <div class="qa">
+      <div style="min-width:0"><h4>Example 1: Feet to cm (slide 22)</h4>
+        Input: <code>lFeet</code> · Output: <code>lCm</code>.
+<pre style="overflow-x:auto"><code>BEGIN
+  READ lFeet
+  SET lCm = lFeet * 30
+  PRINT lCm
+END</code></pre>
+      </div>
+      <div style="min-width:0"><h4>Example 2: Rectangle area (slide 23)</h4>
+        Input: <code>width, length</code> · Output: <code>area</code>.
+<pre style="overflow-x:auto"><code>BEGIN
+  READ width, length
+  SET area = length * width
+  PRINT area
+END</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 ─────────────────────────────── -->
+  <section class="topic" id="t-sel">
+    <h2><span class="tn">04</span>Selection: IF–ELSE &amp; IF–ELSE IF ladder</h2>
+    <span class="src">Slides 24–35 · Notes Slides 25–38</span>
+
+    <div class="qa">
+      <div><h4>Relational operators (slide 26)</h4>
+        <code>&gt;</code> greater than · <code>&lt;</code> less than · <code>=</code> equal to · <code>&gt;=</code> greater or equal · <code>&lt;=</code> less or equal · <code>&lt;&gt;</code> not equal to (pseudocode; in C++ it becomes <code>!=</code>).
+      </div>
+      <div><h4>Logical operators (slide 30)</h4>
+        • <code>AND</code>: True only if <b>both</b> conditions are true.<br>
+        • <code>OR</code>: True if <b>either</b> (at least one) condition is true.<br>
+        • <code>NOT</code>: Reverses True ↔ False.
+      </div>
+    </div>
+
+    <div data-anim="flowchartTrace" data-title="IF – ELSE IF ladder · top-down trace" data-what="Slide 35's temperature ladder with temp = 20: checks run top-to-bottom until the first TRUE branch executes, then the rest of the ladder is skipped."></div>
+
+    <details class="more" open><summary>Slide selection examples (slides 27–29, 34–35)</summary><div class="in">
+      <p><b>1. Larger of two numbers (slide 27):</b> <code>IF a &gt; b THEN PRINT a ELSE PRINT b ENDIF</code>. <i>(Notes Slide 28 adds a nested check <code>a = b</code> on the False branch to handle equal values!)</i></p>
+      <p><b>2. Pass / Fail on 4 grades (slide 28):</b> <code>SET score = (m1 + m2 + m3 + m4) / 4</code> → <code>IF score &lt; 60 THEN Print "Fail" ELSE Print "Pass" ENDIF</code>.</p>
+      <p><b>3. Overtime pay (slide 29):</b> Regular rate up to 40 hrs; hours above 40 paid at $1.5\times$ rate:</p>
+<pre style="overflow-x:auto;max-width:100%"><code>IF hours &gt; 40 THEN
+  pay = rate*(40 + 1.5*(hours-40))
+ELSE
+  pay = rate * hours
+ENDIF</code></pre>
+      <p><b>4. Simplified Temperature ladder (slide 35):</b> Because each <code>ELSE IF</code> only runs when all earlier checks were <b>False</b>, you can drop redundant lower bounds (<code>temp &lt;= 12</code> already implies <code>temp &gt; 0</code>):</p>
+<pre style="overflow-x:auto;max-width:100%"><code>IF temp &lt;= 0 THEN WRITE "Frozen"
+ELSE IF temp &lt;= 12 THEN WRITE "Cold"
+ELSE IF temp &lt;= 25 THEN WRITE "Warm"
+ELSE IF temp &lt;= 75 THEN WRITE "Hot"
+ELSE IF temp &lt;= 100 THEN WRITE "Very hot"
+ELSE WRITE "Burning"
+ENDIF</code></pre>
+    </div></details>
+
+    <div class="key"><span class="tag">3 IF PATTERNS</span><div><b>Independent IFs</b> check <i>every</i> condition even if an earlier one was true. An <b>IF – ELSE IF ladder</b> stops and skips the rest after the <i>first</i> true branch. A <b>Nested IF</b> checks an inner condition only inside an outer branch (Notes Slide 38).</div></div>
+  </section>
+
+  <!-- 5 ─────────────────────────────── -->
+  <section class="topic" id="t-nest">
+    <h2><span class="tn">05</span>Nested IF &amp; largest of 3 numbers</h2>
+    <span class="src">Slides 36–43 · Notes Slides 39–46</span>
+    <p class="lead">A <b>Nested IF</b> places a decision inside the True or False body of another decision.</p>
+
+    <details class="more" open><summary>Example 1: Monthly vs Hourly + Overtime (slides 37–38)</summary><div class="in">
+      <p>Outer condition checks <code>PAYTYPE = "HOURLY"</code>; only inside that branch do we check the inner condition <code>HOURS &gt; 40</code>:</p>
+<pre style="overflow-x:auto"><code>IF PAYTYPE = "HOURLY" THEN
+  IF HOURS &gt; 40 THEN
+    PAY = RATE * (40 + 1.5 * (HOURS - 40))
+  ELSE
+    PAY = RATE * HOURS
+  ENDIF
+ELSE
+  PAY = SALARY
+ENDIF</code></pre>
+    </div></details>
+
+    <details class="more" open><summary>Example 2: Largest of 3 numbers — two solutions (slides 39–43)</summary><div class="in">
+      <p><b>Method A — Nested IF (slide 42):</b> First compare <code>Num1 &gt; Num2</code>, then compare the winner against <code>Num3</code>:</p>
+<pre style="overflow-x:auto"><code>IF Num1 &gt; Num2 THEN
+  IF Num1 &gt; Num3 THEN PRINT Num1
+  ELSE PRINT Num3
+  ENDIF
+ELSE
+  IF Num2 &gt; Num3 THEN PRINT Num2
+  ELSE PRINT Num3
+  ENDIF
+ENDIF</code></pre>
+      <p><b>Method B — IF–ELSE IF with <code>AND</code> (slide 43 &amp; Notes Slide 46):</b> Use <code>&gt;=</code> so ties are handled cleanly:</p>
+<pre style="overflow-x:auto"><code>IF Num1 &gt;= Num2 AND Num1 &gt;= Num3 THEN
+  PRINT Num1
+ELSE IF Num2 &gt;= Num1 AND Num2 &gt;= Num3 THEN
+  PRINT Num2
+ELSE
+  PRINT Num3
+ENDIF</code></pre>
+    </div></details>
+
+    <div class="note fix" data-kind="Typo on Slide 43" data-where="Slide 43 · bottom line">Slide 43 already prints <code>Num1</code>, <code>Num2</code>, or <code>Num3</code> inside the branches, and then has a stray leftover line <code>WRITE Big</code> before <code>END</code> (where <code>Big</code> was never assigned). Omit <code>WRITE Big</code>.</div>
+  </section>
+
+  <!-- 6 ─────────────────────────────── -->
+  <section class="topic" id="t-sheet2a">
+    <h2><span class="tn">06</span>Sheet 2 · Part A (Q1–Q4) · step by step</h2>
+    <span class="src">Sheet 2 answers · Decision structure</span>
+
+    <!-- Q1 -->
+    <div class="tq">
+      <div class="tq-h"><span class="tq-n">Q1</span><div>A company has four medical plans: Plan 1 has no deduction; Plan 2 = $\$4.65$; Plan 3 = $\$7.85$; Plan 4 = $\$5.50$; any other number is an error. Design an algorithm to read the plan number and print the deduction.</div></div>
+      <details class="more"><summary>Step-by-step solution</summary><div class="in">
+<pre style="overflow-x:auto"><code>BEGIN
+  READ plan_number
+  CASE OF plan_number
+    = 1: PRINT "No payroll deduction."
+    = 2: PRINT "The payroll deduction is $4.65."
+    = 3: PRINT "The payroll deduction is $7.85."
+    = 4: PRINT "The payroll deduction is $5.50."
+    ELSE: PRINT "Error: Invalid plan number."
+  END-OF-CASE
+END</code></pre>
+      </div></details>
+    </div>
+
+    <!-- Q2 -->
+    <div class="tq">
+      <div class="tq-h"><span class="tq-n">Q2</span><div>Design an algorithm that reads two numbers and prints whether the first is a multiple of the second.</div></div>
+      <details class="more"><summary>Step-by-step solution</summary><div class="in">
+        <p>A number $a$ is a multiple of $b$ when the remainder <code>a MOD b</code> equals <code>0</code>:</p>
+<pre style="overflow-x:auto"><code>BEGIN
+  READ first_number, second_number
+  IF first_number MOD second_number = 0 THEN
+    PRINT "Multiple"
+  ELSE
+    PRINT "NOT a multiple"
+  ENDIF
+END</code></pre>
+      </div></details>
+    </div>
+
+    <!-- Q3 -->
+    <div class="tq">
+      <div class="tq-h"><span class="tq-n">Q3</span><div>Design an algorithm that reads three integers and prints the smallest.</div></div>
+      <div class="note fix" data-kind="Edge case in Sheet 2 answers" data-where="Sheet 2 answers p. 5 · Q3">The official answer sheet writes strict <code>&lt;</code> (<code>IF a &lt; b AND a &lt; c</code> / <code>ELSE IF b &lt; a AND b &lt; c</code>). If two numbers tie for smallest (e.g. <code>a = 5, b = 5, c = 9</code>), both checks fail and it prints <code>c = 9</code>! Use <b><code>&lt;=</code></b> (just as the doctor corrected <code>&gt;</code> to <code>&gt;=</code> in Lecture 4 Notes Slide 46).</div>
+      <details class="more"><summary>Step-by-step solution</summary><div class="in">
+<pre style="overflow-x:auto"><code>BEGIN
+  READ a, b, c
+  IF a &lt;= b AND a &lt;= c THEN
+    PRINT "Smallest is ", a
+  ELSE IF b &lt;= a AND b &lt;= c THEN
+    PRINT "Smallest is ", b
+  ELSE
+    PRINT "Smallest is ", c
+  ENDIF
+END</code></pre>
+      </div></details>
+    </div>
+
+    <!-- Q4 -->
+    <div class="tq">
+      <div class="tq-h"><span class="tq-n">Q4</span><div>Design an algorithm that assigns letter grades for a quiz score: 90–100 → A, 80–89 → B, 70–79 → C, 60–69 → D, &lt; 60 → F.</div></div>
+      <details class="more"><summary>Step-by-step solution</summary><div class="in">
+        <p>Check from the top down with an <code>IF – ELSE IF</code> ladder (each branch relies on the previous ones being false):</p>
+<pre style="overflow-x:auto"><code>BEGIN
+  READ score
+  IF score &gt;= 90 THEN PRINT "Grade: A"
+  ELSE IF score &gt;= 80 THEN PRINT "Grade: B"
+  ELSE IF score &gt;= 70 THEN PRINT "Grade: C"
+  ELSE IF score &gt;= 60 THEN PRINT "Grade: D"
+  ELSE PRINT "Grade: F"
+  ENDIF
+END</code></pre>
+      </div></details>
+    </div>
+  </section>
+
+</main>
+</div>
+
+</body>
+</html>

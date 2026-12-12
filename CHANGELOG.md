@@ -2,6 +2,14 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · Intro to CS · Lecture 4 (Problem Solving · Part 1) + Sheet 2 Part A (2026-12-12)
+**Why:** Adds Lecture 4 of Intro to Computer Science covering problem-solving steps, flowcharts, pseudocode, Sequence, Selection (`IF–ELSE`, `IF–ELSE IF` ladder, Nested `IF`), and Sheet 2 Part A (Q1–Q4).
+- **New page `ics/lecture-04/index.html` + `tutorial-data.js`**: 6 topics, 2 `Solve it with me` cards, 6 `Your turn` generators, 10 Arabic glossary terms, and 2 `.note.fix` notes (Slide 43 stray `WRITE Big`; Sheet 2 Q3 strict `<` tie edge case).
+- **New showreel animation `Anim.flowchartTrace`** (Topic 04): traces Slide 35's temperature `IF – ELSE IF` ladder for `temp = 20`, highlighting the first true branch and showing the bypassed lower branches.
+- **Hands-on practical `PRACTICAL 1` (`Lab.sorter`)** (Topic 02): interactive flowchart-shape sorter (Terminal, Input/Output, Process, Decision).
+
+**What to check:** https://fcis-ultimate.github.io/ics/lecture-04/ — sort the flowchart shapes in Practical 1, watch `Anim.flowchartTrace`, try `Your turn`, and check 375 px mobile layout.
+
 ## `main` · Intro to CS · Lecture 3 (Data Representation · Part 2) + Sheet 1 (Q4–Q8) (2026-12-12)
 **Why:** Adds Lecture 3 of Intro to Computer Science with full coverage of binary/hex addition, sign-magnitude, 2's complement, 2's complement subtraction, Sheet 1 Q4–Q8, live visuals, and 7 practice generators.
 - **New page `ics/lecture-03/index.html` + `tutorial-data.js`**: 6 topics, 2 `Solve it with me` cards, 7 `Your turn` generators (binary/hex addition, sign-magnitude, 2's complement, subtraction), and 2 source-typo notes (`Notes Slide 5` `1/2 = 1 r 1` → `0 r 1`; `Sheet 1 answers p. 9` `(00101)₂` → `(00111)₂`).

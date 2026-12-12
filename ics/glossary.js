@@ -29,5 +29,16 @@ window.GLOSSARY = { terms: [
   { en:['magnitude'], ar:'القيمة المطلقة (المقدار)' },
   { en:['sign-magnitude'], ar:'تمثيل الإشارة والمقدار' },
   { en:["1's complement"], ar:'المتمم الأول (قلب كل البتات)' },
-  { en:["2's complement"], ar:'المتمم الثاني (التمثيل القياسي للأعداد السالبة)' }
+  { en:["2's complement"], ar:'المتمم الثاني (التمثيل القياسي للأعداد السالبة)' },
+  /* ---- Lecture 4 · Problem Solving (Part 1) ---- */
+  { en:['algorithm','algorithms'], ar:'خوارزمية (خطوات مرتبة لحل مشكلة)' },
+  { en:['flowchart','flowcharts'], ar:'خريطة تدفق (تمثيل رسومي للخوارزمية)' },
+  { en:['pseudocode','pseudo-code'], ar:'شيفرة زائفة (كتابة خطوات الحل بلغة إنجليزية مبسطة)' },
+  { en:['control structure','control structures'], ar:'بنية التحكم (ترتيب تنفيذ الخطوات)' },
+  { en:['sequence'], ar:'تسلسل (تنفيذ الخطوات واحدة تلو الأخرى)' },
+  { en:['selection','decision'], ar:'اختيار / قرار (تنفيذ حسب شرط)' },
+  { en:['repetition'], ar:'تكرار (حلقات تكرارية)' },
+  { en:['condition','conditional'], ar:'شرط (نتيجته صواب أو خطأ)' },
+  { en:['nested if'], ar:'شرط متداخل (IF داخل IF أخرى)' },
+  { en:['trace'], ar:'تتبع خطوات الخوارزمية على بيانات تجريبية' }
 ]};
