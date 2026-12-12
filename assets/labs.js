@@ -5587,7 +5587,146 @@
     };
   };
 
-  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, permVsComb:290, additiveRule:290, condShrink:270, pmfToCdf:290, balanceMean:280, binomialFormula:280, zStandardize:290, memorylessExp:290, marginalSum:280, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, chainPeel:310, mvtParallel:310, concavityInflect:310, lhopitalZoom:310, frictionBars:310, binaryDivision:290, twosCompFlip:290, flowchartTrace:310, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
+  /* ---------- loopTrace (ICS Lecture 5): Notes Slide 9 WHILE loop trace (sum 1..3) ---------- */
+  Anim.loopTrace = function(cv){
+    const ROWS = [
+      ['Init', '1', '—', '0'],
+      ['1st',  '1 → 2', '1 <= 3  ✓', '0 + 1 = 1'],
+      ['2nd',  '2 → 3', '2 <= 3  ✓', '1 + 2 = 3'],
+      ['3rd',  '3 → 4', '3 <= 3  ✓', '3 + 3 = 6'],
+      ['Exit', '4',     '4 <= 3  ✗', 'PRINT 6']
+    ];
+    const CAP = [
+      'Initialize before the loop: x = 1 and sum = 0 (runs only ONCE)',
+      '1st iteration: 1 <= 3 is TRUE → sum = 0 + 1 = 1, then increment x to 2',
+      '2nd iteration: 2 <= 3 is TRUE → sum = 1 + 2 = 3, then increment x to 3',
+      '3rd iteration: 3 <= 3 is TRUE → sum = 3 + 3 = 6, then increment x to 4',
+      '4th check: 4 <= 3 is FALSE → loop terminates and prints sum = 6'
+    ];
+    const SEG = [
+      { k:'s0', d:2.8, i:0 }, { k:'s1', d:3.2, i:1 }, { k:'s2', d:3.2, i:2 }, { k:'s3', d:3.2, i:3 }, { k:'s4', d:4.0, i:4 }, { k:'fade', d:0.6 }
+    ];
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0);
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg, u] = findSeg(SEG, t), idx = SEG.indexOf(seg), narrow = w < 560;
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      g.globalAlpha = seg.k === 'fade' ? 1 - u : 1;
+
+      const pad = narrow ? 14 : 32, topY = 58, rowH = (h - topY - 24) / 6;
+      const cols = narrow ? [pad, pad + 50, pad + 115, pad + 215] : [pad, pad + 90, pad + 210, pad + 380];
+      const hdrs = ['Step', 'x', 'x <= 3?', 'sum'];
+
+      // Header row
+      g.fillStyle = '#1D242D'; g.fillRect(pad - 4, topY, w - 2 * pad + 8, rowH - 4);
+      hdrs.forEach((hd, j) => txt(g, hd, cols[j] + 4, topY + rowH * 0.62, C.muted, narrow ? 11 : 13, 'left', true, MONO));
+
+      const maxRow = Math.min(idx, 4);
+      for (let r = 0; r <= maxRow; r++){
+        const ry = topY + (r + 1) * rowH, isCur = r === maxRow, isExit = r === 4;
+        g.fillStyle = isExit ? 'rgba(231,119,111,.16)' : isCur ? 'rgba(196,205,215,.10)' : '#192028';
+        g.strokeStyle = isExit ? C.red : isCur ? C.ink : '#2E3743';
+        g.lineWidth = isCur ? 1.8 : 1;
+        g.fillRect(pad - 4, ry, w - 2 * pad + 8, rowH - 5);
+        g.strokeRect(pad - 4, ry, w - 2 * pad + 8, rowH - 5);
+        ROWS[r].forEach((cell, j) => {
+          const col = isExit && j >= 2 ? C.red : isCur ? C.ink : '#A4B0BE';
+          txt(g, cell, cols[j] + 4, ry + rowH * 0.62, col, narrow ? 10 : 13, 'left', isCur || (isExit && j >= 2), MONO);
+        });
+      }
+      g.globalAlpha = 1;
+      frame(g, w, h, 'while trace', seg.i != null ? `0${seg.i + 1} / 05` : '', t / TOTAL, '');
+      if (seg.i != null) keyCard(g, w, CAP[seg.i], 20, 44);
+    };
+  };
+
+  /* ---------- loopStepper (ICS Lecture 5): Interactive trace of WHILE, Odd Product, and WHILE vs DO-WHILE ---------- */
+  Lab.loopStepper = function(el){
+    const MODES = [
+      { id: 'sum', label: 'Sum 1..N (WHILE)' },
+      { id: 'odd', label: 'Odd product 1..N (Sheet 2 Q7)' },
+      { id: 'dowhile', label: 'WHILE vs DO-WHILE (x = 0)' }
+    ];
+    let mode = 0;
+    const q = shell(el, `<div class="choices">${MODES.map((m, i) => `<button class="ghost" type="button" data-m="${i}">${m.label}</button>`).join('')}</div>
+      <canvas width="900" height="250" data-minh="220"></canvas>
+      <div class="ctrls">${slider('n', 'N (upper limit)', 1, 9, 1, 4)}</div>
+      <div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>`);
+    const cv = q('canvas'), sn = q('[data-k=n]');
+    el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => {
+      mode = +b.dataset.m;
+      if (mode === 1){ sn.min = 1; sn.max = 11; sn.step = 2; sn.value = 7; }
+      else if (mode === 0){ sn.min = 1; sn.max = 8; sn.step = 1; sn.value = 4; }
+      else { sn.min = 0; sn.max = 3; sn.step = 1; sn.value = 0; }
+      draw();
+    });
+    function draw(){
+      el.querySelectorAll('[data-m]').forEach(b => b.classList.toggle('on', +b.dataset.m === mode));
+      const N = +sn.value; q('[data-o=n]').textContent = mode === 2 ? `x = ${N}` : N;
+      const [g, w, h] = fit(cv), narrow = w < 560;
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+
+      if (mode === 0){
+        const items = []; let s = 0;
+        for (let i = 1; i <= N; i++){ s += i; items.push([i, s]); }
+        const bw = Math.min(narrow ? 38 : 74, (w - 40) / Math.max(N, 1) - 8);
+        const startX = (w - (N * (bw + 8) - 8)) / 2;
+        txt(g, `WHILE x <= ${N}:  sum = sum + x;  x = x + 1`, w / 2, 30, C.muted, narrow ? 11 : 13, 'center', false, MONO);
+        items.forEach(([x, sum], i) => {
+          const bx = startX + i * (bw + 8);
+          g.fillStyle = i === N - 1 ? 'rgba(231,119,111,.16)' : '#1D242D';
+          g.strokeStyle = i === N - 1 ? C.red : '#455060'; g.lineWidth = 1.6;
+          g.fillRect(bx, 62, bw, 96); g.strokeRect(bx, 62, bw, 96);
+          txt(g, `x=${x}`, bx + bw / 2, 92, C.muted, narrow ? 10 : 12, 'center', false, MONO);
+          txt(g, `${sum}`, bx + bw / 2, 134, i === N - 1 ? C.red : C.ink, narrow ? 15 : 19, 'center', true, MONO);
+        });
+        txt(g, `Exit when x = ${N + 1} (${N + 1} <= ${N} is FALSE) → PRINT ${s}`, w / 2, h - 22, C.ink, narrow ? 11 : 13, 'center', true, MONO);
+        q('.readout').innerHTML = `<div><b>iterations</b>${N}</div><div><b>condition checks</b>${N + 1} (${N} true, 1 false)</div><div><b>final x</b>${N + 1}</div><div><b>final sum</b><span style="color:${C.red}">${s}</span></div>`;
+        q('[data-verdict]').innerHTML = `<span class="tag">COUNTER-CONTROLLED</span><div>A counter-controlled WHILE loop runs <b>${N}</b> iterations and checks its condition <b>${N + 1}</b> times (the last check is FALSE and exits).</div>`;
+      } else if (mode === 1){
+        const items = []; let prod = 1;
+        for (let c = 1; c <= N; c += 2){ prod *= c; items.push([c, prod]); }
+        const k = items.length, bw = Math.min(narrow ? 48 : 88, (w - 40) / k - 8);
+        const startX = (w - (k * (bw + 8) - 8)) / 2;
+        txt(g, narrow ? `prod = 1;  odd c = 1..${N} (+2)` : `product = 1;  WHILE counter <= ${N}:  product *= counter;  counter += 2`, w / 2, 30, C.muted, narrow ? 10 : 13, 'center', false, MONO);
+        items.forEach(([c, pr], i) => {
+          const bx = startX + i * (bw + 8);
+          g.fillStyle = i === k - 1 ? 'rgba(231,119,111,.16)' : '#1D242D';
+          g.strokeStyle = i === k - 1 ? C.red : '#455060'; g.lineWidth = 1.6;
+          g.fillRect(bx, 62, bw, 96); g.strokeRect(bx, 62, bw, 96);
+          txt(g, `c=${c}`, bx + bw / 2, 92, C.muted, narrow ? 10 : 12, 'center', false, MONO);
+          txt(g, `${pr}`, bx + bw / 2, 134, i === k - 1 ? C.red : C.ink, narrow ? 12 : 16, 'center', true, MONO);
+        });
+        txt(g, `Stops when counter = ${N + 2} → PRINT ${prod}`, w / 2, h - 22, C.ink, narrow ? 11 : 13, 'center', true, MONO);
+        q('.readout').innerHTML = `<div><b>odd numbers</b>${items.map(x => x[0]).join(' × ')}</div><div><b>iterations</b>${k}</div><div><b>final product</b><span style="color:${C.red}">${prod}</span></div>`;
+        q('[data-verdict]').innerHTML = `<span class="tag">ACCUMULATOR = 1</span><div>For multiplication (Sheet 2 Q7), always initialize <code>product = 1</code> (never 0, or the product stays 0 forever!).</div>`;
+      } else {
+        const wRuns = N > 0 ? N : 0, dRuns = N > 0 ? N : 1;
+        const bw = (w - (narrow ? 32 : 60)) / 2, padX = narrow ? 10 : 20, gapX = narrow ? 12 : 20;
+        // Left: WHILE
+        g.fillStyle = '#1D242D'; g.strokeStyle = '#455060'; g.lineWidth = 1.6;
+        g.fillRect(padX, 52, bw, 130); g.strokeRect(padX, 52, bw, 130);
+        txt(g, 'WHILE (x > 0)', padX + bw / 2, 80, C.ink, narrow ? 11 : 15, 'center', true, MONO);
+        txt(g, narrow ? 'Test first' : 'Test FIRST, then body', padX + bw / 2, 108, C.muted, narrow ? 10 : 12, 'center', false, MONO);
+        txt(g, `${narrow ? 'Runs' : 'Body runs'}: ${wRuns}`, padX + bw / 2, 150, wRuns === 0 ? C.red : C.ink, narrow ? 12 : 16, 'center', true, MONO);
+        // Right: DO-WHILE
+        const rx = padX + bw + gapX;
+        g.fillStyle = 'rgba(231,119,111,.12)'; g.strokeStyle = C.red; g.lineWidth = 1.8;
+        g.fillRect(rx, 52, bw, 130); g.strokeRect(rx, 52, bw, 130);
+        txt(g, narrow ? 'DO-WHILE (x>0)' : 'DO ... WHILE (x > 0)', rx + bw / 2, 80, C.red, narrow ? 11 : 15, 'center', true, MONO);
+        txt(g, narrow ? 'Body first' : 'Body FIRST, then test', rx + bw / 2, 108, C.muted, narrow ? 10 : 12, 'center', false, MONO);
+        txt(g, `${narrow ? 'Runs' : 'Body runs'}: ${dRuns}`, rx + bw / 2, 150, C.red, narrow ? 12 : 16, 'center', true, MONO);
+        q('.readout').innerHTML = `<div><b>initial x</b>${N}</div><div><b>WHILE runs</b>${wRuns}</div><div><b>DO-WHILE runs</b><span style="color:${C.red}">${dRuns}</span></div>`;
+        q('[data-verdict]').innerHTML = `<span class="tag">PRE-TEST VS POST-TEST</span><div>${
+          N === 0
+            ? 'When <code>x = 0</code> (condition immediately FALSE), <b>WHILE runs 0 times</b>, while <b>DO-WHILE still runs ONCE</b>!'
+            : `When <code>x = ${N} &gt; 0</code>, both loops execute ${N} times (decrementing x each pass). Set the slider to 0 to see the key difference!`
+        }</div>`;
+      }
+    }
+    el.addEventListener('input', draw); addEventListener('resize', draw); draw();
+  };
+
+  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, permVsComb:290, additiveRule:290, condShrink:270, pmfToCdf:290, balanceMean:280, binomialFormula:280, zStandardize:290, memorylessExp:290, marginalSum:280, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, chainPeel:310, mvtParallel:310, concavityInflect:310, lhopitalZoom:310, frictionBars:310, binaryDivision:290, twosCompFlip:290, flowchartTrace:310, loopTrace:300, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
   Anim.mount = function(box, name, opts, extra){
     const hd = document.createElement('div'); hd.className = 'anim-head';
     hd.innerHTML = (box.dataset.title ? '<b>' + box.dataset.title + '</b>' : '') + (box.dataset.what ? '<span>' + box.dataset.what + '</span>' : '');

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intro to Computer Science · Lecture 5 · Problem Solving (Part 2) — FCIS Study Hub</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="../../assets/course.css">
+<style>.topic,.topic .in,.tq,.tq-h>div,.qa>div,.key>div{min-width:0;max-width:100%}.topic pre{overflow-x:auto;max-width:100%;box-sizing:border-box}.topic p code,.topic li code{white-space:normal;word-break:break-word}@media(max-width:560px){.key{flex-direction:column;align-items:flex-start}}</style>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../course.js"></script>
+<script defer src="../glossary.js"></script>
+<script defer src="tutorial-data.js"></script>
+<script defer src="../../assets/mathbasics.js"></script>
+<script defer src="../../assets/labs.js"></script>
+<script defer src="../../assets/lesson.js"></script>
+<script defer src="../../assets/course.js"></script>
+<script defer src="../../assets/glossary-ui.js"></script>
+<script defer src="../../assets/difficulty.js"></script>
+<script defer src="../../assets/thinkcard.js"></script>
+<script defer src="../../assets/practice.js"></script>
+</head>
+<body data-lecture="5">
+
+<header class="top">
+  <a class="brand" href="../../" style="text-decoration:none">FCIS <b>/</b> Study Hub</a>
+  <div class="crumbs">Year 1 · <span>Intro to Computer Science</span> · Lecture 5</div>
+  <div class="ctools" style="margin-left:auto;display:flex;gap:8px"></div>
+</header>
+
+<div class="cwrap">
+<nav class="cside" aria-label="Course"></nav>
+
+<main class="cmain">
+
+  <div class="lhead">
+    <div><div class="kicker">Lecture 5 · Problem solving</div><h1>Problem Solving · Part 2 (Loops)</h1></div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="notes-intro"><h2>Key notes</h2><span>Only from Lecture 5 slides, doctor's notes, and Sheet 2 Part B · 6 topics + step by step</span></div>
+
+  <!-- 1 ─────────────────────────────── -->
+  <section class="topic" id="t-loops">
+    <h2><span class="tn">01</span>Repetition structures: Counter vs. Sentinel</h2>
+    <span class="src">Slides 2–5 · Notes Slides 2–5</span>
+    <p class="lead"><b>Loops (Repetition)</b> let a computer execute statements repeatedly based on a condition. Each single execution of the <b>loop body</b> is called one <b>iteration</b>. Three loop forms exist: <code>WHILE</code>, <code>DO–WHILE</code>, and <code>FOR</code>.</p>
+
+    <div class="qa">
+      <div><h4>1. Counter-controlled loop</h4>
+        We know in advance how many times the body will execute (e.g. print 1 to 100). Requires a <b>counter</b> variable with 3 parts:<br>
+        1. <b>Initial value</b> (e.g. <code>x = 1</code>).<br>
+        2. <b>Condition</b> testing final value (e.g. <code>x &lt;= 100</code>).<br>
+        3. <b>Update</b> at end of each iteration: increment (<code>+1</code>) or decrement (<code>-1</code>).
+      </div>
+      <div><h4>2. Sentinel-controlled loop</h4>
+        Indefinite repetition — we do <b>not</b> know how many iterations in advance. The loop stops when the user enters a special <b>sentinel value</b> (also called a signal, dummy, or flag value — e.g. <code>0</code>, negative number, or <code>'q'</code>).
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 ─────────────────────────────── -->
+  <section class="topic" id="t-while">
+    <h2><span class="tn">02</span>WHILE loop &amp; infinite loop trap</h2>
+    <span class="src">Slides 6–19 · Notes Slides 6–22</span>
+    <p class="lead">A <code>WHILE</code> loop is <b>test-first (pre-test)</b>: it evaluates the condition <i>before</i> running the body. If the condition is false initially, the body runs <b>0 times</b>.</p>
+
+    <div data-anim="loopTrace" data-title="WHILE loop trace · sum 1 to 3" data-what="Notes Slide 9's step-by-step trace of x = 1, sum = 0 with WHILE x <= 3: watch how sum accumulates and when the 4th check exits."></div>
+
+    <div class="qa">
+      <div><h4>Counter-controlled WHILE (slide 7)</h4>
+<pre><code>BEGIN
+  x = 1
+  sum = 0
+  WHILE x &lt;= 10
+    sum = sum + x
+    x = x + 1
+  ENDWHILE
+  PRINT sum
+END</code></pre>
+      </div>
+      <div><h4>Sentinel-controlled WHILE (slide 8)</h4>
+<pre><code>BEGIN
+  sum = 0
+  READ x          // first input ONCE
+  WHILE x &gt; 0
+    sum = sum + x
+    READ x        // repeated inside body
+  ENDWHILE
+  PRINT sum
+END</code></pre>
+      </div>
+    </div>
+
+    <div class="key"><span class="tag">INFINITE LOOP</span><div>Always make sure the loop condition eventually becomes <b>False</b>! In Slide 9 (<code>x=2; y=4; WHILE x &lt; y: INCREMENT y</code>), <code>y</code> grows to 5, 6, 7… so <code>2 &lt; y</code> stays true forever. Fix: <code>INCREMENT x</code> or <code>DECREMENT y</code> (Notes Slide 12).</div></div>
+
+    <details class="more"><summary>More WHILE examples from slides (slides 10–19)</summary><div class="in">
+      <p><b>1. Class average for <code>Num</code> students (slides 10–12):</b> Read <code>Num</code>, initialize <code>studentCount = 0, Sum = 0</code>, loop <code>WHILE studentCount &lt; Num</code> reading <code>grade</code> and adding to <code>Sum</code>, then <code>avg = Sum / Num</code>.</p>
+      <p><b>2. Echo characters until <code>'q'</code> (slide 13):</b> Read first <code>letter</code> before loop, loop <code>WHILE letter &lt;&gt; 'q'</code> displaying <code>letter</code> and reading the next <code>letter</code> inside the body (so <code>'q'</code> is never echoed).</p>
+      <p><b>3. Count passes (&ge; 60) and failures (slides 14–18):</b> Nest an <code>IF grade &gt;= 60 THEN INCREMENT passes ELSE INCREMENT failures ENDIF</code> inside <code>WHILE studentCount &lt; 10</code>.</p>
+      <p><b>4. Non-zero divisor validation (slide 19):</b> Read <code>dividend, divisor</code>; <code>WHILE divisor = 0</code> print an error and re-read both; once non-zero, compute <code>quotient = dividend / divisor</code>.</p>
+    </div></details>
+  </section>
+
+  <!-- 3 ─────────────────────────────── -->
+  <section class="topic" id="t-dowhile">
+    <h2><span class="tn">03</span>DO–WHILE loop (post-test)</h2>
+    <span class="src">Slides 20–24 · Notes Slides 23–27</span>
+    <p class="lead">A <code>DO–WHILE</code> loop tests the condition at the <b>end</b> of the loop, so its body always executes <b>at least once</b>.</p>
+
+    <div class="qa">
+      <div><h4>Example 1: Echo until 'q' (slide 22)</h4>
+        Notice the difference from <code>WHILE</code>! Here <code>DO</code> reads and prints <code>'q'</code> <i>before</i> checking <code>letter &lt;&gt; 'q'</code> — proving that <b>not every problem can use every loop identically</b>.
+<pre><code>DO
+  Accept letter
+  Display letter
+WHILE letter &lt;&gt; 'q'</code></pre>
+      </div>
+      <div><h4>Example 2: Warm cities &gt; 24 (slides 23–24)</h4>
+        Stops when the user enters a negative temperature (<code>Temperature &lt; 0</code>):
+<pre><code>SET warmCities = 0
+DO
+  READ Temperature
+  IF Temperature &gt; 24 THEN
+    INCREMENT warmCities
+  ENDIF
+WHILE Temperature &gt;= 0
+PRINT warmCities</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 ─────────────────────────────── -->
+  <section class="topic" id="t-for">
+    <h2><span class="tn">04</span>FOR loop &amp; choosing the right loop</h2>
+    <span class="src">Slides 25–33 · Notes Slides 28–35</span>
+    <p class="lead">The <code>FOR</code> loop is built for <b>count-controlled</b> repetition — packing initialization, condition, and update into one header: <code>FOR (start, condition, update)</code>. Its flowchart is <b>100% identical</b> to a counter-controlled <code>WHILE</code> loop (Notes Slide 28).</p>
+
+    <div class="eq"><div class="lbl">FOR execution order (slide 27 &amp; Notes Slide 31)</div>1. Start (once) → 2. Test condition → 3. Run body → 4. Update counter → repeat steps 2–4 until condition is False</div>
+
+    <div class="lab" data-lab="loopStepper" data-num="1" data-title="Interactive loop tracer & WHILE vs DO–WHILE" data-what="Switch between Sum 1..N, Odd Product 1..N (Sheet 2 Q7), and WHILE vs DO–WHILE to watch iterations, accumulators, and exit conditions." data-predict="Switch to 'WHILE vs DO-WHILE (x = 0)' with x = 0. How many times does each loop run its body?" data-reveal="WHILE tests x > 0 first (False) → 0 runs. DO-WHILE runs its body first and tests at the end → 1 run!"></div>
+
+    <div class="tablewrap"><table class="cmp">
+      <tr><th>Loop</th><th>When to use (Slides 31–32)</th><th>Weekly wages example (Slide 32)</th></tr>
+      <tr><td><b><code>FOR</code></b></td><td>Specific (known) number of iterations.</td><td>Exactly <b>10 workers</b>.</td></tr>
+      <tr><td><b><code>WHILE</code></b></td><td>Indefinite iterations while a condition stays true (may run 0 times).</td><td>User enters workers and chooses when to stop (could be 0).</td></tr>
+      <tr><td><b><code>DO–WHILE</code></b></td><td>Indefinite iterations guaranteed to run <b>at least once</b>.</td><td>Company has <b>at least one worker</b>, user chooses when to stop.</td></tr>
+    </table></div>
+  </section>
+
+  <!-- 5 ─────────────────────────────── -->
+  <section class="topic" id="t-sheet2b">
+    <h2><span class="tn">05</span>Sheet 2 · Part B (Q5–Q7) · step by step</h2>
+    <span class="src">Sheet 2 answers · Repetition structure (Loops)</span>
+
+    <!-- Q5 -->
+    <div class="tq">
+      <div class="tq-h"><span class="tq-n">Q5</span><div>Design an algorithm that outputs the square of any number input until the number input is zero (sentinel-controlled loop).</div></div>
+      <details class="more"><summary>Step-by-step solution</summary><div class="in">
+        <p>Read the first number <i>before</i> <code>WHILE number &lt;&gt; 0</code> so entering <code>0</code> immediately exits without printing $0^2$:</p>
+<pre><code>BEGIN
+  READ number
+  WHILE number != 0
+    square = number * number
+    PRINT square
+    READ number
+  ENDWHILE
+  PRINT "Exiting the program."
+END</code></pre>
+      </div></details>
+    </div>
+
+    <!-- Q6 -->
+    <div class="tq">
+      <div class="tq-h"><span class="tq-n">Q6</span><div>Design an algorithm that finds the smallest of a user-defined number $n$ of integers.</div></div>
+      <details class="more"><summary>Step-by-step solution</summary><div class="in">
+        <p>Read $n$, read the <b>first</b> integer to initialize <code>minimum</code>, then loop $n - 1$ times comparing each remaining integer against <code>minimum</code>:</p>
+<pre><code>BEGIN
+  INPUT n
+  INPUT number
+  minimum = number
+  FOR (count = 1, count &lt; n, count + 1)
+    INPUT number
+    IF number &lt; minimum THEN
+      minimum = number
+    ENDIF
+  ENDFOR
+  DISPLAY minimum
+END</code></pre>
+      </div></details>
+    </div>
+
+    <!-- Q7 -->
+    <div class="tq">
+      <div class="tq-h"><span class="tq-n">Q7</span><div>Design an algorithm that calculates and prints the product of the odd integers from 1 to 15.</div></div>
+      <details class="more"><summary>Step-by-step solution</summary><div class="in">
+        <p>Initialize <code>product = 1</code> (multiplicative identity) and step by 2 from 1 to 15:</p>
+<pre><code>BEGIN
+  SET product = 1
+  SET counter = 1
+  WHILE counter &lt;= 15
+    product = product * counter
+    counter = counter + 2
+  ENDWHILE
+  DISPLAY product
+END</code></pre>
+        <p>Result: $1 \times 3 \times 5 \times 7 \times 9 \times 11 \times 13 \times 15 =$ <span class="ans">$2\,027\,025$</span>.</p>
+      </div></details>
+    </div>
+  </section>
+
+</main>
+</div>
+
+</body>
+</html>

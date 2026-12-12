@@ -2,6 +2,14 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · Intro to CS · Lecture 5 (Problem Solving · Part 2 · Loops) + Sheet 2 Part B (2026-12-12)
+**Why:** Adds Lecture 5 of Intro to Computer Science covering repetition structures (counter vs. sentinel, `WHILE`, `DO–WHILE`, `FOR`, infinite-loop traps, loop selection) and Sheet 2 Part B (Q5–Q7).
+- **New page `ics/lecture-05/index.html` + `tutorial-data.js`**: 5 topics, 2 `Solve it with me` cards, 3 `Your turn` generators (sentinel squares, minimum of $n$, odd product), and 8 Arabic glossary terms.
+- **New showreel animation `Anim.loopTrace`** (Topic 02): animates Notes Slide 9's step-by-step `WHILE x <= 3` trace table (`Init` → `1st` → `2nd` → `3rd` → `Exit` → `PRINT 6`).
+- **New hands-on practical `Lab.loopStepper`** (Topic 04 · `PRACTICAL 1`): interactive tracer switching between `Sum 1..N`, `Odd product 1..N` (Sheet 2 Q7), and `WHILE vs DO–WHILE` at `x = 0`.
+
+**What to check:** https://fcis-ultimate.github.io/ics/lecture-05/ — watch `Anim.loopTrace`, test `Lab.loopStepper` at `x = 0`, try `Your turn`, and check 375 px mobile layout.
+
 ## `main` · Intro to CS · Lecture 4 (Problem Solving · Part 1) + Sheet 2 Part A (2026-12-12)
 **Why:** Adds Lecture 4 of Intro to Computer Science covering problem-solving steps, flowcharts, pseudocode, Sequence, Selection (`IF–ELSE`, `IF–ELSE IF` ladder, Nested `IF`), and Sheet 2 Part A (Q1–Q4).
 - **New page `ics/lecture-04/index.html` + `tutorial-data.js`**: 6 topics, 2 `Solve it with me` cards, 6 `Your turn` generators, 10 Arabic glossary terms, and 2 `.note.fix` notes (Slide 43 stray `WRITE Big`; Sheet 2 Q3 strict `<` tie edge case).

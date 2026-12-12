@@ -40,5 +40,14 @@ window.GLOSSARY = { terms: [
   { en:['repetition'], ar:'تكرار (حلقات تكرارية)' },
   { en:['condition','conditional'], ar:'شرط (نتيجته صواب أو خطأ)' },
   { en:['nested if'], ar:'شرط متداخل (IF داخل IF أخرى)' },
-  { en:['trace'], ar:'تتبع خطوات الخوارزمية على بيانات تجريبية' }
+  { en:['trace'], ar:'تتبع خطوات الخوارزمية على بيانات تجريبية' },
+  /* ---- Lecture 5 · Problem Solving (Part 2 · Loops) ---- */
+  { en:['iteration','iterations'], ar:'تكرار واحد (دورة واحدة لتنفيذ جسم الحلقة)' },
+  { en:['loop body'], ar:'جسم الحلقة (الأوامر التي تتكرر داخل الحلقة)' },
+  { en:['counter','counter-controlled'], ar:'عداد / حلقة محددة بعدد تكرارات معروف' },
+  { en:['sentinel','sentinel value'], ar:'قيمة التوقف (قيمة خاصة لإنهاء الحلقة)' },
+  { en:['increment'], ar:'زيادة قيمة العداد (عادة +1)' },
+  { en:['decrement'], ar:'إنقاص قيمة العداد (عادة −1)' },
+  { en:['infinite loop'], ar:'حلقة لا نهائية (شرطها يظل صحيحاً للأبد)' },
+  { en:['accumulator'], ar:'متغير تجميعي (مثل sum يبدأ بـ 0 أو product يبدأ بـ 1)' }
 ]};
