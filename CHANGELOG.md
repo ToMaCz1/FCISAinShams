@@ -2,6 +2,12 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · P&S Lecture 2 · Live animation backfill (2026-12-12)
+**Why:** Adds `Anim.permVsComb` to P&S Lecture 2 (Counting Sample Points) alongside its existing `Lab.countSlots` practical.
+- **New showreel animation `Anim.permVsComb`** (Topic 04): fills 3 ordered slots ($5 \times 4 \times 3 = 60$) and collapses the $3! = 6$ orderings of $\{A, B, C\}$ into 1 unordered team ($60 / 3! = 10$).
+
+**What to check:** https://fcis-ultimate.github.io/ps/lecture-02/ — watch `Anim.permVsComb` in Topic 4 and check 375 px mobile layout.
+
 ## `main` · Intro to CS Lecture 2 · Live animation backfill (2026-12-12)
 **Why:** Adds `Anim.binaryDivision` to Intro to CS Lecture 2 alongside its existing `Lab.baseConverter` practical.
 - **New showreel animation `Anim.binaryDivision`** (Topic 02): animates Slide 16's repeated division by 2 on $(13)_{10} \to (1101)_2$, showing remainders recorded top-down and read bottom-to-top.

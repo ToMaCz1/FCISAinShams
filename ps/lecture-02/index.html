@@ -144,13 +144,18 @@
   <section class="topic" id="t-comb">
     <h2><span class="tn">04</span>Combinations &amp; multinomial coefficients</h2>
     <span class="src">Slides 38–43</span>
-    <ul class="pts">
-      <li><b>Combination:</b> selecting $r$ distinct objects from $n$ <b>without regard to order</b> (slide 38). Divide ${}_nP_r$ by $r!$ to remove duplicate orderings.</li>
-      <li><b>Multinomial coefficient (grouping / repeated letters):</b> partitioning $n$ objects into $k$ groups of sizes $n_1, n_2, \dots, n_k$ (with $n_1 + \dots + n_k = n$), or arranging $n$ letters with repeats (slides 40–43).</li>
-    </ul>
-    <div class="eqrow">
-      <div class="eq"><div class="lbl">Combination (slide 38)</div>$$\binom{n}{r} = {}_nC_r = \frac{n!}{r!(n - r)!}$$</div>
-      <div class="eq"><div class="lbl">Multinomial coefficient (slide 40)</div>$$\binom{n}{n_1, n_2, \dots, n_k} = \frac{n!}{n_1!\,n_2!\cdots n_k!}$$</div>
+    <div class="pair">
+      <div>
+        <ul class="pts">
+          <li><b>Combination:</b> selecting $r$ distinct objects from $n$ <b>without regard to order</b> (slide 38). Divide ${}_nP_r$ by $r!$ to remove duplicate orderings.</li>
+          <li><b>Multinomial coefficient (grouping / repeated letters):</b> partitioning $n$ objects into $k$ groups of sizes $n_1, n_2, \dots, n_k$ (with $n_1 + \dots + n_k = n$), or arranging $n$ letters with repeats (slides 40–43).</li>
+        </ul>
+        <div class="eqrow">
+          <div class="eq"><div class="lbl">Combination (slide 38)</div>$$\binom{n}{r} = {}_nC_r = \frac{n!}{r!(n - r)!}$$</div>
+          <div class="eq"><div class="lbl">Multinomial coefficient (slide 40)</div>$$\binom{n}{n_1, n_2, \dots, n_k} = \frac{n!}{n_1!\,n_2!\cdots n_k!}$$</div>
+        </div>
+      </div>
+      <figure><div data-anim="permVsComb" data-title="Why combinations divide by r!" data-what="Picking 3 letters from 5 gives 5 × 4 × 3 = 60 ordered arrangements. Watch the 6 orders of {A, B, C} collapse into 1 unordered team, explaining 60 / 3! = 10."></div><figcaption>white = ordered arrangements · red = collapsed unordered team</figcaption></figure>
     </div>
     <div data-lab="countSlots" data-num="1" data-title="Slots lab: nPr vs. n^r vs. nCr vs. circular" data-what="Switch between the four counting rules and adjust n and r to see why permutations multiply dropping choices, combinations divide by r!, and circular fixes 1 seat." data-predict="For n = 5, r = 3, how many times larger is 5P3 than 5C3?" data-reveal="3! = 6 times larger (60 vs 10): every unordered group of 3 has 6 ordered arrangements."></div>
     <details class="more"><summary>Slides 39, 41–43: Game Boy cartridges, football players, hotel rooms &amp; STATISTICS</summary><div class="in">

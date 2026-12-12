@@ -4287,6 +4287,63 @@
     };
   };
 
+  /* ---------- permVsComb (P&S Lecture 2): why nCr = nPr / r! (5P3 = 60 vs 5C3 = 10) ---------- */
+  Anim.permVsComb = function(cv, o){
+    const ORDERS = ['A B C', 'A C B', 'B A C', 'B C A', 'C A B', 'C B A'];
+    const CAP = [
+      'Order matters (permutation): fill 3 slots from 5 letters {A, B, C, D, E} → 5 × 4 × 3 = 60 arrangements',
+      'Look closely at ONE chosen team {A, B, C}: those same 3 letters appear in 3! = 6 different orders',
+      'When order does NOT matter (combination), all 6 orders collapse into 1 single team → 60 / 3! = 10'
+    ];
+    const SEG = [
+      { k: 'slots', d: 1.2 }, { k: 'stop', d: 3.6, i: 0 },
+      { k: 'six',   d: 1.4 }, { k: 'stop', d: 3.8, i: 1 },
+      { k: 'merge', d: 1.6 }, { k: 'stop', d: 4.2, i: 2 },
+      { k: 'fade',  d: 0.7 }
+    ];
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0);
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg, u] = findSeg(SEG, t), idx = SEG.indexOf(seg), narrow = w < 560;
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      g.globalAlpha = seg.k === 'fade' ? 1 - u : 1;
+
+      if (idx <= 1){
+        const p = idx === 0 ? ease(u) : 1;
+        const bw = narrow ? 64 : 84, bh = 52, gap = narrow ? 18 : 30;
+        const x0 = w / 2 - (3 * bw + 2 * gap) / 2, y = h * 0.44 - bh / 2;
+        [5, 4, 3].forEach((val, i) => {
+          const sx = x0 + i * (bw + gap);
+          g.fillStyle = '#1D242D'; g.strokeStyle = C.ink; g.lineWidth = 2;
+          g.fillRect(sx, y, bw, bh); g.strokeRect(sx, y, bw, bh);
+          txt(g, `slot ${i + 1}`, sx + bw / 2, y - 10, C.muted, 10, 'center', false, MONO);
+          txt(g, String(val), sx + bw / 2, y + bh * 0.65, C.ink, 22, 'center', true, MONO);
+          if (i < 2) txt(g, '×', sx + bw + gap / 2, y + bh * 0.62, C.muted, 18, 'center', true, MONO);
+        });
+        if (p > 0.7) txt(g, '5P3 = 5 × 4 × 3 = 60', w / 2, y + bh + 38, C.red, narrow ? 15 : 18, 'center', true, MONO);
+      } else {
+        const mergeP = idx < 4 ? 0 : idx === 4 ? ease(u) : 1;
+        const cx = w / 2, cy = h * 0.46;
+        const bw = narrow ? 74 : 90, bh = 32, gx = narrow ? 90 : 112, gy = 48;
+        ORDERS.forEach((ord, i) => {
+          const col = i % 3 - 1, row = Math.floor(i / 3) - 0.5;
+          const ox = cx + col * gx * (1 - mergeP), oy = cy + row * gy * (1 - mergeP);
+          g.save(); g.globalAlpha *= (i === 0 ? 1 : 1 - 0.85 * mergeP);
+          g.fillStyle = mergeP > 0.8 ? 'rgba(231,119,111,.18)' : '#1D242D';
+          g.strokeStyle = mergeP > 0.8 ? C.red : C.ink; g.lineWidth = mergeP > 0.8 ? 2.4 : 1.6;
+          g.fillRect(ox - bw / 2, oy - bh / 2, bw, bh); g.strokeRect(ox - bw / 2, oy - bh / 2, bw, bh);
+          txt(g, mergeP > 0.8 ? '{A, B, C}' : ord, ox, oy + 5, mergeP > 0.8 ? C.red : C.ink, narrow ? 12 : 14, 'center', true, MONO);
+          g.restore();
+        });
+        txt(g, mergeP > 0.8 ? '5C3 = 60 / 3! = 10 teams' : 'same team · 3! = 6 orders', cx, h - 42, C.red, narrow ? 14 : 16, 'center', true, MONO);
+      }
+
+      g.globalAlpha = 1;
+      const stops = SEG.filter(s => s.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, narrow ? 'nPr vs nCr' : 'why combinations divide by r!', si >= 0 ? `0${si + 1} / 0${stops.length}` : '', t / TOTAL, '');
+      if (seg.k === 'stop') keyCard(g, w, CAP[seg.i]);
+    };
+  };
+
   /* ---------- functionMachine: each input gets exactly one output ---------- */
   Anim.functionMachine = function(cv, o){
     const IN = {m2:{v:'−2', o:0, out:'4', oo:0}, p2:{v:'2', o:1, out:'4', oo:0}, p3:{v:'3', o:2, out:'9', oo:1}}, GI = 3;
@@ -4658,7 +4715,7 @@
     };
   };
 
-  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, chainPeel:310, mvtParallel:310, concavityInflect:310, lhopitalZoom:310, frictionBars:310, binaryDivision:290, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
+  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, permVsComb:290, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, chainPeel:310, mvtParallel:310, concavityInflect:310, lhopitalZoom:310, frictionBars:310, binaryDivision:290, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
   Anim.mount = function(box, name, opts, extra){
     const hd = document.createElement('div'); hd.className = 'anim-head';
     hd.innerHTML = (box.dataset.title ? '<b>' + box.dataset.title + '</b>' : '') + (box.dataset.what ? '<span>' + box.dataset.what + '</span>' : '');
