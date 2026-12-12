@@ -284,5 +284,12 @@ window.GLOSSARY = { title: 'Physics 1 · words', terms: [
   { en:['toy gun'], ar:'مسدس لعبة' },
   { en:['maximum extension'], ar:'أقصى استطالة', sym:'v_f = 0' },
   { en:['maximum compression'], ar:'أقصى انضغاط', sym:'v_f = 0' },
-  { en:['momentarily'], ar:'لحظيًا', sym:'v_f = 0' }
+  { en:['momentarily'], ar:'لحظيًا', sym:'v_f = 0' },
+  /* ---- Lecture 9 · Conservation of Energy (2) & Power ---- */
+  { en:['internal energy'], ar:'الطاقة الداخلية', sym:'\\Delta E_{\\text{int}} = f_k d' },
+  { en:['power','average power','instantaneous power'], ar:'القدرة', sym:'P = \\vec F \\cdot \\vec v = dE/dt', note:'Rate of energy transfer (Watt = J/s).' },
+  { en:['watt','watts'], ar:'وات', sym:'1\\text{ W} = 1\\text{ J/s}' },
+  { en:['horsepower'], ar:'حصان ميكانيكي', sym:'1\\text{ hp} = 746\\text{ W}' },
+  { en:['kilowatt-hour'], ar:'كيلووات·ساعة', sym:'1\\text{ kWh} = 3.6\\times 10^6\\text{ J}', note:'Unit of ENERGY, not power!' },
+  { en:['popgun'], ar:'مسدس زنبركي' }
 ] };

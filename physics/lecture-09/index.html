@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics 1 · Lecture 9 · Conservation of Energy (2) &amp; Power — FCIS Study Hub</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="../../assets/course.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../course.js"></script>
+<script defer src="../../assets/mathbasics.js"></script>
+<script defer src="../../assets/labs.js"></script>
+<script defer src="../../assets/lesson.js"></script>
+<script defer src="../../assets/course.js"></script>
+<link rel="stylesheet" href="../../assets/learn.css">
+<script defer src="../glossary.js"></script>
+<script defer src="../../assets/glossary-ui.js"></script>
+</head>
+<body data-lecture="9">
+
+<header class="top">
+  <a class="brand" href="../../" style="text-decoration:none">FCIS <b>/</b> Study Hub</a>
+  <div class="crumbs">Year 1 · <span>Physics 1</span> · Lecture 9</div>
+  <div class="ctools" style="margin-left:auto;display:flex;gap:8px"></div>
+</header>
+
+<div class="cwrap">
+<nav class="cside" aria-label="Course"></nav>
+
+<main class="cmain">
+
+  <div class="lhead">
+    <div><div class="kicker">Lecture 9 · Chapter 8 (Part 2)</div><h1>Conservation of Energy (2) &amp; Power</h1></div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="notes-intro"><h2>Key notes</h2><span>Only from Dr. Amr Mahmoud's 68-slide Lecture 9 deck · full energy transfers, the 8-hint checklist, kinetic friction (ΔE<sub>int</sub> = f<sub>k</sub>d), and Power</span></div>
+  <p class="muted">Slide numbers are the page numbers of the viewer ("Slides (with notes)", 68 pages). Tutorial 9 (Ch. 8) is solved step by step on <a class="src" href="../lecture-08/#t-tutorial">Lecture 8 ↗</a>; no Tutorial 10 has been uploaded to Drive yet.</p>
+
+  <!-- 1 ─────────────────────────────── -->
+  <section class="topic" id="t-energy">
+    <h2><span class="tn">01</span>Energy transfers &amp; the full system equation</h2>
+    <span class="src">Slides 8–25</span>
+    <ul class="pts">
+      <li><b>Recap</b> (slides 11–20): $K = \tfrac12 mv^2$ (never negative), $U_g = mgh$ (depends only on vertical height), $U_s = \tfrac12 kx^2$ (same for stretching or compressing by $x$). From the $F_s = -kx$ graph (slide 16): $W_s = -\left(\tfrac12 kx_f^2 - \tfrac12 kx_i^2\right) = -\Delta U_s$.</li>
+      <li><b>Three system types</b> (slide 23): <b>Open</b> (mass + heat cross) · <b>Closed</b> (heat crosses, no mass) · <b>Isolated</b> (nothing crosses → total energy stays constant).</li>
+      <li><b>Nonisolated system equation</b> (slides 24–25): total system energy has three parts — kinetic ($\Delta K$), potential ($\Delta U$), and internal ($\Delta E_{\text{int}}$, temperature changes). Energy crosses the boundary by 6 mechanisms: work ($W$), heat ($Q$), mechanical waves ($T_{\text{MW}}$, sound), matter transfer ($T_{\text{MT}}$), electrical transmission ($T_{\text{ET}}$), and electromagnetic radiation ($T_{\text{ER}}$, light).</li>
+    </ul>
+    <div class="eq"><div class="lbl">Full energy equation (slides 24–25)</div>$$\Delta E_{\text{system}} = \sum T$$$$\Delta K + \Delta U + \Delta E_{\text{int}} = W + Q + T_{\text{MW}} + T_{\text{MT}} + T_{\text{ET}} + T_{\text{ER}}$$</div>
+    <div class="note rev" data-kind="Possible error in source" data-where="Slides 11, 16, 18">Minor handwriting slips in the deck: slide 11 prints $1\text{ N}\backslash\text{m}$ and $1\text{ kg/m}^2\cdot\text{s}^2$ (should be $\text{N}\cdot\text{m} = \text{kg}\cdot\text{m}^2/\text{s}^2$); slide 16 labels the spring work integrals $U_{s_f}, U_{s_i}$ with a minus sign before getting the right $W = -\Delta U_s$; slide 18 writes $K.E_{\max} = \tfrac12 m v_{\max}$ (missing the square on $v_{\max}^2$).</div>
+    <div class="qc" data-title="Topic 1">
+      <div class="qc-q"><p>For a horizontal spring moving from $x_i$ to $x_f$, how does the work done by the spring $W_s$ relate to $\Delta U_s$?</p><ol>
+        <li data-ok data-why="Slide 16: W_s = −(½kx_f² − ½kx_i²) = −ΔU_s.">$W_s = -\Delta U_s$</li>
+        <li data-why="Missing the minus sign: when the spring stretches (ΔU_s > 0), the spring does negative work.">$W_s = +\Delta U_s$</li>
+        <li data-why="Spring work is only zero when x_f = x_i.">$W_s = 0$</li></ol></div>
+      <div class="qc-q"><p>Which three parts make up $\Delta E_{\text{system}}$ in slide 24?</p><ol>
+        <li data-ok data-why="Slide 24: ΔE_system = ΔK (speed) + ΔU (height/spring) + ΔE_int (temperature).">$\Delta K + \Delta U + \Delta E_{\text{int}}$</li>
+        <li data-why="Work W and heat Q are energy transfers T across the boundary, not stored parts of E_system.">$\Delta K + W + Q$</li>
+        <li data-why="Force and power are not forms of stored system energy.">$F + P + U$</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 2 ─────────────────────────────── -->
+  <section class="topic" id="t-hints">
+    <h2><span class="tn">02</span>Isolated vs. nonisolated &amp; the 8 problem hints</h2>
+    <span class="src">Slides 26–33</span>
+    <ul class="pts">
+      <li>Slide 31 summarizes the whole chapter in one comparison:</li>
+    </ul>
+    <div class="eqrow">
+      <div class="eq"><div class="lbl">Isolated (frictionless, no push)</div>$$(K_f - K_i) + (U_f - U_i) = 0$$</div>
+      <div class="eq"><div class="lbl">Nonisolated (friction / push F)</div>$$(K_f - K_i) + (U_f - U_i) = \pm F d - f_k d$$</div>
+    </div>
+    <div class="ex"><div class="ex-h"><b>The 8 hints before writing the energy equation</b><span>slides 32–33</span></div><div class="ex-b"><ol class="steps">
+      <li><b>Initial &amp; final:</b> decide points $i$ and $f$ first ($\Delta K = K_f - K_i$).</li>
+      <li><b>Horizontal motion:</b> same height at $i$ and $f \implies \Delta U_g = 0$.</li>
+      <li><b>Zero terms:</b> no spring $\Rightarrow U_s = 0$ · at rest $\Rightarrow K = 0$.</li>
+      <li><b>Sign of $W_F$:</b> push <b>with</b> the motion $\Rightarrow +Fd$ · push <b>against</b> the motion $\Rightarrow -Fd$.</li>
+      <li><b>Friction keywords:</b> "frictionless" $\Rightarrow f_k = 0$ · given in N (e.g. $5.00$ N) $\Rightarrow$ use directly · given $\mu_k$ on flat floor $\Rightarrow f_k = \mu_k mg$.</li>
+      <li><b>"Stops" or "maximum height":</b> $v_f = 0 \implies K_f = 0$.</li>
+      <li><b>Spring at equilibrium:</b> $x = 0 \implies U_s = 0$.</li>
+      <li><b>What is an external force?</b> Every force acting on the object <i>except</i> normal $n$, weight $mg$, friction $f_k$, and spring force $F_s$ (e.g. an applied push or cable tension).</li>
+    </ol></div></div>
+    <div class="tip">Hint 8 saves so many mistakes: never count $mg$, $F_s$, $n$, or $f_k$ inside $\pm Fd$ — gravity and springs are already inside $\Delta U$, friction is already in $-f_k d$, and $n$ does zero work!</div>
+    <div class="qc" data-title="Topic 2">
+      <div class="qc-q"><p>According to Hint 8 (slide 33), which of these counts as an <b>external force</b> in $\pm Fd$?</p><ol>
+        <li data-why="Weight mg is already accounted for by ΔU_g.">Weight $mg$</li>
+        <li data-why="Friction is already in the −f_k d term.">Kinetic friction $f_k$</li>
+        <li data-ok data-why="Slide 33: applied force and tension are external forces; n, mg, f_k and spring force are not.">An applied pull $F$ or cable tension $T$</li></ol></div>
+      <div class="qc-q"><p>A block slides across a flat horizontal floor from $A$ to $B$. What is $\Delta U_g$?</p><ol>
+        <li data-ok data-why="Hint 2 (slide 32): same height at i and f, so ΔU_g = mgh_f − mgh_i = 0.">Zero</li>
+        <li data-why="Height did not change, so U_g did not increase.">Positive</li>
+        <li data-why="U_g only changes when vertical height changes.">Negative</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 3 ─────────────────────────────── -->
+  <section class="topic" id="t-iso-ex">
+    <h2><span class="tn">03</span>Isolated system examples</h2>
+    <span class="src">Slides 34–47</span>
+    <ul class="pts">
+      <li>All four examples below have no friction and no external push, so $\Delta K + \Delta U_g + \Delta U_s = 0$.</li>
+    </ul>
+
+    <details class="more"><summary>Example 1 (slides 34–37): frictionless wavy track (= Tutorial 9 Q4)</summary><div class="in">
+      <p>A $5.00$-kg block is released from rest at A ($5.00$ m) and slides on a frictionless track through B ($3.20$ m) and C ($2.00$ m). Find $v_B$, $v_C$, and $W_g$ from A to C.</p>
+      <ol class="steps">
+        <li>$v_B = \sqrt{2g(h_A - h_B)} = \sqrt{2(9.8)(5.00 - 3.20)} =$ <span class="ans">5.94 m/s</span> (handwriting: $5.93$)</li>
+        <li>$v_C = \sqrt{2g(h_A - h_C)} = \sqrt{2(9.8)(5.00 - 2.00)} =$ <span class="ans">7.67 m/s</span> (handwriting: $7.66$)</li>
+        <li>$W_g = -\Delta U_g = -mg(y_C - y_A) = 5.00(9.8)(3.00) =$ <span class="ans">147 J</span></li>
+      </ol>
+    </div></details>
+
+    <details class="more"><summary>Example 2 (slides 38–40): block launched upward by a vertical spring</summary><div class="in">
+      <p>A $0.250$-kg block compresses a light vertical spring ($k = 5000$ N/m) by $x = 0.100$ m and is released from rest. Find the maximum height $h$ above the release point.</p>
+      <ol class="steps">
+        <li>At release: $K_i = 0, U_{gi} = 0, U_{si} = \tfrac12 k x^2$. At max height: $K_f = 0, U_{sf} = 0, U_{gf} = mgh$.</li>
+        <li>$\tfrac12 k x^2 = mgh \implies h = \dfrac{kx^2}{2mg} = \dfrac{5000(0.100)^2}{2(0.250)(9.80)} =$ <span class="ans">10.2 m</span></li>
+      </ol>
+      <div class="note rev" data-kind="Possible error in source" data-where="Slide 38 · Example 2">Slide 38 handwriting briefly writes $(0 - 0.1)^2$ instead of $(0^2 - 0.1^2)$; slide 39 fixes it to $mgh - \tfrac12 kd^2 = 0 \implies h = 10.2$ m.</div>
+    </div></details>
+
+    <details class="more"><summary>Example 3 (slides 41–43): popgun spring constant k</summary><div class="in">
+      <p>A popgun spring is compressed to $y_A = -0.120$ m (below equilibrium $y_B = 0$) and fires a $35.0$-g ($0.0350$-kg) projectile to $y_C = 20.0$ m above $y_B = 0$. Find $k$.</p>
+      <ol class="steps">
+        <li>Total rise from A to C is $y_C - y_A = 20.0 - (-0.120) = 20.12$ m.</li>
+        <li>$mg(y_C - y_A) = \tfrac12 k x^2 \implies k = \dfrac{2(0.0350)(9.80)(20.12)}{(0.120)^2} =$ <span class="ans">958 N/m</span></li>
+      </ol>
+      <div class="tip ai">Notice the tiny difference from Lecture 8 Problem 9: there $20.0$ m was measured from A ($k = 953$ N/m); here $y_C = 20.0$ m is measured from equilibrium B, so $y_C - y_A = 20.12$ m ($k = 958$ N/m). Always check where $y = 0$ is!</div>
+    </div></details>
+
+    <details class="more"><summary>Example 4 (slides 44–47): simple pendulum max angle (= Lecture 8 Problem 3)</summary><div class="in">
+      <p>A $0.60$-kg bob on a $2.0$-m string moves at $v_B = 4.0$ m/s at the lowest point B. Find its maximum angle $\theta$ from the vertical.</p>
+      <ol class="steps">
+        <li>$mgh = \tfrac12 m v_B^2 \implies h = \dfrac{v_B^2}{2g} = \dfrac{16}{19.6} = 0.816$ m.</li>
+        <li>$h = L(1 - \cos\theta) \implies 1 - \cos\theta = 0.816/2 = 0.408 \implies \theta = 53.7^\circ \approx$ <span class="ans">54°</span></li>
+      </ol>
+    </div></details>
+
+    <div class="qc" data-title="Topic 3">
+      <div class="qc-q"><p>In Example 2 (block launched up by a spring), why are BOTH $K_i$ and $K_f$ zero?</p><ol>
+        <li data-ok data-why="Slide 40: it starts from rest (v_i = 0) and stops momentarily at maximum height (v_f = 0), so ½kx² = mgh directly.">It starts from rest and momentarily stops at maximum height</li>
+        <li data-why="The block does have kinetic energy in between — just not at the start or the very top.">Because it never moves</li>
+        <li data-why="Only K = 0 at the endpoints; U_s and U_g trade off.">Because gravity cancels kinetic energy everywhere</li></ol></div>
+      <div class="qc-q"><p>In Example 3, $y_A = -0.120$ m and $y_C = +20.0$ m. What is the vertical rise $y_C - y_A$?</p><ol>
+        <li data-why="Subtracting a negative adds: 20.0 − (−0.120) = 20.12 m, not 19.88 m.">$19.88$ m</li>
+        <li data-ok data-why="Slide 43: y_C − y_A = 20.0 − (−0.120) = 20.12 m.">$20.12$ m</li>
+        <li data-why="That ignores the 0.120 m below y_B = 0.">$20.00$ m</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 4 ─────────────────────────────── -->
+  <section class="topic" id="t-fric">
+    <h2><span class="tn">04</span>Kinetic friction &amp; internal energy: ΔE<sub>int</sub> = f<sub>k</sub> d</h2>
+    <span class="src">Slides 48–59</span>
+    <ul class="pts">
+      <li>Contact surfaces act like tiny interlocking "teeth" that rub and warm up (slide 49). Friction turns mechanical energy into <b>internal energy</b>:</li>
+    </ul>
+    <div class="eq"><div class="lbl">Friction &amp; internal energy (slide 49)</div>$$\Delta E_{\text{int}} = f_k d \qquad \Longrightarrow \qquad \Delta K + \Delta U + \Delta E_{\text{int}} = \sum W_{\text{other}}$$</div>
+
+    <details class="more"><summary>Example 5 (slides 50–51): 6.0-kg block pulled 3.0 m with μ<sub>k</sub> = 0.15</summary><div class="in">
+      <p>A $6.0$-kg block starts from rest on a horizontal floor ($\mu_k = 0.15$) and is pulled $3.0$ m by a constant horizontal $12$-N force. Find $v_f$.</p>
+      <ol class="steps">
+        <li>$f_k = \mu_k mg = 0.15(6.0)(9.80) = 8.82$ N · $W_F = (12)(3.0) = 36$ J · $f_k d = 8.82(3.0) = 26.46$ J.</li>
+        <li>$\tfrac12 m v_f^2 = W_F - f_k d = 36 - 26.46 = 9.54$ J $\implies v_f = \sqrt{2(9.54)/6.0} =$ <span class="ans">1.8 m/s</span> ($1.78$ m/s)</li>
+      </ol>
+    </div></details>
+
+    <details class="more"><summary>Example 6 (slides 52–54): 1.6-kg block on a spring, smooth vs. 4.0-N friction</summary><div class="in">
+      <p>A $1.6$-kg block is attached to a horizontal spring ($k = 1000$ N/m), compressed $2.0$ cm $= 0.020$ m, and released from rest. Find its speed at $x = 0$ (A) frictionless, (B) with $f_k = 4.0$ N.</p>
+      <ol class="steps">
+        <li>Spring energy: $\tfrac12 k x^2 = \tfrac12(1000)(0.020)^2 = 0.20$ J.</li>
+        <li><b>(A) Smooth:</b> $\tfrac12(1.6)v^2 = 0.20 \implies v = \sqrt{0.25} =$ <span class="ans">0.50 m/s</span></li>
+        <li><b>(B) Rough ($f_k = 4.0$ N):</b> friction loss $f_k x = 4.0(0.020) = 0.080$ J $\implies \tfrac12(1.6)v^2 = 0.20 - 0.080 = 0.12 \implies v = \sqrt{0.15} =$ <span class="ans">0.39 m/s</span> (handwriting: $0.38$)</li>
+      </ol>
+    </div></details>
+
+    <details class="more"><summary>Example 7 (slides 55–57): 2.00-kg block on a spring, smooth vs. μ<sub>k</sub> = 0.350</summary><div class="in">
+      <p>A $2.00$-kg block on a horizontal spring ($k = 500$ N/m) is pulled $x_i = 5.00$ cm $= 0.0500$ m and released from rest. Find $v_f$ at $x = 0$ if (a) smooth, (b) $\mu_k = 0.350$.</p>
+      <ol class="steps">
+        <li>$\tfrac12 k x_i^2 = \tfrac12(500)(0.0500)^2 = 0.625$ J.</li>
+        <li><b>(a) Smooth:</b> $\tfrac12(2.00)v_f^2 = 0.625 \implies v_f =$ <span class="ans">0.791 m/s</span></li>
+        <li><b>(b) Rough:</b> $\mu_k mg d = 0.350(2.00)(9.80)(0.0500) = 0.343$ J $\implies v_f^2 = 0.625 - 0.343 = 0.282 \implies v_f =$ <span class="ans">0.531 m/s</span></li>
+      </ol>
+    </div></details>
+
+    <details class="more"><summary>Example 8 (slides 58–59): 3.00-kg crate on a 30° rough ramp (= Lecture 8 Problem 2a)</summary><div class="in">
+      <p>A $3.00$-kg crate slides $1.00$ m from rest down a $30.0^\circ$ ramp ($y_i = 0.500$ m) with $f_k = 5.00$ N. Find its speed at the bottom.</p>
+      <ol class="steps">
+        <li>$\tfrac12 m v_f^2 - mgy_i + f_k d = 0 \implies \tfrac12(3.00)v_f^2 = 3.00(9.80)(0.500) - 5.00(1.00) = 9.70$ J $\implies v_f =$ <span class="ans">2.54 m/s</span></li>
+      </ol>
+    </div></details>
+
+    <div class="qc" data-title="Topic 4">
+      <div class="qc-q"><p>In Example 6, what happens to the speed at $x = 0$ when a $4.0$-N friction force is added?</p><ol>
+        <li data-ok data-why="Friction turns 0.080 J of the 0.20 J spring energy into internal energy (warmth), lowering v from 0.50 to 0.39 m/s (slide 54).">It drops (from $0.50$ to $0.39$ m/s) because $f_k d$ turns into internal energy</li>
+        <li data-why="Friction always removes mechanical energy.">It stays $0.50$ m/s</li>
+        <li data-why="Friction opposes motion and slows the block.">It increases</li></ol></div>
+      <div class="qc-q"><p>Is $\Delta E_{\text{int}} = f_k d$ positive or negative?</p><ol>
+        <li data-ok data-why="Slide 49: friction warms the surfaces, so internal energy increases (+f_k d), while mechanical energy drops by −f_k d.">Positive ($\Delta E_{\text{int}} = +f_k d > 0$)</li>
+        <li data-why="W_f = −f_k d is negative, but internal energy E_int increases (+f_k d).">Negative</li>
+        <li data-why="It is zero only when friction is zero or d = 0.">Always zero</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 5 ─────────────────────────────── -->
+  <section class="topic" id="t-power">
+    <h2><span class="tn">05</span>Power: how fast energy is transferred</h2>
+    <span class="src">Slides 60–67</span>
+    <ul class="pts">
+      <li><b>Power ($P$)</b> is the <b>rate</b> at which energy is transferred or work is done (slides 60–61). Walking vs. running up stairs transfers the <i>same</i> energy $mgh$, but running takes less time $\Delta t$ → <b>larger power</b>!</li>
+      <li>Since $dW = \vec F \cdot d\vec r$ and $\vec v = d\vec r/dt$, instantaneous power is the dot product $P = \vec F \cdot \vec v = F v \cos\theta$ (a <b>scalar</b>, slides 61–62).</li>
+      <li><b>Units</b> (slide 63): SI unit is the <b>Watt</b> ($1\text{ W} = 1\text{ J/s} = 1\text{ kg}\cdot\text{m}^2/\text{s}^3$). English unit: <b>horsepower</b> ($1\text{ hp} = 746\text{ W} = 0.746\text{ kW}$).</li>
+    </ul>
+    <div class="eqrow">
+      <div class="eq"><div class="lbl">Average &amp; instantaneous power (slide 61)</div>$$P_{\text{avg}} = \frac{W}{\Delta t}, \qquad P = \frac{dE}{dt} = \vec F \cdot \vec v = F v \cos\theta$$</div>
+      <div class="eq"><div class="lbl">Units (slide 63)</div>$$1\text{ W} = 1\text{ J/s}, \qquad 1\text{ hp} = 746\text{ W}$$</div>
+    </div>
+    <div class="key"><span class="tag">KEY POINT</span><div><b>Careful (slide 63):</b> the <b>kilowatt-hour (kWh)</b> is a unit of <b>energy</b>, NOT power! $1\text{ kWh} = (10^3\text{ W})(3600\text{ s}) = 3.60 \times 10^6\text{ J}$.</div></div>
+    <div data-lab="powerLift" data-num="1" data-title="Elevator motor power: P = T v" data-what="Starts with Example 10 (M = 1800 kg, f = 4000 N, v = 3.0 m/s → T = 21 640 N, P = 64.9 kW). Adjust M, f and constant speed v to see how tension and power scale." data-predict="If the elevator lifts the same load at twice the constant speed (6 m/s instead of 3 m/s), how do T and P change?" data-reveal="Tension T stays the same (still constant speed, a = 0!), while power P = T v doubles!"></div>
+
+    <details class="more"><summary>Example 9 (slides 64–65): 175-hp car at constant speed 29 m/s</summary><div class="in">
+      <p>A car engine develops $175$ hp while moving at a constant speed of $29$ m/s down a highway. Estimate the total friction force $f$ ($1\text{ hp} = 746\text{ W}$).</p>
+      <ol class="steps">
+        <li>Convert power to watts: $P = 175 \times 746 = 130\,550\text{ W} \approx 1.31 \times 10^5$ W.</li>
+        <li>Constant speed $\Rightarrow F_{\text{engine}} = f$, so $P = f v$:
+          $$f = \frac{P}{v} = \frac{130\,550}{29} = 4502\text{ N} \approx$$ <span class="ans">4.5 × 10³ N</span></li>
+      </ol>
+      <div class="note rev" data-kind="Possible error in source" data-where="Slide 64 · Example 9">The handwritten answer on slide 64 writes $4509$ N; $175 \times 746 / 29 = 4501.7 \approx 4502$ N (the printed solution on slide 65 rounds to $4.5 \times 10^3$ N).</div>
+    </div></details>
+
+    <details class="more"><summary>Example 10 (slides 66–67): elevator motor lifting 1800 kg at 3.00 m/s</summary><div class="in">
+      <p>An elevator ($1600$ kg) carries passengers ($200$ kg) upward at a constant speed of $3.00$ m/s against a constant friction force of $4000$ N. Find the cable tension $T$ and motor power $P$.</p>
+      <ol class="steps">
+        <li>Total mass $M = 1600 + 200 = 1800$ kg. Constant speed $\Rightarrow a = 0$:
+          $$T - f - Mg = 0 \implies T = 1800(9.80) + 4000 =$$ <span class="ans">21 640 N</span> ($2.16 \times 10^4$ N)</li>
+        <li>$T$ and $\vec v$ both point upward ($\theta = 0^\circ$):
+          $$P = T v = (21\,640)(3.00) =$$ <span class="ans">64 920 W</span> ($64.9$ kW)</li>
+      </ol>
+    </div></details>
+
+    <div class="tip">Whenever a Power question says <b>"constant speed"</b> (Examples 9 &amp; 10), write $\Sigma F = 0$ first to find the driving force ($F = f$ on a flat road, $T = Mg + f$ going straight up), then multiply by $v$!</div>
+    <div class="qc" data-title="Topic 5">
+      <div class="qc-q"><p>What physical quantity is measured in kilowatt-hours (kWh)?</p><ol>
+        <li data-why="Kilowatt (kW) is power; multiplying by hours (time) gives energy (slide 63).">Power</li>
+        <li data-ok data-why="Slide 63: 1 kWh = (10³ W)(3600 s) = 3.60 × 10⁶ J — a unit of energy!">Energy</li>
+        <li data-why="Force is measured in newtons (N).">Force</li></ol></div>
+      <div class="qc-q"><p>Two people of the same mass climb the same flight of stairs. Person A walks up in $20$ s; Person B runs up in $10$ s. Who develops more power?</p><ol>
+        <li data-ok data-why="Same work W = mgh, half the time Δt → P = W/Δt is twice as large for Person B (slide 60).">Person B (twice the power of A)</li>
+        <li data-why="They do the same work, NOT the same power.">Both develop the same power</li>
+        <li data-why="Larger time Δt means smaller power P = W/Δt.">Person A</li></ol></div>
+    </div>
+  </section>
+
+</main>
+</div>
+
+</body>
+</html>

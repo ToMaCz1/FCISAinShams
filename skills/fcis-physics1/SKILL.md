@@ -36,7 +36,7 @@ Always use this together with **`skills/fcis-lesson/SKILL.md`**, which has the b
 | 6 | Ch. 6 | Newton's laws in circular motion (done: `physics/lecture-06/`; Tutorials 6 + 7) | none for Ch. 6 |
 | 7 | Ch. 7 | Work and Energy (done: `physics/lecture-07/`; Tutorial 8) | Ch. 7 |
 | 8 | Ch. 8 | Conservation of Energy (done: `physics/lecture-08/`; Tutorial 9) | Ch. 8 |
-| 9 | Ch. 8 | Conservation of Energy (2) (68-slide deck in Drive; no Tutorial 10 yet) | Ch. 8 |
+| 9 | Ch. 8 | Conservation of Energy (2) & Power (done: `physics/lecture-09/`; no Tutorial 10 yet) | Ch. 8 |
 
 `physics/course.js` already holds every file ID found so far. Update it as new files appear.
 

@@ -59,7 +59,12 @@ window.COURSE = {
       topics: [ ["t-pe", "Energy & potential energy (gravitational & elastic)"], ["t-systems", "Systems & conservative vs. non-conservative forces"],
                 ["t-isolated", "Isolated systems: energy conserved"], ["t-nonisolated", "Non-isolated systems: friction & external force"],
                 ["t-tutorial", "Tutorial 9 · step by step"] ] },
-    { n: 9, title: "Not uploaded yet", files: {} }
+    { n: 9, title: "Conservation of Energy (2) & Power", ch: "Ch. 8", page: "physics/lecture-09/",
+      files: { slides: ["1RJsnfnXvbryHAEmyzadkBMryQ9wY0hpN", "Slides (with notes)"],
+               bank: ["1CxTFS9BsqCkHqclQ5ZgytUsvReCEkfCf", "Test bank · Ch. 8"], bankAns: ["1N4Uo4IVJPIJVxv8se9tjZ7M8yOEDCNZA", "Test bank · Ch. 8 answers"] },
+      topics: [ ["t-energy", "Energy transfers & the full system equation"], ["t-hints", "Isolated vs. nonisolated & the 8 problem hints"],
+                ["t-iso-ex", "Isolated system examples"], ["t-fric", "Kinetic friction & internal energy"],
+                ["t-power", "Power: how fast energy is transferred"] ] }
   ],
   pastExams: []    // none in the course Drive yet — add [id, label] when found
   // Test banks (book MCQs, by chapter) sit inside their lecture as bank / bankAns.

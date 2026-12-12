@@ -2,6 +2,15 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · Physics 1 Lecture 9 (Conservation of Energy (2) & Power, Ch. 8) (2026-12-12)
+**Why:** Completes all 9 Physics 1 lectures. Covers Dr. Amr Mahmoud's 68-slide Conservation of Energy (Part 2) &amp; Power deck (no Tutorial 10 in Drive yet; links to Tutorial 9 on Lecture 8).
+- **New page `physics/lecture-09/`**, course layout: 5 topics (energy transfers &amp; full system equation · isolated vs. nonisolated &amp; the 8 problem-solving hints · isolated system examples · kinetic friction &amp; internal energy $\Delta E_{\text{int}} = f_k d$ · Power: $P = dE/dt = \vec F \cdot \vec v$, Watts, hp, kWh) with all 10 worked examples in folded boxes, 10 quick-check questions across 5 quick checks, and 3 tips.
+- **New in `assets/labs.js`:** practical `powerLift` (elevator lifted at constant speed $v$ against $Mg$ and friction $f \to T = Mg + f$ and $P = Tv$ in W, kW and hp; defaults match Example 10: $1800$ kg, $4000$ N, $3.0$ m/s $\to 21\,640$ N, $64.92$ kW = $87.0$ hp).
+- `physics/course.js` (Lecture 9 page, topics, 68-slide deck, Ch. 8 test bank + answers), `assets/catalog.js`, `physics/glossary.js` (+6 terms: الطاقة الداخلية, القدرة, وات, حصان ميكانيكي, كيلووات·ساعة), `AGENTS.md`, and `skills/fcis-physics1/SKILL.md` updated.
+- Notes: **review notes** (3) — Slides 11/16/18 minor handwriting slips; Slide 38 $(0 - 0.1)^2$ slip (fixed on slide 39); Slide 64 handwritten $4509$ N vs $4502$ N ($175 \times 746 / 29$).
+
+**What to check:** https://fcis-ultimate.github.io/physics/lecture-09/?review=1 — open Practical 1 (`powerLift`) in topic 5, answer a quick check, turn on عربي, and check mobile layout at 375 px.
+
 ## `main` · Physics 1 Lecture 8 (Conservation of Energy, Ch. 8) + Tutorial 9 (2026-12-12)
 **Why:** Lecture 8 (Conservation of Energy) was the next Physics lecture, paired with Tutorial 9 (Ch. 8).
 - **New page `physics/lecture-08/`**, course layout: 4 lecture topics (energy &amp; potential energy $U_g, U_s$ · systems &amp; conservative vs. non-conservative forces · isolated systems $E_i = E_f$ · non-isolated systems $E_f - E_i = (F - f)s$) with all 9 lecture problems in folded boxes, 8 quick-check questions in 4 quick checks, and 5 tips.

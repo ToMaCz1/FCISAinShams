@@ -1831,6 +1831,43 @@
     el.addEventListener('input', draw); addEventListener('resize', draw); draw();
   };
 
+  /* powerLift practical (Lecture 9, slides 60–67): elevator lifted at constant speed v against gravity Mg and friction f.
+     T = Mg + f (a = 0), P = T v in W, kW and hp (1 hp = 746 W). Defaults match Example 10 (M = 1800 kg, f = 4000 N, v = 3 m/s). */
+  Lab.powerLift = function(el, o){
+    const q = shell(el, `<canvas width="900" height="320" data-minh="240"></canvas><div class="ctrls">
+      ${slider('M', 'total mass M', 600, 3000, 100, o.M ?? 1800)}${slider('f', 'friction f', 0, 8000, 500, o.f ?? 4000)}${slider('v', 'constant speed v', .5, 8, .5, o.v ?? 3)}</div>
+      <div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>`);
+    const cv = q('canvas');
+    function draw(){
+      const M = +q('[data-k=M]').value, f = +q('[data-k=f]').value, v = +q('[data-k=v]').value;
+      q('[data-o=M]').textContent = M + ' kg'; q('[data-o=f]').textContent = f + ' N'; q('[data-o=v]').textContent = f1(v, 1) + ' m/s';
+      const W = M * 9.8, T = W + f, P = T * v, kw = P / 1000, hp = P / 746;
+      const [g, w, h] = fit(cv); g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      const cx = w * .34, cy = h * .54, bw = 64, bh = 54;
+      // cable + elevator car
+      g.strokeStyle = '#596574'; g.lineWidth = 2; g.beginPath(); g.moveTo(cx, 16); g.lineTo(cx, cy - bh/2); g.stroke();
+      txt(g, 'motor', cx, 12, C.muted, 11, 'center', true, MONO);
+      block(g, cx, cy, bw, bh, M + ' kg');
+      // force arrows (scaled to Tmax = 37400 N)
+      const K = (h * .30) / 38000;
+      const tL = Math.max(24, T * K), wL = Math.max(18, W * K), fL = f * K;
+      force(g, [cx, cy - bh/2], [cx, cy - bh/2 - tL], C.ink, `T = ${Math.round(T)} N`, [cx + 12, cy - bh/2 - tL*.6, 'left'], 8, 1, 3);
+      force(g, [cx - 12, cy + bh/2], [cx - 12, cy + bh/2 + wL], FGREY, `Mg`, [cx - 20, cy + bh/2 + wL*.7, 'right'], 0, 1, 2.4);
+      if (f > 0) force(g, [cx + 12, cy + bh/2], [cx + 12, cy + bh/2 + Math.max(14, fL)], C.red, `f`, [cx + 22, cy + bh/2 + Math.max(14, fL)*.7, 'left'], 0, 1, 2.4);
+      // velocity arrow beside car
+      force(g, [cx + bw/2 + 24, cy + 16], [cx + bw/2 + 24, cy - 22], C.red, `v = ${f1(v,1)} m/s`, [cx + bw/2 + 32, cy, 'left'], 0, 1, 2.5);
+      // Power bar on right
+      const bx = w * .62, bwP = w * .32, by = h * .44;
+      txt(g, `P = T · v = ${f1(kw, 1)} kW (${f1(hp, 1)} hp)`, bx, by - 10, C.ink, 12, 'left', true, MONO);
+      g.fillStyle = '#28313C'; g.fillRect(bx, by, bwP, 16);
+      g.fillStyle = C.red; g.fillRect(bx, by, bwP * Math.min(1, kw / 220), 16);
+      txt(g, 'constant speed → a = 0 → T = Mg + f', bx, by + 36, C.muted, 11, 'left', false, MONO);
+      q('.readout').innerHTML = `<div><b>tension T = Mg + f</b>${Math.round(T).toLocaleString('en-US')} N</div><div><b>power P = T v</b>${f1(kw, 2)} kW</div><div><b>in horsepower</b>${f1(hp, 1)} hp</div>`;
+      q('[data-verdict]').innerHTML = `<span class="tag">RESULT</span><div>Constant speed means a = 0, so T = Mg + f = ${Math.round(W).toLocaleString('en-US')} + ${f.toLocaleString('en-US')} = <b>${Math.round(T).toLocaleString('en-US')} N</b>. Since T and v both point up, P = T v = <b>${f1(kw, 2)} kW</b> (${f1(hp, 1)} hp). Double the speed v → double the required power!</div>`;
+    }
+    el.addEventListener('input', draw); addEventListener('resize', draw); draw();
+  };
+
   /* ================= Probability & Statistics ================= */
   function die(g, cx, cy, s, n, col){ // small die face with n pips
     const r = s*.18, x = cx-s/2, y = cy-s/2; g.save(); g.strokeStyle = col; g.lineWidth = 1.4; g.fillStyle = '#101419';
