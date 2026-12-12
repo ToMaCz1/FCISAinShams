@@ -52,5 +52,15 @@ window.GLOSSARY = { terms: [
   /* ---- Lecture 7 · Chain Rule, Implicit & Log Derivatives ---- */
   { en:['Chain Rule'], ar:'قاعدة السلسلة', sym:"\\frac{dy}{dx} = \\frac{dy}{du}\\cdot\\frac{du}{dx}" },
   { en:['implicit differentiation','implicit'], ar:'الاشتقاق الضمني' },
-  { en:['logarithmic differentiation'], ar:'الاشتقاق اللوغاريتمي' }
+  { en:['logarithmic differentiation'], ar:'الاشتقاق اللوغاريتمي' },
+  /* ---- Lecture 8 · Maxima, Minima & Concavity ---- */
+  { en:['critical point','critical points'], ar:'نقطة حرجة', sym:"f'(c) = 0\\text{ or DNE}" },
+  { en:['absolute maximum','absolute minimum','extrema','extremum'], ar:'قيمة عظمى / صغرى مطلقة' },
+  { en:['local maximum','local minimum'], ar:'قيمة عظمى / صغرى محلية' },
+  { en:['Mean Value Theorem','MVT'], ar:'نظرية القيمة المتوسطة للتفاضل' },
+  { en:['increasing'], ar:'متزايدة', sym:"f'(x) > 0" },
+  { en:['decreasing'], ar:'متناقصة', sym:"f'(x) < 0" },
+  { en:['concave up'], ar:'مقعرة لأعلى', sym:"f''(x) > 0" },
+  { en:['concave down'], ar:'مقعرة لأسفل', sym:"f''(x) < 0" },
+  { en:['inflection point','inflection points'], ar:'نقطة انقلاب' }
 ] };

@@ -2,6 +2,15 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · Calculus 1 Lecture 8 (Maxima, Minima & What Derivatives Tell Us) + Section 8 (2026-12-12)
+**Why:** Next Calculus 1 lecture in sequence. Covers Ch. 4.1–4.3 (absolute/local extrema, critical points, Mean Value Theorem, First &amp; Second Derivative Tests, concavity &amp; inflection points) and solves Section 8.
+- **New page `calc1/lecture-08/`**, course layout: 4 lecture topics + **Section 8 (all 4 problem sets)** solved step by step. 4 quick checks.
+- **Section 8 learning support** (`calc1/lecture-08/tutorial-data.js` + `calc1/glossary.js` +9 terms): difficulty badges, Arabic translations, 2 "Solve it with me" cards (S8.1, S8.4), and 4 "Your turn" generators (each tested 2000× in Node, 0 NaNs).
+- `calc1/course.js` and `assets/catalog.js` updated.
+- Notes: **correction note** (1) — Section 8 p. 8 item (1) ($x^2 + 3$ on $[-3, 2]$) swaps the increasing and decreasing intervals in the summary lines below its sign chart.
+
+**What to check:** https://fcis-ultimate.github.io/calc1/lecture-08/?review=1 — answer a quick check, try `عربي` and `Your turn`, and check the mobile layout.
+
 ## `main` · Calculus 1 Lecture 7 (Chain Rule, Implicit & Logarithmic Derivatives) + Section 7 (2026-12-12)
 **Why:** Next Calculus 1 lecture in sequence. Covers Ch. 3.7–3.9 (Chain Rule, implicit differentiation, exponential &amp; log derivatives, tower functions &amp; logarithmic differentiation) and solves Section 7.
 - **New page `calc1/lecture-07/`**, course layout: 4 lecture topics + **Section 7 (all 5 problem sets)** solved step by step. 4 quick checks.

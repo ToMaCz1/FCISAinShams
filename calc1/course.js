@@ -41,9 +41,11 @@ window.COURSE = {
                answers: ["1sd_pgBBbOaYruBJfug9n6_hwxB2tFnDP", "Section 7 · handwritten solutions"] },
       topics: [ ["t-chain", "The Chain Rule"], ["t-imp", "Implicit differentiation"],
                 ["t-exp", "Exponential & logarithmic derivatives"], ["t-logdiff", "Tower functions & logarithmic differentiation"], ["t-section", "Section 7 · step by step"] ] },
-    { n: 8, title: "Maxima, Minima & What Derivatives Tell Us", ch: "Ch. 4",
+    { n: 8, title: "Maxima, Minima & What Derivatives Tell Us", ch: "Ch. 4", page: "calc1/lecture-08/",
       files: { video: ["191mfMhhjA-c5D91OvtNMbMZYxCwGVQzS", "Recording (earlier year)"], slides: ["1dpPvnCbERRKvnTolgRqb4oLCdRs6KJBZ", "Slides"],
-               answers: ["1wHC-rMogjLRDyOHpbho--eMbZUSJRlO-", "Section 8 · handwritten solutions"] } },
+               answers: ["1wHC-rMogjLRDyOHpbho--eMbZUSJRlO-", "Section 8 · handwritten solutions"] },
+      topics: [ ["t-ext", "Absolute & local extrema, critical points"], ["t-mvt", "Mean Value Theorem (MVT)"],
+                ["t-first", "Increasing/decreasing & First Derivative Test"], ["t-conc", "Concavity, inflection points & Second Derivative Test"], ["t-section", "Section 8 · step by step"] ] },
     { n: 9, title: "Symmetry & Graphing Functions", ch: "Ch. 4",
       files: { video: ["1w0OuUOYq6raUROK2EnIBMl7P169RbDCP", "Recording (earlier year)"], slides: ["1MzOPvJME1auExh6aYI1iVr9KxSrSMkKK", "Slides"],
                answers: ["1C6JfDC5__wkyCJ0MwgKxx1OcsP-UuE44", "Section 9 · handwritten solutions"] } }
