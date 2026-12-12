@@ -93,21 +93,26 @@
     </div></details>
 
     <h3>Decimal → Binary</h3>
-    <div class="eq"><div class="lbl">Rule (slides 16–17)</div>Divide repeatedly by $2$, record each remainder ($0$ or $1$) until quotient $= 0$, then read remainders <b>bottom to top</b>.</div>
-    <details class="more" open><summary>Slide examples: $(13)_{10}$ and $(52)_{10}$ (slides 16–17)</summary><div class="in">
-      <p><b>Example 1:</b> Convert $(13)_{10}$ to binary:</p>
-      <div class="tablewrap"><table class="cmp">
-        <tr><th>Division</th><th>Quotient</th><th>Remainder</th></tr>
-        <tr><td>$13 \div 2$</td><td>$6$</td><td><b>1</b> (LSB)</td></tr>
-        <tr><td>$6 \div 2$</td><td>$3$</td><td><b>0</b></td></tr>
-        <tr><td>$3 \div 2$</td><td>$1$</td><td><b>1</b></td></tr>
-        <tr><td>$1 \div 2$</td><td>$0$</td><td><b>1</b> (MSB)</td></tr>
-      </table></div>
-      <p>Reading bottom → top: $(13)_{10} =$ <span class="ans">$(1101)_2$</span>. Check with powers of 2: $8 + 4 + 1 = 13$.</p>
-      <p style="margin-top:10px"><b>Example 2:</b> Convert $(52)_{10}$ to binary:</p>
-      <p>$52 \div 2 = 26\text{ R }0 \;\to\; 26 \div 2 = 13\text{ R }0 \;\to\; 13 \div 2 = 6\text{ R }1 \;\to\; 6 \div 2 = 3\text{ R }0 \;\to\; 3 \div 2 = 1\text{ R }1 \;\to\; 1 \div 2 = 0\text{ R }1$.</p>
-      <p>Reading bottom → top: $(52)_{10} =$ <span class="ans">$(110100)_2$</span>. Check: $32 + 16 + 4 = 52$.</p>
-    </div></details>
+    <div class="pair">
+      <div>
+        <div class="eq"><div class="lbl">Rule (slides 16–17)</div>Divide repeatedly by $2$, record each remainder ($0$ or $1$) until quotient $= 0$, then read remainders <b>bottom to top</b>.</div>
+        <details class="more" open><summary>Slide examples: $(13)_{10}$ and $(52)_{10}$ (slides 16–17)</summary><div class="in">
+          <p><b>Example 1:</b> Convert $(13)_{10}$ to binary:</p>
+          <div class="tablewrap"><table class="cmp">
+            <tr><th>Division</th><th>Quotient</th><th>Remainder</th></tr>
+            <tr><td>$13 \div 2$</td><td>$6$</td><td><b>1</b> (LSB)</td></tr>
+            <tr><td>$6 \div 2$</td><td>$3$</td><td><b>0</b></td></tr>
+            <tr><td>$3 \div 2$</td><td>$1$</td><td><b>1</b></td></tr>
+            <tr><td>$1 \div 2$</td><td>$0$</td><td><b>1</b> (MSB)</td></tr>
+          </table></div>
+          <p>Reading bottom → top: $(13)_{10} =$ <span class="ans">$(1101)_2$</span>. Check with powers of 2: $8 + 4 + 1 = 13$.</p>
+          <p style="margin-top:10px"><b>Example 2:</b> Convert $(52)_{10}$ to binary:</p>
+          <p>$52 \div 2 = 26\text{ R }0 \;\to\; 26 \div 2 = 13\text{ R }0 \;\to\; 13 \div 2 = 6\text{ R }1 \;\to\; 6 \div 2 = 3\text{ R }0 \;\to\; 3 \div 2 = 1\text{ R }1 \;\to\; 1 \div 2 = 0\text{ R }1$.</p>
+          <p>Reading bottom → top: $(52)_{10} =$ <span class="ans">$(110100)_2$</span>. Check: $32 + 16 + 4 = 52$.</p>
+        </div></details>
+      </div>
+      <figure><div data-anim="binaryDivision" data-title="Repeated division by 2: (13)₁₀ → (1101)₂" data-what="Watch 13 divide by 2 down to quotient 0, recording each remainder (1, 0, 1, 1), then read the remainders bottom-to-top to form (1101)₂."></div><figcaption>red boxes = remainders · read bottom → top</figcaption></figure>
+    </div>
   </section>
 
   <!-- 3 ─────────────────────────────── -->

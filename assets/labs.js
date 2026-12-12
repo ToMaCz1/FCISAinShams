@@ -4227,6 +4227,66 @@
     };
   };
 
+  /* ---------- binaryDivision (ICS Lecture 2): repeated ÷ 2 on (13)₁₀ → (1101)₂ read bottom-to-top (Slide 16) ---------- */
+  Anim.binaryDivision = function(cv, o){
+    const ROWS = [
+      { n: 13, q: 6, r: 1, tag: 'LSB' },
+      { n: 6,  q: 3, r: 0, tag: '' },
+      { n: 3,  q: 1, r: 1, tag: '' },
+      { n: 1,  q: 0, r: 1, tag: 'MSB' }
+    ];
+    const CAP = [
+      'Step 1: 13 ÷ 2 = 6 with remainder 1 — this first remainder is the rightmost bit (LSB)',
+      'Step 2: 6 ÷ 2 = 3 with remainder 0 (even numbers always leave remainder 0)',
+      'Steps 3–4: 3 ÷ 2 = 1 R 1, then 1 ÷ 2 = 0 R 1 — stop when quotient hits 0',
+      'Read remainders BOTTOM → TOP: (13)₁₀ = (1101)₂. Check with weights: 8 + 4 + 0 + 1 = 13'
+    ];
+    const SEG = [
+      { k: 'r0', d: 0.8 }, { k: 'stop', d: 3.4, i: 0 },
+      { k: 'r1', d: 0.8 }, { k: 'stop', d: 3.2, i: 1 },
+      { k: 'r2', d: 1.2 }, { k: 'stop', d: 3.4, i: 2 },
+      { k: 'read', d: 1.2 }, { k: 'stop', d: 4.4, i: 3 },
+      { k: 'fade', d: 0.7 }
+    ];
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0);
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg, u] = findSeg(SEG, t), idx = SEG.indexOf(seg), narrow = w < 560;
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      g.globalAlpha = seg.k === 'fade' ? 1 - u : 1;
+
+      const shown = idx <= 1 ? 1 : idx <= 3 ? 2 : 4;
+      const xDiv = narrow ? 36 : w * 0.22, xRem = narrow ? w * 0.64 : w * 0.56, y0 = 76, dy = 40;
+      txt(g, 'DIVISION', xDiv, 54, C.muted, 10, 'left', false, MONO);
+      txt(g, 'REMAINDER', xRem, 54, C.muted, 10, 'center', false, MONO);
+
+      for (let i = 0; i < shown; i++){
+        const row = ROWS[i], y = y0 + i * dy, isCur = (i === shown - 1 && idx < 6) || idx >= 6;
+        txt(g, `${String(row.n).padStart(2, ' ')} ÷ 2  =  ${row.q}`, xDiv, y + 6, isCur ? C.ink : '#8E99A7', narrow ? 13 : 16, 'left', isCur, MONO);
+        g.save(); if (idx >= 6){ g.shadowColor = C.red; g.shadowBlur = 10; }
+        g.fillStyle = isCur ? 'rgba(231,119,111,.18)' : '#1D242D';
+        g.strokeStyle = isCur ? C.red : '#4B5766'; g.lineWidth = isCur ? 2 : 1.3;
+        g.fillRect(xRem - 18, y - 14, 36, 28); g.strokeRect(xRem - 18, y - 14, 36, 28); g.restore();
+        txt(g, String(row.r), xRem, y + 6, isCur ? C.red : C.ink, narrow ? 15 : 17, 'center', true, MONO);
+        if (row.tag) txt(g, row.tag, xRem + 26, y + 5, C.muted, 10, 'left', false, MONO);
+      }
+
+      if (idx >= 6){
+        const p = idx === 6 ? ease(u) : 1;
+        const ax = xRem + (narrow ? 64 : 84), yBot = y0 + 3 * dy, yTop = y0;
+        arrow(g, ax, yBot, ax, yBot - (yBot - yTop) * p, C.red, 2.6);
+        txt(g, 'read ↑', ax + 8, (yBot + yTop) / 2 + 4, C.red, narrow ? 10 : 12, 'left', true, MONO);
+        if (p > 0.7){
+          txt(g, '(13)₁₀ = (1 1 0 1)₂', w / 2, h - 42, C.red, narrow ? 15 : 18, 'center', true, MONO);
+        }
+      }
+
+      g.globalAlpha = 1;
+      const stops = SEG.filter(s => s.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, narrow ? 'decimal → binary' : 'repeated division by 2 · (13)₁₀ → (1101)₂', si >= 0 ? `0${si + 1} / 0${stops.length}` : '', t / TOTAL, '');
+      if (seg.k === 'stop') keyCard(g, w, CAP[seg.i]);
+    };
+  };
+
   /* ---------- functionMachine: each input gets exactly one output ---------- */
   Anim.functionMachine = function(cv, o){
     const IN = {m2:{v:'−2', o:0, out:'4', oo:0}, p2:{v:'2', o:1, out:'4', oo:0}, p3:{v:'3', o:2, out:'9', oo:1}}, GI = 3;
@@ -4598,7 +4658,7 @@
     };
   };
 
-  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, chainPeel:310, mvtParallel:310, concavityInflect:310, lhopitalZoom:310, frictionBars:310, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
+  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, chainPeel:310, mvtParallel:310, concavityInflect:310, lhopitalZoom:310, frictionBars:310, binaryDivision:290, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
   Anim.mount = function(box, name, opts, extra){
     const hd = document.createElement('div'); hd.className = 'anim-head';
     hd.innerHTML = (box.dataset.title ? '<b>' + box.dataset.title + '</b>' : '') + (box.dataset.what ? '<span>' + box.dataset.what + '</span>' : '');

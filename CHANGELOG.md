@@ -2,6 +2,12 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · Intro to CS Lecture 2 · Live animation backfill (2026-12-12)
+**Why:** Adds `Anim.binaryDivision` to Intro to CS Lecture 2 alongside its existing `Lab.baseConverter` practical.
+- **New showreel animation `Anim.binaryDivision`** (Topic 02): animates Slide 16's repeated division by 2 on $(13)_{10} \to (1101)_2$, showing remainders recorded top-down and read bottom-to-top.
+
+**What to check:** https://fcis-ultimate.github.io/ics/lecture-02/ — watch `Anim.binaryDivision` in Topic 2 and check 375 px mobile layout.
+
 ## `main` · Physics 1 Lecture 9 · Live animation backfill (2026-12-12)
 **Why:** Completes visual requirements across **all 9 Physics 1 lectures (L1–L9)**! Adds `Anim.frictionBars` to Lecture 9 alongside its existing `Lab.powerLift` practical.
 - **New showreel animation `Anim.frictionBars`** (Topic 04): animates Example 5 (6.0 kg block pulled 3.0 m by 12 N against $f_k = 8.82\text{ N}$), showing live energy bars splitting $W_F = 36\text{ J}$ into $\Delta E_{\text{int}} = 26.5\text{ J}$ (warmth) + $K_f = 9.5\text{ J}$ ($v_f = 1.8\text{ m/s}$).
