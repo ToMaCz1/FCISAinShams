@@ -4555,6 +4555,97 @@
     setP(0); el.addEventListener('input', draw); addEventListener('resize', draw); draw();
   };
 
+  /* ---------- balanceMean (P&S Lecture 6): Slides 5–7 — μ = E(X) as the balance point of a 2-coin-toss beam ---------- */
+  Anim.balanceMean = function(cv, o){
+    const CAP = [
+      'Fair coin (p = 0.50): symmetric weights 0.25, 0.50, 0.25 balance right in the middle at μ = 1.00',
+      'Biased coin (p = 0.25): heavier left mass pulls the balance fulcrum left to μ = E(X) = 0.50',
+      'Biased coin (p = 0.75): heavier right mass pulls the balance fulcrum right to μ = E(X) = 1.50'
+    ];
+    const SEG = [
+      { k: 'stop', d: 3.6, i: 0, p: 0.5 },
+      { k: 'toL',  d: 1.5, from: 0.5, to: 0.25 }, { k: 'stop', d: 3.6, i: 1, p: 0.25 },
+      { k: 'toR',  d: 1.8, from: 0.25, to: 0.75 }, { k: 'stop', d: 4.0, i: 2, p: 0.75 },
+      { k: 'fade', d: 0.7, p: 0.75 }
+    ];
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0);
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg, u] = findSeg(SEG, t), narrow = w < 560;
+      const p = seg.from !== undefined ? seg.from + (seg.to - seg.from) * ease(u) : seg.p;
+      const probs = [(1 - p) * (1 - p), 2 * p * (1 - p), p * p], mu = 2 * p;
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      g.globalAlpha = seg.k === 'fade' ? 1 - u : 1;
+
+      const L = narrow ? 54 : 96, R = w - L, beamY = h * 0.68, maxH = h * 0.42;
+      const PX = x => L + (R - L) * (x / 2);
+
+      // beam
+      g.strokeStyle = C.ink; g.lineWidth = 3;
+      g.beginPath(); g.moveTo(L - 18, beamY); g.lineTo(R + 18, beamY); g.stroke();
+
+      // probability bars sitting on beam
+      const bw = narrow ? 36 : 48;
+      probs.forEach((pr, x) => {
+        const bx = PX(x) - bw / 2, bh = pr * maxH;
+        g.fillStyle = 'rgba(196,205,215,.22)'; g.strokeStyle = C.ink; g.lineWidth = 1.8;
+        g.fillRect(bx, beamY - bh, bw, bh); g.strokeRect(bx, beamY - bh, bw, bh);
+        txt(g, pr.toFixed(2), PX(x), beamY - bh - 7, C.ink, 11, 'center', true, MONO);
+        txt(g, `x=${x}`, PX(x), beamY + 34, C.muted, 11, 'center', false, MONO);
+      });
+
+      // red balance fulcrum triangle at x = μ
+      const fx = PX(mu);
+      g.save(); g.shadowColor = C.red; g.shadowBlur = 14; g.fillStyle = C.red;
+      g.beginPath(); g.moveTo(fx, beamY + 2); g.lineTo(fx - 12, beamY + 22); g.lineTo(fx + 12, beamY + 22); g.closePath(); g.fill(); g.restore();
+      txt(g, `μ = ${mu.toFixed(2)}`, fx, beamY + 52, C.red, narrow ? 13 : 15, 'center', true, MONO);
+      txt(g, `p(H) = ${p.toFixed(2)}`, R + 12, 56, C.muted, 11, 'right', true, MONO);
+
+      g.globalAlpha = 1;
+      const stops = SEG.filter(s => s.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, narrow ? 'mean μ = E(X)' : 'mean as balance point · 2 coin tosses', si >= 0 ? `0${si + 1} / 0${stops.length}` : '', t / TOTAL, '');
+      if (seg.k === 'stop') keyCard(g, w, CAP[seg.i]);
+    };
+  };
+
+  /* ---------- linearShiftVar (P&S Lecture 6): E(aX + b) = aE(X) + b and Var(aX + b) = a² Var(X) ---------- */
+  Lab.linearShiftVar = function(el, o){
+    const q = shell(el, `<canvas width="900" height="250" data-minh="210"></canvas>
+      <div class="ctrls">${slider('a', 'scale a', -3, 3, 0.5, 2)}${slider('b', 'shift b', -4, 4, 0.5, 3)}</div>
+      <div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>`);
+    const cv = q('canvas'), sa = q('[data-k=a]'), sb = q('[data-k=b]');
+    function draw(){
+      const a = +sa.value, b = +sb.value;
+      q('[data-o=a]').textContent = a.toFixed(1); q('[data-o=b]').textContent = b.toFixed(1);
+      const xs = [0, 1, 2], ps = [0.25, 0.5, 0.25]; // E(X) = 1, Var(X) = 0.5
+      const ys = xs.map(x => a * x + b), ey = a * 1 + b, vy = a * a * 0.5;
+      const [g, w, h] = fit(cv); g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      const L = 34, R = w - 24, base = h - 38, maxH = h - 86, xa = -10, xb = 10;
+      const PX = v => L + (R - L) * (v - xa) / (xb - xa);
+      g.strokeStyle = C.soft; g.lineWidth = 1.5; g.beginPath(); g.moveTo(L, base); g.lineTo(R, base); g.stroke();
+      for (let v = -10; v <= 10; v += 2){ txt(g, String(v), PX(v), base + 15, C.muted, 10, 'center', false, MONO); }
+
+      // original X (grey bars)
+      xs.forEach((x, i) => {
+        const bh = ps[i] * maxH;
+        g.fillStyle = 'rgba(135,147,161,.28)'; g.fillRect(PX(x) - 6, base - bh, 12, bh);
+      });
+      // transformed Y = aX + b (red bars)
+      ys.forEach((y, i) => {
+        if (y < xa || y > xb) return;
+        const bh = ps[i] * maxH;
+        g.fillStyle = 'rgba(231,119,111,.45)'; g.strokeStyle = C.red; g.lineWidth = 1.8;
+        g.fillRect(PX(y) - 8, base - bh, 16, bh); g.strokeRect(PX(y) - 8, base - bh, 16, bh);
+      });
+      txt(g, 'grey = X (μ=1, σ²=0.5) · red = aX + b', L + 6, 18, C.muted, 11, 'left', false, MONO);
+      q('.readout').innerHTML = `<div><b>Y = aX + b</b>${a}X ${b >= 0 ? '+ ' : '− '}${Math.abs(b)}</div>`
+        + `<div><b>E(Y) = a(1) + b</b><span style="color:${C.red}">${ey.toFixed(2)}</span></div>`
+        + `<div><b>Var(Y) = a²(0.5)</b><span style="color:${C.red}">${vy.toFixed(2)}</span></div>`
+        + `<div><b>SD(Y) = |a| σ</b>${Math.sqrt(vy).toFixed(2)}</div>`;
+      q('[data-verdict]').innerHTML = `<span class="tag">LINEAR RULE</span><div>Notice: changing <b>b</b> slides the red bars left/right (changing E(Y)), while <b>Var(Y) stays ${vy.toFixed(2)}</b>! Only scaling by <b>a</b> changes variance (by a² = ${(a*a).toFixed(2)}).</div>`;
+    }
+    el.addEventListener('input', draw); addEventListener('resize', draw); draw();
+  };
+
   /* ---------- functionMachine: each input gets exactly one output ---------- */
   Anim.functionMachine = function(cv, o){
     const IN = {m2:{v:'−2', o:0, out:'4', oo:0}, p2:{v:'2', o:1, out:'4', oo:0}, p3:{v:'3', o:2, out:'9', oo:1}}, GI = 3;
@@ -4926,7 +5017,7 @@
     };
   };
 
-  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, permVsComb:290, additiveRule:290, condShrink:270, pmfToCdf:290, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, chainPeel:310, mvtParallel:310, concavityInflect:310, lhopitalZoom:310, frictionBars:310, binaryDivision:290, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
+  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, permVsComb:290, additiveRule:290, condShrink:270, pmfToCdf:290, balanceMean:280, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, chainPeel:310, mvtParallel:310, concavityInflect:310, lhopitalZoom:310, frictionBars:310, binaryDivision:290, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
   Anim.mount = function(box, name, opts, extra){
     const hd = document.createElement('div'); hd.className = 'anim-head';
     hd.innerHTML = (box.dataset.title ? '<b>' + box.dataset.title + '</b>' : '') + (box.dataset.what ? '<span>' + box.dataset.what + '</span>' : '');

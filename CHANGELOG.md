@@ -2,6 +2,13 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · P&S Lecture 6 · Live animation & practical backfill (2026-12-12)
+**Why:** Adds `Anim.balanceMean` and `Lab.linearShiftVar` to P&S Lecture 6 (Mathematical Expectation).
+- **New showreel animation `Anim.balanceMean`** (Topic 01): animates Slides 5–7's 2-coin-toss balance beam ($p = 0.5 \to 0.25 \to 0.75$) showing $\mu = E(X)$ as the fulcrum.
+- **New hands-on practical `Lab.linearShiftVar`** (Topic 02 · `PRACTICAL 1`): interactive $Y = aX + b$ explorer demonstrating $E(aX+b) = aE(X)+b$ and $\text{Var}(aX+b) = a^2\text{Var}(X)$.
+
+**What to check:** https://fcis-ultimate.github.io/ps/lecture-06/ — watch `Anim.balanceMean`, open Practical 1, and check 375 px mobile layout.
+
 ## `main` · P&S Lecture 5 · Live animation & practical backfill (2026-12-12)
 **Why:** Adds `Anim.pmfToCdf` and `Lab.pdfArea` to P&S Lecture 5 (Random Variables & Probability Distributions).
 - **New showreel animation `Anim.pmfToCdf`** (Topic 02): stacks Slide 18's PMF bars ($1/7, 4/7, 2/7$) into the cumulative staircase $F(x)$ climbing to $1$.

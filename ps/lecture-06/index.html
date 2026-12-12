@@ -47,12 +47,17 @@
   <section class="topic" id="t-mean">
     <h2><span class="tn">01</span>Mean of a random variable</h2>
     <span class="src">Slides 3–20 · Section 7 p. 1</span>
-    <ul class="pts">
-      <li>The <b>mean</b> (or <b>expected value</b>) $\mu_X = E(X)$ weights each possible value $x$ by its probability — the long-run average over many repetitions (slides 3–4).</li>
-    </ul>
-    <div class="eqs">
-      <div class="eq"><b>Discrete $X$</b>$$\mu_X = E(X) = \sum_x x\,f(x)$$</div>
-      <div class="eq"><b>Continuous $X$</b>$$\mu_X = E(X) = \int_x x\,f(x)\,dx$$</div>
+    <div class="pair">
+      <div>
+        <ul class="pts">
+          <li>The <b>mean</b> (or <b>expected value</b>) $\mu_X = E(X)$ weights each possible value $x$ by its probability — the long-run average over many repetitions (slides 3–4).</li>
+        </ul>
+        <div class="eqs">
+          <div class="eq"><b>Discrete $X$</b>$$\mu_X = E(X) = \sum_x x\,f(x)$$</div>
+          <div class="eq"><b>Continuous $X$</b>$$\mu_X = E(X) = \int_x x\,f(x)\,dx$$</div>
+        </div>
+      </div>
+      <figure><div data-anim="balanceMean" data-title="Mean μ = E(X) as a balance point (Slides 5–7)" data-what="Watch two coin tosses shift from fair (p = 0.5) to biased left (0.25) to biased right (0.75): the red balance fulcrum always lands at μ = E(X)."></div><figcaption>white bars = probabilities f(x) · red triangle = balance point μ</figcaption></figure>
     </div>
     <ul class="pts">
       <li><b>Function of $X$ (slides 16–20):</b> for any function $g(X)$, replace $x$ by $g(x)$ inside the sum or integral:</li>
@@ -117,6 +122,8 @@
       <li>Because $\sigma_X^2 \ge 0$, we always have $E(X^2) \ge [E(X)]^2$ (Section 7 p. 2). If you ever get a negative variance, recheck your arithmetic.</li>
       <li><b>Variance of $g(X)$ (slide 40):</b> $\sigma_{g(X)}^2 = \text{Var}(g(X)) = E[(g(X))^2] - [E(g(X))]^2$.</li>
     </ul>
+
+    <div data-lab="linearShiftVar" data-num="1" data-title="Linear Transformations: E(aX + b) vs. Var(aX + b)" data-what="Slide scale a and shift b on Y = aX + b (starting from X with μ = 1, σ² = 0.5) to see why adding b moves the mean without changing variance, while scaling by a multiplies variance by a²." data-predict="If you set a = −2 and b = +3, is Var(−2X + 3) positive or negative?" data-reveal="Positive! Var(−2X + 3) = (−2)² Var(X) = 4(0.5) = +2.00 — variance is never negative and ignores the +3 shift." data-opts="{}"></div>
 
     <details class="ex"><summary><span class="ex-n">Slide 35–36</span>Defective parts PMF — find $\sigma_X$</summary><div class="ex-body">
       <p>$x = 0,1,2,3$ with $f(x) = 0.51,\; 0.38,\; 0.10,\; 0.01$:</p>
