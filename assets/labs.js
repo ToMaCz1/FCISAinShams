@@ -4746,6 +4746,132 @@
     };
   };
 
+  /* ---------- memorylessExp (P&S Lecture 9): Exp(λ=1) tail after s=1 rescales identically to the fresh curve ---------- */
+  Anim.memorylessExp = function(cv, o){
+    const CAP = [
+      'Start with X ~ Exp(λ = 1): survival beyond t = 1 is P(X > 1) = e⁻¹ ≈ 0.368',
+      'Suppose it already survived s = 1 without failing (fade out x < 1): only the right tail remains',
+      'Rescale the remaining tail to area 1 and shift it back to 0: it matches the original curve identically!',
+      'Memoryless property: P(X > 1 + 1 | X > 1) = P(X > 1) = e⁻¹ ≈ 0.368 — past waiting does not age it'
+    ];
+    const SEG = [
+      { k: 'stop', d: 3.4, i: 0 },
+      { k: 'cut',  d: 1.4 }, { k: 'stop', d: 3.6, i: 1 },
+      { k: 'resc', d: 1.6 }, { k: 'stop', d: 3.6, i: 2 },
+      { k: 'stop', d: 4.0, i: 3 },
+      { k: 'fade', d: 0.7 }
+    ];
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0);
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg, u] = findSeg(SEG, t), idx = SEG.indexOf(seg), narrow = w < 560;
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      g.globalAlpha = seg.k === 'fade' ? 1 - u : 1;
+
+      const L = narrow ? 34 : 50, R = w - (narrow ? 16 : 28), TP = 44, BT = h - 40, XM = 4.2, YM = 1.15;
+      const PX = x => L + (R - L) * x / XM, PY = y => BT - (BT - TP) * y / YM;
+      g.strokeStyle = C.soft; g.lineWidth = 1.5;
+      g.beginPath(); g.moveTo(L, BT); g.lineTo(R, BT); g.moveTo(L, TP); g.lineTo(L, BT); g.stroke();
+      [0, 1, 2, 3, 4].forEach(x => txt(g, String(x), PX(x), BT + 15, C.muted, 10, 'center', false, MONO));
+
+      const cutP = idx < 1 ? 0 : idx === 1 ? ease(u) : 1;
+      const resP = idx < 3 ? 0 : idx === 3 ? ease(u) : 1;
+
+      // original curve f(x) = e^{-x} (faint dashed reference once rescaling starts)
+      g.save(); g.strokeStyle = C.ink; g.globalAlpha *= (resP > 0 ? 0.35 : 1);
+      if (resP > 0) g.setLineDash([5, 5]);
+      g.lineWidth = 2.4; g.beginPath();
+      for (let i = 0; i <= 140; i++){ const x = XM * i / 140; i ? g.lineTo(PX(x), PY(Math.exp(-x))) : g.moveTo(PX(x), PY(Math.exp(-x))); }
+      g.stroke(); g.restore();
+
+      // fade out [0, 1] when cutP > 0
+      if (cutP > 0 && resP < 0.9){
+        g.save(); g.fillStyle = `rgba(21,25,32,${0.72 * cutP * (1 - resP)})`;
+        g.fillRect(L + 1, TP, PX(1) - L - 1, BT - TP - 1); g.restore();
+      }
+
+      // active red tail morphing from [1, XM] (height e^{-x}) to [0, XM] (height e^{-x})
+      const xShift = 1 - resP, yBoost = 1 + (Math.E - 1) * resP;
+      g.fillStyle = 'rgba(231,119,111,.26)'; g.beginPath(); g.moveTo(PX(xShift + 1), BT);
+      for (let i = 0; i <= 100; i++){
+        const x = xShift + 1 + (XM - xShift - 1) * i / 100;
+        const y = Math.min(YM, yBoost * Math.exp(-(x + resP)));
+        g.lineTo(PX(x), PY(y));
+      }
+      g.lineTo(PX(XM), BT); g.closePath(); g.fill();
+
+      g.strokeStyle = C.red; g.lineWidth = 2.6; g.beginPath();
+      for (let i = 0; i <= 120; i++){
+        const x = xShift + (XM - xShift) * i / 120;
+        const y = Math.min(YM, yBoost * Math.exp(-(x + resP)));
+        i ? g.lineTo(PX(x), PY(y)) : g.moveTo(PX(x), PY(y));
+      }
+      g.stroke();
+
+      txt(g, resP > 0.7 ? 'rescaled tail = e⁻ˣ (identical!)' : 'tail P(X > 1) = e⁻¹ ≈ 0.368', R - 6, TP + 16, C.red, narrow ? 10 : 12, 'right', true, MONO);
+
+      g.globalAlpha = 1;
+      const stops = SEG.filter(s => s.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, narrow ? 'memoryless Exp' : 'exponential · memoryless tail', si >= 0 ? `0${si + 1} / 0${stops.length}` : '', t / TOTAL, '');
+      if (seg.k === 'stop') keyCard(g, w, CAP[seg.i]);
+    };
+  };
+
+  /* ---------- unifExpLab (P&S Lecture 9): interactive Uniform U(a, b) & Exponential Exp(λ) explorer ---------- */
+  Lab.unifExpLab = function(el, o){
+    let mode = 'unif';
+    const q = shell(el, `<div class="choices"><button class="ghost on" type="button" data-m="unif">Uniform U(2, 8)</button><button class="ghost" type="button" data-m="exp">Exponential Exp(λ)</button></div>
+      <canvas width="900" height="260" data-minh="220"></canvas>
+      <div class="ctrls">${slider('p1', 'left / rate λ', 2, 8, 0.5, 3)}${slider('p2', 'right / cutoff t', 2, 8, 0.5, 5)}</div>
+      <div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>`);
+    const cv = q('canvas'), s1 = q('[data-k=p1]'), s2 = q('[data-k=p2]');
+    function setMode(m){
+      mode = m;
+      if (m === 'unif'){
+        s1.min = 2; s1.max = 8; s1.step = 0.5; s1.value = 3;
+        s2.min = 2; s2.max = 8; s2.step = 0.5; s2.value = 5;
+      } else {
+        s1.min = 0.2; s1.max = 2.0; s1.step = 0.1; s1.value = 0.5;
+        s2.min = 0.2; s2.max = 6.0; s2.step = 0.2; s2.value = 2.0;
+      }
+    }
+    el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { setMode(b.dataset.m); draw(); });
+    function draw(){
+      el.querySelectorAll('[data-m]').forEach(b => b.classList.toggle('on', b.dataset.m === mode));
+      const [g, w, h] = fit(cv); g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      const L = 40, R = w - 20, T = 20, B = h - 30;
+      g.strokeStyle = C.soft; g.lineWidth = 1.5;
+      g.beginPath(); g.moveTo(L, B); g.lineTo(R, B); g.moveTo(L, T); g.lineTo(L, B); g.stroke();
+
+      if (mode === 'unif'){
+        const a = Math.min(+s1.value, +s2.value), b = Math.max(+s1.value, +s2.value);
+        q('[data-o=p1]').textContent = `x₁ = ${(+s1.value).toFixed(1)}`; q('[data-o=p2]').textContent = `x₂ = ${(+s2.value).toFixed(1)}`;
+        const PX = x => L + (R - L) * (x - 1) / 8, PY = y => B - (B - T) * y / 0.25;
+        g.fillStyle = 'rgba(231,119,111,.32)'; g.fillRect(PX(a), PY(1 / 6), PX(b) - PX(a), B - PY(1 / 6));
+        g.strokeStyle = C.ink; g.lineWidth = 2.5; g.strokeRect(PX(2), PY(1 / 6), PX(8) - PX(2), B - PY(1 / 6));
+        [2, 4, 6, 8].forEach(x => txt(g, String(x), PX(x), B + 15, C.muted, 10, 'center', false, MONO));
+        const prob = (b - a) / 6;
+        q('.readout').innerHTML = `<div><b>PDF</b>f(x) = 1/6</div><div><b>P(${a.toFixed(1)} &lt; X &lt; ${b.toFixed(1)})</b><span style="color:${C.red}">${prob.toFixed(4)}</span></div><div><b>E(X), Var(X)</b>5.00, 3.00</div>`;
+        q('[data-verdict]').innerHTML = `<span class="tag">UNIFORM</span><div>Slide 7–9: rectangle height = 1/(8 − 2) = 1/6, so P(x<sub>1</sub> &lt; X &lt; x<sub>2</sub>) = (x<sub>2</sub> − x<sub>1</sub>)/6 = <b>${prob.toFixed(4)}</b>.</div>`;
+      } else {
+        const lam = +s1.value, cut = +s2.value;
+        q('[data-o=p1]').textContent = `λ = ${lam.toFixed(1)}`; q('[data-o=p2]').textContent = `t = ${cut.toFixed(1)}`;
+        const XM = 6.5, YM = Math.max(1.1, lam * 1.15);
+        const PX = x => L + (R - L) * x / XM, PY = y => B - (B - T) * y / YM;
+        g.fillStyle = 'rgba(231,119,111,.32)'; g.beginPath(); g.moveTo(PX(cut), B);
+        for (let i = 0; i <= 100; i++){ const x = cut + (XM - cut) * i / 100; g.lineTo(PX(x), PY(lam * Math.exp(-lam * x))); }
+        g.lineTo(PX(XM), B); g.closePath(); g.fill();
+        g.strokeStyle = C.ink; g.lineWidth = 2.5; g.beginPath();
+        for (let i = 0; i <= 140; i++){ const x = XM * i / 140; i ? g.lineTo(PX(x), PY(lam * Math.exp(-lam * x))) : g.moveTo(PX(x), PY(lam * Math.exp(-lam * x))); }
+        g.stroke();
+        [0, 2, 4, 6].forEach(x => txt(g, String(x), PX(x), B + 15, C.muted, 10, 'center', false, MONO));
+        const surv = Math.exp(-lam * cut);
+        q('.readout').innerHTML = `<div><b>rate λ</b>${lam.toFixed(1)}</div><div><b>mean 1/λ</b>${(1 / lam).toFixed(2)}</div><div><b>P(X &gt; ${cut.toFixed(1)}) = e<sup>−λt</sup></b><span style="color:${C.red}">${surv.toFixed(4)}</span></div><div><b>P(X ≤ ${cut.toFixed(1)})</b>${(1 - surv).toFixed(4)}</div>`;
+        q('[data-verdict]').innerHTML = `<span class="tag">EXPONENTIAL</span><div>Mean wait = 1/λ = <b>${(1 / lam).toFixed(2)}</b>; survival tail area P(X &gt; ${cut.toFixed(1)}) = e<sup>−${(lam * cut).toFixed(2)}</sup> = <b>${surv.toFixed(4)}</b>.</div>`;
+      }
+    }
+    setMode('unif'); el.addEventListener('input', draw); addEventListener('resize', draw); draw();
+  };
+
   /* ---------- functionMachine: each input gets exactly one output ---------- */
   Anim.functionMachine = function(cv, o){
     const IN = {m2:{v:'−2', o:0, out:'4', oo:0}, p2:{v:'2', o:1, out:'4', oo:0}, p3:{v:'3', o:2, out:'9', oo:1}}, GI = 3;
@@ -5117,7 +5243,7 @@
     };
   };
 
-  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, permVsComb:290, additiveRule:290, condShrink:270, pmfToCdf:290, balanceMean:280, binomialFormula:280, zStandardize:290, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, chainPeel:310, mvtParallel:310, concavityInflect:310, lhopitalZoom:310, frictionBars:310, binaryDivision:290, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
+  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, permVsComb:290, additiveRule:290, condShrink:270, pmfToCdf:290, balanceMean:280, binomialFormula:280, zStandardize:290, memorylessExp:290, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, chainPeel:310, mvtParallel:310, concavityInflect:310, lhopitalZoom:310, frictionBars:310, binaryDivision:290, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
   Anim.mount = function(box, name, opts, extra){
     const hd = document.createElement('div'); hd.className = 'anim-head';
     hd.innerHTML = (box.dataset.title ? '<b>' + box.dataset.title + '</b>' : '') + (box.dataset.what ? '<span>' + box.dataset.what + '</span>' : '');

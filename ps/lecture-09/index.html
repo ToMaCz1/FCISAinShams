@@ -105,18 +105,25 @@
   <section class="topic" id="t-exp">
     <h2><span class="tn">03</span>Exponential distribution Exp(λ)</h2>
     <span class="src">Slides 18–21</span>
-    <ul class="pts">
-      <li>An <b>exponential</b> r.v. $X \sim \text{Exp}(\lambda)$ ($\lambda &gt; 0$) models the <b>waiting time</b> between Poisson arrivals or the lifetime of a component with constant failure rate $\lambda$ (slides 19–21).</li>
-      <li>Larger $\lambda$ means events happen faster (shorter average wait $1/\lambda$); smaller $\lambda$ means slower events (longer average wait).</li>
-    </ul>
-    <div class="eqs">
-      <div class="eq"><b>PDF ($x \ge 0$)</b>$$f(x) = \lambda e^{-\lambda x}$$</div>
-      <div class="eq"><b>CDF &amp; survival ($x \ge 0$)</b>$$F(x) = 1 - e^{-\lambda x}, \quad P(X &gt; x) = e^{-\lambda x}$$</div>
+    <div class="pair">
+      <div>
+        <ul class="pts">
+          <li>An <b>exponential</b> r.v. $X \sim \text{Exp}(\lambda)$ ($\lambda &gt; 0$) models the <b>waiting time</b> between Poisson arrivals or the lifetime of a component with constant failure rate $\lambda$ (slides 19–21).</li>
+          <li>Larger $\lambda$ means events happen faster (shorter average wait $1/\lambda$); smaller $\lambda$ means slower events (longer average wait).</li>
+        </ul>
+        <div class="eqs">
+          <div class="eq"><b>PDF ($x \ge 0$)</b>$$f(x) = \lambda e^{-\lambda x}$$</div>
+          <div class="eq"><b>CDF &amp; survival ($x \ge 0$)</b>$$F(x) = 1 - e^{-\lambda x}, \quad P(X &gt; x) = e^{-\lambda x}$$</div>
+        </div>
+        <div class="eqs">
+          <div class="eq"><b>Mean</b>$$E(X) = \frac{1}{\lambda}$$</div>
+          <div class="eq"><b>Variance &amp; SD</b>$$\text{Var}(X) = \frac{1}{\lambda^2}, \quad \sigma = \frac{1}{\lambda}$$</div>
+        </div>
+      </div>
+      <figure><div data-anim="memorylessExp" data-title="Why the Exponential distribution is memoryless" data-what="After surviving to x = 1, slice off [0, 1] and rescale the remaining tail back to area 1: it lands directly on top of the original curve e⁻ˣ."></div><figcaption>dashed white = original e⁻ˣ · red = rescaled surviving tail</figcaption></figure>
     </div>
-    <div class="eqs">
-      <div class="eq"><b>Mean</b>$$E(X) = \frac{1}{\lambda}$$</div>
-      <div class="eq"><b>Variance &amp; SD</b>$$\text{Var}(X) = \frac{1}{\lambda^2}, \quad \sigma = \frac{1}{\lambda}$$</div>
-    </div>
+
+    <div data-lab="unifExpLab" data-num="1" data-title="Uniform &amp; Exponential Area Explorer" data-what="Switch between Uniform U(2, 8) (rectangle area) and Exponential Exp(λ) (survival tail e⁻λt) to inspect probabilities, means, and variances live." data-predict="For X ~ U(2, 8) (Slide 7–9), what is P(3 < X < 5)?" data-reveal="(5 − 3) / (8 − 2) = 2/6 = 1/3 ≈ 0.3333." data-opts="{}"></div>
 
     <div class="qc" data-title="Topic 3">
       <div class="qc-q"><p>An exponential lifetime has rate $\lambda = 0.2$ per hour. What are its mean $E(X)$ and variance $\text{Var}(X)$?</p><ol>

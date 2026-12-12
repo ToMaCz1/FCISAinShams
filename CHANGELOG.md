@@ -2,6 +2,13 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · P&S Lecture 9 · Live animation & practical backfill (2026-12-12)
+**Why:** Adds `Anim.memorylessExp` and `Lab.unifExpLab` to P&S Lecture 9 (Uniform & Exponential Distributions).
+- **New showreel animation `Anim.memorylessExp`** (Topic 03): slices off $[0, 1]$ from $\text{Exp}(1)$ and rescales the remaining tail back onto the original $e^{-x}$ curve to show the memoryless property visually.
+- **New hands-on practical `Lab.unifExpLab`** (Topic 03 · `PRACTICAL 1`): switch between Uniform $U(2, 8)$ rectangle areas and Exponential $\text{Exp}(\lambda)$ survival tails.
+
+**What to check:** https://fcis-ultimate.github.io/ps/lecture-09/ — watch `Anim.memorylessExp`, open Practical 1, and check 375 px mobile layout.
+
 ## `main` · P&S Lecture 8 · Live animation backfill (2026-12-12)
 **Why:** Adds `Anim.zStandardize` to P&S Lecture 8 (Normal Distribution) alongside its existing `Lab.normalCurve` practical.
 - **New showreel animation `Anim.zStandardize`** (Topic 02): shifts and rescales $X \sim N(50, 10^2)$ onto $Z \sim N(0, 1)$ while keeping the shaded area $P(X < 60) = P(Z < 1.00) = 0.8413$ invariant.
