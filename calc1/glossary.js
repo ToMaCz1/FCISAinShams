@@ -29,5 +29,12 @@ window.GLOSSARY = { terms: [
   { en:['one-to-one'], ar:'أحادية (واحد لواحد)' },
   { en:['inverse','inverse function'], ar:'الدالة العكسية', sym:'f^{-1}(x)' },
   { en:['horizontal line test'], ar:'اختبار الخط الأفقي' },
-  { en:['hypotenuse'], ar:'الوتر' }
+  { en:['hypotenuse'], ar:'الوتر' },
+  /* ---- Lecture 4 · Limits ---- */
+  { en:['limit','limits'], ar:'النهاية', sym:'\\lim_{x\\to a} f(x)' },
+  { en:['one-sided limit','one-sided limits'], ar:'نهاية من جهة واحدة', sym:'a^-,\\ a^+' },
+  { en:['conjugate'], ar:'المرافق' },
+  { en:['indeterminate'], ar:'صيغة غير معينة', sym:'0/0' },
+  { en:['Squeeze Theorem'], ar:'نظرية الحصر' },
+  { en:['vertical asymptote','vertical asymptotes'], ar:'خط تقارب رأسي', sym:'x = a' }
 ] };

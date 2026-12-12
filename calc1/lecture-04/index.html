@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculus 1 · Lecture 4 · Limits: Definitions, Laws &amp; Techniques — FCIS Study Hub</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="../../assets/course.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../course.js"></script>
+<script defer src="../../assets/mathbasics.js"></script>
+<script defer src="../../assets/labs.js"></script>
+<script defer src="../../assets/lesson.js"></script>
+<script defer src="../../assets/course.js"></script>
+<link rel="stylesheet" href="../../assets/learn.css">
+<script defer src="../glossary.js"></script>
+<script defer src="tutorial-data.js"></script>
+<script defer src="../../assets/difficulty.js"></script>
+<script defer src="../../assets/glossary-ui.js"></script>
+<script defer src="../../assets/thinkcard.js"></script>
+<script defer src="../../assets/practice.js"></script>
+</head>
+<body data-lecture="4">
+
+<header class="top">
+  <a class="brand" href="../../" style="text-decoration:none">FCIS <b>/</b> Study Hub</a>
+  <div class="crumbs">Year 1 · <span>Calculus 1</span> · Lecture 4</div>
+  <div class="ctools" style="margin-left:auto;display:flex;gap:8px"></div>
+</header>
+
+<div class="cwrap">
+<nav class="cside" aria-label="Course"></nav>
+
+<main class="cmain">
+
+  <div class="lhead">
+    <div><div class="kicker">Lecture 4 · Chapter 2 (2.2–2.4)</div><h1>Limits: Definitions, Laws &amp; Techniques</h1></div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="notes-intro"><h2>Key notes</h2><span>Only from the lecture slides + Section 4 · one-sided &amp; two-sided limits, limit laws, 0/0 techniques, Squeeze Theorem, infinite limits &amp; vertical asymptotes · solved Section 4</span></div>
+
+  <!-- 1 ─────────────────────────────── -->
+  <section class="topic" id="t-def">
+    <h2><span class="tn">01</span>Limits &amp; one-sided limits</h2>
+    <span class="src">Slides 3–14 · Section 4 p. 1–2</span>
+    <ul class="pts">
+      <li>$\lim_{x \to a} f(x) = L$ asks what value $f(x)$ approaches as $x$ gets arbitrarily close to $a$ (with $x \ne a$). It does <b>not</b> depend on $f(a)$ — a hole or moved dot at $x = a$ does not change the limit (slides 3–7).</li>
+      <li><b>Theorem 2.1 (slide 12):</b> the two-sided limit exists and equals $L$ if and only if both one-sided limits exist and agree:</li>
+    </ul>
+    <div class="eqs">
+      <div class="eq"><b>Two-sided limit criterion</b>$$\lim_{x \to a} f(x) = L \iff \lim_{x \to a^-} f(x) = \lim_{x \to a^+} f(x) = L$$</div>
+    </div>
+    <ul class="pts">
+      <li>If $\lim_{x\to a^-} f(x) \ne \lim_{x\to a^+} f(x)$ (a jump, slide 14), or if $f$ is undefined on one side (e.g., $\sqrt{x^2-4}$ as $x \to 2^-$), then the two-sided limit <b>does not exist (DNE)</b>.</li>
+    </ul>
+
+    <details class="ex"><summary><span class="ex-n">Slide 24–25</span>Piecewise one-sided limits: $f(x) = -2x+4$ ($x \le 1$) and $\sqrt{x-1}$ ($x &gt; 1$)</summary><div class="ex-body">
+      $$\lim_{x \to 1^-} f(x) = -2(1) + 4 = 2, \qquad \lim_{x \to 1^+} f(x) = \sqrt{1 - 1} = 0$$
+      <p>Since $2 \ne 0$, $\lim_{x \to 1} f(x)$ <b>does not exist (DNE)</b>.</p>
+    </div></details>
+
+    <div class="qc" data-title="Topic 1">
+      <div class="qc-q"><p>Suppose $\lim_{x \to 2^-} f(x) = 3$, $\lim_{x \to 2^+} f(x) = 3$, and $f(2) = 5$ (slide 6). What is $\lim_{x \to 2} f(x)$?</p><ol>
+        <li data-why="The limit ignores f(2) = 5 and only depends on the left and right approaches.">5</li>
+        <li data-ok data-why="Both left and right limits equal 3, so lim_{x→2} f(x) = 3 even though f(2) = 5.">3</li>
+        <li data-why="Left and right limits match (both 3), so the limit exists.">DNE</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 2 ─────────────────────────────── -->
+  <section class="topic" id="t-laws">
+    <h2><span class="tn">02</span>Limit laws, factoring &amp; conjugates</h2>
+    <span class="src">Slides 15–28 · Section 4 p. 1, 3–4</span>
+    <ul class="pts">
+      <li><b>Direct substitution (Theorem 2.4, slide 22):</b> for any polynomial $p(x)$, $\lim_{x\to a} p(x) = p(a)$; for a rational function $p(x)/q(x)$, plug in $a$ whenever $q(a) \ne 0$.</li>
+      <li><b>When direct substitution gives $0/0$ (indeterminate):</b> simplify before substituting using two main techniques (slides 26–28):
+        <b>(1) Factor &amp; cancel</b> the common $(x - a)$ factor;
+        <b>(2) Multiply by the conjugate</b> when a square root appears.</li>
+    </ul>
+
+    <details class="ex"><summary><span class="ex-n">Slide 26–28</span>Example 6: factoring &amp; conjugates for $0/0$</summary><div class="ex-body">
+      <p><b>(a) Factor &amp; cancel:</b></p>
+      $$\lim_{x \to 2} \frac{x^2 - 6x + 8}{x^2 - 4} = \lim_{x \to 2} \frac{(x-2)(x-4)}{(x-2)(x+2)} = \frac{2 - 4}{2 + 2} = -\frac{1}{2}$$
+      <p><b>(b) Conjugate:</b></p>
+      $$\lim_{x \to 1} \frac{\sqrt{x} - 1}{x - 1} \cdot \frac{\sqrt{x} + 1}{\sqrt{x} + 1} = \lim_{x \to 1} \frac{x - 1}{(x - 1)(\sqrt{x} + 1)} = \frac{1}{1 + 1} = \frac{1}{2}$$
+    </div></details>
+
+    <div class="qc" data-title="Topic 2">
+      <div class="qc-q"><p>Evaluate $\lim_{x \to 2} \dfrac{x^2 + x - 6}{x - 2}$ (Section 4 p. 4):</p><ol>
+        <li data-why="0/0 is indeterminate — factor x² + x − 6 = (x − 2)(x + 3) first!">0</li>
+        <li data-ok data-why="Factoring gives (x−2)(x+3)/(x−2) = x + 3 → 2 + 3 = 5.">5</li>
+        <li data-why="Cancelling (x − 2) leaves x + 3, which approaches 5, not ∞.">DNE</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 3 ─────────────────────────────── -->
+  <section class="topic" id="t-squeeze">
+    <h2><span class="tn">03</span>The Squeeze Theorem</h2>
+    <span class="src">Slides 29–31 · Section 4 p. 5</span>
+    <div class="eqs">
+      <div class="eq"><b>Theorem 2.5 (Squeeze Theorem)</b>$$f(x) \le g(x) \le h(x) \;\text{ and }\; \lim_{x\to a} f(x) = \lim_{x\to a} h(x) = L \implies \lim_{x\to a} g(x) = L$$</div>
+    </div>
+
+    <details class="ex"><summary><span class="ex-n">Slide 30–31</span>Example 9: verify $\lim_{x \to 0} x^2 \sin(1/x) = 0$</summary><div class="ex-body">
+      <p>Start with $-1 \le \sin(1/x) \le 1$ and multiply by $x^2 &gt; 0$ (for $x \ne 0$):</p>
+      $$-x^2 \le x^2 \sin\!\left(\frac{1}{x}\right) \le x^2$$
+      <p>Since $\lim_{x\to 0}(-x^2) = \lim_{x\to 0} x^2 = 0$, the Squeeze Theorem gives $\lim_{x \to 0} x^2\sin(1/x) = 0$.</p>
+    </div></details>
+
+    <div class="qc" data-title="Topic 3">
+      <div class="qc-q"><p>If $-4x + 12 \le g(x) \le 8 - x^2$ near $x = 2$, what is $\lim_{x \to 2} g(x)$ (Section 4 p. 5)?</p><ol>
+        <li data-why="Plug x = 2 into both bounds: −4(2)+12 = 4 and 8 − 2² = 4.">2</li>
+        <li data-ok data-why="Both outer limits equal 4 as x → 2, so by the Squeeze Theorem lim g(x) = 4.">4</li>
+        <li data-why="The outer bounds agree at 4, so the limit is determined.">Cannot tell</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 4 ─────────────────────────────── -->
+  <section class="topic" id="t-inf">
+    <h2><span class="tn">04</span>Infinite limits &amp; vertical asymptotes</h2>
+    <span class="src">Slides 32–46 · Section 4 p. 6–7</span>
+    <ul class="pts">
+      <li>When $f(x)$ grows without bound as $x \to a^-$ or $x \to a^+$, we write $\lim_{x \to a^\pm} f(x) = \pm\infty$, and the vertical line $x = a$ is a <b>vertical asymptote</b> (slides 34–36).</li>
+      <li><b>Sign rule for nonzero/$0^\pm$:</b> check the sign of the numerator and whether the denominator approaches $0^+$ or $0^-$: $\frac{+}{0^+} = +\infty$, $\frac{-}{0^+} = -\infty$, $\frac{-}{0^-} = +\infty$ (slides 39–42).</li>
+      <li><b>Always cancel common factors first! (slides 43–45):</b> for $f(x) = \dfrac{x^2-4x+3}{x^2-1} = \dfrac{(x-1)(x-3)}{(x-1)(x+1)} = \dfrac{x-3}{x+1}$, $x = 1$ is a <b>hole</b> ($\lim_{x\to 1} f(x) = -1$, NOT a vertical asymptote), whereas $x = -1$ IS a vertical asymptote.</li>
+    </ul>
+
+    <details class="ex"><summary><span class="ex-n">Slide 39–42</span>Examples 3 &amp; 4: sign check for one-sided infinite limits</summary><div class="ex-body">
+      <p><b>Ex 3:</b> $\lim_{x\to 3^+} \dfrac{2 - 5x}{x - 3} = \dfrac{-13}{0^+} = -\infty$ · $\lim_{x\to 3^-} \dfrac{2 - 5x}{x - 3} = \dfrac{-13}{0^-} = +\infty$ (vertical asymptote at $x = 3$).</p>
+      <p><b>Ex 4:</b> $\lim_{x\to -4^+} \dfrac{-x^3+5x^2-6x}{-x^3-4x^2} = \lim_{x\to -4^+} \dfrac{(x-2)(x-3)}{x(x+4)} = \dfrac{42}{(-4)(0^+)} = \dfrac{42}{0^-} = -\infty$.</p>
+    </div></details>
+
+    <div class="qc" data-title="Topic 4">
+      <div class="qc-q"><p>For $f(x) = \dfrac{x - 5}{x^2 - 25}$ (Section 4 p. 7), where is the vertical asymptote?</p><ol>
+        <li data-why="x − 5 cancels out: f(x) = 1/(x + 5) for x ≠ 5, so x = 5 is a hole (limit = 1/10), not a vertical asymptote!">Both $x = 5$ and $x = -5$</li>
+        <li data-ok data-why="After cancelling (x − 5), f(x) = 1/(x + 5), which blows up only at x = −5.">$x = -5$ only</li>
+        <li data-why="At x = −5, 1/(x + 5) → ±∞, so x = −5 is a vertical asymptote.">No vertical asymptote</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 5 ─────────────────────────────── -->
+  <section class="topic" id="t-section">
+    <h2><span class="tn">05</span>Section 4 · step by step</h2>
+    <span class="src">Section 4 · 6 problem sets (pages 2–7)</span>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">S4.1</span><div>
+      <p><b>[1] Read limits from the graph (p. 2):</b> find $f(1), f(2), f(3)$ and the left, right, and two-sided limits at $x = 1, 2, 3$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>Values:</b> $f(1)=3,\; f(2)=3,\; f(3)=2$.</li>
+        <li><b>At $x=1$:</b> $\lim_{1^-}=\lim_{1^+}=\lim_{1}=$ <span class="ans">2</span> (hole at $(1,2)$, dot at $(1,3)$).</li>
+        <li><b>At $x=2$:</b> $\lim_{2^-}=\lim_{2^+}=\lim_{2}=$ <span class="ans">3</span> · <b>At $x=3$:</b> $\lim_{3^-}=4,\; \lim_{3^+}=1 \implies \lim_{3}=$ <span class="ans">DNE</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">S4.2</span><div>
+      <p><b>[2] One-sided &amp; piecewise limits (p. 2–3):</b> (1) $f(x)=4x+1$ ($x\ne 0$), $x+1$ ($x=0$) at $x\to 0$; (2) $\sqrt{x^2-4}$ at $x\to 2$; (3) $x^2+1$ ($x&lt;-1$), $\sqrt{x+1}$ ($x\ge -1$) at $x\to -1$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(1)</b> Left $= 1$, Right $= 1 \implies$ <span class="ans">1</span></li>
+        <li><b>(2)</b> $\lim_{2^-} = \text{DNE}$ (negative under root for $x &lt; 2$), $\lim_{2^+} = 0 \implies$ <span class="ans">DNE</span></li>
+        <li><b>(3)</b> $\lim_{-1^-} = 2$, $\lim_{-1^+} = 0 \implies 2 \ne 0 \implies$ <span class="ans">DNE</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">S4.3</span><div>
+      <p><b>[3] Limit laws &amp; direct substitution (p. 3):</b> (4) $\lim f=8,\; \lim g=3,\; \lim h=2$ — find $\lim[f-g]$ and $\lim[fg/h]$; (5a) $\lim_{x\to 4}(3x-7)$; (5b) $\lim_{x\to 3}\frac{-5x}{\sqrt{4x-3}}$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(4a)</b> $8 - 3 =$ <span class="ans">5</span> · <b>(4b)</b> $(8\cdot 3)/2 =$ <span class="ans">12</span></li>
+        <li><b>(5a)</b> $3(4) - 7 =$ <span class="ans">5</span> · <b>(5b)</b> $\dfrac{-15}{\sqrt{9}} =$ <span class="ans">−5</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">S4.4</span><div>
+      <p><b>[4] Indeterminate $0/0$ limits (p. 4):</b> (5c) $\lim_{x\to 2}\frac{x^2+x-6}{x-2}$, (5d) $\lim_{x\to 4}\frac{x^2-16}{4-x}$, (5e) $\lim_{x\to 0}\frac{\sqrt{16+x}-4}{x}$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(5c)</b> $\lim_{x\to 2}\frac{(x-2)(x+3)}{x-2} = 2 + 3 =$ <span class="ans">5</span></li>
+        <li><b>(5d)</b> $\lim_{x\to 4}\frac{(x-4)(x+4)}{-(x-4)} = -(4+4) =$ <span class="ans">−8</span></li>
+        <li><b>(5e)</b> Multiply by $\frac{\sqrt{16+x}+4}{\sqrt{16+x}+4} \implies \lim_{x\to 0}\frac{1}{\sqrt{16+x}+4} =$ <span class="ans">1/8</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">S4.5</span><div>
+      <p><b>[5] Squeeze Theorem (p. 5):</b> (1) $-4x+12 \le g(x) \le 8-x^2$ at $x\to 2$; (2) $1-\frac{x^2}{6} \le \frac{\sin x}{x} \le 1$ at $x\to 0$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(1)</b> $\lim_{x\to 2}(-4x+12) = 4$ and $\lim_{x\to 2}(8-x^2) = 4 \implies \lim_{x\to 2} g(x) =$ <span class="ans">4</span></li>
+        <li><b>(2)</b> $\lim_{x\to 0}(1 - x^2/6) = 1$ and $\lim_{x\to 0} 1 = 1 \implies \lim_{x\to 0}\frac{\sin x}{x} =$ <span class="ans">1</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">S4.6</span><div>
+      <p><b>[6] Infinite limits &amp; vertical asymptotes (p. 6–7):</b> (a) $\frac{x-2}{(x-1)^3}$ at $x\to 1^\pm$; (b) $\frac{x-5}{x^2-25}$; (c) $\frac{x^2-9x+14}{x^2-5x+6}$; (d) $\frac{\cos x}{x(x+2)}$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(a)</b> $x\to 1^+: \frac{-1}{0^+} =$ <span class="ans">−∞</span> · $x\to 1^-: \frac{-1}{0^-} =$ <span class="ans">+∞</span> · two-sided: <span class="ans">DNE</span></li>
+        <li><b>(b)</b> $\frac{1}{x+5}$ ($x\ne 5$): $\lim_{x\to 5} = \frac{1}{10}$ (no VA); VA at <span class="ans">x = −5</span> ($\lim_{-5^+}=+\infty,\; \lim_{-5^-}=-\infty$).</li>
+        <li><b>(c)</b> $\frac{(x-2)(x-7)}{(x-2)(x-3)} = \frac{x-7}{x-3}$ ($x\ne 2$): VA at <span class="ans">x = 3</span> ($\lim_{3^-}=+\infty,\; \lim_{3^+}=-\infty$).</li>
+        <li><b>(d)</b> $x(x+2) = 0 \implies$ VAs at <span class="ans">x = 0, x = −2</span> (at $x=0$: $\lim_{0^-}=-\infty,\; \lim_{0^+}=+\infty$; at $x=-2$: $\cos(-2) &lt; 0$, so $\lim_{-2^-}=-\infty,\; \lim_{-2^+}=+\infty$).</li>
+      </ol>
+      <div class="note fix" data-kind="Error in source" data-where="Section 4 · p. 7 item (2)">For $\frac{\cos x}{x(x+2)}$ at $x = -2$, $\cos(-2) \approx -0.416 &lt; 0$ (Quadrant III). As $x\to -2^-$, $x(x+2) \to 0^+$ giving $-\infty$; as $x\to -2^+$, $x(x+2) \to 0^-$ giving $+\infty$. The handwritten sheet swaps $+\infty$ and $-\infty$ at $x = -2$ (though $x = -2$ is still a vertical asymptote).</div>
+      </details>
+    </div></div></div>
+
+  </section>
+
+</main>
+</div>
+
+</body>
+</html>

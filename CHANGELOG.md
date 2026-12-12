@@ -2,6 +2,15 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · Calculus 1 Lecture 4 (Limits: Definitions, Laws & Techniques) + Section 4 (2026-12-12)
+**Why:** Next Calculus 1 lecture in sequence. Covers Ch. 2.2–2.4 (one-sided &amp; two-sided limits, limit laws, 0/0 factoring &amp; conjugates, Squeeze Theorem, infinite limits &amp; vertical asymptotes) and solves Section 4.
+- **New page `calc1/lecture-04/`**, course layout: 4 lecture topics + **Section 4 (all 6 problem sets)** solved step by step. 4 quick checks.
+- **Section 4 learning support** (`calc1/lecture-04/tutorial-data.js` + `calc1/glossary.js` +6 terms): difficulty badges, Arabic translations, 2 "Solve it with me" cards (S4.4, S4.6), and 6 "Your turn" generators (each tested 2000× in Node, 0 NaNs).
+- `calc1/course.js` and `assets/catalog.js` updated.
+- Notes: **correction note** (1) — Section 4 p. 7 item (2) swaps $+\infty$ and $-\infty$ for $\frac{\cos x}{x(x+2)}$ as $x \to -2^\pm$ (since $\cos(-2) < 0$, $\lim_{-2^-} = -\infty$ and $\lim_{-2^+} = +\infty$).
+
+**What to check:** https://fcis-ultimate.github.io/calc1/lecture-04/?review=1 — answer a quick check, try `عربي` and `Your turn`, and check the mobile layout.
+
 ## `main` · Calculus 1 Lecture 3 (Trigonometric & Inverse Trig Functions) + Section 3 (2026-12-12)
 **Why:** Next Calculus 1 lecture in sequence. Covers Ch. 1.4 (radian measure, unit circle, trig identities, domains/ranges/periods, inverse trig, right-triangle simplifications) and solves Section 3.
 - **New page `calc1/lecture-03/`**, course layout: 4 lecture topics + **Section 3 (all 6 problem sets)** solved step by step. 4 quick checks.
