@@ -3363,6 +3363,239 @@
     };
   };
 
+  /* ---------- twoAsymptotes (Calculus 1 Lecture 5): two horizontal asymptotes y = ±2 for an even-root rational function ---------- */
+  Anim.twoAsymptotes = function(cv, o){
+    const CAP = [
+      'As x → +∞, √(x²) = +x (positive), so the curve levels off at the upper horizontal asymptote y = +2',
+      'As x → −∞, √(x²) = |x| = −x (negative!), so the sign flips and the curve levels off at y = −2',
+      'Even roots can give TWO different horizontal asymptotes: y = +2 (right) and y = −2 (left)'
+    ];
+    const SEG = [
+      { k: 'goR', d: 2.2 }, { k: 'stop', d: 4.0, i: 0 },
+      { k: 'goL', d: 2.2 }, { k: 'stop', d: 4.2, i: 1 },
+      { k: 'both', d: 0.6 }, { k: 'stop', d: 4.0, i: 2 },
+      { k: 'fade', d: 0.7 }
+    ];
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0);
+    const F = x => (2 * x) / Math.sqrt(x * x + 1);
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg, u] = findSeg(SEG, t), idx = SEG.indexOf(seg), narrow = w < 560;
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      g.globalAlpha = seg.k === 'fade' ? 1 - u : 1;
+      const L = narrow ? 34 : 52, R = w - (narrow ? 16 : 28), TP = 44, BT = h - 38;
+      const xa = -7, xb = 7, ya = -3, yb = 3;
+      const PX = x => L + (R - L) * (x - xa) / (xb - xa), PY = y => BT - (BT - TP) * (y - ya) / (yb - ya);
+      const ox = PX(0), oy = PY(0);
+
+      g.strokeStyle = C.faint; g.lineWidth = 1;
+      [-4, -2, 2, 4].forEach(x => { g.beginPath(); g.moveTo(PX(x), TP); g.lineTo(PX(x), BT); g.stroke(); });
+      [-2, 2].forEach(y => { g.beginPath(); g.moveTo(L, PY(y)); g.lineTo(R, PY(y)); g.stroke(); });
+      g.strokeStyle = C.soft; g.lineWidth = 1.5;
+      g.beginPath(); g.moveTo(L, oy); g.lineTo(R, oy); g.moveTo(ox, TP); g.lineTo(ox, BT); g.stroke();
+      txt(g, '2', ox - 7, PY(2) + 4, C.muted, 10, 'right', false, MONO);
+      txt(g, '−2', ox - 7, PY(-2) + 4, C.muted, 10, 'right', false, MONO);
+
+      // horizontal asymptotes
+      const showTop = idx >= 1, showBot = idx >= 3;
+      if (showTop){
+        g.save(); g.setLineDash([6, 5]); g.strokeStyle = C.red; g.lineWidth = 1.6;
+        g.beginPath(); g.moveTo(L, PY(2)); g.lineTo(R, PY(2)); g.stroke(); g.restore();
+        txt(g, 'HA y = +2', R - 6, PY(2) - 8, C.red, narrow ? 10 : 12, 'right', true, MONO);
+      }
+      if (showBot){
+        g.save(); g.setLineDash([6, 5]); g.strokeStyle = C.red; g.lineWidth = 1.6;
+        g.beginPath(); g.moveTo(L, PY(-2)); g.lineTo(R, PY(-2)); g.stroke(); g.restore();
+        txt(g, 'HA y = −2', L + 6, PY(-2) + 15, C.red, narrow ? 10 : 12, 'left', true, MONO);
+      }
+
+      // curve y = 2x / √(x² + 1)
+      g.strokeStyle = C.ink; g.lineWidth = 2.6; g.beginPath();
+      for (let i = 0; i <= 200; i++){
+        const x = xa + (xb - xa) * i / 200, y = F(x);
+        i ? g.lineTo(PX(x), PY(y)) : g.moveTo(PX(x), PY(y));
+      }
+      g.stroke();
+
+      // moving dots
+      if (idx <= 1){
+        const xr = idx === 0 ? 0.3 + 6.1 * ease(u) : 6.4;
+        g.save(); g.shadowColor = C.red; g.shadowBlur = 12; g.fillStyle = C.red;
+        g.beginPath(); g.arc(PX(xr), PY(F(xr)), 6, 0, 7); g.fill(); g.restore();
+        txt(g, 'x → +∞', PX(xr) - 8, PY(F(xr)) + 18, C.red, 11, 'right', true, MONO);
+      } else if (idx <= 3){
+        const xl = idx === 2 ? -0.3 - 6.1 * ease(u) : -6.4;
+        g.save(); g.shadowColor = C.red; g.shadowBlur = 12; g.fillStyle = C.red;
+        g.beginPath(); g.arc(PX(xl), PY(F(xl)), 6, 0, 7); g.fill(); g.restore();
+        txt(g, 'x → −∞', PX(xl) + 8, PY(F(xl)) - 10, C.red, 11, 'left', true, MONO);
+      }
+
+      g.globalAlpha = 1;
+      const stops = SEG.filter(s => s.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, narrow ? 'horizontal asymptotes' : 'two horizontal asymptotes · even-root sign flip', si >= 0 ? `0${si + 1} / 0${stops.length}` : '', t / TOTAL, '');
+      if (seg.k === 'stop') keyCard(g, w, CAP[seg.i]);
+    };
+  };
+
+  /* ---------- continuityCheck (Calculus 1 Lecture 5): test the 3 continuity conditions on 4 Section 5 presets ---------- */
+  Lab.continuityCheck = function(el, o){
+    const PRESETS = [
+      {
+        label: 'Removable · Section 5 (2)', a: 1, win: [-0.8, 2.8, 0, 4.2],
+        fn: x => Math.abs(x - 1) < 1e-6 ? 3 : (x * x - 1) / (x - 1),
+        holes: [[1, 2]], dots: [[1, 3]], vas: [],
+        c1: '✓ f(1) = 3', c2: '✓ lim = 2', c3: '✗ 2 ≠ 3',
+        verdict: 'Removable discontinuity at x = 1: both f(1) = 3 and the limit (= 2) exist, but they do not match (condition 3 fails).'
+      },
+      {
+        label: 'Continuous · Section 5 (3)', a: 2, win: [0, 4, 0.5, 5.2],
+        fn: x => Math.abs(x - 2) < 1e-6 ? 3 : (x * x - x - 2) / (x - 2),
+        holes: [], dots: [[2, 3]], vas: [],
+        c1: '✓ f(2) = 3', c2: '✓ lim = 3', c3: '✓ 3 = 3',
+        verdict: 'Continuous at x = 2! Factoring gives (x − 2)(x + 1)/(x − 2) = x + 1 → limit = 3 = f(2). All 3 conditions hold.'
+      },
+      {
+        label: 'Jump discontinuity · a = 1', a: 1, win: [-0.6, 2.8, -0.4, 4.6],
+        fn: x => x <= 1 ? -2 * x + 4 : Math.sqrt(x - 1),
+        holes: [[1, 0]], dots: [[1, 2]], vas: [],
+        c1: '✓ f(1) = 2', c2: '✗ 2 ≠ 0 (DNE)', c3: '✗ fails',
+        verdict: 'Jump discontinuity at x = 1: left limit = 2, right limit = 0, so condition 2 fails.'
+      },
+      {
+        label: 'Infinite · 1/(x − 1)', a: 1, win: [-1, 3, -6, 6],
+        fn: x => Math.abs(x - 1) < 1e-6 ? NaN : 1 / (x - 1),
+        holes: [], dots: [], vas: [1],
+        c1: '✗ undefined', c2: '✗ ±∞ (DNE)', c3: '✗ fails',
+        verdict: 'Infinite discontinuity at x = 1: vertical asymptote where denominator = 0 (conditions 1 and 2 fail).'
+      }
+    ];
+    let pi = 0;
+    const q = shell(el, `<div class="choices">${PRESETS.map((p, i) => `<button class="ghost" type="button" data-p="${i}">${p.label}</button>`).join('')}</div>
+      <canvas width="900" height="290" data-minh="230"></canvas>
+      <div class="ctrls">${slider('dx', 'offset Δx = x − a', -1.2, 1.2, 0.05, -0.35)}</div>
+      <div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>`);
+    const cv = q('canvas'), sl = q('[data-k=dx]');
+    el.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { pi = +b.dataset.p; sl.value = -0.35; draw(); });
+    function draw(){
+      const p = PRESETS[pi];
+      el.querySelectorAll('[data-p]').forEach(b => b.classList.toggle('on', +b.dataset.p === pi));
+      const dx = +sl.value, x = +(p.a + dx).toFixed(4);
+      q('[data-o=dx]').textContent = (dx >= 0 ? '+' : '') + dx.toFixed(2) + ` (x = ${x.toFixed(2)})`;
+      const [g, w, h] = fit(cv); g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      const narrow = w < 560, L = narrow ? 38 : 52, R = w - 20, T = 20, B = h - 30;
+      const [xa, xb, ya, yb] = p.win;
+      const PX = v => L + (R - L) * (v - xa) / (xb - xa), PY = v => B - (B - T) * (v - ya) / (yb - ya);
+      g.strokeStyle = C.faint; g.lineWidth = 1;
+      for (let v = Math.ceil(xa); v <= xb; v++){ g.beginPath(); g.moveTo(PX(v), T); g.lineTo(PX(v), B); g.stroke(); }
+      g.strokeStyle = C.soft; g.lineWidth = 1.5;
+      if (ya <= 0 && yb >= 0){ g.beginPath(); g.moveTo(L, PY(0)); g.lineTo(R, PY(0)); g.stroke(); }
+      if (xa <= 0 && xb >= 0){ g.beginPath(); g.moveTo(PX(0), T); g.lineTo(PX(0), B); g.stroke(); }
+      g.save(); g.setLineDash([5, 5]); g.strokeStyle = p.vas.length ? C.red : 'rgba(196,205,215,.35)'; g.lineWidth = 1.4;
+      g.beginPath(); g.moveTo(PX(p.a), T); g.lineTo(PX(p.a), B); g.stroke(); g.restore();
+      txt(g, `a = ${p.a}`, PX(p.a) + 6, T + 13, p.vas.length ? C.red : C.muted, 11, 'left', true, MONO);
+
+      g.save(); g.beginPath(); g.rect(L, T, R - L, B - T); g.clip();
+      g.strokeStyle = C.ink; g.lineWidth = 2.5;
+      [[xa, p.a - 0.008], [p.a + 0.008, xb]].forEach(([s0, s1]) => {
+        g.beginPath(); let pen = false;
+        for (let i = 0; i <= 180; i++){
+          const vx = s0 + (s1 - s0) * i / 180, vy = p.fn(vx);
+          if (!isFinite(vy) || vy < ya - 4 || vy > yb + 4){ pen = false; continue; }
+          pen ? g.lineTo(PX(vx), PY(vy)) : g.moveTo(PX(vx), PY(vy)); pen = true;
+        }
+        g.stroke();
+      });
+      g.restore();
+
+      p.holes.forEach(([hx, hy]) => {
+        g.beginPath(); g.arc(PX(hx), PY(hy), 5.5, 0, 7);
+        g.fillStyle = C.bg2; g.fill(); g.strokeStyle = C.ink; g.lineWidth = 2.2; g.stroke();
+      });
+      p.dots.forEach(([dx0, dy0]) => {
+        g.fillStyle = C.ink; g.beginPath(); g.arc(PX(dx0), PY(dy0), 5.5, 0, 7); g.fill();
+      });
+
+      const fx = p.fn(x);
+      if (isFinite(fx) && fx >= ya && fx <= yb){
+        g.save(); g.shadowColor = C.red; g.shadowBlur = 12; g.fillStyle = C.red;
+        g.beginPath(); g.arc(PX(x), PY(fx), 6, 0, 7); g.fill(); g.restore();
+      }
+      q('.readout').innerHTML = `<div><b>x</b>${x.toFixed(2)}</div>`
+        + `<div><b>(1) f(${p.a}) defined</b>${p.c1}</div>`
+        + `<div><b>(2) lim<sub>x→${p.a}</sub> exists</b>${p.c2}</div>`
+        + `<div><b>(3) lim = f(${p.a})</b><span style="color:${p.c3.startsWith('✓') ? C.ink : C.red}">${p.c3}</span></div>`;
+      q('[data-verdict]').innerHTML = `<span class="tag">CHECKLIST</span><div>${p.verdict}</div>`;
+    }
+    el.addEventListener('input', draw); addEventListener('resize', draw); draw();
+  };
+
+  /* ---------- ivtCrossing (Calculus 1 Lecture 5): Intermediate Value Theorem on f(x) = 2x³ + x − 2 over [−1, 1] ---------- */
+  Anim.ivtCrossing = function(cv, o){
+    const CAP = [
+      'Evaluate the continuous polynomial f(x) = 2x³ + x − 2 at the endpoints: f(−1) = −5 < 0 and f(1) = +1 > 0',
+      'Trace the continuous curve from (−1, −5) to (1, +1) without lifting the pen',
+      'Because 0 lies between −5 and +1, the curve MUST cross the x-axis at some c ∈ (−1, 1) (here c ≈ 0.84)'
+    ];
+    const SEG = [
+      { k: 'pts',   d: 1.0 }, { k: 'stop', d: 3.8, i: 0 },
+      { k: 'trace', d: 2.2 }, { k: 'stop', d: 3.4, i: 1 },
+      { k: 'root',  d: 0.8 }, { k: 'stop', d: 4.4, i: 2 },
+      { k: 'fade',  d: 0.7 }
+    ];
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0);
+    const F = x => 2 * x * x * x + x - 2;
+    const ROOT = 0.8351;
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg, u] = findSeg(SEG, t), idx = SEG.indexOf(seg), narrow = w < 560;
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      g.globalAlpha = seg.k === 'fade' ? 1 - u : 1;
+      const L = narrow ? 38 : 54, R = w - (narrow ? 18 : 30), TP = 44, BT = h - 38;
+      const xa = -1.35, xb = 1.35, ya = -5.8, yb = 2.4;
+      const PX = x => L + (R - L) * (x - xa) / (xb - xa), PY = y => BT - (BT - TP) * (y - ya) / (yb - ya);
+      const ox = PX(0), oy = PY(0);
+
+      g.strokeStyle = C.faint; g.lineWidth = 1;
+      [-1, 1].forEach(x => { g.beginPath(); g.moveTo(PX(x), TP); g.lineTo(PX(x), BT); g.stroke(); });
+      [-4, -2, 2].forEach(y => { g.beginPath(); g.moveTo(L, PY(y)); g.lineTo(R, PY(y)); g.stroke(); });
+      g.strokeStyle = C.soft; g.lineWidth = 1.6;
+      g.beginPath(); g.moveTo(L, oy); g.lineTo(R, oy); g.moveTo(ox, TP); g.lineTo(ox, BT); g.stroke();
+      txt(g, '−1', PX(-1), oy - 8, C.muted, 10, 'center', false, MONO);
+      txt(g, '1',  PX(1),  oy + 15, C.muted, 10, 'center', false, MONO);
+      txt(g, 'y = 0', R - 6, oy - 7, C.muted, 10, 'right', false, MONO);
+
+      // endpoints
+      g.fillStyle = C.ink;
+      g.beginPath(); g.arc(PX(-1), PY(-5), 6, 0, 7); g.fill();
+      g.beginPath(); g.arc(PX(1), PY(1), 6, 0, 7); g.fill();
+      txt(g, 'f(−1) = −5', PX(-1) + 10, PY(-5) + 4, C.ink, narrow ? 11 : 12, 'left', true, MONO);
+      txt(g, 'f(1) = +1', PX(1) - 10, PY(1) - 10, C.ink, narrow ? 11 : 12, 'right', true, MONO);
+
+      if (idx >= 2){
+        const p = idx === 2 ? ease(u) : 1, xEnd = -1 + 2 * p;
+        g.strokeStyle = C.ink; g.lineWidth = 2.6; g.beginPath();
+        for (let i = 0; i <= 140; i++){
+          const x = -1 + (xEnd + 1) * i / 140, y = F(x);
+          i ? g.lineTo(PX(x), PY(y)) : g.moveTo(PX(x), PY(y));
+        }
+        g.stroke();
+        if (idx === 2){
+          g.save(); g.shadowColor = C.red; g.shadowBlur = 12; g.fillStyle = C.red;
+          g.beginPath(); g.arc(PX(xEnd), PY(F(xEnd)), 6, 0, 7); g.fill(); g.restore();
+        }
+      }
+
+      if (idx >= 4){
+        g.save(); g.shadowColor = C.red; g.shadowBlur = 16; g.fillStyle = C.red;
+        g.beginPath(); g.arc(PX(ROOT), oy, 6.5, 0, 7); g.fill(); g.restore();
+        txt(g, 'root c ≈ 0.84', PX(ROOT) - 8, oy + 18, C.red, narrow ? 11 : 12, 'right', true, MONO);
+      }
+
+      g.globalAlpha = 1;
+      const stops = SEG.filter(s => s.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, narrow ? 'IVT crossing' : 'Intermediate Value Theorem · f(x) = 2x³ + x − 2', si >= 0 ? `0${si + 1} / 0${stops.length}` : '', t / TOTAL, '');
+      if (seg.k === 'stop') keyCard(g, w, CAP[seg.i]);
+    };
+  };
+
   /* ---------- functionMachine: each input gets exactly one output ---------- */
   Anim.functionMachine = function(cv, o){
     const IN = {m2:{v:'−2', o:0, out:'4', oo:0}, p2:{v:'2', o:1, out:'4', oo:0}, p3:{v:'3', o:2, out:'9', oo:1}}, GI = 3;
@@ -3734,7 +3967,7 @@
     };
   };
 
-  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
+  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
   Anim.mount = function(box, name, opts, extra){
     const hd = document.createElement('div'); hd.className = 'anim-head';
     hd.innerHTML = (box.dataset.title ? '<b>' + box.dataset.title + '</b>' : '') + (box.dataset.what ? '<span>' + box.dataset.what + '</span>' : '');

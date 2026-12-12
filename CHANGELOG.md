@@ -2,6 +2,16 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · Calculus 1 Lecture 5 · Live animations & practical backfill (2026-12-12)
+**Why:** Adds live animations and a hands-on practical to Calculus 1 Lecture 5 (Limits at Infinity & Continuity).
+- **2 new showreel animations** in `assets/labs.js` + `calc1/lecture-05/index.html`:
+  - **`Anim.twoAsymptotes`** (Topic 01): shows how an even root flips sign between $x \to +\infty$ ($y = +2$) and $x \to -\infty$ ($y = -2$), producing two distinct horizontal asymptotes.
+  - **`Anim.ivtCrossing`** (Topic 04): traces $f(x) = 2x^3 + x - 2$ from $f(-1) = -5$ to $f(1) = +1$, highlighting the guaranteed IVT root $c \approx 0.84 \in (-1, 1)$.
+- **1 new hands-on practical** in `assets/labs.js` + `calc1/lecture-05/index.html`:
+  - **`Lab.continuityCheck`** (Topic 02 · `PRACTICAL 1`): tests all 3 continuity conditions across 4 Section 5 presets (removable, continuous, jump, infinite) with `Predict first` / `Reveal`.
+
+**What to check:** https://fcis-ultimate.github.io/calc1/lecture-05/ — watch both animations, open Practical 1, and check 375 px mobile layout.
+
 ## `main` · Calculus 1 Lecture 3 · Live animations backfill (2026-12-12)
 **Why:** Adds live animations to Calculus 1 Lecture 3 (Trigonometric & Inverse Trig Functions) alongside its existing `Lab.unitCircle` practical.
 - **2 new showreel animations** in `assets/labs.js` + `calc1/lecture-03/index.html`:
