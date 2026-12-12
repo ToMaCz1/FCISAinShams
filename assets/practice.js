@@ -85,7 +85,7 @@
       if (!v) { body.textContent = 'Could not make new numbers. Reload the page.'; return; }
       const hints = (P.hints || []).slice(0, 3); let cheat = false;
       body.innerHTML = `<div class="yt-q">${safe(P.text, v)}</div>`
-        + parts.map((p, i) => `<div class="yt-row"><label>${esc(p.label)}</label><span class="yt-in"><input inputmode="decimal" autocomplete="off" data-i="${i}" aria-label="${esc(p.label)}"> <span class="yt-u">${esc(p.unit || '')}</span></span><span class="yt-mk"></span></div>`).join('')
+        + parts.map((p, i) => `<div class="yt-row"><label>${esc(p.label)}</label><span class="yt-in"><input inputmode="${p.check ? 'text' : 'decimal'}" autocomplete="off" data-i="${i}" aria-label="${esc(p.label)}"> <span class="yt-u">${esc(p.unit || '')}</span></span><span class="yt-mk"></span></div>`).join('')
         + '<div class="yt-btns"><button type="button" class="tbtn yt-chk">Check</button> <button type="button" class="tbtn yt-new">🔄 New numbers</button></div><div class="yt-msg" aria-live="polite"></div>'
         + (hints.length ? '<div class="yt-hints">' + ['Hint 1 · key words', 'Hint 2 · which equation', 'Hint 3 · full solution'].slice(0, hints.length).map((t, i) => `<button type="button" class="tbtn yt-h" data-h="${i}"${i ? ' disabled' : ''}>${t}</button>`).join('') + '</div>'
           + hints.map(() => '<div class="yt-hb" hidden></div>').join('') : '');
@@ -93,7 +93,7 @@
       const check = () => {
         let all = true;
         parts.forEach((p, i) => {
-          const ok = close(parse(inputs[i].value), safe(p.ans, v), p.abs), mk = inputs[i].closest('.yt-row').querySelector('.yt-mk');
+          const ok = p.check ? !!p.check(inputs[i].value, v) : close(parse(inputs[i].value), safe(p.ans, v), p.abs), mk = inputs[i].closest('.yt-row').querySelector('.yt-mk');
           mk.className = 'yt-mk ' + (ok ? 'ok' : 'no'); mk.textContent = ok ? '✓' : (inputs[i].value.trim() ? '✗ not yet' : ''); all = all && ok;
         });
         msg.textContent = all ? (cheat ? '✓ Correct — try 🔄 New numbers without the full solution to count it.' : '✓ Solved on your own!') : 'Not yet — check the ✗ and try again.';

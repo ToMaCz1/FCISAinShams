@@ -1,0 +1,24 @@
+/* Intro to Computer Science (ICS) — Arabic study glossary (course-wide).
+   Read by assets/glossary-ui.js when the student switches on "عربي". */
+window.GLOSSARY = { terms: [
+  /* ---- Lecture 1 · Computer Fundamentals ---- */
+  { en:['hardware'], ar:'المكونات المادية (الهاردوير)' },
+  { en:['software'], ar:'البرمجيات (السوفتوير)' },
+  { en:['data'], ar:'بيانات (حقائق خام غير منظمة)' },
+  { en:['information'], ar:'معلومات (بيانات تمت معالجتها)' },
+  { en:['CPU','processor'], ar:'وحدة المعالجة المركزية (المعالج)' },
+  { en:['memory','RAM'], ar:'الذاكرة العشوائية (الرام)' },
+  /* ---- Lecture 2 · Data Representation (Part 1) ---- */
+  { en:['bit','bits'], ar:'بت (أصغر وحدة بيانات: 0 أو 1)' },
+  { en:['byte','bytes'], ar:'بايت (8 بت = حرف واحد)', sym:'1\\text{ B} = 8\\text{ bits}' },
+  { en:['binary','binary number','binary numbers'], ar:'النظام الثنائي (الأساس 2)', sym:'(\\dots)_2' },
+  { en:['decimal','decimal number'], ar:'النظام العشري (الأساس 10)', sym:'(\\dots)_{10}' },
+  { en:['hexadecimal','hex'], ar:'النظام الست عشري (الأساس 16)', sym:'(\\dots)_{16}' },
+  { en:['weight','weights'], ar:'وزن الخانة (قوة الأساس)' },
+  { en:['least significant bit','LSB'], ar:'البت الأقل أهمية (أقصى اليمين)', sym:'2^0' },
+  { en:['most significant bit','MSB'], ar:'البت الأكثر أهمية (أقصى اليسار)' },
+  { en:['remainder','remainders'], ar:'باقي القسمة' },
+  { en:['ASCII'], ar:'جدول ترميز الحروف القياسي (7 بت / 8 بت)' },
+  { en:['pixel','pixels'], ar:'بكسل (أصغر نقطة في الصورة الرقمية)' },
+  { en:['color depth','RGB'], ar:'عمق الألوان (أحمر وأخضر وأزرق · 24 بت)' }
+]};

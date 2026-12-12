@@ -2570,6 +2570,75 @@
     el.addEventListener('input', draw); addEventListener('resize', draw); draw();
   };
 
+  /* ---------- baseConverter (ICS Lecture 2): interactive 8-bit / 12-bit Decimal ↔ Binary ↔ Hex explorer (white/red/grey, no amber) ---------- */
+  Lab.baseConverter = function(el, o){
+    const maxV = o.max || 255;
+    const nBits = maxV > 255 ? 12 : 8;
+    const q = shell(el, `<canvas width="900" height="250" data-minh="220"></canvas><div class="ctrls">
+      ${slider('val', 'decimal value', 0, maxV, 1, o.val ?? 52)}</div>
+      <div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>`);
+    const cv = q('canvas');
+    function draw(){
+      const val = +q('[data-k=val]').value;
+      q('[data-o=val]').textContent = String(val);
+      const binFull = val.toString(2).padStart(nBits, '0');
+      const binTrim = val.toString(2);
+      const hex = val.toString(16).toUpperCase().padStart(nBits / 4, '0');
+      const hexTrim = val.toString(16).toUpperCase();
+      const [g, w, h] = fit(cv); g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      const narrow = w < 560, pad = narrow ? 14 : 28;
+      const groups = nBits / 4, gapG = narrow ? 10 : 20, gapB = narrow ? 4 : 8;
+      const boxW = Math.min(narrow ? 34 : 56, (w - 2 * pad - (groups - 1) * gapG - (nBits - groups) * gapB) / nBits);
+      const totalW = nBits * boxW + (nBits - groups) * gapB + (groups - 1) * gapG;
+      const x0 = (w - totalW) / 2, boxY = 58, boxH = narrow ? 42 : 52;
+      txt(g, '4-bit groups (nibbles) · click any bit to toggle · red = active (1)', w / 2, 22, C.muted, narrow ? 10 : 11, 'center', false, MONO);
+      const bxArr = [];
+      for (let i = 0; i < nBits; i++){
+        const gi = Math.floor(i / 4), bit = binFull[i] === '1', pwr = nBits - 1 - i, wt = 1 << pwr;
+        const x = x0 + i * (boxW + gapB) + gi * (gapG - gapB);
+        bxArr.push({ x, y: boxY, w: boxW, h: boxH, pwr });
+        g.fillStyle = bit ? 'rgba(231,119,111,.18)' : '#1D242D';
+        g.strokeStyle = bit ? C.red : '#3E4957'; g.lineWidth = bit ? 2 : 1.2;
+        g.fillRect(x, boxY, boxW, boxH); g.strokeRect(x, boxY, boxW, boxH);
+        txt(g, String(wt), x + boxW / 2, boxY - 8, bit ? C.ink : C.muted, narrow ? 9 : 11, 'center', bit, MONO);
+        txt(g, bit ? '1' : '0', x + boxW / 2, boxY + boxH * .64, bit ? C.red : '#788492', narrow ? 16 : 20, 'center', true, MONO);
+      }
+      // 4-bit hex brackets below each nibble
+      for (let gi = 0; gi < groups; gi++){
+        const first = bxArr[gi * 4], last = bxArr[gi * 4 + 3];
+        const lx = first.x + 2, rx = last.x + last.w - 2, mx = (lx + rx) / 2, by = boxY + boxH + 14;
+        g.strokeStyle = '#4B5766'; g.lineWidth = 1.4;
+        g.beginPath(); g.moveTo(lx, by - 4); g.lineTo(lx, by); g.lineTo(rx, by); g.lineTo(rx, by - 4); g.stroke();
+        const nib = binFull.slice(gi * 4, gi * 4 + 4), hd = parseInt(nib, 2).toString(16).toUpperCase();
+        txt(g, `(${hd})₁₆`, mx, by + 24, C.ink, narrow ? 13 : 16, 'center', true, MONO);
+        txt(g, `8·4·2·1 → ${parseInt(nib, 2)}`, mx, by + 42, C.muted, narrow ? 9 : 10, 'center', false, MONO);
+      }
+      cv._boxes = bxArr;
+      // powers sum
+      const activeWts = [];
+      for (let p = nBits - 1; p >= 0; p--){ if ((val >> p) & 1) activeWts.push(1 << p); }
+      const sumStr = activeWts.length ? activeWts.join(' + ') + ' = ' + val : '0';
+      const spacedBin = binFull.replace(/(.{4})(?=.)/g, '$1 ');
+      q('.readout').innerHTML = `<div><b>Decimal</b>(${val})₁₀</div><div><b>Binary</b>(${binTrim})₂</div><div><b>${nBits}-bit grouped</b>${spacedBin}</div><div><b>Hexadecimal</b><span style="color:${C.red}">(${hexTrim})₁₆</span></div>`;
+      // repeated division by 2 preview
+      let n = val, steps = [];
+      if (n === 0) steps.push('0 ÷ 2 = 0 R 0');
+      else while (n > 0){ steps.push(`${n}÷2=${Math.floor(n/2)} R <b>${n%2}</b>`); n = Math.floor(n/2); }
+      q('[data-verdict]').innerHTML = `<span class="tag">CHECK</span><div><b>Weights:</b> ${sumStr}. &nbsp;<b>÷2 steps (bottom→top):</b> ${steps.join(' · ')} → <b>(${binTrim})₂</b> = <b>(${hex})₁₆</b>.</div>`;
+    }
+    cv.style.cursor = 'pointer';
+    cv.addEventListener('click', e => {
+      if (!cv._boxes) return;
+      const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+      for (const b of cv._boxes){
+        if (mx >= b.x && mx <= b.x + b.w && my >= b.y && my <= b.y + b.h){
+          const sl = q('[data-k=val]'); sl.value = (+sl.value) ^ (1 << b.pwr); draw(); break;
+        }
+      }
+    });
+    el.addEventListener('input', draw); addEventListener('resize', draw); draw();
+  };
+
   /* ---------- functionMachine: each input gets exactly one output ---------- */
   Anim.functionMachine = function(cv, o){
     const IN = {m2:{v:'−2', o:0, out:'4', oo:0}, p2:{v:'2', o:1, out:'4', oo:0}, p3:{v:'3', o:2, out:'9', oo:1}}, GI = 3;

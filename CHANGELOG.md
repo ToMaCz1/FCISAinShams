@@ -2,6 +2,16 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · Intro to CS Lecture 2 (Data Representation · Part 1) + Sheet 1 (Q1–Q3) (2026-12-12)
+**Why:** First numbering-systems lecture in Intro to Computer Science. Covers bits/bytes & storage units (KB–TB), Decimal/Binary/Hexadecimal conversions, 4-bit grouping (Hex ↔ Binary), ASCII text encoding, 24-bit RGB pixels, and solves Sheet 1 Q1–Q3.
+- **New page `ics/lecture-02/`**, course layout: 5 lecture topics + **Sheet 1 (Q1–Q3, all 14 conversions)** solved step by step.
+- **New interactive lab `Lab.baseConverter`** in `assets/labs.js`: drag the decimal slider or click any bit box to flip bits and see live 4-bit nibbles, hex digits, weights, and repeated-division steps.
+- **New course glossary `ics/glossary.js`** (18 terms) and **exact string-checker support (`p.check`)** in `assets/practice.js` for binary/hex inputs.
+- **Sheet 1 learning support** (`ics/lecture-02/tutorial-data.js`): difficulty badges, Arabic summaries, 6 "Solve it with me" cards, and 6 "Your turn" generators (each tested 2000× in Node, 0 errors).
+- `ics/course.js` and `assets/catalog.js` updated.
+
+**What to check:** https://fcis-ultimate.github.io/ics/lecture-02/?review=1 — click bits in the Base Converter lab, try `عربي` and `Your turn`, and check the mobile layout.
+
 ## `main` · Calculus 1 Lecture 9 (Symmetry, Graphing & L'Hôpital's Rule) + Section 9 (2026-12-12)
 **Why:** Final Calculus 1 lecture in sequence! Completes all 9 Calculus 1 lectures &amp; Sections 1–9 for Year 1 · Term 1. Covers Ch. 4.4 &amp; 4.7 (even/odd symmetry, 9-step curve sketching, slant asymptotes, L'Hôpital's Rule for $0/0, \infty/\infty, 0\cdot\infty, \infty-\infty$) and solves Section 9.
 - **New page `calc1/lecture-09/`**, course layout: 4 lecture topics + **Section 9 (all 5 problem sets)** solved step by step. 4 quick checks.

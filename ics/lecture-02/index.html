@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intro to Computer Science · Lecture 2 · Data Representation (Part 1) — FCIS Study Hub</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="../../assets/course.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../course.js"></script>
+<script defer src="../glossary.js"></script>
+<script defer src="tutorial-data.js"></script>
+<script defer src="../../assets/mathbasics.js"></script>
+<script defer src="../../assets/labs.js"></script>
+<script defer src="../../assets/lesson.js"></script>
+<script defer src="../../assets/course.js"></script>
+<script defer src="../../assets/glossary-ui.js"></script>
+<script defer src="../../assets/difficulty.js"></script>
+<script defer src="../../assets/thinkcard.js"></script>
+<script defer src="../../assets/practice.js"></script>
+</head>
+<body data-lecture="2">
+
+<header class="top">
+  <a class="brand" href="../../" style="text-decoration:none">FCIS <b>/</b> Study Hub</a>
+  <div class="crumbs">Year 1 · <span>Intro to Computer Science</span> · Lecture 2</div>
+  <div class="ctools" style="margin-left:auto;display:flex;gap:8px"></div>
+</header>
+
+<div class="cwrap">
+<nav class="cside" aria-label="Course"></nav>
+
+<main class="cmain">
+
+  <div class="lhead">
+    <div><div class="kicker">Lecture 2 · Numbering systems</div><h1>Data Representation · Part 1</h1></div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="rule-note" style="margin-top:18px">Exam rule (slides 3–4): <b>Scientific calculators are NOT allowed</b> in Intro to CS exams — <b>only basic calculators</b> are allowed. Practice converting by hand with repeated division and powers of 2 / 16.</div>
+
+  <div class="notes-intro"><h2>Key notes</h2><span>Only from Lecture 2 slides, doctor's notes, and Sheet 1 (Q1–Q3) · 6 topics + step by step</span></div>
+
+  <!-- 1 ─────────────────────────────── -->
+  <section class="topic" id="t-units">
+    <h2><span class="tn">01</span>How computers represent data &amp; storage units</h2>
+    <span class="src">Slides 5–8</span>
+    <ul class="pts">
+      <li>Any kind of data (numbers, letters, symbols, sound, or pictures) travels through a computer as electronic voltage pulses switching repeatedly <b>ON</b> and <b>OFF</b>.</li>
+      <li>The <b>ON</b> state is represented by <b>1</b> and the <b>OFF</b> state by <b>0</b> → all information inside a computer is expressed in <b>binary numbers</b> (0s and 1s).</li>
+      <li>A <b>bit</b> (binary digit) is the smallest piece of data a computer can work with: either <code>0</code> or <code>1</code>.</li>
+      <li>A <b>byte</b> is <b>8 bits</b> — a single unit of storage, enough to represent one character (letter, digit, or symbol).</li>
+    </ul>
+
+    <div class="tablewrap"><table class="cmp">
+      <tr><th>Unit</th><th>Abbrev.</th><th>Exact storage (powers of 2)</th><th>Approx. (powers of 10)</th></tr>
+      <tr><td><b>Byte</b></td><td>B</td><td>$8\text{ bits}$</td><td>$1\text{ byte}$</td></tr>
+      <tr><td><b>Kilobyte</b></td><td>KB</td><td>$1024\text{ bytes} = 2^{10}\text{ B}$</td><td>$\approx 10^3\text{ bytes}$</td></tr>
+      <tr><td><b>Megabyte</b></td><td>MB</td><td>$1024\text{ KB} = 2^{20}\text{ B}$</td><td>$\approx 10^6\text{ bytes}$</td></tr>
+      <tr><td><b>Gigabyte</b></td><td>GB</td><td>$1024\text{ MB} = 2^{30}\text{ B}$</td><td>$\approx 10^9\text{ bytes}$</td></tr>
+      <tr><td><b>Terabyte</b></td><td>TB</td><td>$1024\text{ GB} = 2^{40}\text{ B}$</td><td>$\approx 10^{12}\text{ bytes}$</td></tr>
+    </table></div>
+
+    <div class="key"><span class="tag">KEY POINT</span><div>Each step up in storage units multiplies by $1024 = 2^{10}$ (not $1000$). And $1\text{ byte} = 8\text{ bits}$.</div></div>
+  </section>
+
+  <!-- 2 ─────────────────────────────── -->
+  <section class="topic" id="t-bin">
+    <h2><span class="tn">02</span>Decimal &amp; Binary numbering systems</h2>
+    <span class="src">Slides 9–17</span>
+    <div class="tablewrap"><table class="cmp">
+      <tr><th>Property</th><th>Decimal (base 10)</th><th>Binary (base 2)</th></tr>
+      <tr><td><b>Base</b></td><td>$10$</td><td>$2$</td></tr>
+      <tr><td><b>Symbols</b></td><td>$0, 1, 2, 3, 4, 5, 6, 7, 8, 9$</td><td>$0, 1$</td></tr>
+      <tr><td><b>Weights (right → left)</b></td><td>$10^0, 10^1, 10^2, 10^3, \dots$<br>$1, 10, 100, 1000, \dots$</td><td>$2^0, 2^1, 2^2, 2^3, 2^4, \dots$<br>$1, 2, 4, 8, 16, 32, \dots$</td></tr>
+    </table></div>
+
+    <ul class="pts">
+      <li>In a binary number like $(1011)_2$: the rightmost bit (weight $2^0 = 1$) is the <b>Least Significant Bit (LSB)</b>, and the leftmost bit is the <b>Most Significant Bit (MSB)</b>.</li>
+    </ul>
+
+    <h3>Binary → Decimal</h3>
+    <div class="eq"><div class="lbl">Rule (slide 14)</div>Multiply each bit by $2^n$ (starting at $n = 0$ on the right) and add the results.</div>
+    <details class="more" open><summary>Slide examples (slides 14–15)</summary><div class="in">
+      <ul class="pts">
+        <li>$(1011)_2 = 1\times 2^3 + 0\times 2^2 + 1\times 2^1 + 1\times 2^0 = 8 + 0 + 2 + 1 =$ <span class="ans">$(11)_{10}$</span>.</li>
+        <li>$(1001)_2 = 1\times 2^3 + 0\times 2^2 + 0\times 2^1 + 1\times 2^0 = 8 + 0 + 0 + 1 =$ <span class="ans">$(9)_{10}$</span>.</li>
+        <li>$(1111)_2 = 1\times 8 + 1\times 4 + 1\times 2 + 1\times 1 = 8 + 4 + 2 + 1 =$ <span class="ans">$(15)_{10}$</span>.</li>
+      </ul>
+    </div></details>
+
+    <h3>Decimal → Binary</h3>
+    <div class="eq"><div class="lbl">Rule (slides 16–17)</div>Divide repeatedly by $2$, record each remainder ($0$ or $1$) until quotient $= 0$, then read remainders <b>bottom to top</b>.</div>
+    <details class="more" open><summary>Slide examples: $(13)_{10}$ and $(52)_{10}$ (slides 16–17)</summary><div class="in">
+      <p><b>Example 1:</b> Convert $(13)_{10}$ to binary:</p>
+      <div class="tablewrap"><table class="cmp">
+        <tr><th>Division</th><th>Quotient</th><th>Remainder</th></tr>
+        <tr><td>$13 \div 2$</td><td>$6$</td><td><b>1</b> (LSB)</td></tr>
+        <tr><td>$6 \div 2$</td><td>$3$</td><td><b>0</b></td></tr>
+        <tr><td>$3 \div 2$</td><td>$1$</td><td><b>1</b></td></tr>
+        <tr><td>$1 \div 2$</td><td>$0$</td><td><b>1</b> (MSB)</td></tr>
+      </table></div>
+      <p>Reading bottom → top: $(13)_{10} =$ <span class="ans">$(1101)_2$</span>. Check with powers of 2: $8 + 4 + 1 = 13$.</p>
+      <p style="margin-top:10px"><b>Example 2:</b> Convert $(52)_{10}$ to binary:</p>
+      <p>$52 \div 2 = 26\text{ R }0 \;\to\; 26 \div 2 = 13\text{ R }0 \;\to\; 13 \div 2 = 6\text{ R }1 \;\to\; 6 \div 2 = 3\text{ R }0 \;\to\; 3 \div 2 = 1\text{ R }1 \;\to\; 1 \div 2 = 0\text{ R }1$.</p>
+      <p>Reading bottom → top: $(52)_{10} =$ <span class="ans">$(110100)_2$</span>. Check: $32 + 16 + 4 = 52$.</p>
+    </div></details>
+  </section>
+
+  <!-- 3 ─────────────────────────────── -->
+  <section class="topic" id="t-hex">
+    <h2><span class="tn">03</span>Hexadecimal numbering system</h2>
+    <span class="src">Slides 18–23</span>
+    <ul class="pts">
+      <li><b>Base 16</b> uses <b>16 symbols</b>: digits <code>0–9</code> plus letters <code>A = 10, B = 11, C = 12, D = 13, E = 14, F = 15</code>.</li>
+      <li>Positional weights (right → left): $16^0 = 1,\; 16^1 = 16,\; 16^2 = 256,\; 16^3 = 4096, \dots$</li>
+    </ul>
+
+    <h3>Hexadecimal → Decimal</h3>
+    <div class="eq"><div class="lbl">Rule (slides 20–21)</div>Replace letters A–F with 10–15, multiply each digit by $16^n$ (from $n = 0$ on the right), and sum.</div>
+    <details class="more" open><summary>Slide examples: $(8135)_{16}$ and $(47D)_{16}$ (slides 20–21)</summary><div class="in">
+      <p><b>Example 1:</b> $(8135)_{16} = 8\times 16^3 + 1\times 16^2 + 3\times 16^1 + 5\times 16^0 = 8(4096) + 1(256) + 3(16) + 5(1) = 32768 + 256 + 48 + 5 =$ <span class="ans">$(33077)_{10}$</span>.</p>
+      <p style="margin-top:8px"><b>Example 2:</b> $(47D)_{16}$ (here $D = 13$): $4\times 16^2 + 7\times 16^1 + 13\times 16^0 = 4(256) + 7(16) + 13(1) = 1024 + 112 + 13 =$ <span class="ans">$(1149)_{10}$</span>.</p>
+    </div></details>
+
+    <h3>Decimal → Hexadecimal</h3>
+    <div class="eq"><div class="lbl">Rule (slides 22–23)</div>Divide repeatedly by $16$, convert any remainder $10\text{–}15$ to $A\text{–}F$, and read remainders <b>bottom to top</b>.</div>
+    <details class="more" open><summary>Slide examples: $(5378)_{10}$ and $(7739)_{10}$ (slides 22–23)</summary><div class="in">
+      <p><b>Example 1:</b> Convert $(5378)_{10}$ to hex:</p>
+      <p>$5378 \div 16 = 336\text{ R }2 \;\to\; 336 \div 16 = 21\text{ R }0 \;\to\; 21 \div 16 = 1\text{ R }5 \;\to\; 1 \div 16 = 0\text{ R }1$.</p>
+      <p>Reading bottom → top: $(5378)_{10} =$ <span class="ans">$(1502)_{16}$</span>. Check: $1(4096) + 5(256) + 0(16) + 2(1) = 5378$.</p>
+      <p style="margin-top:8px"><b>Example 2:</b> Convert $(7739)_{10}$ to hex:</p>
+      <p>$7739 \div 16 = 483\text{ R }11\,(B) \;\to\; 483 \div 16 = 30\text{ R }3 \;\to\; 30 \div 16 = 1\text{ R }14\,(E) \;\to\; 1 \div 16 = 0\text{ R }1$.</p>
+      <p>Reading bottom → top: $(7739)_{10} =$ <span class="ans">$(1E3B)_{16}$</span>. Check: $4096 + 14(256) + 3(16) + 11(1) = 7739$.</p>
+    </div></details>
+
+    <div data-lab="baseConverter" data-num="1" data-title="Interactive Base Converter (Decimal ↔ Binary ↔ Hex)" data-what="Drag the decimal slider or click any bit box to flip it. Watch the 4-bit groups, hex digits, weights, and ÷2 steps update live." data-opts='{"val":52,"max":255}'></div>
+  </section>
+
+  <!-- 4 ─────────────────────────────── -->
+  <section class="topic" id="t-hexbin">
+    <h2><span class="tn">04</span>Hexadecimal ↔ Binary (4-bit grouping)</h2>
+    <span class="src">Slides 24–25</span>
+    <ul class="pts">
+      <li>Because $16 = 2^4$, <b>every 1 hexadecimal digit corresponds to exactly 4 binary bits</b> (weights <code>8 4 2 1</code>). You never need to pass through decimal!</li>
+    </ul>
+
+    <div class="tablewrap"><table class="cmp">
+      <tr><th>Dec</th><th>4-bit Bin</th><th>Hex</th><th>Dec</th><th>4-bit Bin</th><th>Hex</th></tr>
+      <tr><td>0</td><td><code>0000</code></td><td><b>0</b></td><td>8</td><td><code>1000</code></td><td><b>8</b></td></tr>
+      <tr><td>1</td><td><code>0001</code></td><td><b>1</b></td><td>9</td><td><code>1001</code></td><td><b>9</b></td></tr>
+      <tr><td>2</td><td><code>0010</code></td><td><b>2</b></td><td>10</td><td><code>1010</code></td><td><b>A</b></td></tr>
+      <tr><td>3</td><td><code>0011</code></td><td><b>3</b></td><td>11</td><td><code>1011</code></td><td><b>B</b></td></tr>
+      <tr><td>4</td><td><code>0100</code></td><td><b>4</b></td><td>12</td><td><code>1100</code></td><td><b>C</b></td></tr>
+      <tr><td>5</td><td><code>0101</code></td><td><b>5</b></td><td>13</td><td><code>1101</code></td><td><b>D</b></td></tr>
+      <tr><td>6</td><td><code>0110</code></td><td><b>6</b></td><td>14</td><td><code>1110</code></td><td><b>E</b></td></tr>
+      <tr><td>7</td><td><code>0111</code></td><td><b>7</b></td><td>15</td><td><code>1111</code></td><td><b>F</b></td></tr>
+    </table></div>
+
+    <div class="qa">
+      <div><h4>Hex → Binary (slide 24)</h4>Replace every hex digit with its 4-bit binary code.<br>Example: $(1E3B)_{16}$:<br><code>1 → 0001</code> · <code>E → 1110</code> · <code>3 → 0011</code> · <code>B → 1011</code><br>Result: <span class="ans">$(0001\,1110\,0011\,1011)_2$</span>.</div>
+      <div><h4>Binary → Hex (slide 25)</h4>Group bits in <b>4s from right to left</b>; pad the leftmost group with <code>0</code>s if needed.<br>Example: $(10110101001)_2$:<br><code>0101 | 1010 | 1001</code> → <code>5 | A | 9</code><br>Result: <span class="ans">$(5A9)_{16}$</span>.</div>
+    </div>
+
+    <div class="key"><span class="tag">COMMON TRAP</span><div>Always group bits from the <b>right</b> (LSB), never from the left! Padding zeros go on the <b>left</b> so the value does not change.</div></div>
+  </section>
+
+  <!-- 5 ─────────────────────────────── -->
+  <section class="topic" id="t-media">
+    <h2><span class="tn">05</span>Representing text (ASCII) &amp; images (RGB)</h2>
+    <span class="src">Slides 26–29</span>
+    <div class="qa">
+      <div><h4>Text: ASCII &amp; Unicode (slide 26)</h4>
+        Computers use standardized lookup tables (<b>ASCII</b>, <b>UTF-8</b>, <b>UTF-16</b>) to assign a unique number to each character.<br>
+        • <b>Standard ASCII (7-bit):</b> $2^7 = 128$ characters (English letters, digits, control codes). Example: <code>'A'</code> $= 65 = (01000001)_2$.<br>
+        • <b>Extended ASCII (8-bit / 1 byte):</b> $2^8 = 256$ characters (adds special symbols).
+      </div>
+      <div><h4>Images: Pixels &amp; 24-bit RGB (slide 28)</h4>
+        • <b>Raster graphics:</b> an image is a grid of tiny dots called <b>pixels</b> (Picture Elements).<br>
+        • <b>24-bit True Color:</b> each pixel combines 3 channels — <b>Red, Green, Blue (RGB)</b>.<br>
+        • Each channel uses <b>1 byte (8 bits)</b>, so values run from <code>0</code> to <code>255</code> (<code>00</code> to <code>FF</code> in hex).<br>
+        • Example: Pure Red $= (255, 0, 0) = (\text{FF0000})_{16}$ (6 hex digits = 24 bits).
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 ─────────────────────────────── -->
+  <section class="topic" id="t-sheet1">
+    <h2><span class="tn">06</span>Sheet 1 (Q1–Q3) · step by step</h2>
+    <span class="src">Sheet 1 · Numbering systems (conversions)</span>
+    <p class="lead">Sheet 1 Questions 1–3 cover all six conversion directions from Lecture 2. (Questions 4–8 cover signed numbers, 2's complement, and binary/hex arithmetic — solved in Lecture 3.)</p>
+
+    <!-- Q1a -->
+    <div class="tq">
+      <div class="tq-h"><span class="tq-n">Q1a</span><div><b>Convert to binary (from Hex):</b> $(FEED)_{16}$ and $(DF6B)_{16}$.</div></div>
+      <details class="more"><summary>Step-by-step solution</summary><div class="in">
+        <p><b>1. $(FEED)_{16}$:</b> convert each hex digit into 4 bits using weights <code>8 4 2 1</code>:</p>
+        <ul class="pts">
+          <li>$F = 15 \to 1111$, &nbsp;$E = 14 \to 1110$, &nbsp;$E = 14 \to 1110$, &nbsp;$D = 13 \to 1101$.</li>
+          <li>Therefore, $(FEED)_{16} =$ <span class="ans">$(1111\,1110\,1110\,1101)_2$</span>.</li>
+        </ul>
+        <p style="margin-top:8px"><b>2. $(DF6B)_{16}$:</b></p>
+        <ul class="pts">
+          <li>$D = 13 \to 1101$, &nbsp;$F = 15 \to 1111$, &nbsp;$6 = 6 \to 0110$, &nbsp;$B = 11 \to 1011$.</li>
+          <li>Therefore, $(DF6B)_{16} =$ <span class="ans">$(1101\,1111\,0110\,1011)_2$</span>.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <!-- Q1b -->
+    <div class="tq">
+      <div class="tq-h"><span class="tq-n">Q1b</span><div><b>Convert to binary (from Decimal):</b> $(360)_{10}$ and $(759)_{10}$.</div></div>
+      <details class="more"><summary>Step-by-step solution</summary><div class="in">
+        <p><b>1. $(360)_{10}$</b> (repeated division by 2, read remainders bottom → top):</p>
+        <p>$360\div 2=180\text{ R }0$, $180\div 2=90\text{ R }0$, $90\div 2=45\text{ R }0$, $45\div 2=22\text{ R }1$, $22\div 2=11\text{ R }0$, $11\div 2=5\text{ R }1$, $5\div 2=2\text{ R }1$, $2\div 2=1\text{ R }0$, $1\div 2=0\text{ R }1$.</p>
+        <p>Result: $(360)_{10} =$ <span class="ans">$(101101000)_2$</span>. (Check: $256+64+32+8 = 360$.)</p>
+        <p style="margin-top:8px"><b>2. $(759)_{10}$:</b></p>
+        <p>$759\div 2=379\text{ R }1$, $379\div 2=189\text{ R }1$, $189\div 2=94\text{ R }1$, $94\div 2=47\text{ R }0$, $47\div 2=23\text{ R }1$, $23\div 2=11\text{ R }1$, $11\div 2=5\text{ R }1$, $5\div 2=2\text{ R }1$, $2\div 2=1\text{ R }0$, $1\div 2=0\text{ R }1$.</p>
+        <p>Result: $(759)_{10} =$ <span class="ans">$(1011110111)_2$</span>. (Check: $512+128+64+32+16+4+2+1 = 759$.)</p>
+      </div></details>
+    </div>
+
+    <!-- Q2a -->
+    <div class="tq">
+      <div class="tq-h"><span class="tq-n">Q2a</span><div><b>Convert to hexadecimal (from Decimal):</b> $(856)_{10}$, $(2680)_{10}$, and $(937)_{10}$.</div></div>
+      <details class="more"><summary>Step-by-step solution</summary><div class="in">
+        <p><b>1. $(856)_{10}$:</b> $856\div 16 = 53\text{ R }8 \to 53\div 16 = 3\text{ R }5 \to 3\div 16 = 0\text{ R }3 \Rightarrow$ <span class="ans">$(358)_{16}$</span>.</p>
+        <p style="margin-top:6px"><b>2. $(2680)_{10}$:</b> $2680\div 16 = 167\text{ R }8 \to 167\div 16 = 10\text{ R }7 \to 10\div 16 = 0\text{ R }10\,(A) \Rightarrow$ <span class="ans">$(A78)_{16}$</span>.</p>
+        <p style="margin-top:6px"><b>3. $(937)_{10}$:</b> $937\div 16 = 58\text{ R }9 \to 58\div 16 = 3\text{ R }10\,(A) \to 3\div 16 = 0\text{ R }3 \Rightarrow$ <span class="ans">$(3A9)_{16}$</span>.</p>
+      </div></details>
+    </div>
+
+    <!-- Q2b -->
+    <div class="tq">
+      <div class="tq-h"><span class="tq-n">Q2b</span><div><b>Convert to hexadecimal (from Binary):</b> $(0011110110101110)_2$ and $(0011111101011010)_2$.</div></div>
+      <details class="more"><summary>Step-by-step solution</summary><div class="in">
+        <p><b>1. $(0011110110101110)_2$:</b> split into 4-bit groups from right:</p>
+        <p><code>0011</code> $= 3$, &nbsp;<code>1101</code> $= 13\,(D)$, &nbsp;<code>1010</code> $= 10\,(A)$, &nbsp;<code>1110</code> $= 14\,(E)$ $\Rightarrow$ <span class="ans">$(3DAE)_{16}$</span>.</p>
+        <p style="margin-top:8px"><b>2. $(0011111101011010)_2$:</b> split into 4-bit groups from right:</p>
+        <p><code>0011</code> $= 3$, &nbsp;<code>1111</code> $= 15\,(F)$, &nbsp;<code>0101</code> $= 5$, &nbsp;<code>1010</code> $= 10\,(A)$ $\Rightarrow$ <span class="ans">$(3F5A)_{16}$</span>.</p>
+      </div></details>
+    </div>
+
+    <!-- Q3a -->
+    <div class="tq">
+      <div class="tq-h"><span class="tq-n">Q3a</span><div><b>Convert to decimal (from Hex):</b> $(28B)_{16}$, $(1AC)_{16}$, and $(935)_{16}$.</div></div>
+      <details class="more"><summary>Step-by-step solution</summary><div class="in">
+        <p><b>1. $(28B)_{16}$:</b> $2\times 16^2 + 8\times 16^1 + 11\times 16^0 = 512 + 128 + 11 =$ <span class="ans">$(651)_{10}$</span>.</p>
+        <p style="margin-top:6px"><b>2. $(1AC)_{16}$:</b> $1\times 16^2 + 10\times 16^1 + 12\times 16^0 = 256 + 160 + 12 =$ <span class="ans">$(428)_{10}$</span>.</p>
+        <p style="margin-top:6px"><b>3. $(935)_{16}$:</b> $9\times 16^2 + 3\times 16^1 + 5\times 16^0 = 2304 + 48 + 5 =$ <span class="ans">$(2357)_{10}$</span>.</p>
+      </div></details>
+    </div>
+
+    <!-- Q3b -->
+    <div class="tq">
+      <div class="tq-h"><span class="tq-n">Q3b</span><div><b>Convert to decimal (from Binary):</b> $(10011)_2$ and $(100110)_2$.</div></div>
+      <details class="more"><summary>Step-by-step solution</summary><div class="in">
+        <p><b>1. $(10011)_2$:</b> $1\times 2^4 + 0\times 2^3 + 0\times 2^2 + 1\times 2^1 + 1\times 2^0 = 16 + 0 + 0 + 2 + 1 =$ <span class="ans">$(19)_{10}$</span>.</p>
+        <p style="margin-top:6px"><b>2. $(100110)_2$:</b> $1\times 2^5 + 0\times 2^4 + 0\times 2^3 + 1\times 2^2 + 1\times 2^1 + 0\times 2^0 = 32 + 0 + 0 + 4 + 2 + 0 =$ <span class="ans">$(38)_{10}$</span>.</p>
+      </div></details>
+    </div>
+  </section>
+
+</main>
+</div>
+
+</body>
+</html>
