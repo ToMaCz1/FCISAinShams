@@ -6007,7 +6007,82 @@
     restart();
   };
 
-  const MINH = { forCycle:340, projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, permVsComb:290, additiveRule:290, condShrink:270, pmfToCdf:290, balanceMean:280, binomialFormula:280, zStandardize:290, memorylessExp:290, marginalSum:280, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, chainPeel:310, mvtParallel:310, concavityInflect:310, lhopitalZoom:310, frictionBars:310, binaryDivision:290, twosCompFlip:290, flowchartTrace:310, loopTrace:300, cppBuild:290, switchFall:320, prePost:330, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
+  /* ---------- nestedLoop (ICS Lecture 10): outer i, inner j — the loops of slide 28 ---------- */
+  Anim.nestedLoop = function(cv){
+    const SEG = [{ d:2.6, i:0, j:-1, n:0, cap:'The outer loop starts: i = 0.' }];
+    let n = 0;
+    for (let i = 0; i < 3; i++){
+      for (let j = 0; j < 2; j++){ n++; SEG.push({ d:1.6, i, j, n, cap:'i stays ' + i + ', j = ' + j + ': print Hello.' }); }
+      SEG.push({ d:2.6, i, j:2, n, no:true, cap:'j < 2 is false. The inner loop ends, so i goes up.' });
+    }
+    SEG.push({ d:3.4, i:3, j:-1, n, no:true, cap:'i < 3 is false. Done: 3 × 2 = 6 lines.' });
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0);
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg] = findSeg(SEG, t), narrow = w < 560;
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      const left = narrow ? 70 : 150, right = narrow ? 18 : 90, top = 74, foot = 66, gap = 10;
+      const cw = (w - left - right - gap) / 2, ch = (h - top - foot - 2*gap) / 3;
+      ['j = 0', 'j = 1'].forEach((l, j) => txt(g, l, left + j*(cw + gap) + cw/2, top - 10, seg.j === j ? C.red : C.muted, 13, 'center', seg.j === j, MONO));
+      for (let i = 0; i < 3; i++){
+        const y = top + i*(ch + gap);
+        txt(g, 'i = ' + i, left - 14, y + ch/2 + 5, seg.i === i ? C.red : C.muted, narrow ? 13 : 15, 'right', seg.i === i, MONO);
+        for (let j = 0; j < 2; j++){
+          const x = left + j*(cw + gap), done = i*2 + j < seg.n, on = seg.i === i && seg.j === j;
+          box(g, x, y, cw, ch, '', on, C.red);
+          txt(g, done ? 'Hello' : '·', x + cw/2, y + ch/2 + 5, on ? C.ink : done ? '#C5CED8' : C.muted, narrow ? 14 : 16, 'center', on, MONO);
+        }
+      }
+      const y = h - foot + 26;
+      txt(g, 'lines printed: ' + seg.n, left, y, C.ink, narrow ? 13 : 15, 'left', true, MONO);
+      if (seg.no) txt(g, seg.i > 2 ? 'i = 3' : 'j = 2', w - right, y, C.red, narrow ? 13 : 15, 'right', true, MONO);
+      frame(g, w, h, 'nested for', '', t / TOTAL, '');
+      keyCard(g, w, seg.cap, 20, 44);
+    };
+  };
+
+  /* ---------- jumpCompare (ICS Lecture 10): step a for loop with break or with continue (slides 7, 11) ---------- */
+  Lab.jumpCompare = function(el){
+    const q = shell(el, `<div class="choices"><button class="ghost" type="button" data-m="break">break</button><button class="ghost" type="button" data-m="continue">continue</button></div>
+      <div class="ctrls">${slider('k', 'jump when counter ==', 2, 7, 1, 5)}</div>
+      <div class="choices"><button class="ghost" type="button" data-step>Step ▸</button><button class="ghost" type="button" data-all>Run to end</button><button class="ghost" type="button" data-reset>Restart</button></div>
+      <pre style="margin:8px 0;overflow-x:auto" data-code></pre>
+      <div class="readout"></div>
+      <div class="anim-cap on lab-cap" data-verdict></div>`);
+    let mode = 'break', p = 0, states = [];
+    function build(){
+      const k = +q('[data-k=k]').value, out = []; let c = 1; states = [];
+      const push = (line, note) => states.push({ line, c, out: out.slice(), note });
+      push(0, 'Initialization: counter = 1.');
+      for (;;){
+        const ok = c <= 8; push(0, `Test: ${c} <= 8 is ${ok}.`); if (!ok) break;
+        const hit = c === k; push(2, `${c} == ${k} is ${hit}.`);
+        if (hit){
+          push(2, mode === 'break' ? 'break: leave the loop now.' : 'continue: skip the print, go to counter++.');
+          if (mode === 'break') break;
+        } else { out.push(c); push(3, `Print ${c}.`); }
+        c++; push(0, `Update: counter = ${c}.`);
+      }
+      push(5, 'The loop is over.');
+    }
+    function show(){
+      el.querySelectorAll('[data-m]').forEach(b => b.classList.toggle('on', b.dataset.m === mode));
+      const k = +q('[data-k=k]').value, st = states[p]; q('[data-o=k]').textContent = k;
+      const code = ['for (int counter = 1; counter <= 8; counter++)', '{', `   if (counter == ${k}) ${mode};`, '   cout << counter << endl;', '}', '// after the loop'];
+      q('[data-code]').innerHTML = code.map((c, i) => `<span style="display:block;padding:0 6px;white-space:pre-wrap;${i === st.line ? 'background:var(--redfill);color:var(--ink)' : ''}">${c.replace(/</g, '&lt;')}</span>`).join('');
+      q('.readout').innerHTML = `<div><b>counter</b>${st.c}</div><div><b>output</b>${st.out.join(' ') || '—'}</div>`;
+      q('[data-verdict]').innerHTML = `<span class="tag">STEP ${p + 1} / ${states.length}</span><div>${st.note.replace(/</g, '&lt;')}</div>`;
+      q('[data-step]').disabled = p === states.length - 1;
+    }
+    const restart = () => { p = 0; build(); show(); };
+    el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { mode = b.dataset.m; restart(); });
+    q('[data-step]').onclick = () => { if (p < states.length - 1) p++; show(); };
+    q('[data-all]').onclick = () => { p = states.length - 1; show(); };
+    q('[data-reset]').onclick = restart;
+    q('[data-k=k]').addEventListener('input', restart);
+    restart();
+  };
+
+  const MINH = { nestedLoop:330, forCycle:340, projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, permVsComb:290, additiveRule:290, condShrink:270, pmfToCdf:290, balanceMean:280, binomialFormula:280, zStandardize:290, memorylessExp:290, marginalSum:280, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, chainPeel:310, mvtParallel:310, concavityInflect:310, lhopitalZoom:310, frictionBars:310, binaryDivision:290, twosCompFlip:290, flowchartTrace:310, loopTrace:300, cppBuild:290, switchFall:320, prePost:330, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
   Anim.mount = function(box, name, opts, extra){
     const hd = document.createElement('div'); hd.className = 'anim-head';
     hd.innerHTML = (box.dataset.title ? '<b>' + box.dataset.title + '</b>' : '') + (box.dataset.what ? '<span>' + box.dataset.what + '</span>' : '');

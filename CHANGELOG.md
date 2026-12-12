@@ -2,6 +2,12 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## 2026-12-12 · Intro to CS Lecture 10: Loops (Part 2), the last ICS lecture
+- **New page** `ics/lecture-10/`: 5 topics (break, continue, prime test, least common multiple, nested loops) + 18 slide exercises step by step, with Arabic questions, 3 thinking cards and Your-turn generators.
+- **New visuals** in `assets/labs.js`: `Anim.nestedLoop` and `Lab.jumpCompare` (break against continue).
+- Added glossary words, the lecture to `ics/course.js` and `assets/catalog.js`, and marked all ICS lectures done in the ICS skill.
+- **To check:** correction notes for slides 16/25 (the code calls 1 prime), 22 (missing `;`), 23 (`For`), 25 (extra `;`), 28 (commas in `for`) and two slips in the doctor's handwriting (slides 6, 25). Review notes (🔍) for the answers the slides don't print (169, 19 iterations), slides 26–27 (sample text differs) and `void main`.
+
 ## 2026-12-12 · Intro to CS Lecture 9: Loops (Part 1)
 - **New page** `ics/lecture-09/`: 5 topics (while, infinite loops, loops that solve problems, do … while, for) + 15 slide exercises solved step by step, with Arabic questions, 3 thinking cards and Your-turn generators.
 - **New visuals** in `assets/labs.js`: `Anim.forCycle` and `Lab.loopCompare` (while against do … while).

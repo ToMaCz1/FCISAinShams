@@ -64,6 +64,9 @@ Check each sheet question's topic against the lecture before using it (sheets co
   - L6–L10: tiny C++ tracer (step through lines, a variables table updates; `if` branches and loop iterations highlighted).
 - Caption stops (key moments): a carry/borrow, the sign bit, the remainder that becomes a digit, a decision going true/false, a loop condition becoming false, a variable changing.
 
+## Status: all ICS lectures are done (2026-12-12)
+Lectures 1–10 are built and published. Lecture 10 (Loops · Part 2) is the last one; new work on ICS is fixes and checker notes only.
+
 ## Lecture 1 decisions (keep the same style)
 - 6 topics + step by step: What computers do (10–13) · Hardware: the five blocks (14–19, 26–30) · Memory & storage (20–25) · Software (31–35) · From your click to the screen (36–40) · Types of computers & choosing a laptop (41–48) · Midterm Q1 + Lab 1 · step by step.
 - Course info (slides 2–7) goes in one `rule-note` line. Blocks, memory types, the instruction cycle and the computer types are tables. Examples (restaurant data, 2 + 5, core counts, motherboard parts, RAM contents for 5 + 3, laptop tips) sit in folded boxes. One AI box: what an SSD is.

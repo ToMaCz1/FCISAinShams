@@ -54,7 +54,9 @@ window.COURSE = {
       topics: [ ["t-while", "The while loop"], ["t-infinite", "Infinite loops"], ["t-counter", "Loops that solve problems"], ["t-dowhile", "do … while"], ["t-for", "The for loop"], ["t-tutorial", "Slide exercises · step by step"] ] },
     { n: 10, title: "Loops · Part 2", ch: "C++",
       files: { video: ["1YUErqeGNtF6UGISOQfvrO2j3EaqAe4SE", "Recording (2026)"], slides: ["17S-CPynRluGXoW593MMj7SvjSOAL5xSv", "Slides"],
-               slides2: ["1f48EWoMRCFgCd4uzZGDkAu1ssPomqbjv", "Slides (with notes)"] } }
+               slides2: ["1f48EWoMRCFgCd4uzZGDkAu1ssPomqbjv", "Slides (with notes)"] },
+      page: "ics/lecture-10/",
+      topics: [ ["t-break", "break"], ["t-continue", "continue"], ["t-prime", "Prime numbers"], ["t-lcm", "Least common multiple"], ["t-nested", "Nested loops"], ["t-tutorial", "Slide exercises · step by step"] ] }
   ],
   pastExams: [ ["1ygjKrZb53KcYRDo4PircdeeDgfdQd3Gv", "Midterm 2024 (no answers)"] ],
   extrasTitle: "Labs & sheets",

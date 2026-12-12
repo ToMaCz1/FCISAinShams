@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intro to Computer Science · Lecture 10 · Loops (Part 2) — FCIS Study Hub</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="../../assets/course.css">
+<style>.topic,.topic .in,.tq,.tq-h>div,.qa>div,.key>div{min-width:0;max-width:100%}.topic pre{overflow-x:auto;max-width:100%;box-sizing:border-box}.topic p code,.topic li code{white-space:normal;word-break:break-word}@media(max-width:560px){.key{flex-direction:column;align-items:flex-start}}</style>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../course.js"></script>
+<script defer src="../glossary.js"></script>
+<script defer src="tutorial-data.js"></script>
+<script defer src="../../assets/mathbasics.js"></script>
+<script defer src="../../assets/labs.js"></script>
+<script defer src="../../assets/lesson.js"></script>
+<script defer src="../../assets/course.js"></script>
+<script defer src="../../assets/glossary-ui.js"></script>
+<script defer src="../../assets/difficulty.js"></script>
+<script defer src="../../assets/thinkcard.js"></script>
+<script defer src="../../assets/practice.js"></script>
+</head>
+<body data-lecture="10">
+
+<header class="top">
+  <a class="brand" href="../../" style="text-decoration:none">FCIS <b>/</b> Study Hub</a>
+  <div class="crumbs">Year 1 · <span>Intro to Computer Science</span> · Lecture 10</div>
+  <div class="ctools" style="margin-left:auto;display:flex;gap:8px"></div>
+</header>
+
+<div class="cwrap">
+<nav class="cside" aria-label="Course"></nav>
+
+<main class="cmain">
+
+  <div class="lhead">
+    <div><div class="kicker">Lecture 10 · C++</div><h1>Loops · Part 2</h1></div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="notes-intro"><h2>Key notes</h2><span>From the Lecture 10 slides and the doctor’s notes · 5 topics + step by step</span></div>
+
+<section class="topic" id="t-break">
+<h2><span class="tn">01</span>break: leave the loop</h2>
+<span class="src">Slides 2–7</span>
+
+<p class="lead">C++ has two <b>jump statements</b>: <code>break;</code> and <code>continue;</code>. They sit inside a loop body, usually under an <code>if</code> or <code>else</code> (doctor’s note).</p>
+<div class="key"><span class="tag">BREAK</span><div>Exit the <code>while</code>, <code>for</code>, <code>do … while</code> or <code>switch</code> <b>immediately</b>. The program goes on with the first statement <b>after</b> it (slide 3).</div></div>
+<p>Use it to <b>leave early</b>, to end an infinite loop, or to skip the rest of a <code>switch</code>. Example: add numbers until the sum is even (slide 6).</p>
+<pre><code>int sum = 0;
+int number;
+cout &lt;&lt;"Enter Numbers: \n";
+while (true)
+{
+   cin &gt;&gt; number;
+   sum += number;
+   if (sum % 2 == 0)
+      break;              // leave the loop
+}
+cout &lt;&lt;"The sum is " &lt;&lt; sum &lt;&lt;endl;</code></pre>
+<p>Input 3, 6, 4, 5 gives sums 3, 9, 13, <b>18</b>. At 18 the test is true, so <code>break</code> ends the loop.</p>
+<details class="more"><summary>break inside a for loop (slide 7)</summary><div>
+<pre><code>for ( int counter = 1; counter &lt;= 10; counter++ )
+{
+   if ( counter == 5) break;
+   cout &lt;&lt; counter &lt;&lt; endl;
+}</code></pre>
+<p>Prints <code>1 2 3 4</code>. At 5, <code>break</code> runs <b>before</b> <code>cout</code>, so 5 is never printed.</p>
+</div></details>
+<div class="note fix" data-kind="Possible error in source" data-where="Slide 6 · doctor’s notes">The handwritten trace writes <code>3 % 2 = 0?</code> with one <code>=</code>. The test in the code is <code>==</code>.</div>
+<div class="qc" data-title="Topic 1">
+  <div class="qc-q"><p>Where does the program continue after <code>break;</code> in a loop?</p><ol>
+    <li data-ok data-why="The first statement after the whole loop (slide 3).">After the loop</li>
+    <li data-why="That is what continue does.">At the next iteration</li>
+    <li data-why="The program does not stop.">The program ends</li>
+  </ol></div>
+  <div class="qc-q"><p>In the slide 7 loop, what is printed?</p><ol>
+    <li data-why="At 5 the break comes before the cout.">1 2 3 4 5</li>
+    <li data-ok data-why="5 breaks out before printing.">1 2 3 4</li>
+    <li data-why="The loop ends at 5, so nothing after it runs.">1 2 3 4 6 7 8 9 10</li>
+  </ol></div>
+</div>
+
+</section>
+
+<section class="topic" id="t-continue">
+<h2><span class="tn">02</span>continue: skip to the next turn</h2>
+<span class="src">Slides 8–12</span>
+
+<p class="lead"><code>continue;</code> <b>skips the rest of the body</b> for this iteration only, then the loop goes on.</p>
+<div class="tablewrap"><table class="cmp">
+<tr><th>Loop</th><th>What runs right after <code>continue</code> (slide 10)</th></tr>
+<tr><td><code>while</code>, <code>do … while</code></td><td>the condition test</td></tr>
+<tr><td><code>for</code></td><td>the update, then the test</td></tr>
+</table></div>
+<div data-lab="jumpCompare" data-num="1" data-title="break against continue" data-what="Pick the number that triggers the jump, then step through both versions."></div>
+<pre><code>for ( int counter = 1; counter &lt;= 10; counter++ )
+{
+   if ( counter == 5) continue;
+   cout &lt;&lt; counter &lt;&lt; endl;
+}</code></pre>
+<p>Prints <code>1 2 3 4 6 7 8 9 10</code>: only 5 is skipped (slide 11).</p>
+<details class="more"><summary>Sum below 20, without 10 and 11 (slide 12)</summary><div>
+<pre><code>int sum = 0;
+for (int number = 1; number &lt; 20; number++)
+{
+   if (number == 10 || number == 11)
+      continue;
+   sum += number;
+}
+cout &lt;&lt; "The sum: " &lt;&lt; sum &lt;&lt; endl;</code></pre>
+<p>The <code>||</code> skips both numbers. The sum is 1 + … + 9 + 12 + … + 19 = <b>169</b>.</p>
+<div class="note rev" data-kind="Answer missing steps" data-where="Slide 12">The slide prints no total. Ours: 1 to 19 add to 190, minus 10 and 11 gives 169.</div>
+</div></details>
+<div class="tip ai">In a <code>while</code> loop, an update written <b>after</b> <code>continue</code> gets skipped, so the loop may never end. Update before it.</div>
+<div class="qc" data-title="Topic 2">
+  <div class="qc-q"><p>In a <code>for</code> loop, what runs straight after <code>continue</code>?</p><ol>
+    <li data-ok data-why="Slide 10: update first, then the test.">the update</li>
+    <li data-why="break does that.">the code after the loop</li>
+    <li data-why="The rest of the body is skipped.">the next line of the body</li>
+  </ol></div>
+</div>
+
+</section>
+
+<section class="topic" id="t-prime">
+<h2><span class="tn">03</span>Is it a prime number?</h2>
+<span class="src">Slides 13–16</span>
+
+<p class="lead">A <b>prime</b> has exactly two factors: 1 and itself. To test <code>number</code>, try every <code>divisor</code> from <b>2</b> to <b>number − 1</b>.</p>
+<p><b>Two tries that fail</b> (slides 14–15):</p>
+<div class="qa">
+<div><h4>Prints “Prime” always</h4><pre><code>for (int divisor = 2; divisor &lt; number; divisor++)
+{
+   if (number % divisor == 0)
+      cout &lt;&lt; "Not Prime\n";
+}
+cout &lt;&lt; "Prime\n";          // always runs</code></pre>Input 4 prints <code>Not Prime</code> and then <code>Prime</code>.</div>
+<div><h4>Prints on every turn</h4><pre><code>for (int divisor = 2; divisor &lt; number; divisor++)
+{
+   if (number % divisor == 0)
+      cout &lt;&lt; "Not Prime\n";
+   else
+      cout &lt;&lt; "Prime\n";     // one line per divisor
+}</code></pre>Input 9 prints an answer for each divisor.</div>
+</div>
+<p><b>The fix</b> (slide 16): remember the answer in a <code>bool</code>, stop with <code>break</code>, print <b>once</b> after the loop.</p>
+<pre><code>int number;                   // a number to be tested
+cout &lt;&lt;"Enter number: \n";
+cin &gt;&gt; number;
+bool isPrime = true;          // assume it is prime
+for (int divisor = 2; divisor &lt; number; divisor++)
+{
+   if (number % divisor == 0)
+   {
+      isPrime = false;
+      break;                  // one divisor is enough
+   }
+}
+if (isPrime)                  // if (isPrime == true)
+   cout &lt;&lt; "Prime Number\n";
+else
+   cout &lt;&lt; "Not Prime\n";</code></pre>
+<div class="key"><span class="tag">FLAG</span><div>Start with <code>isPrime = true</code>. Only a divisor can turn it <code>false</code>. Decide what to print <b>after</b> the loop.</div></div>
+<div class="note fix" data-kind="Possible error in source" data-where="Slides 16 and 25">For the input 1 (or less) the loop never runs, so this code prints <b>Prime</b>. But slide 13 says a prime has exactly 2 factors, and 1 has only one. Starting with <code>bool isPrime = (number &gt; 1);</code> fixes it.</div>
+<div class="qc" data-title="Topic 3">
+  <div class="qc-q"><p>With <code>number = 15</code>, what does the slide 16 program do at <code>divisor = 3</code>?</p><ol>
+    <li data-ok data-why="15 % 3 is 0: not prime, and break ends the loop.">sets isPrime to false and breaks</li>
+    <li data-why="That happens only after the loop.">prints Prime Number</li>
+    <li data-why="15 % 3 is 0, so it does not continue.">moves on to 4</li>
+  </ol></div>
+</div>
+
+</section>
+
+<section class="topic" id="t-lcm">
+<h2><span class="tn">04</span>Least common multiple (LCM)</h2>
+<span class="src">Slides 17–22</span>
+
+<p class="lead">The <b>LCM</b> is the <b>smallest</b> number that both numbers divide. For 6 and 8 it is 24.</p>
+<p><b>Way 1</b> (slide 18): try every number from <code>num1</code> up to <code>num1*num2</code>; stop at the first hit.</p>
+<pre><code>int num1, num2;
+cout &lt;&lt; " Enter two numbers:\n";
+cin &gt;&gt; num1 &gt;&gt; num2;
+for (int lcm = num1; lcm &lt;= num1*num2; lcm++)
+{
+   if (lcm % num1 == 0 &amp;&amp; lcm % num2 == 0)
+   {
+      cout &lt;&lt; "LCM= " &lt;&lt; lcm &lt;&lt; endl;
+      break;
+   }
+}</code></pre>
+<p><b>Way 2</b> (slide 19): check only the <b>multiples of num1</b>: 6, 12, 18, 24. Far fewer turns.</p>
+<pre><code>int num1, num2, x = 1;
+cin &gt;&gt; num1 &gt;&gt; num2;
+int lcm = num1;
+while ( lcm % num2 != 0)
+{
+   x++;
+   lcm = x*num1;          // next multiple of num1
+}
+cout &lt;&lt; "The LCM is: " &lt;&lt; lcm &lt;&lt; endl;</code></pre>
+<div class="key"><span class="tag">SPEED UP</span><div>Step through the multiples of the <b>bigger</b> number. For 12 and 30: stepping by 12 takes 5 multiples, stepping by 30 takes 2 (slide 20).</div></div>
+<details class="more"><summary>Ways 3 and 4: pick the bigger one first (slides 21–22)</summary><div>
+<p>Way 3 writes the loop twice, one for each order:</p>
+<pre><code>if (num1 &gt; num2)
+{
+   lcm = num1;
+   while ( lcm % num2 != 0) { x++; lcm = x*num1; }
+}
+else
+{
+   lcm = num2;
+   while ( lcm % num1 != 0) { x++; lcm = x*num2; }
+}
+cout &lt;&lt; "The LCM is: " &lt;&lt; lcm &lt;&lt; endl;</code></pre>
+<p>Way 4 <b>swaps</b> the numbers so <code>num1</code> is the bigger one, and needs the loop once:</p>
+<pre><code>if (num1 &lt; num2)
+   swap (num1, num2);     // now num1 is the bigger one
+lcm = x*num1;
+while ( lcm % num2 != 0)
+{
+   x++;
+   lcm = x*num1;
+}</code></pre>
+<div class="note fix" data-kind="Possible error in source" data-where="Slide 22"><code>swap (num1, num2)</code> has no <code>;</code> on the slide, so it would not compile. The code above has it.</div>
+</div></details>
+<div class="qc" data-title="Topic 4">
+  <div class="qc-q"><p>Why does Way 2 only test multiples of <code>num1</code>?</p><ol>
+    <li data-ok data-why="The LCM must be a multiple of num1, so nothing else can be it.">the LCM must be one of them</li>
+    <li data-why="It still has to divide num2 as well.">they all divide num2</li>
+  </ol></div>
+  <div class="qc-q"><p>For 4 and 6, Way 2 (<code>num1 = 4</code>) stops at:</p><ol>
+    <li data-why="12 is the first multiple of 4 that 6 divides.">24</li>
+    <li data-ok data-why="4, 8, 12: 12 % 6 is 0.">12</li>
+    <li data-why="8 % 6 is not 0.">8</li>
+  </ol></div>
+</div>
+
+</section>
+
+<section class="topic" id="t-nested">
+<h2><span class="tn">05</span>Nested loops</h2>
+<span class="src">Slides 23–31</span>
+
+<p class="lead">A loop can sit inside another. The <b>inner loop runs in full for every turn of the outer loop</b>.</p>
+<div data-anim="nestedLoop" data-title="Outer and inner loop" data-what="Watch i (rows) and j (columns): the loops of slide 28."></div>
+<div class="key"><span class="tag">COUNT THEM</span><div>Total runs = outer turns × inner turns. With <code>i &lt; 10</code> and <code>j &lt; 10</code> the inner body runs 10 × 10 = <b>100</b> times (doctor’s note). Any loop type can be nested in any other.</div></div>
+<div class="note fix" data-kind="Possible error in source" data-where="Slide 23">The diagram writes <code>For</code> with a capital F. C++ keywords are lowercase: <code>for</code>.</div>
+<div class="note fix" data-kind="Possible error in source" data-where="Slide 28">The general form writes <code>for(start, bool_expression, action)</code> with commas. A real <code>for</code> uses <code>;</code> between the three parts.</div>
+<p><b>Braces decide what repeats</b> (slides 28–31). Outer <code>i &lt; 3</code>, inner <code>j &lt; 2</code>:</p>
+<div class="tablewrap"><table class="cmp">
+<tr><th>Code</th><th>Hello</th><th>Second line</th></tr>
+<tr><td>No braces (slides 28–29)</td><td>6</td><td>1, after both loops</td></tr>
+<tr><td>Braces around the inner body (slide 30)</td><td>6</td><td>6</td></tr>
+<tr><td>Braces around the outer body (slide 31)</td><td>6</td><td>3, once per <code>i</code></td></tr>
+</table></div>
+<div class="tip">Without <code>{ }</code> a loop owns only the <b>next statement</b>, however you indent (slide 29).</div>
+<p><b>Two programs that nest a loop:</b></p>
+<details class="more"><summary>Read 20 numbers, say prime or not (slides 24–25)</summary><div>
+<p>Outer loop: 20 numbers. Inner loop: the prime test.</p>
+<pre><code>int number;
+for (int count = 0; count &lt; 20; count++)      // 20 numbers
+{
+   cout &lt;&lt; "Enter a number: \n";
+   cin &gt;&gt; number;
+   bool isPrime = true;                       // reset for each number
+   for (int divisor = 2; divisor &lt; number; divisor++)
+   {
+      if (number % divisor == 0)
+      {
+         isPrime = false;
+         break;                               // leaves the inner loop only
+      }
+   }
+   if (isPrime)
+      cout &lt;&lt; number &lt;&lt; " is a prime number\n";
+   else
+      cout &lt;&lt; number &lt;&lt; " is not prime\n";
+}</code></pre>
+<div class="note fix" data-kind="Possible error in source" data-where="Slide 25">The header is written <code>count++;)</code>. The extra <code>;</code> stops it compiling; the code above removes it.</div>
+<div class="note fix" data-kind="Possible error in source" data-where="Slide 25 · doctor’s notes">The handwritten trace for 5 writes <code>5 % 2</code> twice. The second line should be <code>5 % 3</code>.</div>
+</div></details>
+<details class="more"><summary>Power calculator: do … while with a for inside (slides 26–27)</summary><div>
+<p>Read a base and a power. A negative power is an error. Ask whether to do another.</p>
+<pre><code>int base, power, result;
+char choice;
+do
+{
+   result = 1;
+   cout&lt;&lt;"enter base: ";   cin&gt;&gt;base;
+   cout&lt;&lt;"enter power: ";  cin&gt;&gt;power;
+   if (power &lt; 0)
+      cout&lt;&lt;"ERROR!! POWER IS NEGATIVE"&lt;&lt;endl;
+   else if (power == 0)
+      cout&lt;&lt; "The result=1 "&lt;&lt;endl;
+   else
+   {
+      for (int i=1; i&lt;=power; i++)
+         result *= base;
+      cout&lt;&lt;"The result= "&lt;&lt;result&lt;&lt;endl;
+   }
+   cout&lt;&lt;"Do Another? (y/n):";
+   cin&gt;&gt;choice;
+} while (choice=='y');</code></pre>
+<p>2 and 3 give 8. 3 and −4 give the error. 3 and 4 give 81. <code>result = 1</code> is <b>inside</b> the <code>do</code>, so each round starts fresh. No <code>pow</code> (doctor’s note).</p>
+<div class="note rev" data-kind="Question unclear" data-where="Slides 26–27">The sample on slide 26 prints “Enter the base” and “The result = 8”; the code prints “enter base:” and “The result= 8”. The logic is the same.</div>
+</div></details>
+<div class="note rev" data-kind="Question unclear" data-where="Slides 28–31">These examples use <code>void main()</code>; slide 27 uses <code>int main()</code>. Many compilers accept only <code>int main()</code>.</div>
+<div class="qc" data-title="Topic 5">
+  <div class="qc-q"><p><code>for(i=0;i&lt;4;i++) for(j=0;j&lt;5;j++) x++;</code> How many times does <code>x++</code> run?</p><ol>
+    <li data-why="They multiply, not add.">9</li>
+    <li data-ok data-why="4 × 5 = 20.">20</li>
+    <li data-why="That is only the inner loop once.">5</li>
+  </ol></div>
+  <div class="qc-q"><p>In the slide 29 code, how often is the second line printed?</p><ol>
+    <li data-ok data-why="It is outside both loops.">once</li>
+    <li data-why="There are no braces around it.">6 times</li>
+    <li data-why="The outer body has no braces.">3 times</li>
+  </ol></div>
+</div>
+
+</section>
+
+<section class="topic" id="t-tutorial">
+<h2><span class="tn">06</span>Slide exercises · step by step</h2>
+<span class="src">Slides 5–31</span>
+<p>Lecture 10 has no sheet in the Drive, so these are the exercises and programs on the slides.</p>
+<div class="tq"><div class="tq-h"><span class="tq-n">Q1</span><div>
+<p>Add the numbers the user enters until the sum is even (slide 5). Trace it for 3, 6, 4, 5.</p>
+<pre><code>do {
+   cin &gt;&gt; number;
+   sum += number;
+} while (sum % 2 != 0);
+cout &lt;&lt; "The sum is " &lt;&lt; sum &lt;&lt; endl;</code></pre>
+<details class="sol"><summary>Solution</summary><ol class="steps"><li><code>sum</code> starts at 0, because nothing is added yet.</li><li>A <code>do … while</code> reads a number before it tests, so 3 is read first.</li><li>Add 3: <code>sum = 3</code>. It is odd, so <code>sum % 2 != 0</code> is true and we repeat.</li><li>Add 6: <code>sum = 9</code>. Odd, repeat.</li><li>Add 4: <code>sum = 13</code>. Odd, repeat.</li><li>Add 5: <code>sum = 18</code>. 18 % 2 is 0, so the condition is false and the loop stops.</li><li>Output: <span class="ans">The sum is 18</span>.</li></ol></details>
+</div></div></div>
+<div class="tq"><div class="tq-h"><span class="tq-n">Q2</span><div>
+<p>Solve the same problem with <code>break</code> (slide 6).</p>
+
+<details class="sol"><summary>Solution</summary><ol class="steps"><li>Write <code>while (true)</code>, because the loop has no condition of its own.</li><li>Inside, read a number: <code>cin &gt;&gt; number;</code>, since we need one before we can test.</li><li>Add it: <code>sum += number;</code>, so the test uses the new sum.</li><li>Test for even: <code>if (sum % 2 == 0)</code>, the reason to stop.</li><li>Then <code>break;</code> leaves the loop, which is the only way out of <code>while (true)</code>.</li><li>After the loop, print the sum: <span class="ans">The sum is 18</span> for 3, 6, 4, 5.</li></ol></details>
+</div></div></div>
+<div class="tq"><div class="tq-h"><span class="tq-n">Q3</span><div>
+<p>What does this print (slide 7)?</p>
+<pre><code>for ( int counter = 1; counter &lt;= 10; counter++ )
+{
+   if ( counter == 5) break;
+   cout &lt;&lt; counter &lt;&lt; endl;
+}</code></pre>
+<details class="sol"><summary>Solution</summary><ol class="steps"><li><code>counter = 1</code>: <code>1 == 5</code> is false, so 1 is printed.</li><li>The update makes it 2; 2, 3 and 4 are printed the same way.</li><li>At <code>counter = 5</code> the <code>if</code> is true.</li><li><code>break</code> leaves the loop right away, so <code>cout</code> for 5 never runs.</li><li>Output: <span class="ans">1 2 3 4</span> (each on its own line).</li></ol></details>
+</div></div></div>
+<div class="tq"><div class="tq-h"><span class="tq-n">Q4</span><div>
+<p>Now with <code>continue</code>. What does it print (slide 11)?</p>
+<pre><code>for ( int counter = 1; counter &lt;= 10; counter++ )
+{
+   if ( counter == 5) continue;
+   cout &lt;&lt; counter &lt;&lt; endl;
+}</code></pre>
+<details class="sol"><summary>Solution</summary><ol class="steps"><li>1 to 4 are printed: the <code>if</code> is false for them.</li><li>At 5 the <code>if</code> is true, so <code>continue</code> runs.</li><li>It skips the rest of this turn only, so 5 is not printed.</li><li>The update <code>counter++</code> still runs, so <code>counter</code> becomes 6.</li><li>6 to 10 are printed; at 11 the test <code>11 &lt;= 10</code> is false.</li><li>Output: <span class="ans">1 2 3 4 6 7 8 9 10</span>.</li></ol></details>
+</div></div></div>
+<div class="tq"><div class="tq-h"><span class="tq-n">Q5</span><div>
+<p>Show the sum of the integers below 20, leaving out 10 and 11 (slide 12).</p>
+<pre><code>int sum = 0;
+for (int number = 1; number &lt; 20; number++)
+{
+   if (number == 10 || number == 11)
+      continue;
+   sum += number;
+}
+cout &lt;&lt; "The sum: " &lt;&lt; sum &lt;&lt; endl;</code></pre>
+<details class="sol"><summary>Solution</summary><ol class="steps"><li><code>number &lt; 20</code> means the last number is 19.</li><li>The <code>if</code> uses <code>||</code> because either 10 or 11 must be skipped.</li><li>For those two, <code>continue</code> jumps to <code>number++</code>, so they are not added.</li><li>All numbers 1 to 19 add up to 19 × 20 ÷ 2 = 190.</li><li>Take away 10 + 11 = 21, the skipped ones.</li><li>Output: <span class="ans">The sum: 169</span>.</li></ol></details>
+<div class="note rev" data-kind="Answer missing steps" data-where="Slide 12">The slide prints no total; 169 is our working.</div>
+</div></div></div>
+<div class="tq"><div class="tq-h"><span class="tq-n">Q6</span><div>
+<p>What goes wrong here when <code>number = 4</code> (slide 14)?</p>
+<pre><code>for (int divisor = 2; divisor &lt; number; divisor++)
+{
+   if (number % divisor == 0)
+      cout &lt;&lt; "Not Prime\n";
+}
+cout &lt;&lt; "Prime\n";          // always runs</code></pre>
+<details class="sol"><summary>Solution</summary><ol class="steps"><li>First turn: <code>divisor = 2</code> and 4 % 2 is 0.</li><li>So it prints <code>Not Prime</code>.</li><li>Next, <code>divisor = 3</code>: 4 % 3 is not 0, nothing prints.</li><li><code>divisor = 4</code> fails <code>divisor &lt; number</code>, so the loop ends.</li><li>The last <code>cout</code> is outside the loop, so it always runs.</li><li>Output: <span class="ans">Not Prime</span> then <span class="ans">Prime</span>, which contradicts itself.</li></ol></details>
+</div></div></div>
+<div class="tq"><div class="tq-h"><span class="tq-n">Q7</span><div>
+<p>The <code>else</code> version: what prints for 9 (slide 15)?</p>
+<pre><code>for (int divisor = 2; divisor &lt; number; divisor++)
+{
+   if (number % divisor == 0)
+      cout &lt;&lt; "Not Prime\n";
+   else
+      cout &lt;&lt; "Prime\n";     // one line per divisor
+}</code></pre>
+<details class="sol"><summary>Solution</summary><ol class="steps"><li>The loop tries divisors 2 to 8, because <code>divisor &lt; 9</code>.</li><li>Each turn prints one line, so there are 7 lines.</li><li>Only 9 % 3 is 0, so only the <code>divisor = 3</code> turn prints Not Prime.</li><li>Output: <span class="ans">Prime, Not Prime, Prime, Prime, Prime, Prime, Prime</span>.</li><li>That is wrong for a user: we want <b>one</b> answer. Slide 16 fixes it.</li></ol></details>
+</div></div></div>
+<div class="tq"><div class="tq-h"><span class="tq-n">Q8</span><div>
+<p>Trace the slide 16 program for 4, 100 and 5.</p>
+
+<details class="sol"><summary>Solution</summary><ol class="steps"><li>Start with <code>isPrime = true</code> for each run: assume prime.</li><li>4: 4 % 2 is 0, so <code>isPrime = false</code> and <code>break</code>. Output <span class="ans">Not Prime</span>.</li><li>100: 100 % 2 is 0 at once, so the same happens: <span class="ans">Not Prime</span>.</li><li>5: 5 % 2, 5 % 3 and 5 % 4 are all not 0.</li><li>The loop ends with <code>isPrime</code> still true.</li><li>Output <span class="ans">Prime Number</span> for 5.</li></ol></details>
+</div></div></div>
+<div class="tq"><div class="tq-h"><span class="tq-n">Q9</span><div>
+<p>In the first LCM program, how many iterations happen for 6 and 8 (slide 18)?</p>
+<pre><code>int num1, num2;
+cout &lt;&lt; " Enter two numbers:\n";
+cin &gt;&gt; num1 &gt;&gt; num2;
+for (int lcm = num1; lcm &lt;= num1*num2; lcm++)
+{
+   if (lcm % num1 == 0 &amp;&amp; lcm % num2 == 0)
+   {
+      cout &lt;&lt; "LCM= " &lt;&lt; lcm &lt;&lt; endl;
+      break;
+   }
+}</code></pre>
+<details class="sol"><summary>Solution</summary><ol class="steps"><li>The loop starts at <code>lcm = 6</code>, the first number.</li><li>It may go up to 6 × 8 = 48, which is surely a common multiple.</li><li><code>&amp;&amp;</code> needs <code>lcm</code> to divide by 6 <b>and</b> by 8.</li><li>The first number that does both is 24, so <code>break</code> runs there.</li><li>The values 6 to 24 are 24 − 6 + 1 = 19 numbers.</li><li>Output <span class="ans">LCM= 24</span> after <span class="ans">19 iterations</span>.</li></ol></details>
+<div class="note rev" data-kind="Answer missing steps" data-where="Slide 18">The slide asks “How many iterations?” and prints no answer. 19 is our count, matching the doctor’s table from 6 to 24.</div>
+</div></div></div>
+<div class="tq"><div class="tq-h"><span class="tq-n">Q10</span><div>
+<p>Trace the second LCM program for 6 and 8 (slide 19).</p>
+<pre><code>int num1, num2, x = 1;
+cin &gt;&gt; num1 &gt;&gt; num2;
+int lcm = num1;
+while ( lcm % num2 != 0)
+{
+   x++;
+   lcm = x*num1;          // next multiple of num1
+}
+cout &lt;&lt; "The LCM is: " &lt;&lt; lcm &lt;&lt; endl;</code></pre>
+<details class="sol"><summary>Solution</summary><ol class="steps"><li><code>x = 1</code> and <code>lcm = num1 = 6</code>, the first multiple of 6.</li><li>Test <code>6 % 8 != 0</code>: true, so enter the loop.</li><li><code>x = 2</code>, <code>lcm = 12</code>; 12 % 8 is 4, repeat.</li><li><code>x = 3</code>, <code>lcm = 18</code>; 18 % 8 is 2, repeat.</li><li><code>x = 4</code>, <code>lcm = 24</code>; 24 % 8 is 0, so stop.</li><li>Output <span class="ans">The LCM is: 24</span> after <span class="ans">3 iterations</span>.</li></ol></details>
+</div></div></div>
+<div class="tq"><div class="tq-h"><span class="tq-n">Q11</span><div>
+<p>For 12 and 30, how does the order of the numbers change the work (slide 20)?</p>
+
+<details class="sol"><summary>Solution</summary><ol class="steps"><li>With <code>num1 = 12</code> the loop checks 12, 24, 36, 48, 60.</li><li>60 is the first one that 30 divides, so <code>x</code> ends at 5.</li><li>The loop body ran 4 times.</li><li>With <code>num1 = 30</code> it checks 30, then 60.</li><li>60 divides by 12, so <code>x</code> ends at 2 and the body ran once.</li><li>Same answer <span class="ans">60</span>, but <span class="ans">the bigger number as num1 is faster</span>.</li></ol></details>
+</div></div></div>
+<div class="tq"><div class="tq-h"><span class="tq-n">Q12</span><div>
+<p>Trace the fourth solution for <code>num1 = 6</code>, <code>num2 = 8</code> (slide 22).</p>
+<pre><code>if (num1 &lt; num2)
+   swap (num1, num2);     // now num1 is the bigger one
+lcm = x*num1;
+while ( lcm % num2 != 0)
+{
+   x++;
+   lcm = x*num1;
+}</code></pre>
+<details class="sol"><summary>Solution</summary><ol class="steps"><li><code>6 &lt; 8</code> is true, so <code>swap</code> runs.</li><li>Now <code>num1 = 8</code> and <code>num2 = 6</code>: the bigger one leads.</li><li><code>lcm = 1 × 8 = 8</code>; 8 % 6 is 2, so loop.</li><li><code>x = 2</code>, <code>lcm = 16</code>; 16 % 6 is 4, loop again.</li><li><code>x = 3</code>, <code>lcm = 24</code>; 24 % 6 is 0, stop.</li><li>Output <span class="ans">The LCM is: 24</span>.</li></ol></details>
+</div></div></div>
+<div class="tq"><div class="tq-h"><span class="tq-n">Q13</span><div>
+<p>Run the 20-numbers program for the first inputs 10, 17 and 5 (slides 24–25).</p>
+
+<details class="sol"><summary>Solution</summary><ol class="steps"><li>The outer loop reads one number per turn.</li><li>10: divisor 2 gives 10 % 2 = 0, so <code>isPrime = false</code> and <code>break</code>.</li><li><code>break</code> leaves only the <b>inner</b> loop, so the outer loop goes on.</li><li>Output: <span class="ans">10 is not prime</span>.</li><li>17: <code>isPrime</code> is reset to true; no divisor 2 to 16 works: <span class="ans">17 is a prime number</span>.</li><li>5: divisors 2, 3, 4 all leave a remainder: <span class="ans">5 is a prime number</span>.</li></ol></details>
+</div></div></div>
+<div class="tq"><div class="tq-h"><span class="tq-n">Q14</span><div>
+<p>Write the power program, and trace 3 to the power 4 (slides 26–27).</p>
+<pre><code>int base, power, result;
+char choice;
+do
+{
+   result = 1;
+   cout&lt;&lt;"enter base: ";   cin&gt;&gt;base;
+   cout&lt;&lt;"enter power: ";  cin&gt;&gt;power;
+   if (power &lt; 0)
+      cout&lt;&lt;"ERROR!! POWER IS NEGATIVE"&lt;&lt;endl;
+   else if (power == 0)
+      cout&lt;&lt; "The result=1 "&lt;&lt;endl;
+   else
+   {
+      for (int i=1; i&lt;=power; i++)
+         result *= base;
+      cout&lt;&lt;"The result= "&lt;&lt;result&lt;&lt;endl;
+   }
+   cout&lt;&lt;"Do Another? (y/n):";
+   cin&gt;&gt;choice;
+} while (choice=='y');</code></pre>
+<details class="sol"><summary>Solution</summary><ol class="steps"><li>Use <code>do … while</code>, because the program runs at least once.</li><li>Set <code>result = 1</code> inside it, so each round starts fresh.</li><li>Check <code>power &lt; 0</code> first and print the error.</li><li>If <code>power == 0</code>, the answer is 1.</li><li>Otherwise multiply <code>result *= base</code> once per <code>i</code> from 1 to <code>power</code>.</li><li>For 3 and 4: result goes 1, 3, 9, 27, 81.</li><li>Output <span class="ans">The result= 81</span>, then ask <code>Do Another?</code>.</li></ol></details>
+</div></div></div>
+<div class="tq"><div class="tq-h"><span class="tq-n">Q15</span><div>
+<p>How many lines does Example 1 print (slide 28)?</p>
+<pre><code>for (int i=0; i&lt;3; i++)
+    for (int j=0; j&lt;2; j++)
+        cout&lt;&lt;"Hello!I'm an inner loop!\n";</code></pre>
+<details class="sol"><summary>Solution</summary><ol class="steps"><li>The outer loop takes <code>i</code> = 0, 1, 2: 3 turns.</li><li>For each, the inner loop takes <code>j</code> = 0, 1: 2 turns.</li><li>Each inner turn prints one line.</li><li>3 × 2 = <span class="ans">6 lines</span> of “Hello!I’m an inner loop!”.</li></ol></details>
+</div></div></div>
+<div class="tq"><div class="tq-h"><span class="tq-n">Q16</span><div>
+<p>And Example 2 (slide 29)?</p>
+<pre><code>for (int i=0; i&lt;3; i++)
+    for (int j=0; j&lt;2; j++)
+        cout&lt;&lt;"Hello!I'm an inner loop!\n";
+        cout&lt;&lt;"I'm a second line of inner loop.\n";</code></pre>
+<details class="sol"><summary>Solution</summary><ol class="steps"><li>No braces, so the inner loop owns only the first <code>cout</code>.</li><li>The outer loop owns only the whole inner loop.</li><li>So “Hello” prints 3 × 2 = 6 times.</li><li>The second <code>cout</code> is after both loops, despite its indentation.</li><li>It prints once: <span class="ans">6 Hello lines, then 1 second line</span>.</li></ol></details>
+</div></div></div>
+<div class="tq"><div class="tq-h"><span class="tq-n">Q17</span><div>
+<p>And Example 3 (slide 30)?</p>
+<pre><code>for (int i=0; i&lt;3; i++)
+    for (int j=0; j&lt;2; j++)
+    {
+        cout&lt;&lt;"Hello!I'm an inner loop!\n";
+        cout&lt;&lt;"I'm a second line of inner loop.\n";
+    }  // end of inner loop</code></pre>
+<details class="sol"><summary>Solution</summary><ol class="steps"><li>The braces make both <code>cout</code> lines the inner body.</li><li>The inner body runs 3 × 2 = 6 times.</li><li>Each run prints Hello, then the second line.</li><li>Output: <span class="ans">12 lines, the pair repeated 6 times</span>.</li></ol></details>
+</div></div></div>
+<div class="tq"><div class="tq-h"><span class="tq-n">Q18</span><div>
+<p>And Example 4 (slide 31)?</p>
+<pre><code>for (int i=0; i&lt;3; i++)
+{
+    for (int j=0; j&lt;2; j++)
+        cout&lt;&lt;"Hello!I'm an inner loop!\n";
+        cout&lt;&lt;"I'm a second line of inner loop.\n";
+}  // end of outer loop</code></pre>
+<details class="sol"><summary>Solution</summary><ol class="steps"><li>The braces are now around the <b>outer</b> body.</li><li>The inner loop still owns only the Hello <code>cout</code>.</li><li>For each <code>i</code>: Hello twice, then the second line once.</li><li>That happens 3 times.</li><li>Output: <span class="ans">Hello, Hello, second line, three times over</span> (9 lines).</li></ol></details>
+</div></div></div>
+
+</section>
+</main>
+</div>
+
+</body>
+</html>

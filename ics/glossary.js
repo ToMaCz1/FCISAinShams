@@ -100,5 +100,20 @@ window.GLOSSARY = { terms: [
   { en:['odd'], ar:'فردي' },
   { en:['product'], ar:'حاصل الضرب' },
   { en:['sum'], ar:'المجموع' },
-  { en:['output'], ar:'المخرجات (ما يطبعه البرنامج)' }
+  { en:['output'], ar:'المخرجات (ما يطبعه البرنامج)' },
+  /* ---- Lecture 10 · Loops (Part 2) ---- */
+  { en:['jump statement','jump statements'], ar:'جملة القفز (break و continue)' },
+  { en:['break'], ar:'الخروج من الحلقة فورًا' },
+  { en:['continue'], ar:'تخطي باقي الدورة والانتقال للتالية' },
+  { en:['nested loop','nested loops'], ar:'حلقات متداخلة (حلقة داخل حلقة)' },
+  { en:['outer loop'], ar:'الحلقة الخارجية' },
+  { en:['inner loop'], ar:'الحلقة الداخلية' },
+  { en:['prime'], ar:'عدد أولي' },
+  { en:['divisor'], ar:'المقسوم عليه' },
+  { en:['least common multiple','LCM'], ar:'المضاعف المشترك الأصغر' },
+  { en:['multiple','multiples'], ar:'مضاعف' },
+  { en:['swap'], ar:'تبديل القيمتين' },
+  { en:['base'], ar:'الأساس (في الأس)' },
+  { en:['power'], ar:'الأس' },
+  { en:['negative'], ar:'سالب' }
 ]};
