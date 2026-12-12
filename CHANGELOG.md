@@ -2,6 +2,14 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · P&S Lecture 10 (Joint Probability Distributions) (2026-12-12)
+**Why:** Final P&S lecture in sequence! Completes all 10 Probability &amp; Statistics lectures for Year 1 · Term 1. Covers Ch. 3.4 (joint PMF &amp; PDF, marginal distributions $g(x)$ &amp; $h(y)$, conditional distributions, statistical independence; no tutorial sheet in Drive).
+- **New page `ps/lecture-10/`**, course layout: 4 topics (joint PMF &amp; PDF · marginal distributions · conditional distributions · statistical independence). 4 quick checks, 7 worked slide examples.
+- `ps/course.js`, `ps/glossary.js` (+4 terms), `assets/catalog.js`, and `skills/fcis-ps/SKILL.md` updated.
+- Notes: **correction note** (1) — Slides 34–35 print $X_3 > 3$ and $\int_3^\infty e^{-x}\,dx$ (which gives $0.0137$) while printing the textbook answer $0.0372$ (which corresponds to $X_3 > 2$, Walpole Ex 3.21).
+
+**What to check:** https://fcis-ultimate.github.io/ps/lecture-10/?review=1 — answer a quick check, try `عربي`, and check the mobile layout.
+
 ## `main` · P&S Lecture 9 (Uniform & Exponential Distributions) (2026-12-12)
 **Why:** Next P&S lecture in sequence. Covers Ch. 6 continuous Uniform $U(a, b)$ and Exponential $\text{Exp}(\lambda)$ distributions plus the memoryless property (no tutorial sheet in Drive).
 - **New page `ps/lecture-09/`**, course layout: 4 topics (continuous uniform · worked uniform examples incl. bus arrival · exponential distribution · memoryless property &amp; lamp examples). 4 quick checks, 5 worked slide examples.

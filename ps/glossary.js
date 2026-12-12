@@ -79,5 +79,10 @@ window.GLOSSARY = { terms: [
   /* ---- Lecture 9 · Uniform & Exponential Distributions ---- */
   { en:['uniform distribution','continuous uniform'], ar:'التوزيع المنتظم', sym:'U(a, b)' },
   { en:['exponential distribution','exponential'], ar:'التوزيع الأسي', sym:'\\text{Exp}(\\lambda)' },
-  { en:['memoryless property','memoryless'], ar:'خاصية عدم الذاكرة', sym:'P(X>s+t \\mid X>s) = P(X>t)' }
+  { en:['memoryless property','memoryless'], ar:'خاصية عدم الذاكرة', sym:'P(X>s+t \\mid X>s) = P(X>t)' },
+  /* ---- Lecture 10 · Joint Probability Distributions ---- */
+  { en:['joint probability distribution','joint PMF','joint PDF'], ar:'التوزيع الاحتمالي المشترك', sym:'f(x, y)' },
+  { en:['marginal distribution','marginal distributions','marginal'], ar:'التوزيع الهامشي', sym:'g(x),\\ h(y)' },
+  { en:['conditional distribution','conditional density'], ar:'التوزيع الشرطي', sym:'f(y \\mid x) = \\frac{f(x,y)}{g(x)}' },
+  { en:['statistically independent','statistical independence'], ar:'الاستقلال الإحصائي', sym:'f(x,y) = g(x)h(y)' }
 ] };

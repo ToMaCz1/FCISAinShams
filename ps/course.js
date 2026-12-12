@@ -46,7 +46,10 @@ window.COURSE = {
       files: { slides: ["1VND9SF5xrnY-IkkUexXI3reC0M2Lwphs", "Slides"] },
       topics: [ ["t-unif", "Continuous uniform distribution U(a, b)"], ["t-unif-ex", "Worked uniform examples"],
                 ["t-exp", "Exponential distribution Exp(λ)"], ["t-mem", "Memoryless property & lamp examples"] ] },
-    { n: 10, title: "Joint Probability Distributions", ch: "Ch. 3", files: { slides: ["1myngPvl54upFOWULRjhbBypt7OLOmXGQ", "Slides"] } }
+    { n: 10, title: "Joint Probability Distributions", ch: "Ch. 3", page: "ps/lecture-10/",
+      files: { slides: ["1myngPvl54upFOWULRjhbBypt7OLOmXGQ", "Slides"] },
+      topics: [ ["t-joint", "Joint PMF & joint PDF"], ["t-marg", "Marginal distributions g(x) & h(y)"],
+                ["t-cond", "Conditional distributions f(y | x) & f(x | y)"], ["t-indep", "Statistical independence"] ] }
   ],
   pastExams: [ ["1nuGeXH8NeUIoGYDdwDep5zcBA-UKwQFj", "Midterm · Fall 2024 (A)"], ["1nP_DHHicTPzT0XumBaXlTqEXN1py7mH-", "Midterm · Fall 2025"] ],   // no official answers in the Drive
   extrasTitle: "Assignment & textbook",

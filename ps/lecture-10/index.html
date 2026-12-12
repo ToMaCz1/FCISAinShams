@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probability &amp; Statistics · Lecture 10 · Joint Probability Distributions — FCIS Study Hub</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="../../assets/course.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../course.js"></script>
+<script defer src="../../assets/mathbasics.js"></script>
+<script defer src="../../assets/labs.js"></script>
+<script defer src="../../assets/lesson.js"></script>
+<script defer src="../../assets/course.js"></script>
+<link rel="stylesheet" href="../../assets/learn.css">
+<script defer src="../glossary.js"></script>
+<script defer src="../../assets/glossary-ui.js"></script>
+</head>
+<body data-lecture="10">
+
+<header class="top">
+  <a class="brand" href="../../" style="text-decoration:none">FCIS <b>/</b> Study Hub</a>
+  <div class="crumbs">Year 1 · <span>Probability &amp; Statistics</span> · Lecture 10</div>
+  <div class="ctools" style="margin-left:auto;display:flex;gap:8px"></div>
+</header>
+
+<div class="cwrap">
+<nav class="cside" aria-label="Course"></nav>
+
+<main class="cmain">
+
+  <div class="lhead">
+    <div><div class="kicker">Lecture 10 · Chapter 3 (3.4) · Dr. Soad Bakry</div><h1>Joint Probability Distributions</h1></div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="notes-intro"><h2>Key notes</h2><span>Only from the lecture slides · joint PMF &amp; PDF, marginal distributions g(x) &amp; h(y), conditional densities, and statistical independence (no tutorial sheet in Drive)</span></div>
+
+  <!-- 1 ─────────────────────────────── -->
+  <section class="topic" id="t-joint">
+    <h2><span class="tn">01</span>Joint PMF &amp; joint PDF</h2>
+    <span class="src">Slides 3–13</span>
+    <ul class="pts">
+      <li>A <b>joint probability distribution</b> $f(x, y)$ describes two random variables $X$ and $Y$ occurring simultaneously (slides 3–7).</li>
+    </ul>
+    <div class="eqs">
+      <div class="eq"><b>Discrete joint PMF</b>$$f(x, y) \ge 0, \qquad \sum_x \sum_y f(x, y) = 1$$</div>
+      <div class="eq"><b>Continuous joint PDF</b>$$f(x, y) \ge 0, \qquad \iint f(x, y)\,dy\,dx = 1$$</div>
+    </div>
+    <ul class="pts">
+      <li>For continuous $(X, Y)$, $P[(X, Y) \in A] = \iint_A f(x, y)\,dy\,dx$ is the volume under the surface $f(x, y)$ above region $A$ in the $xy$-plane (slides 6–7).</li>
+    </ul>
+
+    <details class="ex"><summary><span class="ex-n">Slide 8–10</span>Discrete: 2 pens from 3 blue, 2 red, 3 green — find $f(x, y)$ and $P(X + Y \le 1)$</summary><div class="ex-body">
+      <p>Let $X$ = blue pens, $Y$ = red pens ($0 \le x + y \le 2$, total $\binom{8}{2} = 28$):</p>
+      $$f(x, y) = \frac{\binom{3}{x}\binom{2}{y}\binom{3}{2-x-y}}{\binom{8}{2}}$$
+      $$P(X + Y \le 1) = f(0, 0) + f(0, 1) + f(1, 0)$$
+      $$= \frac{3}{28} + \frac{6}{28} + \frac{9}{28} = \frac{18}{28} = \frac{9}{14}$$
+    </div></details>
+
+    <details class="ex"><summary><span class="ex-n">Slide 11–13</span>Continuous: $f(x, y) = \frac{2}{5}(2x + 3y)$ on $0 \le x \le 1,\; 0 \le y \le 1$</summary><div class="ex-body">
+      <p><b>(a) Valid PDF:</b></p>
+      $$\int_0^1\!\int_0^1 \frac{2}{5}(2x + 3y)\,dy\,dx = \frac{2}{5}\int_0^1 \left(2x + \frac{3}{2}\right)dx = \frac{2}{5}\left(1 + \frac{3}{2}\right) = 1$$
+      <p><b>(b) $P(0 &lt; X &lt; \frac{1}{2},\; \frac{1}{4} &lt; Y &lt; \frac{1}{2})$:</b></p>
+      $$\frac{2}{5}\int_0^{1/2}\!\left[2xy + \frac{3y^2}{2}\right]_{1/4}^{1/2} dx = \frac{2}{5}\int_0^{1/2}\!\left(\frac{x}{2} + \frac{9}{32}\right)dx = \frac{13}{160}$$
+    </div></details>
+
+    <div class="qc" data-title="Topic 1">
+      <div class="qc-q"><p>For a valid continuous joint PDF $f(x, y)$ on a region $R$, what must $\iint_R f(x, y)\,dy\,dx$ equal?</p><ol>
+        <li data-why="Total volume under any joint PDF is always 1, not 0.">0</li>
+        <li data-ok data-why="Condition 2 (slide 7): f(x, y) ≥ 0 and ∬ f(x, y) dy dx = 1.">1</li>
+        <li data-why="It must equal 1, regardless of the area of R.">The area of $R$</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 2 ─────────────────────────────── -->
+  <section class="topic" id="t-marg">
+    <h2><span class="tn">02</span>Marginal distributions g(x) &amp; h(y)</h2>
+    <span class="src">Slides 14–20</span>
+    <ul class="pts">
+      <li>To get the individual (<b>marginal</b>) distribution of one variable, sum or integrate out the <b>other</b> variable (slides 14–16):</li>
+    </ul>
+    <div class="eqs">
+      <div class="eq"><b>Discrete marginals</b>$$g(x) = \sum_y f(x, y), \qquad h(y) = \sum_x f(x, y)$$</div>
+      <div class="eq"><b>Continuous marginals</b>$$g(x) = \int_y f(x, y)\,dy, \qquad h(y) = \int_x f(x, y)\,dx$$</div>
+    </div>
+
+    <details class="ex"><summary><span class="ex-n">Slide 17–18</span>Discrete marginals for the ballpoint pens problem</summary><div class="ex-body">
+      <p>Summing rows/columns of $f(x, y)$:</p>
+      <p>$g(0) = \frac{5}{14},\; g(1) = \frac{15}{28},\; g(2) = \frac{3}{28}$ (sums to $1$).</p>
+      <p>$h(0) = \frac{15}{28},\; h(1) = \frac{3}{7},\; h(2) = \frac{1}{28}$ (sums to $1$).</p>
+    </div></details>
+
+    <details class="ex"><summary><span class="ex-n">Slide 19–20</span>Continuous marginals for $f(x, y) = \frac{2}{5}(2x + 3y)$ on $[0, 1]^2$</summary><div class="ex-body">
+      $$g(x) = \int_0^1 \frac{2}{5}(2x + 3y)\,dy = \frac{2}{5}\left(2x + \frac{3}{2}\right), \quad 0 \le x \le 1$$
+      $$h(y) = \int_0^1 \frac{2}{5}(2x + 3y)\,dx = \frac{2}{5}(1 + 3y), \quad 0 \le y \le 1$$
+    </div></details>
+
+    <div class="qc" data-title="Topic 2">
+      <div class="qc-q"><p>To find the marginal density $g(x)$ of $X$ from a continuous joint PDF $f(x, y)$, which variable do you integrate out?</p><ol>
+        <li data-why="Integrating out x gives h(y), the marginal of Y.">Integrate with respect to $x$</li>
+        <li data-ok data-why="g(x) = ∫ f(x, y) dy — integrate out y so only x remains.">Integrate with respect to $y$</li>
+        <li data-why="Integrating over both x and y always gives the constant 1.">Integrate over both $x$ and $y$</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 3 ─────────────────────────────── -->
+  <section class="topic" id="t-cond">
+    <h2><span class="tn">03</span>Conditional distributions f(y | x) &amp; f(x | y)</h2>
+    <span class="src">Slides 21–30</span>
+    <ul class="pts">
+      <li>Divide the joint distribution by the marginal of the variable you are conditioning on (slide 21):</li>
+    </ul>
+    <div class="eqs">
+      <div class="eq"><b>$Y$ given $X = x$</b>$$f(y \mid x) = \frac{f(x, y)}{g(x)}, \quad g(x) &gt; 0$$</div>
+      <div class="eq"><b>$X$ given $Y = y$</b>$$f(x \mid y) = \frac{f(x, y)}{h(y)}, \quad h(y) &gt; 0$$</div>
+    </div>
+
+    <details class="ex"><summary><span class="ex-n">Slide 23–24</span>Discrete: ballpoint pens — find $f(x \mid Y = 1)$ and $P(X = 0 \mid Y = 1)$</summary><div class="ex-body">
+      <p>Since $h(1) = \frac{3}{7}$, we have $f(x \mid 1) = \frac{f(x, 1)}{3/7} = \frac{7}{3}f(x, 1)$ for $x = 0, 1, 2$.</p>
+      $$P(X = 0 \mid Y = 1) = \frac{7}{3} f(0, 1) = \frac{7}{3} \cdot \frac{3}{14} = \frac{1}{2}$$
+    </div></details>
+
+    <details class="ex" open><summary><span class="ex-n">Slide 25–27</span>Coupled limits: $f(x, y) = 10xy^2$ on $0 &lt; x &lt; y &lt; 1$ — find $P(Y &gt; \frac{1}{2} \mid X = 0.25)$</summary><div class="ex-body">
+      <p>Watch the triangle bounds $0 &lt; x &lt; y &lt; 1$: for fixed $x$, $y$ runs from $x$ to $1$; for fixed $y$, $x$ runs from $0$ to $y$:</p>
+      $$g(x) = \int_x^1 10xy^2\,dy = \frac{10}{3}x(1 - x^3), \qquad h(y) = \int_0^y 10xy^2\,dx = 5y^4$$
+      $$f(y \mid x) = \frac{10xy^2}{\frac{10}{3}x(1-x^3)} = \frac{3y^2}{1 - x^3}, \quad x &lt; y &lt; 1$$
+      $$P\!\left(Y &gt; \frac{1}{2} \;\middle|\; X = 0.25\right) = \int_{1/2}^{1} \frac{3y^2}{1 - (0.25)^3}\,dy = \frac{64}{63}\left(1 - \frac{1}{8}\right) = \frac{8}{9}$$
+    </div></details>
+
+    <details class="ex"><summary><span class="ex-n">Slide 28–30</span>Separable PDF: $f(x, y) = \frac{x(1+3y^2)}{4}$ on $0 &lt; x &lt; 2,\; 0 &lt; y &lt; 1$</summary><div class="ex-body">
+      <p>$g(x) = \frac{x}{2}$ ($0 &lt; x &lt; 2$) and $h(y) = \frac{1+3y^2}{2}$ ($0 &lt; y &lt; 1$).</p>
+      <p>So $f(x \mid y) = \frac{f(x, y)}{h(y)} = \frac{x}{2}$ (notice it equals $g(x)$ — independent!):</p>
+      $$P\!\left(\frac{1}{4} &lt; X &lt; \frac{1}{2} \;\middle|\; Y = \frac{1}{3}\right) = \int_{1/4}^{1/2} \frac{x}{2}\,dx = \left[\frac{x^2}{4}\right]_{1/4}^{1/2} = \frac{3}{64}$$
+    </div></details>
+
+    <div class="qc" data-title="Topic 3">
+      <div class="qc-q"><p>If $f(x, y) = 10xy^2$ on $0 &lt; x &lt; y &lt; 1$, what are the integration limits for $g(x) = \int f(x, y)\,dy$?</p><ol>
+        <li data-why="On 0 < x < y < 1, y must be greater than x, so the lower limit is x, not 0.">$y$ from $0$ to $1$</li>
+        <li data-ok data-why="From 0 < x < y < 1, for a given x we have x < y < 1 (slide 26).">$y$ from $x$ to $1$</li>
+        <li data-why="0 to x is the range for x when y is fixed (to find h(y)).">$y$ from $0$ to $x$</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 4 ─────────────────────────────── -->
+  <section class="topic" id="t-indep">
+    <h2><span class="tn">04</span>Statistical independence</h2>
+    <span class="src">Slides 31–35</span>
+    <ul class="pts">
+      <li>$X$ and $Y$ are <b>statistically independent</b> if and only if their joint distribution factors into the product of their marginals for <b>every</b> $(x, y)$ in their range (slide 31):</li>
+    </ul>
+    <div class="eqs">
+      <div class="eq"><b>Independence test</b>$$f(x, y) = g(x)\,h(y) \quad\Longleftrightarrow\quad f(x \mid y) = g(x)$$</div>
+    </div>
+    <ul class="pts">
+      <li>To prove <b>dependence</b>, a single counterexample pair $(x, y)$ where $f(x, y) \ne g(x)h(y)$ is enough (slide 33).</li>
+    </ul>
+
+    <details class="ex"><summary><span class="ex-n">Slide 32–33</span>Are $X$ and $Y$ independent in the ballpoint pens problem?</summary><div class="ex-body">
+      <p>Check $(x, y) = (0, 1)$: $f(0, 1) = \frac{3}{14}$, while $g(0)h(1) = \frac{5}{14}\cdot\frac{3}{7} = \frac{15}{98} \ne \frac{3}{14}$.</p>
+      <p>Therefore $X$ and $Y$ are <b>dependent</b>.</p>
+    </div></details>
+
+    <details class="ex"><summary><span class="ex-n">Slide 34–35</span>Three independent food containers with $f(x) = e^{-x}$ ($x &gt; 0$)</summary><div class="ex-body">
+      <p>Because $X_1, X_2, X_3$ are independent, the joint probability factors into a product of three separate 1D integrals:</p>
+      $$P(X_1 &lt; 2,\; 1 &lt; X_2 &lt; 3,\; X_3 &gt; 3) = \int_0^2 e^{-x}\,dx \int_1^3 e^{-x}\,dx \int_3^{\infty} e^{-x}\,dx$$
+      $$= (1 - e^{-2})(e^{-1} - e^{-3})(e^{-3}) \approx 0.0137$$
+      <div class="note fix" data-kind="Error in source" data-where="Lecture 10 · Slides 34–35">Slides 34–35 print $X_3 &gt; 3$ and $\int_3^{\infty} e^{-x}\,dx$ (which evaluates to $0.0137$), while printing the textbook answer $0.0372$ — which corresponds to $X_3 &gt; 2$ (Walpole Ex 3.21: $(1-e^{-2})(e^{-1}-e^{-3})e^{-2} = 0.0372$). Slide 34 also writes $f(x, y) = e^{-x}$ instead of $f(x) = e^{-x}$.</div>
+    </div></details>
+
+    <div class="qc" data-title="Topic 4">
+      <div class="qc-q"><p>For $f(x, y) = \frac{x(1+3y^2)}{4}$ on $0 &lt; x &lt; 2,\; 0 &lt; y &lt; 1$ (slides 28–30), are $X$ and $Y$ independent?</p><ol>
+        <li data-ok data-why="g(x)h(y) = (x/2)·(1+3y²)/2 = x(1+3y²)/4 = f(x, y) on the rectangle (0,2)×(0,1) ⇒ independent!">Yes, because $f(x, y) = g(x)h(y)$ everywhere on the rectangle</li>
+        <li data-why="Check g(x)h(y) = (x/2)(1+3y²)/2 = f(x, y) — it factors exactly!">No, because $y$ is squared</li>
+        <li data-why="Rectangular support + factored formula proves independence.">Cannot tell without integrating again</li></ol></div>
+    </div>
+  </section>
+
+</main>
+</div>
+
+</body>
+</html>

@@ -57,12 +57,12 @@ Sections are matched **by topic, not by number** (they lag behind the lectures).
   - `Lab.vennDie`: S = {1..6}. Pick A, B and ∩ / ∪ / ′ / −. It detects mutually exclusive events. Options: `events: [[label,[…]]]`, `a`, `b`, `op`.
   - `Anim.treeDiagram`: coin → coin/die tree, ending with "each path = one outcome".
   - `Anim.vennOps`: disjoint → overlap (∩) → union → complement.
-- Likely next (build once, reuse):
-  - L2: counting with a tree or "slots" (multiplication rule, permutations, combinations), letting the student change n and r.
-  - L2/L3: relative frequency, where repeated coin or die rolls approach the probability.
-  - L3/L4: a probability tree for conditional probability and Bayes (branch probabilities, reversing a tree).
-  - L5–L7: a PMF bar chart / CDF step; binomial and Poisson with sliders for n, p and λ.
-  - L8–L9: area under the normal and uniform curves with sliders for μ and σ.
+  - `Lab.countSlots` (L2): interactive slot counter for multiplication rule, permutations, and combinations.
+  - `Lab.bayesTree` (L4): 2-cause probability tree → Total Probability $P(D)$ → Bayes reversal $P(C \mid D)$.
+  - `Lab.discreteDist` (L7): interactive Binomial $B(n, p)$ &amp; Poisson $(\lambda)$ PMF bar chart with mean line $\mu$ and highlighted bar $P(X = k)$.
+  - `Lab.normalCurve` (L8): interactive $N(\mu, \sigma)$ bell curve with $z$-scores and shaded area $P(a < X < b)$.
+- **Heading rule:** never place inline KaTeX (`$...$`) inside `<h2>` — `section.topic h2` uses `display: flex; gap: 12px`, which splits inline KaTeX into separate flex items and causes mobile overflow. Use plain text/Unicode in `<h2>`.
+- **All 10 P&S lectures (L1–L10) and Sections 1–8 are complete.** Course-wide Arabic glossary lives in `ps/glossary.js`.
 - Caption stops (key moments): a set becomes empty (mutually exclusive), all branches are counted, probabilities add to 1, the mean sits at the peak.
 
 ## Lecture 1 decisions (keep the same style)
