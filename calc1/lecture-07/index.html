@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculus 1 · Lecture 7 · Chain Rule, Implicit &amp; Logarithmic Derivatives — FCIS Study Hub</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="../../assets/course.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../course.js"></script>
+<script defer src="../../assets/mathbasics.js"></script>
+<script defer src="../../assets/labs.js"></script>
+<script defer src="../../assets/lesson.js"></script>
+<script defer src="../../assets/course.js"></script>
+<link rel="stylesheet" href="../../assets/learn.css">
+<script defer src="../glossary.js"></script>
+<script defer src="tutorial-data.js"></script>
+<script defer src="../../assets/difficulty.js"></script>
+<script defer src="../../assets/glossary-ui.js"></script>
+<script defer src="../../assets/thinkcard.js"></script>
+<script defer src="../../assets/practice.js"></script>
+</head>
+<body data-lecture="7">
+
+<header class="top">
+  <a class="brand" href="../../" style="text-decoration:none">FCIS <b>/</b> Study Hub</a>
+  <div class="crumbs">Year 1 · <span>Calculus 1</span> · Lecture 7</div>
+  <div class="ctools" style="margin-left:auto;display:flex;gap:8px"></div>
+</header>
+
+<div class="cwrap">
+<nav class="cside" aria-label="Course"></nav>
+
+<main class="cmain">
+
+  <div class="lhead">
+    <div><div class="kicker">Lecture 7 · Chapter 3 (3.7–3.9)</div><h1>Chain Rule, Implicit &amp; Logarithmic Derivatives</h1></div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="notes-intro"><h2>Key notes</h2><span>Only from the lecture slides + Section 7 · Chain Rule, implicit differentiation, exponential &amp; log derivatives, tower functions &amp; logarithmic differentiation · solved Section 7</span></div>
+
+  <!-- 1 ─────────────────────────────── -->
+  <section class="topic" id="t-chain">
+    <h2><span class="tn">01</span>The Chain Rule</h2>
+    <span class="src">Slides 3–12 · Section 7 p. 1–3</span>
+    <div class="eqs">
+      <div class="eq"><b>Chain Rule (Theorem 3.13)</b>$$\frac{dy}{dx} = \frac{dy}{du}\cdot\frac{du}{dx}, \qquad \frac{d}{dx}[f(g(x))] = f'(g(x))\cdot g'(x)$$</div>
+      <div class="eq"><b>Power Chain Rule</b>$$\frac{d}{dx}[u^p] = p\,u^{p-1}\,u'$$</div>
+    </div>
+    <ul class="pts">
+      <li><b>Outer vs. inner (slide 6):</b> $(\sin^3 x)' = 3\sin^2 x\cdot\cos x$ (outer $u^3$, inner $\sin x$), whereas $(\sin(x^3))' = 3x^2\cos(x^3)$ (outer $\sin u$, inner $x^3$).</li>
+      <li><b>Multi-layer chain (slide 12):</b> differentiate outside-in, multiplying by each inner derivative: $(\tan^3(4x))' = 3\tan^2(4x)\cdot\sec^2(4x)\cdot 4 = 12\tan^2(4x)\sec^2(4x)$.</li>
+    </ul>
+
+    <div class="qc" data-title="Topic 1">
+      <div class="qc-q"><p>What is $\dfrac{d}{dx}[\sin(5x^3)]$?</p><ol>
+        <li data-why="Don't forget to multiply by the inner derivative (5x³)' = 15x²!">$\cos(5x^3)$</li>
+        <li data-ok data-why="Outer (sin u)' = cos u, inner (5x³)' = 15x² ⇒ 15x² cos(5x³).">$15x^2\cos(5x^3)$</li>
+        <li data-why="(sin u)' is +cos u, not −cos u.">$ -15x^2\cos(5x^3)$</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 2 ─────────────────────────────── -->
+  <section class="topic" id="t-imp">
+    <h2><span class="tn">02</span>Implicit differentiation</h2>
+    <span class="src">Slides 13–21 · Section 7 p. 4–5</span>
+    <ul class="pts">
+      <li>When $x$ and $y$ are mixed in one equation, differentiate both sides w.r.t. $x$ using the Chain Rule on every $y$-term: $(y^n)' = ny^{n-1}y'$, $(\sin y)' = (\cos y)y'$, $(xy)' = y + xy'$ (slides 16–19, Section 7 p. 4).</li>
+      <li>Collect all terms containing $y'$ on one side, factor out $y'$, and divide. For $y''$, differentiate again and substitute $y'$ (slides 20–21).</li>
+    </ul>
+
+    <details class="ex"><summary><span class="ex-n">Slide 17</span>$y^4 + 3y - 4x^3 = 5x + 1$ — find $y'$ and slope at $(1, -2)$</summary><div class="ex-body">
+      $$4y^3 y' + 3y' - 12x^2 = 5 \implies y' = \frac{5 + 12x^2}{4y^3 + 3}$$
+      <p>At $(1, -2)$: $m = \dfrac{5 + 12}{4(-8) + 3} = -\dfrac{17}{29}$.</p>
+    </div></details>
+
+    <div class="qc" data-title="Topic 2">
+      <div class="qc-q"><p>Differentiate $x^2 + y^2 = 1$ implicitly to find $y'$ (slide 16):</p><ol>
+        <li data-why="2x + 2y y' = 0 ⇒ y' = −2x/(2y) = −x/y (negative sign!).">$y' = \dfrac{x}{y}$</li>
+        <li data-ok data-why="2x + 2y y' = 0 ⇒ y' = −x/y.">$y' = -\dfrac{x}{y}$</li>
+        <li data-why="The derivative of the constant 1 is 0, not 1.">$y' = \dfrac{1 - 2x}{2y}$</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 3 ─────────────────────────────── -->
+  <section class="topic" id="t-exp">
+    <h2><span class="tn">03</span>Exponential &amp; logarithmic derivatives</h2>
+    <span class="src">Slides 22–31, 36–37 · Section 7 p. 7–9</span>
+    <div class="eqs">
+      <div class="eq"><b>Exponential rules</b>$$(e^u)' = e^u u', \qquad (b^u)' = b^u (\ln b)\,u'$$</div>
+      <div class="eq"><b>Logarithmic rules</b>$$(\ln|u|)' = \frac{u'}{u}, \qquad (\log_b|u|)' = \frac{u'}{u\ln b}$$</div>
+    </div>
+    <ul class="pts">
+      <li><b>Power vs. exponential trap (slide 31):</b> $(x^\pi)' = \pi x^{\pi-1}$ (power rule — variable base, constant exponent), whereas $(\pi^x)' = \pi^x \ln\pi$ (exponential rule — constant base, variable exponent)!</li>
+    </ul>
+
+    <div class="qc" data-title="Topic 3">
+      <div class="qc-q"><p>What is $\dfrac{d}{dx}[\ln(7x)]$ (Section 7 p. 8)?</p><ol>
+        <li data-why="By the Chain Rule, (1/(7x)) · 7 = 1/x — the 7 cancels! (Also ln(7x) = ln 7 + ln x.)">$\dfrac{1}{7x}$</li>
+        <li data-ok data-why="u'/u = 7/(7x) = 1/x.">$\dfrac{1}{x}$</li>
+        <li data-why="ln(7x) differentiates to 1/x, not 7/x.">$\dfrac{7}{x}$</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 4 ─────────────────────────────── -->
+  <section class="topic" id="t-logdiff">
+    <h2><span class="tn">04</span>Tower functions &amp; logarithmic differentiation</h2>
+    <span class="src">Slides 32–35, 38–39 · Section 7 p. 9–12</span>
+    <ul class="pts">
+      <li>When <b>both</b> the base and exponent depend on $x$ (tower function $y = u(x)^{v(x)}$), neither the power rule nor $b^x$ applies directly! Two equivalent methods:
+        <b>(1) Rewrite</b> $u^v = e^{v\ln u}$ and use Chain + Product rules; or
+        <b>(2) Logarithmic differentiation:</b> take $\ln$ of both sides ($\ln y = v\ln u$), differentiate $\frac{y'}{y} = \dots$, and multiply by $y$ (slides 32–38).</li>
+      <li>Logarithmic differentiation also simplifies heavy products/quotients/powers like $\dfrac{(x^2+1)^4 e^x}{x^2+4}$ (slide 38) by turning products into sums and powers into front multipliers.</li>
+    </ul>
+
+    <details class="ex"><summary><span class="ex-n">Slide 34–35</span>Horizontal tangent of $f(x) = x^x$ ($x &gt; 0$)</summary><div class="ex-body">
+      $$f(x) = e^{x\ln x} \implies f'(x) = x^x(\ln x + 1) = 0 \implies \ln x = -1 \implies x = e^{-1}$$
+    </div></details>
+
+    <div class="qc" data-title="Topic 4">
+      <div class="qc-q"><p>What is $\dfrac{d}{dx}(x^x)$ for $x &gt; 0$ (slide 34)?</p><ol>
+        <li data-why="x·x^(x−1) treats the exponent as constant — wrong when both base and exponent vary!">$x \cdot x^{x-1}$</li>
+        <li data-ok data-why="Write x^x = e^(x ln x) ⇒ (x^x)' = x^x (1·ln x + x·(1/x)) = x^x (ln x + 1).">$x^x(\ln x + 1)$</li>
+        <li data-why="x^x ln x treats the base as constant — wrong!"> $x^x \ln x$</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 5 ─────────────────────────────── -->
+  <section class="topic" id="t-section">
+    <h2><span class="tn">05</span>Section 7 · step by step</h2>
+    <span class="src">Section 7 · 5 problem sets (pages 2–12)</span>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">S7.1</span><div>
+      <p><b>[1] Chain Rule drills (p. 2–3):</b> (1) $(2x^6-3x^3+3)^{25}$, (2) $(\cos x+2\sin x)^8$, (3) $(x+2)(x^2+4)$, (4) $(7x+\sqrt{x^2+6})^4$, (5) $\sqrt{x^2+4}$, (6) $5(7x^3+1)^{-3}$, (7) $\sin(4x^3+3x+1)$, (8) $\sin^5 x$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(1)</b> $25(2x^6-3x^3+3)^{24}(12x^5-9x^2)$ · <b>(2)</b> $8(\cos x+2\sin x)^7(-\sin x+2\cos x)$ · <b>(3)</b> <span class="ans">3x² + 4x + 4</span></li>
+        <li><b>(4)</b> $4(7x+\sqrt{x^2+6})^3\left(7+\frac{x}{\sqrt{x^2+6}}\right)$ · <b>(5)</b> <span class="ans">x / √(x² + 4)</span> · <b>(6)</b> $-315x^2(7x^3+1)^{-4}$</li>
+        <li><b>(7)</b> $\cos(4x^3+3x+1)(12x^2+3)$ · <b>(8)</b> <span class="ans">5 sin⁴ x cos x</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">S7.2</span><div>
+      <p><b>[2] Implicit differentiation (p. 4–5):</b> (1) $x^4+y^4=2$ at $(1,-1)$; (2) $\sin y = 5x^4-5$ at $(1,\pi)$; (3) $y^2+3x=2$ at $(-1,\sqrt{5})$; (4) $6x^3+7y^3=13xy$; (5) find $y''$ for $x^4+y^4=64$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(1)</b> $y' = -x^3/y^3$, $m =$ <span class="ans">1</span> · <b>(2)</b> $y' = 20x^3/\cos y$, $m =$ <span class="ans">−20</span> · <b>(3)</b> $y' = -3/(2y)$, $m =$ <span class="ans">−3/(2√5)</span></li>
+        <li><b>(4)</b> $18x^2+21y^2 y' = 13y+13xy' \implies$ <span class="ans">y' = (13y − 18x²)/(21y² − 13x)</span></li>
+        <li><b>(5)</b> $4x^3+4y^3y'=0 \implies 12x^2+12y^2(y')^2+4y^3y''=0 \implies$ <span class="ans">y'' = −[12x² + 12y²(y')²] / (4y³)</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">S7.3</span><div>
+      <p><b>[3] Trig limits review (p. 6):</b> (1) $\lim_{x\to 0}\frac{\sin 3x}{x}$, (2) $\lim_{x\to 0}\frac{\sin 4x}{3x}$, (3) $\lim_{x\to 0}\frac{\sin 3x}{\sin 4x}$, (4) $\lim_{x\to\pi}\frac{\sin(x-\pi)}{x-\pi}$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>(1) <span class="ans">3</span> · (2) <span class="ans">4/3</span> · (3) <span class="ans">3/4</span> · (4) let $u = x - \pi \to 0 \implies$ <span class="ans">1</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">S7.4</span><div>
+      <p><b>[4] Exponential &amp; log derivatives (p. 8–9):</b> (1) $\ln 7x$, (2) $x^2\ln x$, (3) $\ln(x^4+1)$, (4) $\ln|x^2+1|$, (5) $\frac{\ln x}{\ln x+1}$, (6) $e^x x^e$, (7) $8^x$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(1)</b> <span class="ans">1/x</span> · <b>(2)</b> <span class="ans">2x ln x + x</span> · <b>(3)</b> <span class="ans">4x³/(x⁴+1)</span> · <b>(4)</b> <span class="ans">2x/(x²+1)</span></li>
+        <li><b>(5)</b> <span class="ans">1 / [x(ln x + 1)²]</span> · <b>(6)</b> <span class="ans">eˣ(xᵉ + e xᵉ⁻¹)</span> · <b>(7)</b> <span class="ans">8ˣ ln 8</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">S7.5</span><div>
+      <p><b>[5] Tower functions &amp; logarithmic differentiation (p. 9–12):</b> (a) $x^{\cos x}$ at $a=\pi/2$; (b) horizontal tangent of $x^{\sqrt{x}}$; (c) $4\log_3(x^2-1)$, $\log_{10} x$; (d) $x^{10x}$; (e) $\frac{\tan^{10} x}{(5x+3)^6}$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(a)</b> $f'(x) = x^{\cos x}(\frac{\cos x}{x} - \sin x\ln x) \implies f'(\pi/2) =$ <span class="ans">−ln(π/2)</span></li>
+        <li><b>(b)</b> $y' = x^{\sqrt{x}}\frac{\ln x + 2}{2\sqrt{x}} = 0 \implies x = e^{-2} \implies$ <span class="ans">P(e⁻², e⁻²/ᵉ)</span></li>
+        <li><b>(c)</b> $\dfrac{8x}{(x^2-1)\ln 3}$ and $\dfrac{1}{x\ln 10}$ · <b>(d)</b> <span class="ans">10 x¹⁰ˣ(ln x + 1)</span></li>
+        <li><b>(e)</b> $\ln f = 10\ln(\tan x) - 6\ln(5x+3) \implies f'(x) = \dfrac{\tan^{10} x}{(5x+3)^6}\left[\dfrac{10\sec^2 x}{\tan x} - \dfrac{30}{5x+3}\right]$.</li>
+      </ol></details>
+    </div></div></div>
+
+  </section>
+
+</main>
+</div>
+
+</body>
+</html>

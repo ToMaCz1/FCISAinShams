@@ -48,5 +48,9 @@ window.GLOSSARY = { terms: [
   { en:['differentiable','differentiability'], ar:'قابلة للاشتقاق' },
   { en:['tangent line','tangent'], ar:'خط المماس', sym:"y - y_1 = m(x - x_1)" },
   { en:['product rule'], ar:'قاعدة الضرب', sym:"(fg)' = f'g + fg'" },
-  { en:['quotient rule'], ar:'قاعدة القسمة', sym:"(f/g)' = \\frac{f'g - fg'}{g^2}" }
+  { en:['quotient rule'], ar:'قاعدة القسمة', sym:"(f/g)' = \\frac{f'g - fg'}{g^2}" },
+  /* ---- Lecture 7 · Chain Rule, Implicit & Log Derivatives ---- */
+  { en:['Chain Rule'], ar:'قاعدة السلسلة', sym:"\\frac{dy}{dx} = \\frac{dy}{du}\\cdot\\frac{du}{dx}" },
+  { en:['implicit differentiation','implicit'], ar:'الاشتقاق الضمني' },
+  { en:['logarithmic differentiation'], ar:'الاشتقاق اللوغاريتمي' }
 ] };

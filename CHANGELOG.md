@@ -2,6 +2,14 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · Calculus 1 Lecture 7 (Chain Rule, Implicit & Logarithmic Derivatives) + Section 7 (2026-12-12)
+**Why:** Next Calculus 1 lecture in sequence. Covers Ch. 3.7–3.9 (Chain Rule, implicit differentiation, exponential &amp; log derivatives, tower functions &amp; logarithmic differentiation) and solves Section 7.
+- **New page `calc1/lecture-07/`**, course layout: 4 lecture topics + **Section 7 (all 5 problem sets)** solved step by step. 4 quick checks.
+- **Section 7 learning support** (`calc1/lecture-07/tutorial-data.js` + `calc1/glossary.js` +3 terms): difficulty badges, Arabic translations, 2 "Solve it with me" cards (S7.2, S7.5), and 5 "Your turn" generators (each tested 2000× in Node, 0 NaNs).
+- `calc1/course.js` and `assets/catalog.js` updated.
+
+**What to check:** https://fcis-ultimate.github.io/calc1/lecture-07/?review=1 — answer a quick check, try `عربي` and `Your turn`, and check the mobile layout.
+
 ## `main` · Calculus 1 Lecture 6 (The Derivative & Rules of Differentiation) + Section 6 (2026-12-12)
 **Why:** Next Calculus 1 lecture in sequence. Covers Ch. 3.1–3.5 (limit definition, tangent lines, differentiability, power/product/quotient rules, trig limits &amp; trig derivatives) and solves Section 6.
 - **New page `calc1/lecture-06/`**, course layout: 4 lecture topics (with `powerRule` animation) + **Section 6 (all 5 problem sets)** solved step by step. 4 quick checks.
