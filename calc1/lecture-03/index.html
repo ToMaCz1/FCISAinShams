@@ -52,7 +52,7 @@
       <li><b>Unit circle ($r = 1$, slides 5–7):</b> every angle $\theta$ lands at point $(x, y) = (\cos\theta, \sin\theta)$ with $\tan\theta = \frac{y}{x}$, $\cot\theta = \frac{x}{y}$, $\sec\theta = \frac{1}{x}$, $\csc\theta = \frac{1}{y}$.</li>
     </ul>
 
-    <div class="lab" data-lab="unitCircle" data-title="Unit Circle &amp; Sine Wave Explorer" data-what="Drag θ to watch (cos θ, sin θ) move around the unit circle and trace y = sin θ"></div>
+    <div class="lab" data-lab="unitCircle" data-num="1" data-title="Unit Circle &amp; Sine Wave Explorer" data-what="Drag θ to watch (cos θ, sin θ) move around the unit circle and trace y = sin θ." data-predict="At θ = 120° (2π/3), what are the signs of cos θ and sin θ?" data-reveal="120° is in Quadrant II: cos(2π/3) = −0.5 (negative) and sin(2π/3) = +√3/2 ≈ +0.866 (positive)."></div>
 
     <details class="ex"><summary><span class="ex-n">Slide 8</span>Example 1: evaluate $\sin\!\left(\frac{8\pi}{3}\right)$</summary><div class="ex-body">
       $$\frac{8\pi}{3} = 2\pi + \frac{2\pi}{3} \implies \sin\!\left(\frac{8\pi}{3}\right) = \sin\!\left(\frac{2\pi}{3}\right) = \frac{\sqrt{3}}{2}$$
@@ -102,18 +102,23 @@
   <section class="topic" id="t-inv">
     <h2><span class="tn">03</span>One-to-one &amp; inverse trig functions</h2>
     <span class="src">Slides 18–19, 23–25 · Section 3 p. 6–10</span>
-    <ul class="pts">
-      <li><b>Horizontal Line Test (Section 3 p. 6):</b> a function is <b>one-to-one</b> (and therefore has an inverse $f^{-1}$) if every horizontal line hits its graph at most once.</li>
-      <li>Because trig functions repeat, we restrict their domains to define their <b>principal ranges</b> (slides 18, 23):</li>
-    </ul>
-    <div class="eqs">
-      <div class="eq"><b>$\sin^{-1} x$ &amp; $\cos^{-1} x$ ($D = [-1, 1]$)</b>$$\sin^{-1} x \in \left[-\frac{\pi}{2}, \frac{\pi}{2}\right], \qquad \cos^{-1} x \in [0, \pi]$$</div>
-      <div class="eq"><b>$\tan^{-1} x$ &amp; $\cot^{-1} x$ ($D = \mathbb{R}$)</b>$$\tan^{-1} x \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right), \qquad \cot^{-1} x \in (0, \pi)$$</div>
+    <div class="pair">
+      <div>
+        <ul class="pts">
+          <li><b>Horizontal Line Test (Section 3 p. 6):</b> a function is <b>one-to-one</b> (and therefore has an inverse $f^{-1}$) if every horizontal line hits its graph at most once.</li>
+          <li>Because trig functions repeat, we restrict their domains to define their <b>principal ranges</b> (slides 18, 23):</li>
+        </ul>
+        <div class="eqs">
+          <div class="eq"><b>$\sin^{-1} x$ &amp; $\cos^{-1} x$ ($D = [-1, 1]$)</b>$$\sin^{-1} x \in \left[-\frac{\pi}{2}, \frac{\pi}{2}\right], \qquad \cos^{-1} x \in [0, \pi]$$</div>
+          <div class="eq"><b>$\tan^{-1} x$ &amp; $\cot^{-1} x$ ($D = \mathbb{R}$)</b>$$\tan^{-1} x \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right), \qquad \cot^{-1} x \in (0, \pi)$$</div>
+        </div>
+        <ul class="pts">
+          <li>Also for $|x| \ge 1$ (slide 23): $\sec^{-1} x \in [0, \pi],\; y \ne \frac{\pi}{2}$; $\csc^{-1} x \in [-\frac{\pi}{2}, \frac{\pi}{2}],\; y \ne 0$.</li>
+          <li><b>Watch the range! (slide 19):</b> $\cos^{-1}(\cos 3\pi) \ne 3\pi$ because $3\pi \notin [0, \pi]$! Instead, $\cos 3\pi = -1 \implies \cos^{-1}(-1) = \pi$.</li>
+        </ul>
+      </div>
+      <figure><div data-anim="inverseTrigSlice" data-title="Why sin⁻¹ x is restricted to [−π/2, π/2]" data-what="First watch a horizontal line hit sin x three times (not one-to-one). Then watch the domain slice down to [−π/2, π/2] (red) so sin⁻¹ exists, and see why sin⁻¹(sin(3π/4)) lands on π/4."></div><figcaption>grey = trimmed wave · red = principal branch [−π/2, π/2]</figcaption></figure>
     </div>
-    <ul class="pts">
-      <li>Also for $|x| \ge 1$ (slide 23): $\sec^{-1} x \in [0, \pi],\; y \ne \frac{\pi}{2}$; $\csc^{-1} x \in [-\frac{\pi}{2}, \frac{\pi}{2}],\; y \ne 0$.</li>
-      <li><b>Watch the range! (slide 19):</b> $\cos^{-1}(\cos 3\pi) \ne 3\pi$ because $3\pi \notin [0, \pi]$! Instead, $\cos 3\pi = -1 \implies \cos^{-1}(-1) = \pi$.</li>
-    </ul>
 
     <details class="ex"><summary><span class="ex-n">Slide 19 &amp; 25</span>Examples 3 &amp; 6: evaluating inverse trig expressions</summary><div class="ex-body">
       <p><b>Ex 3:</b> $\sin^{-1}(\sqrt{3}/2) = \frac{\pi}{3}$ · $\cos^{-1}(-\sqrt{3}/2) = \frac{5\pi}{6}$ · $\cos^{-1}(\cos 3\pi) = \pi$ · $\sin^{-1}(\sin \frac{3\pi}{4}) = \sin^{-1}(\frac{\sqrt{2}}{2}) = \frac{\pi}{4}$.</p>
@@ -132,9 +137,14 @@
   <section class="topic" id="t-tri">
     <h2><span class="tn">04</span>Right-triangle simplifications</h2>
     <span class="src">Slides 20–22, 26 · Section 3 p. 11–12</span>
-    <ul class="pts">
-      <li>To simplify $\text{trig}(\text{trig}^{-1}(u))$: <b>(1)</b> set $\theta = \text{trig}^{-1}(u)$, <b>(2)</b> draw a right triangle with angle $\theta$ and label the two sides from $\text{trig}\,\theta = u$, <b>(3)</b> find the third side with Pythagoras, and <b>(4)</b> read off the outer trig ratio.</li>
-    </ul>
+    <div class="pair">
+      <div>
+        <ul class="pts">
+          <li>To simplify $\text{trig}(\text{trig}^{-1}(u))$: <b>(1)</b> set $\theta = \text{trig}^{-1}(u)$, <b>(2)</b> draw a right triangle with angle $\theta$ and label the two sides from $\text{trig}\,\theta = u$, <b>(3)</b> find the third side with Pythagoras, and <b>(4)</b> read off the outer trig ratio.</li>
+        </ul>
+      </div>
+      <figure><div data-anim="rightTriangleTrig" data-title="Simplify sin(tan⁻¹ x) with a right triangle" data-what="Set θ = tan⁻¹ x so tan θ = x/1. Watch opposite = x and adjacent = 1 appear, Pythagoras compute hypotenuse = √(1 + x²), and sin θ = x / √(1 + x²) drop out."></div><figcaption>white = adj · red = opp &amp; final ratio sin θ = opp / hyp</figcaption></figure>
+    </div>
 
     <details class="ex"><summary><span class="ex-n">Slide 20–22</span>Example 4: $\theta = \sin^{-1}(2/5)$ and $\cot(\cos^{-1}(x/4))$</summary><div class="ex-body">
       <p><b>(a)</b> $\sin\theta = \frac{2}{5} \implies \text{opp}=2,\; \text{hyp}=5,\; \text{adj}=\sqrt{25-4}=\sqrt{21}$, so $\cos\theta = \dfrac{\sqrt{21}}{5}$ and $\tan\theta = \dfrac{2}{\sqrt{21}}$.</p>

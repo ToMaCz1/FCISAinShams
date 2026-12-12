@@ -3200,6 +3200,169 @@
     };
   };
 
+  /* ---------- inverseTrigSlice (Calculus 1 Lecture 3): Horizontal Line Test on sin x → restrict to [−π/2, π/2] → Slide 19 trap ---------- */
+  Anim.inverseTrigSlice = function(cv, o){
+    const CAP = [
+      'Full y = sin x fails the Horizontal Line Test: y = 0.71 hits the wave multiple times (not one-to-one)',
+      'Restrict the domain to [−π/2, π/2] (red): now every horizontal line hits at most once → sin⁻¹ x exists',
+      'Slide 19 trap: 3π/4 is outside [−π/2, π/2], but sin(3π/4) = √2/2 = sin(π/4) on the same horizontal line',
+      'Therefore sin⁻¹(sin(3π/4)) = π/4 (NOT 3π/4) — always land inside the principal range [−π/2, π/2]'
+    ];
+    const SEG = [
+      { k: 'full', d: 1.4 }, { k: 'stop', d: 3.8, i: 0 },
+      { k: 'trim', d: 1.4 }, { k: 'stop', d: 3.8, i: 1 },
+      { k: 'trap', d: 1.8 }, { k: 'stop', d: 4.0, i: 2 },
+      { k: 'stop', d: 4.0, i: 3 },
+      { k: 'fade', d: 0.7 }
+    ];
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0);
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg, u] = findSeg(SEG, t), idx = SEG.indexOf(seg), narrow = w < 560;
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      g.globalAlpha = seg.k === 'fade' ? 1 - u : 1;
+      const L = narrow ? 32 : 48, R = w - (narrow ? 16 : 28), TP = 44, BT = h - 38;
+      const PI = Math.PI, xa = -1.6 * PI, xb = 1.6 * PI, ya = -1.35, yb = 1.35;
+      const PX = x => L + (R - L) * (x - xa) / (xb - xa), PY = y => BT - (BT - TP) * (y - ya) / (yb - ya);
+      const ax = PX(0), ay = PY(0);
+
+      // grid & axes
+      g.strokeStyle = C.faint; g.lineWidth = 1;
+      [-PI, -PI / 2, PI / 2, PI].forEach(x => { g.beginPath(); g.moveTo(PX(x), TP); g.lineTo(PX(x), BT); g.stroke(); });
+      [-1, 1].forEach(y => { g.beginPath(); g.moveTo(L, PY(y)); g.lineTo(R, PY(y)); g.stroke(); });
+      g.strokeStyle = C.soft; g.lineWidth = 1.5;
+      g.beginPath(); g.moveTo(L, ay); g.lineTo(R, ay); g.moveTo(ax, TP); g.lineTo(ax, BT); g.stroke();
+      [[-PI, '−π'], [-PI / 2, '−π/2'], [PI / 2, 'π/2'], [PI, 'π']].forEach(([x, lb]) => txt(g, lb, PX(x), ay + 15, C.muted, 10, 'center', false, MONO));
+      txt(g, '1', ax - 7, PY(1) + 4, C.muted, 10, 'right', false, MONO);
+      txt(g, '−1', ax - 7, PY(-1) + 4, C.muted, 10, 'right', false, MONO);
+
+      const trimP = idx < 2 ? 0 : idx === 2 ? ease(u) : 1;
+      // shade principal strip [−π/2, π/2]
+      if (trimP > 0){
+        g.save(); g.fillStyle = `rgba(231,119,111,${0.09 * trimP})`;
+        g.fillRect(PX(-PI / 2), TP, PX(PI / 2) - PX(-PI / 2), BT - TP); g.restore();
+      }
+
+      // full sin x wave (dims outside [−π/2, π/2] when trimmed)
+      g.save(); g.strokeStyle = C.ink; g.globalAlpha *= (1 - 0.72 * trimP); g.lineWidth = 2.4; g.beginPath();
+      for (let i = 0; i <= 240; i++){
+        const x = xa + (xb - xa) * i / 240, y = Math.sin(x);
+        i ? g.lineTo(PX(x), PY(y)) : g.moveTo(PX(x), PY(y));
+      }
+      g.stroke(); g.restore();
+
+      // highlighted principal branch [−π/2, π/2] in red
+      if (trimP > 0){
+        g.save(); g.strokeStyle = C.red; g.lineWidth = 3; g.globalAlpha *= trimP; g.beginPath();
+        for (let i = 0; i <= 100; i++){
+          const x = -PI / 2 + PI * i / 100, y = Math.sin(x);
+          i ? g.lineTo(PX(x), PY(y)) : g.moveTo(PX(x), PY(y));
+        }
+        g.stroke(); g.restore();
+      }
+
+      const yLine = Math.SQRT1_2; // √2/2 ≈ 0.707
+      if (idx <= 1){
+        const p = idx === 0 ? ease(u) : 1;
+        g.save(); g.setLineDash([5, 5]); g.strokeStyle = C.red; g.lineWidth = 1.6;
+        g.beginPath(); g.moveTo(L, PY(yLine)); g.lineTo(L + (R - L) * p, PY(yLine)); g.stroke(); g.restore();
+        if (p > 0.7){
+          [-5 * PI / 4, PI / 4, 3 * PI / 4].forEach(hx => {
+            g.save(); g.shadowColor = C.red; g.shadowBlur = 10; g.fillStyle = C.red;
+            g.beginPath(); g.arc(PX(hx), PY(yLine), 5.5, 0, 7); g.fill(); g.restore();
+          });
+          txt(g, '3 hits → NOT 1-to-1', R - 8, PY(yLine) - 10, C.red, narrow ? 10 : 12, 'right', true, MONO);
+        }
+      } else if (idx <= 3){
+        g.save(); g.setLineDash([5, 5]); g.strokeStyle = 'rgba(231,119,111,.7)'; g.lineWidth = 1.4;
+        g.beginPath(); g.moveTo(L, PY(yLine)); g.lineTo(R, PY(yLine)); g.stroke(); g.restore();
+        g.save(); g.shadowColor = C.red; g.shadowBlur = 12; g.fillStyle = C.red;
+        g.beginPath(); g.arc(PX(PI / 4), PY(yLine), 6, 0, 7); g.fill(); g.restore();
+        txt(g, '1 hit only ✓', PX(PI / 4) + 10, PY(yLine) - 10, C.red, narrow ? 11 : 12, 'left', true, MONO);
+      } else if (seg.k !== 'fade'){
+        // Slide 19 trap: arrow from x = 3π/4 back to x = π/4 at y = √2/2
+        const p = idx === 4 ? ease(u) : 1;
+        const xStart = 3 * PI / 4, xEnd = PI / 4, xCur = xStart + (xEnd - xStart) * p;
+        g.fillStyle = C.ink; g.beginPath(); g.arc(PX(xStart), PY(yLine), 5.5, 0, 7); g.fill();
+        txt(g, '3π/4', PX(xStart), PY(yLine) - 11, C.ink, 11, 'center', true, MONO);
+        g.save(); g.setLineDash([4, 4]); g.strokeStyle = C.red; g.lineWidth = 1.8;
+        g.beginPath(); g.moveTo(PX(xStart), PY(yLine)); g.lineTo(PX(xCur), PY(yLine)); g.stroke(); g.restore();
+        g.save(); g.shadowColor = C.red; g.shadowBlur = 14; g.fillStyle = C.red;
+        g.beginPath(); g.arc(PX(xCur), PY(yLine), 6.5, 0, 7); g.fill(); g.restore();
+        if (p > 0.92) txt(g, 'π/4 ✓', PX(xEnd) - 8, PY(yLine) - 11, C.red, 12, 'right', true, MONO);
+      }
+
+      g.globalAlpha = 1;
+      const stops = SEG.filter(s => s.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, narrow ? 'inverse sin⁻¹ x' : 'restricting sin x to [−π/2, π/2]', si >= 0 ? `0${si + 1} / 0${stops.length}` : '', t / TOTAL, '');
+      if (seg.k === 'stop') keyCard(g, w, CAP[seg.i]);
+    };
+  };
+
+  /* ---------- rightTriangleTrig (Calculus 1 Lecture 3): simplify sin(tan⁻¹ x) with a right triangle (Slide 26) ---------- */
+  Anim.rightTriangleTrig = function(cv, o){
+    const CAP = [
+      'Step 1: let θ = tan⁻¹ x, which means tan θ = x = x / 1',
+      'Step 2: label opposite = x (red) and adjacent = 1 (white) on a right triangle',
+      'Step 3: Pythagoras gives hypotenuse = √(1² + x²) = √(1 + x²)',
+      'Step 4: read off the outer function → sin(tan⁻¹ x) = opp / hyp = x / √(1 + x²)'
+    ];
+    const SEG = [
+      { k: 'tri',  d: 1.0 }, { k: 'stop', d: 3.4, i: 0 },
+      { k: 'legs', d: 1.0 }, { k: 'stop', d: 3.6, i: 1 },
+      { k: 'hyp',  d: 1.0 }, { k: 'stop', d: 3.8, i: 2 },
+      { k: 'read', d: 1.0 }, { k: 'stop', d: 4.4, i: 3 },
+      { k: 'fade', d: 0.7 }
+    ];
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0);
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg, u] = findSeg(SEG, t), idx = SEG.indexOf(seg), narrow = w < 560;
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      g.globalAlpha = seg.k === 'fade' ? 1 - u : 1;
+
+      const tw = Math.min(w * (narrow ? 0.56 : 0.44), 260), th = Math.min(h * 0.46, 155);
+      const xA = w * 0.5 - tw * 0.52, yA = h * 0.56 + th * 0.44;
+      const xB = xA + tw, yB = yA;
+      const xC = xB, yC = yA - th;
+
+      // right-angle square at B
+      const sq = 14;
+      g.strokeStyle = C.soft; g.lineWidth = 1.4;
+      g.strokeRect(xB - sq, yB - sq, sq, sq);
+
+      // angle arc at A
+      g.strokeStyle = C.ink; g.lineWidth = 1.6;
+      g.beginPath(); g.arc(xA, yA, 32, -Math.atan2(th, tw), 0); g.stroke();
+      txt(g, 'θ', xA + 42, yA - 8, C.ink, 15, 'left', true, MONO);
+
+      const drawSeg = (x1, y1, x2, y2, col, wd, glow) => {
+        g.save(); if (glow){ g.shadowColor = col; g.shadowBlur = 14; }
+        g.strokeStyle = col; g.lineWidth = wd; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); g.restore();
+      };
+
+      const oppGlow = idx === 2 || idx === 3 || idx === 6 || idx === 7;
+      const hypGlow = idx >= 4 && idx <= 7;
+      drawSeg(xA, yA, xB, yB, C.ink, 2.6, idx === 2 || idx === 3 ? 10 : 0);
+      drawSeg(xB, yB, xC, yC, oppGlow ? C.red : C.ink, oppGlow ? 3.2 : 2.6, oppGlow ? 14 : 0);
+      drawSeg(xA, yA, xC, yC, hypGlow ? (idx >= 6 ? C.red : C.ink) : '#596574', hypGlow ? 3.2 : 2.2, hypGlow ? 14 : 0);
+
+      if (idx >= 2){
+        txt(g, 'adj = 1', (xA + xB) / 2, yA + 22, C.ink, narrow ? 12 : 14, 'center', true, MONO);
+        txt(g, 'opp = x', xB + 12, (yB + yC) / 2 + 4, C.red, narrow ? 12 : 14, 'left', true, MONO);
+      }
+      if (idx >= 4){
+        txt(g, 'hyp = √(1 + x²)', (xA + xC) / 2 - 14, (yA + yC) / 2 - 12, idx >= 6 ? C.red : C.ink, narrow ? 12 : 14, 'right', true, MONO);
+      }
+      if (idx >= 6){
+        txt(g, 'sin θ = x / √(1 + x²)', w / 2, 66, C.red, narrow ? 13 : 16, 'center', true, MONO);
+      }
+
+      g.globalAlpha = 1;
+      const stops = SEG.filter(s => s.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, narrow ? 'right-triangle trig' : 'right-triangle method · sin(tan⁻¹ x)', si >= 0 ? `0${si + 1} / 0${stops.length}` : '', t / TOTAL, '');
+      if (seg.k === 'stop') keyCard(g, w, CAP[seg.i]);
+    };
+  };
+
   /* ---------- functionMachine: each input gets exactly one output ---------- */
   Anim.functionMachine = function(cv, o){
     const IN = {m2:{v:'−2', o:0, out:'4', oo:0}, p2:{v:'2', o:1, out:'4', oo:0}, p3:{v:'3', o:2, out:'9', oo:1}}, GI = 3;
@@ -3571,7 +3734,7 @@
     };
   };
 
-  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, functionMachine:300, compositePipe:290, transformSteps:320, limitApproach:340, squeeze:330, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
+  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
   Anim.mount = function(box, name, opts, extra){
     const hd = document.createElement('div'); hd.className = 'anim-head';
     hd.innerHTML = (box.dataset.title ? '<b>' + box.dataset.title + '</b>' : '') + (box.dataset.what ? '<span>' + box.dataset.what + '</span>' : '');

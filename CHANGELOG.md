@@ -2,6 +2,15 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · Calculus 1 Lecture 3 · Live animations backfill (2026-12-12)
+**Why:** Adds live animations to Calculus 1 Lecture 3 (Trigonometric & Inverse Trig Functions) alongside its existing `Lab.unitCircle` practical.
+- **2 new showreel animations** in `assets/labs.js` + `calc1/lecture-03/index.html`:
+  - **`Anim.inverseTrigSlice`** (Topic 03): Horizontal Line Test on $y = \sin x$, domain restriction to $[-\pi/2, \pi/2]$, and Slide 19's trap $\sin^{-1}(\sin(3\pi/4)) = \pi/4$.
+  - **`Anim.rightTriangleTrig`** (Topic 04): step-by-step right-triangle method for $\sin(\tan^{-1} x) = x/\sqrt{1+x^2}$ (Slide 26).
+- Upgraded `Lab.unitCircle` with `PRACTICAL 1` numbering and a `Predict first` / `Reveal` prompt.
+
+**What to check:** https://fcis-ultimate.github.io/calc1/lecture-03/ — watch both animations reach their caption stops, open Practical 1, and check 375 px mobile layout.
+
 ## `main` · Calculus 1 Lecture 2 · Live animations backfill (2026-12-12)
 **Why:** Adds live animations to Calculus 1 Lecture 2 (Representing Functions) alongside its existing `Lab.transformGraph` practical.
 - **2 new showreel animations** in `assets/labs.js` + `calc1/lecture-02/index.html`:
