@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probability &amp; Statistics · Lecture 7 · Some Discrete Probability Distributions — FCIS Study Hub</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="../../assets/course.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../course.js"></script>
+<script defer src="../../assets/mathbasics.js"></script>
+<script defer src="../../assets/labs.js"></script>
+<script defer src="../../assets/lesson.js"></script>
+<script defer src="../../assets/course.js"></script>
+<link rel="stylesheet" href="../../assets/learn.css">
+<script defer src="../glossary.js"></script>
+<script defer src="tutorial-data.js"></script>
+<script defer src="../../assets/difficulty.js"></script>
+<script defer src="../../assets/glossary-ui.js"></script>
+<script defer src="../../assets/thinkcard.js"></script>
+<script defer src="../../assets/practice.js"></script>
+</head>
+<body data-lecture="7">
+
+<header class="top">
+  <a class="brand" href="../../" style="text-decoration:none">FCIS <b>/</b> Study Hub</a>
+  <div class="crumbs">Year 1 · <span>Probability &amp; Statistics</span> · Lecture 7</div>
+  <div class="ctools" style="margin-left:auto;display:flex;gap:8px"></div>
+</header>
+
+<div class="cwrap">
+<nav class="cside" aria-label="Course"></nav>
+
+<main class="cmain">
+
+  <div class="lhead">
+    <div><div class="kicker">Lecture 7 · Chapter 5 · Dr. Soad Bakry</div><h1>Some Discrete Probability Distributions</h1></div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="notes-intro"><h2>Key notes</h2><span>Only from the lecture slides + Section 8 · Bernoulli process, Binomial distribution, Poisson distribution &amp; process · interactive explorer + solved Section 8</span></div>
+
+  <!-- 1 ─────────────────────────────── -->
+  <section class="topic" id="t-bern">
+    <h2><span class="tn">01</span>Bernoulli process &amp; distribution</h2>
+    <span class="src">Slides 3–11 · Section 8 p. 3</span>
+    <ul class="pts">
+      <li>A <b>Bernoulli process</b> is a finite sequence of <b>independent</b> repeated trials where each trial has only two outcomes — <b>success</b> ($x = 1$, prob $p$) or <b>failure</b> ($x = 0$, prob $q = 1 - p$) — with constant $p$ (slides 4–6).</li>
+    </ul>
+    <div class="eqs">
+      <div class="eq"><b>Bernoulli PMF</b>$$f(x) = p^x q^{1-x}, \quad x \in \{0, 1\},\; p + q = 1$$</div>
+      <div class="eq"><b>Mean, variance &amp; SD</b>$$\mu = p, \quad \sigma^2 = pq, \quad \sigma = \sqrt{pq}$$</div>
+    </div>
+    <ul class="pts">
+      <li><b>Example (slides 9–10):</b> one fair coin toss ($p = q = 0.5$) gives $\mu = 0.5$, $\sigma^2 = 0.25$, $\sigma = 0.5$.</li>
+      <li><b>Section 8 p. 3 example:</b> over 10 days, 7 days had $&gt; 50$ customers ($p = 0.7,\; q = 0.3$), so $\mu = 0.7$, $\sigma^2 = 0.21$, $\sigma = \sqrt{0.21} \approx 0.458$.</li>
+    </ul>
+
+    <div class="qc" data-title="Topic 1">
+      <div class="qc-q"><p>A single Bernoulli trial has success probability $p = 0.8$. What is its variance $\sigma^2$?</p><ol>
+        <li data-why="0.8 is the mean μ = p, not the variance pq.">0.80</li>
+        <li data-ok data-why="σ² = pq = 0.8 × (1 − 0.8) = 0.8 × 0.2 = 0.16.">0.16</li>
+        <li data-why="0.40 is the standard deviation √0.16, not the variance.">0.40</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 2 ─────────────────────────────── -->
+  <section class="topic" id="t-binom">
+    <h2><span class="tn">02</span>Binomial distribution</h2>
+    <span class="src">Slides 12–32 · Section 8 p. 4</span>
+    <ul class="pts">
+      <li>The <b>binomial random variable</b> $X$ counts the total number of successes in $n$ independent Bernoulli trials, written $b(x; n, p)$ (slides 13–14).</li>
+    </ul>
+    <div class="eqs">
+      <div class="eq"><b>Binomial PMF</b>$$P(X = x) = b(x; n, p) = \binom{n}{x} p^x q^{n-x}$$</div>
+      <div class="eq"><b>Mean, variance &amp; SD ($x = 0, \dots, n$)</b>$$\mu = np, \quad \sigma^2 = npq, \quad \sigma = \sqrt{npq}$$</div>
+    </div>
+    <ul class="pts">
+      <li><b>Complement shortcut:</b> for "at least 1", use $P(X \ge 1) = 1 - P(X = 0) = 1 - q^n$. For "at most $k$" when $k$ is close to $n$, flip to $1 - P(X &gt; k)$ (slide 22, Section 8 p. 4–5).</li>
+    </ul>
+
+    <details class="ex"><summary><span class="ex-n">Slide 16</span>Shock test ($p = 3/4$, $n = 4$) — exactly 2 survive</summary><div class="ex-body">
+      $$P(X = 2) = \binom{4}{2}\left(\frac{3}{4}\right)^2\left(\frac{1}{4}\right)^2 = 6 \cdot \frac{9}{256} = \frac{27}{128} \approx 0.2109$$
+    </div></details>
+
+    <details class="ex"><summary><span class="ex-n">Slide 17–20</span>Rare blood disease ($n = 15,\; p = 0.4$) — (a) $X=5$, (b) $3 \le X \le 8$, (c) $X \ge 10$</summary><div class="ex-body">
+      <p><b>(a)</b> $P(X = 5) = \binom{15}{5}(0.4)^5(0.6)^{10} = 0.1859$.</p>
+      <p><b>(b)</b> $P(3 \le X \le 8) = \sum_{x=3}^{8} b(x; 15, 0.4) = 0.8779$.</p>
+      <p><b>(c)</b> $P(X \ge 10) = \sum_{x=10}^{15} b(x; 15, 0.4) = 0.0338$.</p>
+    </div></details>
+
+    <details class="ex"><summary><span class="ex-n">Slide 21–23</span>Two-layer Binomial: 3% defective, 20 per shipment, 10 shipments</summary><div class="ex-body">
+      <p><b>(a)</b> At least 1 defective in 20 items: $P(X \ge 1) = 1 - (0.97)^{20} = 0.4562$.</p>
+      <p><b>(b)</b> Exactly 3 of 10 shipments have $\ge 1$ defective (now $n = 10,\; p = 0.4562$):</p>
+      $$P(Y = 3) = \binom{10}{3}(0.4562)^3(0.5438)^7 = 0.1602$$
+    </div></details>
+
+    <div class="qc" data-title="Topic 2">
+      <div class="qc-q"><p>In a Binomial experiment with $n = 10$ wells and $p = 0.3$ impurity rate (slide 26), what are $\mu$ and $\sigma^2$?</p><ol>
+        <li data-why="σ² = npq = 10(0.3)(0.7) = 2.1, not 3.">$\mu = 3,\; \sigma^2 = 3$</li>
+        <li data-ok data-why="μ = np = 10(0.3) = 3 and σ² = npq = 10(0.3)(0.7) = 2.1.">$\mu = 3,\; \sigma^2 = 2.1$</li>
+        <li data-why="Don't forget to multiply by q = 0.7 for variance.">$\mu = 0.3,\; \sigma^2 = 0.21$</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 3 ─────────────────────────────── -->
+  <section class="topic" id="t-pois">
+    <h2><span class="tn">03</span>Poisson distribution &amp; Poisson process</h2>
+    <span class="src">Slides 33–54 · Section 8 p. 8</span>
+    <ul class="pts">
+      <li>A <b>Poisson random variable</b> $X$ counts how many random events occur in a fixed interval of time or space with average rate $\lambda$ (slides 34–35).</li>
+      <li>A <b>Poisson process</b> $\{N(t),\, t \ge 0\}$ tracks arrivals over any interval of length $t$ (slides 40–46): disjoint intervals are independent (memoryless), probability in a tiny interval is proportional to length, and two events at the exact same instant have negligible probability. Simply replace $\lambda$ by $\lambda t$!</li>
+    </ul>
+    <div class="eqs">
+      <div class="eq"><b>Poisson distribution (fixed unit)</b>$$P(X = x) = \frac{e^{-\lambda}\lambda^x}{x!}, \quad \mu = \sigma^2 = \lambda$$</div>
+      <div class="eq"><b>Poisson process (interval of length $t$)</b>$$P(N(t) = x) = \frac{e^{-\lambda t}(\lambda t)^x}{x!}, \quad \mu = \sigma^2 = \lambda t$$</div>
+    </div>
+    <ul class="pts">
+      <li><b>Key check:</b> always match the time unit of $\lambda$ and $t$ before computing $\lambda t$ (e.g., $4/\text{hr}$ for $30\text{ min} \implies t = \frac{1}{2}\text{ hr} \implies \lambda t = 2$, slide 51).</li>
+    </ul>
+
+    <div class="lab" data-lab="discreteDist" data-title="Binomial &amp; Poisson Explorer" data-what="Switch between B(n, p) and Poisson(λ), drag sliders, and watch the PMF bars, mean μ, and P(X = k) update live"></div>
+
+    <details class="ex"><summary><span class="ex-n">Slide 37–38</span>Computer repair beeps ($\lambda = 2/\text{hr}$) — (a) $X=3$, (b) $X \ge 2$</summary><div class="ex-body">
+      <p><b>(a)</b> $P(X = 3) = \dfrac{e^{-2} 2^3}{3!} = 0.1804$ (slides round to $0.18$).</p>
+      <p><b>(b)</b> $P(X \ge 2) = 1 - [P(0) + P(1)] = 1 - \left(e^{-2} + 2e^{-2}\right) = 1 - 0.406 = 0.594$.</p>
+    </div></details>
+
+    <details class="ex"><summary><span class="ex-n">Slide 50–52</span>Coffee shop arrivals ($\lambda = 4/\text{hr}$) — 2 hr, 30 min, and 10 min</summary><div class="ex-body">
+      <p><b>(a)</b> Exactly 3 in $2\text{ hr}$ ($\lambda t = 8$): $P(N(2)=3) = \dfrac{e^{-8}8^3}{3!} = 0.0286$.</p>
+      <p><b>(b)</b> None in $30\text{ min}$ ($t = \frac{1}{2}\text{ hr},\; \lambda t = 2$): $P(N(\tfrac{1}{2})=0) = e^{-2} = 0.1353$.</p>
+      <p><b>(c)</b> At least 1 in $10\text{ min}$ ($t = \frac{1}{6}\text{ hr},\; \lambda t = \frac{2}{3}$): $1 - e^{-2/3} = 1 - 0.5134 = 0.4866$.</p>
+    </div></details>
+
+    <div class="qc" data-title="Topic 3">
+      <div class="qc-q"><p>Calls arrive at a Poisson rate of $\lambda = 6$ per hour. What is the parameter $\lambda t$ for a $20$-minute window, and what is the variance of arrivals in that window?</p><ol>
+        <li data-why="Convert 20 min = 20/60 = 1/3 hr, so λt = 6 × (1/3) = 2, not 120.">$\lambda t = 120,\; \sigma^2 = 120$</li>
+        <li data-ok data-why="t = 20/60 = 1/3 hr ⇒ λt = 6(1/3) = 2. For Poisson, Var = mean = λt = 2.">$\lambda t = 2,\; \sigma^2 = 2$</li>
+        <li data-why="For a Poisson r.v., variance equals λt (not √(λt)).">$\lambda t = 2,\; \sigma^2 = \sqrt{2}$</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 4 ─────────────────────────────── -->
+  <section class="topic" id="t-tutorial">
+    <h2><span class="tn">04</span>Section 8 · step by step</h2>
+    <span class="src">Section 8 · 12 exercises (Ch. 5: Binomial &amp; Poisson)</span>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">5.4</span><div>
+      <p>75% of all thefts in a district are driven by drug money. Among the next 5 theft cases, find the probability that (a) exactly 2 and (b) at most 3 resulted from drug money.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Binomial with $n = 5,\; p = 0.75,\; q = 0.25$.</li>
+        <li><b>(a)</b> $P(X = 2) = \binom{5}{2}(0.75)^2(0.25)^3 =$ <span class="ans">0.0879</span></li>
+        <li><b>(b)</b> $P(X \le 3) = 1 - [P(4) + P(5)] = 1 - \left[5(0.75)^4(0.25) + (0.75)^5\right] = 1 - \frac{81}{128} =$ <span class="ans">0.3672</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">5.5</span><div>
+      <p>30% of pipework failures are due to operator error ($n = 20$). Find (a) $P(X \ge 10)$, (b) $P(X \le 4)$, and (c) if exactly 5 of 20 failures are operator error, is $p = 0.3$ reasonable?</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Binomial with $n = 20,\; p = 0.3,\; q = 0.7$.</li>
+        <li><b>(a)</b> $P(X \ge 10) = 1 - \sum_{x=0}^{9} b(x; 20, 0.3) = 1 - 0.9520 =$ <span class="ans">0.0480</span></li>
+        <li><b>(b)</b> $P(X \le 4) = \sum_{x=0}^{4} b(x; 20, 0.3) =$ <span class="ans">0.2375</span></li>
+        <li><b>(c)</b> $P(X = 5) = \binom{20}{5}(0.3)^5(0.7)^{15} =$ <span class="ans">0.1789</span> — not rare, so $p = 0.3$ is <b>reasonable</b>.</li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">5.6</span><div>
+      <p>Half of U.S. companies give 4 weeks' vacation after 15 years. Among 6 companies surveyed, find the probability that (a) anywhere from 2 to 5 and (b) fewer than 3 do so.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Binomial with $n = 6,\; p = q = 0.5$.</li>
+        <li><b>(a)</b> $P(2 \le X \le 5) = \left[\binom{6}{2}+\binom{6}{3}+\binom{6}{4}+\binom{6}{5}\right]\left(\frac{1}{2}\right)^6 = \frac{56}{64} =$ <span class="ans">0.875</span></li>
+        <li><b>(b)</b> $P(X &lt; 3) = \left[\binom{6}{0}+\binom{6}{1}+\binom{6}{2}\right]\left(\frac{1}{2}\right)^6 = \frac{22}{64} =$ <span class="ans">0.3438</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">5.7</span><div>
+      <p>A physician claims 70% of lung cancer patients are chain smokers. Find the probability that fewer than half are chain smokers among (a) 10 patients and (b) 20 patients.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Binomial with $p = 0.7,\; q = 0.3$.</li>
+        <li><b>(a)</b> $n = 10$: $P(X &lt; 5) = \sum_{x=0}^{4} b(x; 10, 0.7) =$ <span class="ans">0.0474</span></li>
+        <li><b>(b)</b> $n = 20$: $P(X &lt; 10) = \sum_{x=0}^{9} b(x; 20, 0.7) =$ <span class="ans">0.0171</span></li>
+      </ol>
+      <div class="note fix" data-kind="Error in source" data-where="Section 8 · Ex 5.7(b) (page 6)">The handwritten sheet writes <code>0.071</code> (dropped the <code>1</code> after the decimal); the exact sum $\sum_{x=0}^{9} b(x; 20, 0.7)$ is $0.0171$.</div>
+      </details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">5.15</span><div>
+      <p>60% of mice inoculated with a serum are protected from a disease. If 5 mice are inoculated, find the probability that (a) none, (b) fewer than 2, and (c) more than 3 contract the disease.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Let $X$ = number that <b>contract</b> the disease, so $p = 1 - 0.6 = 0.4,\; q = 0.6,\; n = 5$.</li>
+        <li><b>(a)</b> $P(X = 0) = (0.6)^5 =$ <span class="ans">0.0778</span></li>
+        <li><b>(b)</b> $P(X &lt; 2) = P(0) + P(1) = 0.0778 + 5(0.4)(0.6)^4 =$ <span class="ans">0.3370</span></li>
+        <li><b>(c)</b> $P(X &gt; 3) = P(4) + P(5) = 5(0.4)^4(0.6) + (0.4)^5 =$ <span class="ans">0.0870</span></li>
+      </ol>
+      <div class="note rev" data-kind="Possible error in source" data-where="Section 8 · Ex 5.15 (page 7)">The handwritten sheet writes $p = 0.6, q = 0.4$ in the formula lines, while its final numerical answers ($0.0778,\; 0.3370,\; 0.0870$) are actually computed with the right $p = 0.4$ (contracting) and $q = 0.6$ (protected).</div>
+      </details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">5.56</span><div>
+      <p>On average, 3 traffic accidents per month occur at an intersection. Find the probability in a given month of (a) exactly 5, (b) fewer than 3, and (c) at least 2 accidents.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Poisson with $\lambda = 3$.</li>
+        <li><b>(a)</b> $P(X = 5) = \dfrac{e^{-3} 3^5}{5!} =$ <span class="ans">0.1008</span></li>
+        <li><b>(b)</b> $P(X &lt; 3) = e^{-3}\left(1 + 3 + \frac{9}{2}\right) =$ <span class="ans">0.4232</span></li>
+        <li><b>(c)</b> $P(X \ge 2) = 1 - [P(0) + P(1)] = 1 - e^{-3}(1 + 3) =$ <span class="ans">0.8009</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">5.57</span><div>
+      <p>A textbook author averages 2 errors per page ($\lambda = 2$). On the next page, find the probability of (a) 4 or more errors and (b) no errors.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(a)</b> $P(X \ge 4) = 1 - \sum_{x=0}^{3} \dfrac{e^{-2}2^x}{x!} = 1 - 0.8571 =$ <span class="ans">0.1429</span></li>
+        <li><b>(b)</b> $P(X = 0) = e^{-2} =$ <span class="ans">0.1353</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">5.58</span><div>
+      <p>A region averages 6 hurricanes per year ($\lambda = 6$). Find the probability of (a) fewer than 4 hurricanes and (b) anywhere from 6 to 8 hurricanes in a year.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(a)</b> $P(X &lt; 4) = \sum_{x=0}^{3} \dfrac{e^{-6}6^x}{x!} =$ <span class="ans">0.1512</span></li>
+        <li><b>(b)</b> $P(6 \le X \le 8) = \dfrac{e^{-6}6^6}{6!} + \dfrac{e^{-6}6^7}{7!} + \dfrac{e^{-6}6^8}{8!} =$ <span class="ans">0.4015</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">5.60</span><div>
+      <p>Field mice average 12 per acre. Find the probability that fewer than 7 mice are found (a) on a given acre, and (b) on 2 of the next 3 acres inspected.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(a)</b> Poisson ($\lambda = 12$): $p = P(X &lt; 7) = \sum_{x=0}^{6} \dfrac{e^{-12}12^x}{x!} =$ <span class="ans">0.0458</span></li>
+        <li><b>(b)</b> Binomial ($n = 3,\; p = 0.0458$): $\binom{3}{2}(0.0458)^2(1 - 0.0458) =$ <span class="ans">0.0060</span></li>
+      </ol>
+      <div class="note rev" data-kind="Possible error in source" data-where="Section 8 · Ex 5.60(a) (page 10)">The handwritten sheet writes <code>1 − P(X ≤ 6)</code> on the intermediate line, while evaluating the right sum $P(X \le 6) = 0.0458$ without the <code>1 −</code>.</div>
+      </details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">5.61</span><div>
+      <p>On average, 1 person in 1000 makes an error on a tax return. If 10,000 returns are examined, find the probability that 6, 7, or 8 contain an error.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Scale the rate: $\lambda = 10\,000 \times \frac{1}{1000} = 10$.</li>
+        <li>$P(6 \le X \le 8) = \dfrac{e^{-10}10^6}{6!} + \dfrac{e^{-10}10^7}{7!} + \dfrac{e^{-10}10^8}{8!} =$ <span class="ans">0.2657</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">5.66</span><div>
+      <p>Small aircraft arrive as a Poisson process with $\mu = 6t$ ($t$ in hours). Find (a) exactly 4 in 1 hr, (b) at least 4 in 1 hr, and (c) at least 5 in a 12-hr working day.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(a)</b> $\lambda t = 6$: $P(X = 4) = \dfrac{e^{-6}6^4}{4!} =$ <span class="ans">0.1339</span></li>
+        <li><b>(b)</b> $P(X \ge 4) = 1 - P(X \le 3) = 1 - 0.1512 =$ <span class="ans">0.8488</span></li>
+        <li><b>(c)</b> $t = 12 \implies \lambda t = 72$: $P(X \ge 5) = 1 - \sum_{x=0}^{4} \dfrac{e^{-72}72^x}{x!} =$ <span class="ans">0.99998</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">5.67</span><div>
+      <p>Customers arrive at a service facility as a Poisson process with $\lambda = 7/\text{hr}$. Find (a) $P(X &gt; 4)$ in a 2-hour period and (b) the mean number of arrivals in 2 hours.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(a)</b> $\lambda t = 7 \times 2 = 14$: $P(X &gt; 4) = 1 - \sum_{x=0}^{4} \dfrac{e^{-14}14^x}{x!} =$ <span class="ans">0.9981</span></li>
+        <li><b>(b)</b> $\mu = \lambda t = 7 \times 2 =$ <span class="ans">14</span></li>
+      </ol></details>
+    </div></div></div>
+
+  </section>
+
+</main>
+</div>
+
+</body>
+</html>

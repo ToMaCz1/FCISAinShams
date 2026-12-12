@@ -2140,6 +2140,74 @@
     el.addEventListener('input', draw); addEventListener('resize', draw); draw();
   };
 
+  /* discreteDist practical (P&S Lecture 7): interactive Binomial B(n, p) & Poisson(λ) PMF bar chart (white/red/grey, no amber). */
+  Lab.discreteDist = function(el, o){
+    let mode = o.mode || 'binom';
+    const q = shell(el, `<div class="choices" style="margin-bottom:8px">
+        <button class="ghost" type="button" data-m="binom">Binomial B(n, p)</button>
+        <button class="ghost" type="button" data-m="pois">Poisson (λ)</button></div>
+      <canvas width="900" height="300" data-minh="240"></canvas><div class="ctrls">
+      <div data-b>${slider('n', 'trials n', 1, 20, 1, o.n ?? 10)}</div>
+      <div data-b>${slider('p', 'success prob p', .05, .95, .05, o.p ?? .5)}</div>
+      <div data-po style="display:none">${slider('lam', 'average rate λ', .5, 12, .5, o.lam ?? 4)}</div>
+      ${slider('k', 'highlight x = k', 0, 20, 1, o.k ?? 3)}</div>
+      <div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>`);
+    const cv = q('canvas'), slK = q('[data-k=k]');
+    const fact = m => { let r = 1; for (let i = 2; i <= m; i++) r *= i; return r; };
+    const nCr = (n, r) => fact(n) / (fact(r) * fact(n - r));
+    function syncUI(){
+      el.querySelectorAll('[data-m]').forEach(b => b.classList.toggle('on', b.dataset.m === mode));
+      el.querySelectorAll('[data-b]').forEach(d => d.style.display = mode === 'binom' ? '' : 'none');
+      el.querySelectorAll('[data-po]').forEach(d => d.style.display = mode === 'pois' ? '' : 'none');
+      const maxK = mode === 'binom' ? +q('[data-k=n]').value : 20;
+      slK.max = maxK; if (+slK.value > maxK) slK.value = maxK;
+    }
+    function draw(){
+      syncUI();
+      const n = +q('[data-k=n]').value, p = +q('[data-k=p]').value, lam = +q('[data-k=lam]').value, k = +slK.value;
+      q('[data-o=n]').textContent = n; q('[data-o=p]').textContent = p.toFixed(2);
+      q('[data-o=lam]').textContent = lam.toFixed(1); q('[data-o=k]').textContent = k;
+      const maxX = mode === 'binom' ? n : Math.min(24, Math.max(12, Math.ceil(lam + 4 * Math.sqrt(lam))));
+      const probs = [];
+      for (let x = 0; x <= maxX; x++){
+        probs.push(mode === 'binom' ? nCr(n, x) * Math.pow(p, x) * Math.pow(1 - p, n - x) : Math.exp(-lam) * Math.pow(lam, x) / fact(x));
+      }
+      const mu = mode === 'binom' ? n * p : lam;
+      const vr = mode === 'binom' ? n * p * (1 - p) : lam;
+      const sd = Math.sqrt(vr);
+      const pk = k <= maxX ? probs[k] : 0;
+      let ple = 0; for (let x = 0; x <= Math.min(k, maxX); x++) ple += probs[x];
+      const pge = Math.max(0, 1 - ple + pk);
+      const [g, w, h] = fit(cv); g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      const L = 44, R = w - 18, T = 26, B = h - 38, pw = R - L, ph = B - T;
+      const maxP = Math.max(.2, ...probs) * 1.15;
+      g.strokeStyle = C.soft; g.lineWidth = 1.5; g.beginPath(); g.moveTo(L, B); g.lineTo(R, B); g.moveTo(L, T); g.lineTo(L, B); g.stroke();
+      const step = pw / (maxX + 1), bw = Math.max(4, Math.min(28, step * .68));
+      for (let x = 0; x <= maxX; x++){
+        const cx = L + (x + .5) * step, bh = (probs[x] / maxP) * ph, hit = x === k;
+        g.fillStyle = hit ? C.red : '#596574';
+        if (hit){ g.save(); g.shadowColor = C.red; g.shadowBlur = 10; g.fillRect(cx - bw/2, B - bh, bw, bh); g.restore(); }
+        else g.fillRect(cx - bw/2, B - bh, bw, bh);
+        if (maxX <= 14 || x % 2 === 0 || hit) txt(g, String(x), cx, B + 16, hit ? C.red : C.muted, 10, 'center', hit, MONO);
+      }
+      const mx = L + (mu + .5) * step;
+      if (mx >= L && mx <= R){
+        g.save(); g.strokeStyle = C.ink; g.lineWidth = 1.5; g.setLineDash([5, 4]);
+        g.beginPath(); g.moveTo(mx, T); g.lineTo(mx, B); g.stroke(); g.restore();
+        txt(g, `μ = ${mu.toFixed(2)}`, Math.min(R - 36, Math.max(L + 36, mx)), T - 8, C.ink, 11, 'center', true, MONO);
+      }
+      txt(g, maxP.toFixed(2), L - 6, T + 6, C.muted, 10, 'right', false, MONO);
+      txt(g, '0', L - 6, B + 3, C.muted, 10, 'right', false, MONO);
+      q('.readout').innerHTML = `<div><b>mean μ</b>${mu.toFixed(2)}</div><div><b>variance σ²</b>${vr.toFixed(3)}</div><div><b>SD σ</b>${sd.toFixed(3)}</div>`
+        + `<div><b>P(X = ${k})</b><span style="color:${C.red}">${pk.toFixed(4)}</span></div><div><b>P(X ≤ ${k})</b>${ple.toFixed(4)}</div><div><b>P(X ≥ ${k})</b>${pge.toFixed(4)}</div>`;
+      q('[data-verdict]').innerHTML = `<span class="tag">RESULT</span><div>` + (mode === 'binom'
+        ? `Binomial B(${n}, ${p.toFixed(2)}): μ = np = <b>${mu.toFixed(2)}</b>, σ² = npq = <b>${vr.toFixed(3)}</b>. Highlighted red bar: P(X = ${k}) = <b>${pk.toFixed(4)}</b>.`
+        : `Poisson(λ = ${lam.toFixed(1)}): mean and variance are both λ = <b>${lam.toFixed(1)}</b> (σ = √λ = ${sd.toFixed(3)}). Highlighted red bar: P(X = ${k}) = <b>${pk.toFixed(4)}</b>.`) + `</div>`;
+    }
+    el.addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b){ mode = b.dataset.m; draw(); } });
+    el.addEventListener('input', draw); addEventListener('resize', draw); draw();
+  };
+
   /* ================= Calculus 1 ================= */
   const cfn = (src, arg) => { try { const f = new Function(arg, 'return ' + src); return v => { try { const r = f(v); return typeof r === 'number' ? r : NaN; } catch(e){ return NaN; } }; } catch(e){ return () => NaN; } };
   const niceStep = span => span > 40 ? 10 : span > 20 ? 5 : span > 10 ? 2 : 1;

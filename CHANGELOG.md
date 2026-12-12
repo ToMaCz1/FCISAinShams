@@ -2,6 +2,16 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · P&S Lecture 7 (Some Discrete Probability Distributions) + Section 8 (2026-12-12)
+**Why:** Next P&S lecture in sequence. Covers Ch. 5 (Bernoulli process &amp; distribution, Binomial distribution, Poisson distribution &amp; process) and solves Section 8.
+- **New page `ps/lecture-07/`**, course layout: 3 lecture topics (Bernoulli · Binomial · Poisson &amp; Poisson process) + **Section 8 (12 exercises)** solved step by step. 3 quick checks.
+- **New interactive practical `discreteDist`** in `assets/labs.js`: switches between Binomial $B(n, p)$ and Poisson $(\lambda)$ PMF bar charts with live mean line $\mu$, highlighted bar $P(X = k)$, and tail probabilities (white/red/grey palette, no amber).
+- **Tutorial learning support** (`ps/lecture-07/tutorial-data.js` + `ps/glossary.js` +7 terms): difficulty badges, Arabic translations, 2 "Solve it with me" cards (5.15, 5.60), and 12 "Your turn" generators (each tested 2000× in Node, 0 NaNs).
+- `ps/course.js` (with real Slides + Section 8 links) and `assets/catalog.js` updated.
+- Notes: **correction note** (1) — Section 8 Ex 5.7(b) writes `0.071` instead of `0.0171` for $P(X < 10)$ with $n=20, p=0.7$. Also 2 **review notes** — Ex 5.15 swaps $0.6$ and $0.4$ in formula lines while final numbers match $p = 0.4$; Ex 5.60(a) writes `1 − P(X ≤ 6)` on an intermediate line while evaluating $P(X \le 6) = 0.0458$.
+
+**What to check:** https://fcis-ultimate.github.io/ps/lecture-07/?review=1 — switch between Binomial and Poisson in the explorer, answer a quick check, try `عربي` and `Your turn`, and check the mobile layout.
+
 ## `main` · P&S Lecture 6 (Mathematical Expectation) + Section 7 (2026-12-12)
 **Why:** Next P&S lecture in sequence. Covers Ch. 4.1–4.3 (mean $E(X)$ &amp; $E(g(X))$, variance &amp; standard deviation, linear combinations) and solves Section 7.
 - **New page `ps/lecture-06/`**, course layout: 3 lecture topics (mean of a random variable · variance &amp; standard deviation · linear combinations) + **Section 7 (9 exercises)** solved step by step. 3 quick checks.

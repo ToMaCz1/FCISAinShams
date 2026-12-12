@@ -63,5 +63,13 @@ window.GLOSSARY = { terms: [
   { en:['variance'], ar:'التباين', sym:'\\sigma_X^2 = E(X^2) - [E(X)]^2' },
   { en:['standard deviation'], ar:'الانحراف المعياري', sym:'\\sigma_X = \\sqrt{\\sigma_X^2}' },
   { en:['linear combination','linear combinations'], ar:'تركيبة خطية', sym:'aX + b' },
-  { en:['fair game'], ar:'لعبة عادلة', sym:'E(X) = 0' }
+  { en:['fair game'], ar:'لعبة عادلة', sym:'E(X) = 0' },
+  /* ---- Lecture 7 · Discrete Distributions + Section 8 ---- */
+  { en:['Bernoulli process','Bernoulli trials','Bernoulli trial','Bernoulli distribution'], ar:'عملية برنولي / توزيع برنولي', sym:'p^x q^{1-x}' },
+  { en:['binomial distribution','binomial random variable','binomial'], ar:'التوزيع ذو الحدين', sym:'\\binom{n}{x}p^x q^{n-x}' },
+  { en:['Poisson distribution','Poisson random variable','Poisson'], ar:'توزيع بواسون', sym:'\\frac{e^{-\\lambda}\\lambda^x}{x!}' },
+  { en:['Poisson process'], ar:'عملية بواسون', sym:'\\frac{e^{-\\lambda t}(\\lambda t)^x}{x!}' },
+  { en:['success'], ar:'نجاح', sym:'p' },
+  { en:['failure'], ar:'فشل', sym:'q = 1 - p' },
+  { en:['rate','average rate'], ar:'معدل الحدوث', sym:'\\lambda' }
 ] };

@@ -34,8 +34,10 @@ window.COURSE = {
       files: { slides: ["1MaAHNVUsNFNfHbF0dkskAx0Juuq5o4I5", "Slides"], tutorial: ["15XA2PcuvrqItotQtmuH3Bp2bxB4Exz5_", "Section 7 · Expectation, variance, SD"] },
       topics: [ ["t-mean", "Mean of a random variable: E(X) & E(g(X))"], ["t-var", "Variance & standard deviation"],
                 ["t-lin", "Linear combinations of random variables"], ["t-tutorial", "Section 7 · step by step"] ] },
-    { n: 7, title: "Some Discrete Probability Distributions", ch: "Ch. 5",
-      files: { slides: ["1F9yTQyJzUClbfCcNCy9gew7yQmVXFmHj", "Slides"], tutorial: ["1_jKDQ4zhGINlp_GYk8HzaNWeTylqHemn", "Section 8 · Discrete distributions"] } },
+    { n: 7, title: "Some Discrete Probability Distributions", ch: "Ch. 5", page: "ps/lecture-07/",
+      files: { slides: ["1F9yTQyJzUClbfCcNCy9gew7yQmVXFmHj", "Slides"], tutorial: ["1_jKDQ4zhGINlp_GYk8HzaNWeTylqHemn", "Section 8 · Discrete distributions"] },
+      topics: [ ["t-bern", "Bernoulli process & distribution"], ["t-binom", "Binomial distribution"],
+                ["t-pois", "Poisson distribution & process"], ["t-tutorial", "Section 8 · step by step"] ] },
     { n: 8, title: "Normal Distribution", ch: "Ch. 6", files: { slides: ["1HLRXBqWkVod1R3TjiPY-5nlQSrqEMXxS", "Slides"] } },
     { n: 9, title: "Uniform Distribution", ch: "Ch. 6", files: { slides: ["1VND9SF5xrnY-IkkUexXI3reC0M2Lwphs", "Slides"] } },
     { n: 10, title: "Joint Probability Distributions", ch: "Ch. 3", files: { slides: ["1myngPvl54upFOWULRjhbBypt7OLOmXGQ", "Slides"] } }
