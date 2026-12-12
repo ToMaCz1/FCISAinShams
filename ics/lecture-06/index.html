@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intro to Computer Science · Lecture 6 · Introduction to C++ — FCIS Study Hub</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="../../assets/course.css">
+<style>.topic,.topic .in,.tq,.tq-h>div,.qa>div,.key>div{min-width:0;max-width:100%}.topic pre{overflow-x:auto;max-width:100%;box-sizing:border-box}.topic p code,.topic li code{white-space:normal;word-break:break-word}@media(max-width:560px){.key{flex-direction:column;align-items:flex-start}}</style>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../course.js"></script>
+<script defer src="../glossary.js"></script>
+<script defer src="tutorial-data.js"></script>
+<script defer src="../../assets/mathbasics.js"></script>
+<script defer src="../../assets/labs.js"></script>
+<script defer src="../../assets/lesson.js"></script>
+<script defer src="../../assets/course.js"></script>
+<script defer src="../../assets/glossary-ui.js"></script>
+<script defer src="../../assets/difficulty.js"></script>
+<script defer src="../../assets/thinkcard.js"></script>
+<script defer src="../../assets/practice.js"></script>
+</head>
+<body data-lecture="6">
+
+<header class="top">
+  <a class="brand" href="../../" style="text-decoration:none">FCIS <b>/</b> Study Hub</a>
+  <div class="crumbs">Year 1 · <span>Intro to Computer Science</span> · Lecture 6</div>
+  <div class="ctools" style="margin-left:auto;display:flex;gap:8px"></div>
+</header>
+
+<div class="cwrap">
+<nav class="cside" aria-label="Course"></nav>
+
+<main class="cmain">
+
+  <div class="lhead">
+    <div><div class="kicker">Lecture 6 · C++</div><h1>Introduction to C++</h1></div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="notes-intro"><h2>Key notes</h2><span>From the Lecture 6 slides and the doctor’s notes · 4 topics + step by step</span></div>
+
+  <!-- 1 ─────────────────────────────── -->
+  <section class="topic" id="t-env">
+    <h2><span class="tn">01</span>C++ environment &amp; build phases</h2>
+    <span class="src">Slides 3–7</span>
+    <ul class="pts">
+      <li><b>Syntax:</b> the vocabulary and rules of a programming language. <b>Source code (<code>.cpp</code>):</b> instructions written in a high-level language. <b>IDE:</b> Integrated Development Environment (e.g. Visual Studio.Net).</li>
+      <li><b>C++ history (slide 5):</b> developed by Bjarne Stroustrup at Bell Labs (1983–1985) as an extension of C adding object-oriented programming.</li>
+      <li><b>Six phases (slide 6):</b> Edit → Preprocess → Compile → Link → Load → Execute.</li>
+    </ul>
+
+    <div data-anim="cppBuild" data-title="From source code to a running program" data-what="Watch your file change from .cpp to .obj to .exe, then run."></div>
+
+    <div class="qc" data-title="Topic 1">
+      <div class="qc-q"><p>What does the <b>compiler</b> produce from <code>main.cpp</code>?</p><ol>
+        <li data-why="The .exe comes later, after linking (slide 7).">An executable file (.exe)</li>
+        <li data-ok data-why="The compiler translates the source program into object code (slide 7).">Object code (.obj)</li>
+        <li data-why="Source code is what you write yourself (slide 7).">Source code</li>
+      </ol></div>
+    </div>
+  </section>
+
+  <!-- 2 ─────────────────────────────── -->
+  <section class="topic" id="t-hello">
+    <h2><span class="tn">02</span>Anatomy of a C++ program &amp; escape characters</h2>
+    <span class="src">Slides 8–18</span>
+
+<pre><code>// Hello world                  ← single-line comment (ignored by compiler)
+#include &lt;iostream&gt;             // preprocessor directive: loads I/O library
+using namespace std;            // avoids writing std:: before cout, cin, endl
+
+int main()                      // execution ALWAYS starts at main()
+{
+  cout &lt;&lt; "hello world" &lt;&lt; endl; // every statement ends with a semicolon ;
+  return 0;                     // 0 signals successful completion
+}</code></pre>
+
+    <ul class="pts">
+      <li><b>Comments (slide 9):</b> single-line <code>// ...</code> or multi-line <code>/* ... */</code>. Completely ignored by the compiler (not translated into <code>.obj</code>).</li>
+      <li><b><code>using namespace std;</code> (slide 10):</b> without it, you must write <code>std::cout</code>, <code>std::cin</code>, and <code>std::endl</code>.</li>
+      <li><b>Free-format language (slide 14):</b> blank lines are ignored, multiple statements can sit on one line separated by <code>;</code>, or one statement can span lines (but clean indentation is strongly recommended).</li>
+    </ul>
+
+    <div class="tablewrap"><table class="cmp">
+      <tr><th>Escape sequence</th><th>Effect (Slides 15–18)</th><th>Escape sequence</th><th>Effect</th></tr>
+      <tr><td><code>\n</code></td><td>New line (like <code>endl</code>)</td><td><code>\'</code></td><td>Single quote <code>'</code></td></tr>
+      <tr><td><code>\t</code></td><td>Horizontal tab</td><td><code>\"</code></td><td>Double quote <code>"</code></td></tr>
+      <tr><td><code>\b</code></td><td>Backspace (moves back 1 char)</td><td><code>\\</code></td><td>Literal backslash <code>\</code></td></tr>
+      <tr><td><code>\r</code></td><td>Carriage return</td><td></td><td></td></tr>
+    </table></div>
+
+    <ul class="pts">
+      <li><b><code>main()</code> (slide 11):</b> every program has one. Execution starts there and its code sits inside <code>{ }</code>. The slide also shows <code>void main()</code>, which needs no <code>return</code>.</li>
+    </ul>
+    <div class="note rev" data-kind="Possible error in source" data-where="Slide 11">The slide offers <code>void main()</code> as another way. Standard C++ requires <code>int main()</code>, so only some compilers accept it.</div>
+
+    <div class="tip">Forgot the <code>;</code>? Every command ends with one (slide 12).</div>
+
+    <div class="qc" data-title="Topic 2">
+      <div class="qc-q"><p>What does <code>cout &lt;&lt; "Welcome\nto\n\nC++!\n";</code> print (slide 18)?</p><ol>
+        <li data-why="Every \n starts a new line."><code>Welcome to C++!</code> on one line</li>
+        <li data-ok data-why="The two \n in a row leave one empty line."><code>Welcome</code>, <code>to</code>, an empty line, then <code>C++!</code></li>
+        <li data-why="The backslash marks a special character, so it is not printed (slide 15).">The text with the \n characters visible</li>
+      </ol></div>
+    </div>
+  </section>
+
+  <!-- 3 ─────────────────────────────── -->
+  <section class="topic" id="t-vars">
+    <h2><span class="tn">03</span>Variables, data types, identifiers &amp; scope</h2>
+    <span class="src">Slides 20–32</span>
+    <p class="lead">A <b>variable</b> is a named location in RAM storing a value. Every variable has an <b>identifier (name)</b>, <b>type</b>, <b>size (bytes)</b>, and <b>value</b>. Uninitialized variables hold a random <b>garbage value</b> (Notes Slide 24).</p>
+
+    <div class="tablewrap"><table class="cmp">
+      <tr><th>Type</th><th>Keyword</th><th>Size</th><th>Examples &amp; Notes (Slide 22)</th></tr>
+      <tr><td>Boolean</td><td><code>bool</code></td><td>1 byte</td><td><code>true</code> / <code>false</code> (1 / 0)</td></tr>
+      <tr><td>Character</td><td><code>char</code></td><td>1 byte</td><td><code>'c'</code>, <code>'7'</code>, <code>'Z'</code> (1 char or 0–255)</td></tr>
+      <tr><td>Integer</td><td><code>int</code></td><td>4 bytes</td><td><code>1234</code>, <code>0</code>, <code>-7</code></td></tr>
+      <tr><td>Floating point</td><td><code>float</code></td><td>4 bytes</td><td><code>23.1</code> (~7 decimal digits precision)</td></tr>
+      <tr><td>Double floating point</td><td><code>double</code></td><td>8 bytes</td><td><code>23.1</code> (~15 decimal digits — 2× precision of <code>float</code>)</td></tr>
+    </table></div>
+
+    <div class="qa">
+      <div><h4>Identifier naming rules (slides 27–29)</h4>
+        • Only letters, digits, and underscore <code>_</code>.<br>
+        • <b>Must start</b> with a letter or <code>_</code> (never a digit!).<br>
+        • No spaces, punctuation, or symbols (<code>@</code>, <code>-</code>, <code>$</code>, <code>'</code>).<br>
+        • Cannot be a C++ <b>keyword</b> (e.g. <code>int</code>, <code>while</code>, <code>for</code>).<br>
+        • <b>Case-sensitive:</b> <code>RESULT</code>, <code>Result</code>, and <code>result</code> are three different variables!
+      </div>
+      <div><h4>Declaration &amp; Scope (slides 24–26, 31–32)</h4>
+        • Must declare a variable <b>before</b> using it (its scope starts at its declaration line).<br>
+        • Each variable can only be declared <b>once</b>.<br>
+        • Same type on one line: <code>int a, b, c;</code> ✓<br>
+        • Different types need separate statements: <code>int a; double b;</code> (NOT <code>int a, double b;</code> ✗).
+      </div>
+    </div>
+
+    <div class="lab" data-lab="sorter" data-num="1" data-title="Valid vs. Invalid identifiers & C++ data types" data-what="Sort each card into the right box (slides 22 and 30)." data-opts='{"presets":[{"label":"Valid vs Invalid Identifiers (Slide 30)","how":"Decide whether each name is a valid or invalid C++ identifier.","bins":["Valid identifier","Invalid identifier"],"items":[["sumX2",0],["Hourly_rate",0],["Gross Pay",1],["4grade",1],["_myVariable",0],["while",1],["Net-salary",1],["numStudents",0],["name@",1],["Final_grade_90",0]]},{"label":"Basic C++ Data Types (Slide 22)","how":"Match each literal value to its best C++ data type.","bins":["bool (1 B)","char (1 B)","int (4 B)","double (8 B)"],"items":[["true",0],["\u0027Z\u0027",1],["-7",2],["23.14159265",3],["false",0],["\u00277\u0027",1],["1234",2],["17.0",3]]}]}'></div>
+
+    <div class="qc" data-title="Topic 3">
+      <div class="qc-q"><p><code>int Result = 5;</code> then <code>cout &lt;&lt; result;</code>. What happens?</p><ol>
+        <li data-why="C++ is case sensitive: result is not Result (slide 29).">It prints 5</li>
+        <li data-ok data-why="Result and result are two different identifiers (slide 29).">Error: <code>result</code> was never declared</li>
+      </ol></div>
+      <div class="qc-q"><p><code>sum = x + y;</code> comes one line <b>before</b> <code>int sum;</code>. What happens?</p><ol>
+        <li data-ok data-why="A variable’s scope starts where it is declared (slide 32).">Error: <code>sum</code> is undeclared at that line</li>
+        <li data-why="You must declare before you use (slides 31–32).">It works, because sum is declared later</li>
+      </ol></div>
+    </div>
+  </section>
+
+  <!-- 4 ─────────────────────────────── -->
+  <section class="topic" id="t-ops">
+    <h2><span class="tn">04</span>Arithmetic, precedence, cin &amp; compound assignment</h2>
+    <span class="src">Slides 33–39</span>
+
+    <div class="qa">
+      <div><h4>Integer vs. Mixed division &amp; Modulus (slide 33)</h4>
+        • <code>7 / 5</code> → <span class="ans"><code>1</code></span> (both <code>int</code> → decimal part truncated!)<br>
+        • <code>7.0 / 5.0</code> or <code>7.0 / 5</code> → <span class="ans"><code>1.4</code></span> (at least one <code>double</code>)<br>
+        • <code>7 % 5</code> → <span class="ans"><code>2</code></span> (remainder of integer division)
+      </div>
+      <div><h4>Operator precedence (slide 34)</h4>
+        1. <code>()</code> — innermost first, then left to right.<br>
+        2. <code>*</code>, <code>/</code>, <code>%</code> — left to right.<br>
+        3. <code>+</code>, <code>-</code> — left to right.<br>
+        4. <code>=</code> — RHS evaluated first, stored into LHS variable.
+      </div>
+    </div>
+
+    <ul class="pts">
+      <li><b>Assignment <code>=</code> (slide 35):</b> the right side is worked out, then stored in the variable on the left, e.g. <code>m = m + 30;</code></li>
+    </ul>
+
+    <div class="key"><span class="tag">CIN RULE</span><div><code>cin &gt;&gt; var_name;</code> must ALWAYS be followed by a <b>variable</b> (never a constant or string like <code>cin &gt;&gt; 10;</code> ✗ or <code>cin &gt;&gt; "Hello";</code> ✗ — Notes Slide 36).</div></div>
+
+    <div class="tablewrap"><table class="cmp">
+      <tr><th>Compound operator (Slide 39)</th><th>Equivalent to</th><th>Example ($x=6, y=3$)</th></tr>
+      <tr><td><code>x += y</code></td><td><code>x = x + y</code></td><td><code>x</code> becomes <b>9</b></td></tr>
+      <tr><td><code>x -= y</code></td><td><code>x = x - y</code></td><td><code>x</code> becomes <b>3</b></td></tr>
+      <tr><td><code>x *= y</code></td><td><code>x = x * y</code></td><td><code>x</code> becomes <b>18</b></td></tr>
+      <tr><td><code>x /= y</code></td><td><code>x = x / y</code></td><td><code>x</code> becomes <b>2</b></td></tr>
+      <tr><td><code>x %= y</code></td><td><code>x = x % y</code></td><td><code>x</code> becomes <b>0</b></td></tr>
+      <tr><td><code>x *= y + z</code></td><td><code>x = x * (y + z)</code></td><td>RHS is parenthesized!</td></tr>
+    </table></div>
+
+    <div class="tip">Integer division cuts the decimals, it never rounds. Write <code>7.0</code> to keep them (slide 33).</div>
+
+    <div class="qc" data-title="Topic 4">
+      <div class="qc-q"><p>What does <code>7 / 5</code> give in C++?</p><ol>
+        <li data-why="Both numbers are int, so the decimal part is cut off (slide 33).">1.4</li>
+        <li data-ok data-why="Integer division truncates the decimals (slide 33).">1</li>
+        <li data-why="2 is the remainder, 7 % 5 (slide 33).">2</li>
+      </ol></div>
+      <div class="qc-q"><p>Which line is correct?</p><ol>
+        <li data-why="cin must be followed by a variable (slide 36)."><code>cin &gt;&gt; 10;</code></li>
+        <li data-ok data-why="The typed value is stored in the variable num (slide 36)."><code>cin &gt;&gt; num;</code></li>
+        <li data-why="A text is not a variable (slide 36)."><code>cin &gt;&gt; "Hello";</code></li>
+      </ol></div>
+    </div>
+  </section>
+
+  <!-- 5 ─────────────────────────────── -->
+  <section class="topic" id="t-tutorial">
+    <h2><span class="tn">05</span>Slide exercises · step by step</h2>
+    <span class="src">Slides 33–39</span>
+    <p>Lecture 6 has no sheet in the Drive, so these come from the slide examples.</p>
+
+    <div class="tq">
+      <div class="tq-h"><span class="tq-n">Q1</span><div><p>Evaluate <code>7 / 5</code>, <code>7.0 / 5</code> and <code>7 % 5</code> (slide 33).</p>
+        <details class="sol"><summary>Solution</summary><ol class="steps">
+          <li>Check the types in <code>7 / 5</code>: both are <code>int</code>, so this is integer division.</li>
+          <li>7 ÷ 5 = 1.4, and integer division cuts off the .4, so <code>7 / 5</code> = <span class="ans">1</span>.</li>
+          <li>In <code>7.0 / 5</code>, one number is <code>double</code>, so the decimals are kept: <span class="ans">1.4</span>.</li>
+          <li><code>%</code> asks for the remainder: 5 fits into 7 once, and 7 − 5 = 2.</li>
+          <li>So <code>7 % 5</code> = <span class="ans">2</span>.</li>
+        </ol></details>
+      </div></div>
+    </div>
+    <div class="tq">
+      <div class="tq-h"><span class="tq-n">Q2</span><div><p>In what order does C++ do <code>z = p * r % q + w / x - y;</code> (slide 34)?</p>
+        <details class="sol"><summary>Solution</summary><ol class="steps">
+          <li>There are no brackets, so start with <code>*</code>, <code>/</code> and <code>%</code>, from left to right.</li>
+          <li><b>1st:</b> <code>p * r</code>, the leftmost of that group.</li>
+          <li><b>2nd:</b> <code>% q</code>, the next one to the right.</li>
+          <li><b>3rd:</b> <code>w / x</code>, still the strong group, so it comes before any <code>+</code>.</li>
+          <li><b>4th:</b> the <code>+</code>, because <code>+</code> and <code>-</code> also go left to right.</li>
+          <li><b>5th:</b> <code>- y</code>.</li>
+          <li><b>6th:</b> <code>=</code> stores the result in <code>z</code>.</li>
+        </ol></details>
+      </div></div>
+    </div>
+    <div class="tq">
+      <div class="tq-h"><span class="tq-n">Q3</span><div><p>If <code>x = 6</code>, <code>y = 3</code> and <code>z = 2</code>, what is <code>x</code> after <code>x *= y + z;</code> (slide 39)?</p>
+        <details class="sol"><summary>Solution</summary><ol class="steps">
+          <li>Rewrite it in the long form: <code>x = x * (y + z)</code>. The whole right side gets brackets.</li>
+          <li>Do the bracket first: 3 + 2 = 5.</li>
+          <li>Multiply the old <code>x</code> by it: 6 × 5 = 30.</li>
+          <li>Store it in <code>x</code>: the new value is <span class="ans">30</span>.</li>
+        </ol></details>
+      </div></div>
+    </div>
+    <div class="tq">
+      <div class="tq-h"><span class="tq-n">Q4</span><div><p>The slide program reads two integers and adds them. What appears for the inputs 45 and 72 (slides 37–38)?</p>
+        <details class="sol"><summary>Solution</summary><ol class="steps">
+          <li><code>int integer1, integer2, sum;</code> makes three boxes in memory, because we declare before we use.</li>
+          <li><code>cout</code> prints <code>Enter first integer</code>, so the user knows what to type.</li>
+          <li><code>cin &gt;&gt; integer1;</code> stores 45.</li>
+          <li>The same two lines again: <code>cin &gt;&gt; integer2;</code> stores 72.</li>
+          <li><code>sum = integer1 + integer2;</code> works out the right side first: 45 + 72 = 117.</li>
+          <li><code>cout &lt;&lt; "Sum is " &lt;&lt; sum &lt;&lt; endl;</code> prints the text in quotes, then the <b>value</b> of <code>sum</code>.</li>
+          <li>The last line on screen is <span class="ans">Sum is 117</span>.</li>
+        </ol></details>
+      </div></div>
+    </div>
+
+    <div class="note rev" data-kind="Answer missing steps" data-where="Q1–Q4">There is no answer sheet for Lecture 6. The steps were written for this page from slides 33–39.</div>
+    <p class="rule-note">Slide 40 (midterm notes): Lectures 1–3 · 45 minutes · 15 marks: MCQ on Lecture 1 (5) and number-system problems (10) · no scientific calculator.</p>
+  </section>
+
+</main>
+</div>
+
+</body>
+</html>

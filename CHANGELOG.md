@@ -8,6 +8,16 @@ Every change is explained here (newest first), so everyone knows what happened.
 
 **What to check:** open Calculus 1 Lecture 4, Section 4, and open any Solution.
 
+## `main` · Intro to CS · Lecture 6 (Introduction to C++) (2026-12-12)
+**Why:** Adds Lecture 6 of Intro to Computer Science covering the C++ build pipeline, program structure, escape sequences, data types, identifier rules, scope, arithmetic/precedence, `cin`, and compound assignment.
+- **New page `ics/lecture-06/index.html` + `tutorial-data.js`**: 4 topics + slide exercises Q1–Q4 step by step, a quick check per topic, 2 `Solve it with me` cards, 4 `Your turn` generators (integer division/modulus, precedence, compound assignment, input/output), and 10 Arabic glossary terms.
+- **New showreel animation `Anim.cppBuild`** (Topic 01): animates Slides 6–7's build pipeline (`.cpp` → `.obj` → `.exe` → RAM/CPU).
+- **Hands-on practical `PRACTICAL 1` (`Lab.sorter`)** (Topic 03): 2-preset sorter for Slide 30's Valid vs. Invalid Identifiers and Slide 22's Basic C++ Data Types.
+
+**What to check:** https://fcis-ultimate.github.io/ics/lecture-06/ — watch `Anim.cppBuild`, sort identifiers & types in Practical 1, try `Your turn`, and check 375 px mobile layout.
+
+**Checked against the slides (Claude):** added slides 35, 37–38 and 40, the quality standard for solutions (now rule 10 in `skills/fcis-lesson`), and one review note on `void main()` (slide 11). There is no sheet or answer key for this lecture. Lab 5 is not included.
+
 ## `main` · Intro to CS · Lecture 5 (Problem Solving · Part 2 · Loops) + Sheet 2 Part B (2026-12-12)
 **Why:** Adds Lecture 5 of Intro to Computer Science covering repetition structures (counter vs. sentinel, `WHILE`, `DO–WHILE`, `FOR`, infinite-loop traps, loop selection) and Sheet 2 Part B (Q5–Q7).
 - **New page `ics/lecture-05/index.html` + `tutorial-data.js`**: 5 topics, 2 `Solve it with me` cards, 3 `Your turn` generators (sentinel squares, minimum of $n$, odd product), and 8 Arabic glossary terms.

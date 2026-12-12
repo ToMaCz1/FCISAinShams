@@ -49,5 +49,16 @@ window.GLOSSARY = { terms: [
   { en:['increment'], ar:'زيادة قيمة العداد (عادة +1)' },
   { en:['decrement'], ar:'إنقاص قيمة العداد (عادة −1)' },
   { en:['infinite loop'], ar:'حلقة لا نهائية (شرطها يظل صحيحاً للأبد)' },
-  { en:['accumulator'], ar:'متغير تجميعي (مثل sum يبدأ بـ 0 أو product يبدأ بـ 1)' }
+  { en:['accumulator'], ar:'متغير تجميعي (مثل sum يبدأ بـ 0 أو product يبدأ بـ 1)' },
+  /* ---- Lecture 6 · Introduction to C++ ---- */
+  { en:['syntax'], ar:'قواعد كتابة اللغة البرمجية' },
+  { en:['compiler'], ar:'المُترجِم (يحول الكود المصدري إلى لغة الآلة)' },
+  { en:['linker'], ar:'الرابط (يدمج ملف الكائن مع المكتبات لإنتاج ملف تنفيذي)' },
+  { en:['identifier','identifiers'], ar:'مُعرِّف (اسم المتغير)' },
+  { en:['declaration','declare'], ar:'تعريف المتغير (تحديد نوعه واسمه قبل استخدامه)' },
+  { en:['initialization','initialize'], ar:'إعطاء قيمة ابتدائية للمتغير' },
+  { en:['scope'], ar:'نطاق المتغير (الجزء من البرنامج الذي يمكن استخدامه فيه)' },
+  { en:['escape sequence','escape character'], ar:'رمز هروب يبدأ بـ \\ مثل \\n للسطر الجديد' },
+  { en:['precedence'], ar:'أولوية تنفيذ العمليات الحسابية' },
+  { en:['modulus'], ar:'عامل باقي القسمة (%)' }
 ]};

@@ -56,6 +56,11 @@ Read this skill, then the subject skill (`skills/fcis-<subject>/SKILL.md`). The 
    - **Quick checks:** about one per topic (`<div class="qc">`, 1–3 multiple-choice questions, AGENTS.md §4). Instant feedback, and every wrong option gets a one-line `data-why`. Questions come **only from the lecture's own content** (its examples, its own "your turn" slides, its rules). A slide that is already an MCQ makes a perfect quick check.
    - **Tips:** short tip boxes where they help (0–2 per topic): a common mistake to avoid, or how to remember a rule. From the lecture/tutorial → `<div class="tip">`; your own idea → `<div class="tip ai">` (amber, labelled AI).
    - Keep it light: short bullets, space between blocks, examples folded in "＋" boxes, no walls of text. Animations should be clear and inviting.
+10. **Quality standard (reference: `calc1/lecture-04/`, Section 4).**
+   - Solutions: **one small step per line, with the reason** for that step, inside `<details class="sol"><summary>Solution</summary><ol class="steps">`.
+   - **1–2 tips** per lecture.
+   - **One short sentence** above each animation and practical (`data-what`).
+   - Put the step-by-step section in `id="t-tutorial"`, so the difficulty filter finds it.
 
 ## 4. Build
 1. **Course data:** add the lecture to `<subject-folder>/course.js`, with title, chapter, `page`, `files` (video, slides, tutorial, answers, bank, bankAns, each as `[driveId, label]`) and `topics` (`[sectionId, title]`). Label recordings from other years with their year, e.g. "Recording (2025)".

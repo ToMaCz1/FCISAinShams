@@ -5726,7 +5726,71 @@
     el.addEventListener('input', draw); addEventListener('resize', draw); draw();
   };
 
-  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, permVsComb:290, additiveRule:290, condShrink:270, pmfToCdf:290, balanceMean:280, binomialFormula:280, zStandardize:290, memorylessExp:290, marginalSum:280, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, chainPeel:310, mvtParallel:310, concavityInflect:310, lhopitalZoom:310, frictionBars:310, binaryDivision:290, twosCompFlip:290, flowchartTrace:310, loopTrace:300, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
+  /* ---------- cppBuild (ICS Lecture 6): Slides 6–7 C++ build pipeline (.cpp → .obj → .exe → RAM/CPU) ---------- */
+  Anim.cppBuild = function(cv){
+    const BOXES = [
+      { top: '1. Edit', sub: 'main.cpp', note: 'Source code' },
+      { top: '2. Compile', sub: 'main.obj', note: 'Object code' },
+      { top: '3. Link', sub: 'app.exe', note: '+ Libraries' },
+      { top: '4. Run', sub: 'RAM → CPU', note: 'main() runs' }
+    ];
+    const CAP = [
+      '1. Edit: programmer writes high-level source code (.cpp); comments are ignored',
+      '2. Preprocess & Compile: #include loads headers, compiler checks syntax and produces machine-code (.obj)',
+      '3. Link: linker combines your (.obj) with pre-existing library code (iostream) to create an executable (.exe)',
+      '4. Load & Execute: loader copies (.exe) into RAM and the CPU runs instructions starting at main()'
+    ];
+    const SEG = [
+      { k:'s0', d:3.2, i:0 }, { k:'s1', d:3.6, i:1 }, { k:'s2', d:3.6, i:2 }, { k:'s3', d:4.0, i:3 }, { k:'fade', d:0.6 }
+    ];
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0);
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg, u] = findSeg(SEG, t), idx = SEG.indexOf(seg), narrow = w < 560;
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      g.globalAlpha = seg.k === 'fade' ? 1 - u : 1;
+
+      const cur = Math.min(idx, 3);
+      if (narrow){
+        // 2x2 grid on narrow phones so text never clips
+        const bw = (w - 42) / 2, bh = 74, gx = 14, gy = 22, x0 = 14, y0 = 64;
+        BOXES.forEach((b, i) => {
+          const col = i % 2, row = Math.floor(i / 2);
+          const bx = x0 + col * (bw + gx), by = y0 + row * (bh + gy);
+          const on = i <= cur, act = i === cur;
+          g.fillStyle = act ? 'rgba(231,119,111,.16)' : on ? '#1D242D' : '#181E26';
+          g.strokeStyle = act ? C.red : on ? C.ink : '#37414F';
+          g.lineWidth = act ? 2 : 1.2;
+          g.fillRect(bx, by, bw, bh); g.strokeRect(bx, by, bw, bh);
+          txt(g, b.top, bx + bw / 2, by + 22, act ? C.red : C.muted, 11, 'center', true, MONO);
+          txt(g, b.sub, bx + bw / 2, by + 44, act ? C.red : C.ink, 13, 'center', true, MONO);
+          txt(g, b.note, bx + bw / 2, by + 62, C.muted, 10, 'center', false, MONO);
+        });
+      } else {
+        const gap = 28, pad = 34, bw = (w - 2 * pad - 3 * gap) / 4, bh = 104, by = h * 0.36;
+        BOXES.forEach((b, i) => {
+          const bx = pad + i * (bw + gap), on = i <= cur, act = i === cur;
+          if (i > 0){
+            g.strokeStyle = on ? C.ink : '#37414F'; g.lineWidth = 2;
+            g.beginPath(); g.moveTo(bx - gap + 4, by + bh / 2); g.lineTo(bx - 6, by + bh / 2); g.stroke();
+            g.fillStyle = on ? C.ink : '#37414F';
+            g.beginPath(); g.moveTo(bx - 4, by + bh / 2); g.lineTo(bx - 12, by + bh / 2 - 5); g.lineTo(bx - 12, by + bh / 2 + 5); g.closePath(); g.fill();
+          }
+          g.fillStyle = act ? 'rgba(231,119,111,.16)' : on ? '#1D242D' : '#181E26';
+          g.strokeStyle = act ? C.red : on ? C.ink : '#37414F';
+          g.lineWidth = act ? 2.2 : 1.3;
+          g.fillRect(bx, by, bw, bh); g.strokeRect(bx, by, bw, bh);
+          txt(g, b.top, bx + bw / 2, by + 26, act ? C.red : C.muted, 12, 'center', true, MONO);
+          txt(g, b.sub, bx + bw / 2, by + 58, act ? C.red : C.ink, 16, 'center', true, MONO);
+          txt(g, b.note, bx + bw / 2, by + 84, C.muted, 11, 'center', false, MONO);
+        });
+      }
+      g.globalAlpha = 1;
+      frame(g, w, h, 'c++ build flow', seg.i != null ? `0${seg.i + 1} / 04` : '', t / TOTAL, '');
+      if (seg.i != null) keyCard(g, w, CAP[seg.i], 20, 44);
+    };
+  };
+
+  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, permVsComb:290, additiveRule:290, condShrink:270, pmfToCdf:290, balanceMean:280, binomialFormula:280, zStandardize:290, memorylessExp:290, marginalSum:280, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, chainPeel:310, mvtParallel:310, concavityInflect:310, lhopitalZoom:310, frictionBars:310, binaryDivision:290, twosCompFlip:290, flowchartTrace:310, loopTrace:300, cppBuild:290, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
   Anim.mount = function(box, name, opts, extra){
     const hd = document.createElement('div'); hd.className = 'anim-head';
     hd.innerHTML = (box.dataset.title ? '<b>' + box.dataset.title + '</b>' : '') + (box.dataset.what ? '<span>' + box.dataset.what + '</span>' : '');
