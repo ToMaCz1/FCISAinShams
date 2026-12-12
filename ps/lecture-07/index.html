@@ -71,16 +71,21 @@
   <section class="topic" id="t-binom">
     <h2><span class="tn">02</span>Binomial distribution</h2>
     <span class="src">Slides 12–32 · Section 8 p. 4</span>
-    <ul class="pts">
-      <li>The <b>binomial random variable</b> $X$ counts the total number of successes in $n$ independent Bernoulli trials, written $b(x; n, p)$ (slides 13–14).</li>
-    </ul>
-    <div class="eqs">
-      <div class="eq"><b>Binomial PMF</b>$$P(X = x) = b(x; n, p) = \binom{n}{x} p^x q^{n-x}$$</div>
-      <div class="eq"><b>Mean, variance &amp; SD ($x = 0, \dots, n$)</b>$$\mu = np, \quad \sigma^2 = npq, \quad \sigma = \sqrt{npq}$$</div>
+    <div class="pair">
+      <div>
+        <ul class="pts">
+          <li>The <b>binomial random variable</b> $X$ counts the total number of successes in $n$ independent Bernoulli trials, written $b(x; n, p)$ (slides 13–14).</li>
+        </ul>
+        <div class="eqs">
+          <div class="eq"><b>Binomial PMF</b>$$P(X = x) = b(x; n, p) = \binom{n}{x} p^x q^{n-x}$$</div>
+          <div class="eq"><b>Mean, variance &amp; SD ($x = 0, \dots, n$)</b>$$\mu = np, \quad \sigma^2 = npq, \quad \sigma = \sqrt{npq}$$</div>
+        </div>
+        <ul class="pts">
+          <li><b>Complement shortcut:</b> for "at least 1", use $P(X \ge 1) = 1 - P(X = 0) = 1 - q^n$. For "at most $k$" when $k$ is close to $n$, flip to $1 - P(X &gt; k)$ (slide 22, Section 8 p. 4–5).</li>
+        </ul>
+      </div>
+      <figure><div data-anim="binomialFormula" data-title="Why C(n, x) multiplies pˣ qⁿ⁻ˣ (Slide 16)" data-what="In 4 shock tests (p = 3/4), one pattern S S F F has probability (3/4)²(1/4)² = 9/256. Watch all C(4, 2) = 6 patterns appear and multiply to 0.2109."></div><figcaption>6 equally likely patterns × (9/256) = 27/128</figcaption></figure>
     </div>
-    <ul class="pts">
-      <li><b>Complement shortcut:</b> for "at least 1", use $P(X \ge 1) = 1 - P(X = 0) = 1 - q^n$. For "at most $k$" when $k$ is close to $n$, flip to $1 - P(X &gt; k)$ (slide 22, Section 8 p. 4–5).</li>
-    </ul>
 
     <details class="ex"><summary><span class="ex-n">Slide 16</span>Shock test ($p = 3/4$, $n = 4$) — exactly 2 survive</summary><div class="ex-body">
       $$P(X = 2) = \binom{4}{2}\left(\frac{3}{4}\right)^2\left(\frac{1}{4}\right)^2 = 6 \cdot \frac{9}{256} = \frac{27}{128} \approx 0.2109$$
@@ -122,7 +127,7 @@
       <li><b>Key check:</b> always match the time unit of $\lambda$ and $t$ before computing $\lambda t$ (e.g., $4/\text{hr}$ for $30\text{ min} \implies t = \frac{1}{2}\text{ hr} \implies \lambda t = 2$, slide 51).</li>
     </ul>
 
-    <div class="lab" data-lab="discreteDist" data-title="Binomial &amp; Poisson Explorer" data-what="Switch between B(n, p) and Poisson(λ), drag sliders, and watch the PMF bars, mean μ, and P(X = k) update live"></div>
+    <div class="lab" data-lab="discreteDist" data-num="1" data-title="Binomial &amp; Poisson Explorer" data-what="Switch between B(n, p) and Poisson(λ), drag sliders, and watch the PMF bars, mean μ, and P(X = k) update live." data-predict="For Binomial(n = 10, p = 0.5), which k has the tallest bar?" data-reveal="k = μ = np = 5 (right at the center, with P(X = 5) = 0.2461)."></div>
 
     <details class="ex"><summary><span class="ex-n">Slide 37–38</span>Computer repair beeps ($\lambda = 2/\text{hr}$) — (a) $X=3$, (b) $X \ge 2$</summary><div class="ex-body">
       <p><b>(a)</b> $P(X = 3) = \dfrac{e^{-2} 2^3}{3!} = 0.1804$ (slides round to $0.18$).</p>

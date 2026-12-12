@@ -2,6 +2,13 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · P&S Lecture 7 · Live animation backfill (2026-12-12)
+**Why:** Adds `Anim.binomialFormula` to P&S Lecture 7 alongside its existing `Lab.discreteDist` practical.
+- **New showreel animation `Anim.binomialFormula`** (Topic 02): animates Slide 16's shock test ($n=4, p=3/4, x=2$) building all $\binom{4}{2} = 6$ patterns of weight $9/256$ to reach $27/128 \approx 0.2109$.
+- Upgraded `Lab.discreteDist` with `PRACTICAL 1` numbering and a `Predict first` / `Reveal` prompt.
+
+**What to check:** https://fcis-ultimate.github.io/ps/lecture-07/ — watch `Anim.binomialFormula` in Topic 2 and check 375 px mobile layout.
+
 ## `main` · P&S Lecture 6 · Live animation & practical backfill (2026-12-12)
 **Why:** Adds `Anim.balanceMean` and `Lab.linearShiftVar` to P&S Lecture 6 (Mathematical Expectation).
 - **New showreel animation `Anim.balanceMean`** (Topic 01): animates Slides 5–7's 2-coin-toss balance beam ($p = 0.5 \to 0.25 \to 0.75$) showing $\mu = E(X)$ as the fulcrum.

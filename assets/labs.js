@@ -4646,6 +4646,48 @@
     el.addEventListener('input', draw); addEventListener('resize', draw); draw();
   };
 
+  /* ---------- binomialFormula (P&S Lecture 7): Slide 16 shock test n=4, p=3/4, x=2 → C(4,2) p² q² ---------- */
+  Anim.binomialFormula = function(cv, o){
+    const PATS = ['S S F F', 'S F S F', 'S F F S', 'F S S F', 'F S F S', 'F F S S'];
+    const CAP = [
+      'One pattern with 2 successes (S) and 2 failures (F): P(S S F F) = (3/4)² (1/4)² = 9 / 256',
+      'There are C(4, 2) = 6 different patterns that place 2 successes among 4 trials — all equally likely!',
+      'Add all 6 patterns: P(X = 2) = 6 × (9 / 256) = 27 / 128 ≈ 0.2109 (Slide 16)'
+    ];
+    const SEG = [
+      { k: 'one', d: 1.0 }, { k: 'stop', d: 3.6, i: 0 },
+      { k: 'six', d: 1.4 }, { k: 'stop', d: 3.8, i: 1 },
+      { k: 'sum', d: 1.0 }, { k: 'stop', d: 4.2, i: 2 },
+      { k: 'fade', d: 0.7 }
+    ];
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0);
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg, u] = findSeg(SEG, t), idx = SEG.indexOf(seg), narrow = w < 560;
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      g.globalAlpha = seg.k === 'fade' ? 1 - u : 1;
+
+      const shown = idx <= 1 ? 1 : idx === 2 ? Math.max(1, Math.ceil(6 * ease(u))) : 6;
+      const bw = narrow ? 128 : 156, bh = 30, gx = narrow ? 14 : 26, gy = 12;
+      const cols = 2, startX = w / 2 - (cols * bw + gx) / 2, startY = 64;
+      for (let i = 0; i < shown; i++){
+        const c = i % cols, r = Math.floor(i / cols);
+        const x = startX + c * (bw + gx), y = startY + r * (bh + gy);
+        g.fillStyle = idx >= 4 ? 'rgba(231,119,111,.14)' : '#1D242D';
+        g.strokeStyle = idx >= 4 ? C.red : (i === 0 ? C.ink : '#4B5766'); g.lineWidth = idx >= 4 || i === 0 ? 1.8 : 1.3;
+        g.fillRect(x, y, bw, bh); g.strokeRect(x, y, bw, bh);
+        txt(g, PATS[i], x + bw / 2, y + 19, idx >= 4 ? C.red : C.ink, narrow ? 12 : 14, 'center', true, MONO);
+      }
+
+      const eqStr = idx <= 1 ? '1 pattern = (3/4)² (1/4)² = 9/256' : idx <= 3 ? 'C(4, 2) = 6 patterns × (9/256)' : 'P(X = 2) = 6 × 9/256 = 0.2109';
+      txt(g, eqStr, w / 2, h - 40, idx >= 4 ? C.red : C.ink, narrow ? 12 : 15, 'center', true, MONO);
+
+      g.globalAlpha = 1;
+      const stops = SEG.filter(s => s.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, narrow ? 'binomial PMF' : 'binomial PMF · why C(n, x) appears', si >= 0 ? `0${si + 1} / 0${stops.length}` : '', t / TOTAL, '');
+      if (seg.k === 'stop') keyCard(g, w, CAP[seg.i]);
+    };
+  };
+
   /* ---------- functionMachine: each input gets exactly one output ---------- */
   Anim.functionMachine = function(cv, o){
     const IN = {m2:{v:'−2', o:0, out:'4', oo:0}, p2:{v:'2', o:1, out:'4', oo:0}, p3:{v:'3', o:2, out:'9', oo:1}}, GI = 3;
@@ -5017,7 +5059,7 @@
     };
   };
 
-  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, permVsComb:290, additiveRule:290, condShrink:270, pmfToCdf:290, balanceMean:280, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, chainPeel:310, mvtParallel:310, concavityInflect:310, lhopitalZoom:310, frictionBars:310, binaryDivision:290, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
+  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, permVsComb:290, additiveRule:290, condShrink:270, pmfToCdf:290, balanceMean:280, binomialFormula:280, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, chainPeel:310, mvtParallel:310, concavityInflect:310, lhopitalZoom:310, frictionBars:310, binaryDivision:290, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
   Anim.mount = function(box, name, opts, extra){
     const hd = document.createElement('div'); hd.className = 'anim-head';
     hd.innerHTML = (box.dataset.title ? '<b>' + box.dataset.title + '</b>' : '') + (box.dataset.what ? '<span>' + box.dataset.what + '</span>' : '');
