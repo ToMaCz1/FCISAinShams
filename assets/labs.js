@@ -4397,6 +4397,61 @@
     };
   };
 
+  /* ---------- condShrink (P&S Lecture 4): Slide 9 — knowing E happened shrinks S (900) down to E (600) ---------- */
+  Anim.condShrink = function(cv, o){
+    const CAP = [
+      'Start with the full sample space S = 900 people: 600 Employed (E), 300 Unemployed (E′)',
+      'Given E occurred: the 300 Unemployed fade away — our new denominator shrinks to 600!',
+      'Inside those 600 Employed, 460 are Male (M ∩ E) → P(M | E) = 460 / 600 ≈ 0.767'
+    ];
+    const SEG = [
+      { k: 'all',  d: 0.9 }, { k: 'stop', d: 3.4, i: 0 },
+      { k: 'drop', d: 1.4 }, { k: 'stop', d: 3.6, i: 1 },
+      { k: 'pick', d: 1.2 }, { k: 'stop', d: 4.2, i: 2 },
+      { k: 'fade', d: 0.7 }
+    ];
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0);
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg, u] = findSeg(SEG, t), idx = SEG.indexOf(seg), narrow = w < 560;
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      g.globalAlpha = seg.k === 'fade' ? 1 - u : 1;
+
+      const pad = narrow ? 22 : 46, bw = w - 2 * pad, bh = 74, by = h * 0.44 - bh / 2;
+      const wE = bw * (600 / 900), wU = bw - wE, wME = bw * (460 / 900);
+      const dropP = idx < 2 ? 0 : idx === 2 ? ease(u) : 1;
+      const pickP = idx < 4 ? 0 : idx === 4 ? ease(u) : 1;
+
+      // Unemployed block (fades out)
+      g.save(); g.globalAlpha *= (1 - 0.85 * dropP);
+      g.fillStyle = '#1D242D'; g.strokeStyle = '#596574'; g.lineWidth = 1.6;
+      g.fillRect(pad + wE, by, wU, bh); g.strokeRect(pad + wE, by, wU, bh);
+      txt(g, 'E′ (300)', pad + wE + wU / 2, by + bh / 2 + 5, C.muted, narrow ? 11 : 13, 'center', false, MONO);
+      g.restore();
+
+      // Employed block (new universe = 600)
+      g.fillStyle = 'rgba(196,205,215,.12)'; g.strokeStyle = C.ink; g.lineWidth = 2.2;
+      g.fillRect(pad, by, wE, bh); g.strokeRect(pad, by, wE, bh);
+      // M ∩ E slice inside E (460)
+      if (pickP > 0){
+        g.save(); g.fillStyle = `rgba(231,119,111,${0.28 * pickP})`; g.strokeStyle = C.red; g.lineWidth = 2.4;
+        g.fillRect(pad, by, wME, bh); g.strokeRect(pad, by, wME, bh); g.restore();
+        txt(g, 'M ∩ E (460)', pad + wME / 2, by + bh / 2 + 5, C.red, narrow ? 11 : 14, 'center', true, MONO);
+        txt(g, '140', pad + wME + (wE - wME) / 2, by + bh / 2 + 5, C.muted, 11, 'center', false, MONO);
+      } else {
+        txt(g, 'Employed E (600)', pad + wE / 2, by + bh / 2 + 5, C.ink, narrow ? 12 : 14, 'center', true, MONO);
+      }
+
+      // bottom formula
+      const bot = idx <= 1 ? 'Full universe: S = 900' : idx <= 3 ? 'Shrunk universe: E = 600' : 'P(M | E) = 460 / 600 = 0.767';
+      txt(g, bot, w / 2, by + bh + 38, idx >= 4 ? C.red : C.ink, narrow ? 13 : 16, 'center', true, MONO);
+
+      g.globalAlpha = 1;
+      const stops = SEG.filter(s => s.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, narrow ? 'P(M | E)' : 'conditional probability', si >= 0 ? `0${si + 1} / 0${stops.length}` : '', t / TOTAL, '');
+      if (seg.k === 'stop') keyCard(g, w, CAP[seg.i]);
+    };
+  };
+
   /* ---------- functionMachine: each input gets exactly one output ---------- */
   Anim.functionMachine = function(cv, o){
     const IN = {m2:{v:'−2', o:0, out:'4', oo:0}, p2:{v:'2', o:1, out:'4', oo:0}, p3:{v:'3', o:2, out:'9', oo:1}}, GI = 3;
@@ -4768,7 +4823,7 @@
     };
   };
 
-  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, permVsComb:290, additiveRule:290, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, chainPeel:310, mvtParallel:310, concavityInflect:310, lhopitalZoom:310, frictionBars:310, binaryDivision:290, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
+  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, permVsComb:290, additiveRule:290, condShrink:270, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, chainPeel:310, mvtParallel:310, concavityInflect:310, lhopitalZoom:310, frictionBars:310, binaryDivision:290, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
   Anim.mount = function(box, name, opts, extra){
     const hd = document.createElement('div'); hd.className = 'anim-head';
     hd.innerHTML = (box.dataset.title ? '<b>' + box.dataset.title + '</b>' : '') + (box.dataset.what ? '<span>' + box.dataset.what + '</span>' : '');

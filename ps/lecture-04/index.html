@@ -47,13 +47,18 @@
   <section class="topic" id="t-cond">
     <h2><span class="tn">01</span>Conditional probability &amp; independence</h2>
     <span class="src">Slides 3–13</span>
-    <ul class="pts">
-      <li><b>Conditional probability $P(B \mid A)$</b> is the probability that $B$ occurs <b>given that $A$ has already occurred</b> (slide 7). Knowing $A$ happened shrinks the sample space to $A$.</li>
-      <li><b>Independence test</b> (slides 4, 8): $A$ and $B$ are independent iff $P(A \cap B) = P(A)\,P(B)$, which is the same as $P(B \mid A) = P(B)$ (knowing $A$ doesn't change $B$'s chance).</li>
-    </ul>
-    <div class="eqrow">
-      <div class="eq"><div class="lbl">Conditional probability (slide 7)</div>$$P(B \mid A) = \frac{P(A \cap B)}{P(A)}, \qquad P(A) \neq 0$$</div>
-      <div class="eq"><div class="lbl">Independent events (slides 4, 8)</div>$$P(A \cap B) = P(A)\,P(B) \iff P(B \mid A) = P(B)$$</div>
+    <div class="pair">
+      <div>
+        <ul class="pts">
+          <li><b>Conditional probability $P(B \mid A)$</b> is the probability that $B$ occurs <b>given that $A$ has already occurred</b> (slide 7). Knowing $A$ happened shrinks the sample space to $A$.</li>
+          <li><b>Independence test</b> (slides 4, 8): $A$ and $B$ are independent iff $P(A \cap B) = P(A)\,P(B)$, which is the same as $P(B \mid A) = P(B)$ (knowing $A$ doesn't change $B$'s chance).</li>
+        </ul>
+        <div class="eqrow">
+          <div class="eq"><div class="lbl">Conditional probability (slide 7)</div>$$P(B \mid A) = \frac{P(A \cap B)}{P(A)}, \qquad P(A) \neq 0$$</div>
+          <div class="eq"><div class="lbl">Independent events (slides 4, 8)</div>$$P(A \cap B) = P(A)\,P(B) \iff P(B \mid A) = P(B)$$</div>
+        </div>
+      </div>
+      <figure><div data-anim="condShrink" data-title="How knowing E shrinks the sample space (Slide 9)" data-what="Watch the 300 unemployed fade away when E (Employed) is given, shrinking the denominator from 900 to 600 so P(M | E) = 460 / 600."></div><figcaption>white = given event E (new denominator) · red = overlap M ∩ E</figcaption></figure>
     </div>
     <details class="more"><summary>Slides 5, 9–13: fire engine, employment table, flights (a–d) &amp; cloth defects</summary><div class="in">
       <ol class="steps">

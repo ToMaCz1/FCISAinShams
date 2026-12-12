@@ -2,6 +2,12 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · P&S Lecture 4 · Live animation backfill (2026-12-12)
+**Why:** Adds `Anim.condShrink` to P&S Lecture 4 alongside its existing `Lab.bayesTree` practical.
+- **New showreel animation `Anim.condShrink`** (Topic 01): animates Slide 9's employment table ($900 \to 600$ Employed, $460$ Male) to show why $P(M \mid E) = 460/600$.
+
+**What to check:** https://fcis-ultimate.github.io/ps/lecture-04/ — watch `Anim.condShrink` in Topic 1 and check 375 px mobile layout.
+
 ## `main` · P&S Lecture 3 · Live animation backfill (2026-12-12)
 **Why:** Adds `Anim.additiveRule` to P&S Lecture 3 alongside its existing `Lab.vennDie` practical.
 - **New showreel animation `Anim.additiveRule`** (Topic 02): animates Slide 31–32's job-offer Venn diagram ($P(A)=0.8, P(B)=0.6, P(A\cap B)=0.5$) showing why $0.8 + 0.6$ double-counts the overlap and must subtract $0.5$ once.
