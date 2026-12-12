@@ -20,5 +20,14 @@ window.GLOSSARY = { terms: [
   { en:['remainder','remainders'], ar:'باقي القسمة' },
   { en:['ASCII'], ar:'جدول ترميز الحروف القياسي (7 بت / 8 بت)' },
   { en:['pixel','pixels'], ar:'بكسل (أصغر نقطة في الصورة الرقمية)' },
-  { en:['color depth','RGB'], ar:'عمق الألوان (أحمر وأخضر وأزرق · 24 بت)' }
+  { en:['color depth','RGB'], ar:'عمق الألوان (أحمر وأخضر وأزرق · 24 بت)' },
+  /* ---- Lecture 3 · Data Representation (Part 2) ---- */
+  { en:['carry','carries'], ar:'الباقي المرحّل للخانة التالية' },
+  { en:['signed','signed number','signed numbers'], ar:'أرقام بإشارة (موجبة وسالبة)' },
+  { en:['unsigned'], ar:'أرقام بدون إشارة (موجبة فقط)' },
+  { en:['sign bit'], ar:'بت الإشارة (0 موجب · 1 سالب)' },
+  { en:['magnitude'], ar:'القيمة المطلقة (المقدار)' },
+  { en:['sign-magnitude'], ar:'تمثيل الإشارة والمقدار' },
+  { en:["1's complement"], ar:'المتمم الأول (قلب كل البتات)' },
+  { en:["2's complement"], ar:'المتمم الثاني (التمثيل القياسي للأعداد السالبة)' }
 ]};

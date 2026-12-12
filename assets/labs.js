@@ -5371,7 +5371,157 @@
     };
   };
 
-  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, permVsComb:290, additiveRule:290, condShrink:270, pmfToCdf:290, balanceMean:280, binomialFormula:280, zStandardize:290, memorylessExp:290, marginalSum:280, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, chainPeel:310, mvtParallel:310, concavityInflect:310, lhopitalZoom:310, frictionBars:310, binaryDivision:290, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
+  /* ---------- twosCompFlip (ICS Lecture 3): Slide 11 fast 2's complement rule on +6 = 0110 → −6 = 1010 ---------- */
+  Anim.twosCompFlip = function(cv){
+    const IN = ['0','1','1','0'], OUT = ['1','0','1','0'], W = ['−8','4','2','1'];
+    const CAP = [
+      'Start with +6 in 4-bit binary: (0110)₂',
+      'Scan right to left: keep bits up to and including the first 1 (bits 10 stay unchanged)',
+      'Flip every bit to the left of the first 1: 1 → 0 and 0 → 1',
+      'Result: (1010)₂ = −8 + 2 = (−6)₁₀ — check with 2\'s complement weights!'
+    ];
+    const SEG = [
+      { k:'s0', d:2.8, i:0 }, { k:'s1', d:3.8, i:1 }, { k:'s2', d:3.8, i:2 }, { k:'s3', d:4.2, i:3 }, { k:'fade', d:0.6 }
+    ];
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0);
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg, u] = findSeg(SEG, t), idx = SEG.indexOf(seg), narrow = w < 560;
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      g.globalAlpha = seg.k === 'fade' ? 1 - u : 1;
+      const bw = Math.min(narrow ? 56 : 74, (w - 80) / 4.8), gap = narrow ? 10 : 16;
+      const totW = 4 * bw + 3 * gap, x0 = (w - totW) / 2, topY = h * 0.27, botY = h * 0.62, bh = narrow ? 48 : 56;
+      const cxOf = i => x0 + i * (bw + gap) + bw / 2;
+
+      txt(g, '+6  (input)', x0 - (narrow ? 0 : 12), topY - 12, C.muted, narrow ? 10 : 11, narrow ? 'left' : 'right', false, MONO);
+      for (let i = 0; i < 4; i++){
+        const bx = x0 + i * (bw + gap);
+        const isKeep = i >= 2, isFlip = i < 2;
+        const hlKeep = idx >= 1 && isKeep, hlFlip = idx >= 2 && isFlip;
+        g.fillStyle = hlFlip ? 'rgba(231,119,111,.15)' : hlKeep ? 'rgba(196,205,215,.12)' : '#1D242D';
+        g.strokeStyle = hlFlip ? C.red : hlKeep ? C.ink : '#455060'; g.lineWidth = hlFlip || hlKeep ? 2 : 1.4;
+        g.fillRect(bx, topY, bw, bh); g.strokeRect(bx, topY, bw, bh);
+        txt(g, IN[i], cxOf(i), topY + bh * 0.66, hlFlip ? C.red : C.ink, narrow ? 20 : 24, 'center', true, MONO);
+      }
+
+      if (idx >= 1){
+        const scanDone = idx > 1 ? 1 : ease(Math.min(1, u * 1.4));
+        const sx1 = cxOf(3) + bw * 0.35, sx2 = cxOf(2) - bw * 0.35;
+        const sx = sx1 + (sx2 - sx1) * scanDone;
+        g.strokeStyle = C.ink; g.lineWidth = 2;
+        g.beginPath(); g.moveTo(sx1, topY - 10); g.lineTo(sx, topY - 10); g.stroke();
+        txt(g, 'keep up to first 1', (cxOf(2) + cxOf(3)) / 2, topY + bh + 16, C.ink, narrow ? 10 : 11, 'center', true, MONO);
+      }
+      if (idx >= 2){
+        txt(g, 'flip 0 ↔ 1', (cxOf(0) + cxOf(1)) / 2, topY + bh + 16, C.red, narrow ? 10 : 11, 'center', true, MONO);
+      }
+
+      if (idx >= 1){
+        const showFlip = idx >= 2 ? (idx > 2 ? 1 : ease(Math.min(1, u * 1.5))) : 0;
+        const showKeep = idx > 1 ? 1 : ease(Math.min(1, u * 1.5));
+        txt(g, '−6  (2\'s comp)', x0 - (narrow ? 0 : 12), botY - 12, C.red, narrow ? 10 : 11, narrow ? 'left' : 'right', false, MONO);
+        for (let i = 0; i < 4; i++){
+          const al = i >= 2 ? showKeep : showFlip;
+          if (al <= 0.02) continue;
+          const bx = x0 + i * (bw + gap), flipped = i < 2;
+          g.save(); g.globalAlpha *= al;
+          g.fillStyle = flipped ? 'rgba(231,119,111,.18)' : '#1D242D';
+          g.strokeStyle = flipped ? C.red : C.ink; g.lineWidth = 2;
+          g.fillRect(bx, botY, bw, bh); g.strokeRect(bx, botY, bw, bh);
+          txt(g, OUT[i], cxOf(i), botY + bh * 0.66, flipped ? C.red : C.ink, narrow ? 20 : 24, 'center', true, MONO);
+          if (idx >= 3) txt(g, W[i], cxOf(i), botY + bh + 18, i === 0 ? C.red : C.muted, narrow ? 11 : 12, 'center', i === 0, MONO);
+          g.restore();
+        }
+      }
+      if (idx >= 3){
+        txt(g, '−8(1) + 4(0) + 2(1) + 1(0) = −6', w / 2, h - 18, C.ink, narrow ? 12 : 14, 'center', true, MONO);
+      }
+      g.globalAlpha = 1;
+      frame(g, w, h, '2s complement', seg.i != null ? `0${seg.i + 1} / 04` : '', t / TOTAL, '');
+      if (seg.i != null) keyCard(g, w, CAP[seg.i], 20, 44);
+    };
+  };
+
+  /* ---------- twosCompSub (ICS Lecture 3): 5-bit A − B via A + 2's comp(B) ---------- */
+  Lab.twosCompSub = function(el){
+    const PRESETS = [
+      { label: '5 − 3 (Slide 16)', a: 5, b: 3 },
+      { label: '11 − 5 (Slide 17)', a: 11, b: 5 },
+      { label: '5 − 9 (Slide 18)', a: 5, b: 9 },
+      { label: '12 − 5 (Sheet 1)', a: 12, b: 5 }
+    ];
+    const q = shell(el, `<div class="choices">${PRESETS.map((p, i) => `<button class="ghost" type="button" data-p="${i}">${p.label}</button>`).join('')}</div>
+      <canvas width="900" height="270" data-minh="230"></canvas>
+      <div class="ctrls">${slider('a', 'A (decimal)', 0, 15, 1, 11)}${slider('b', 'B (decimal)', 0, 15, 1, 5)}</div>
+      <div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>`);
+    const cv = q('canvas'), sa = q('[data-k=a]'), sb = q('[data-k=b]');
+    const toBin5 = n => (n & 31).toString(2).padStart(5, '0');
+    el.querySelectorAll('[data-p]').forEach(btn => btn.onclick = () => {
+      const p = PRESETS[+btn.dataset.p]; sa.value = p.a; sb.value = p.b; draw();
+    });
+    function draw(){
+      const A = +sa.value, B = +sb.value;
+      q('[data-o=a]').textContent = A; q('[data-o=b]').textContent = B;
+      el.querySelectorAll('[data-p]').forEach(btn => {
+        const p = PRESETS[+btn.dataset.p]; btn.classList.toggle('on', p.a === A && p.b === B);
+      });
+      const bA = toBin5(A), bB = toBin5(B), tcB = toBin5((32 - B) & 31);
+      const sum = A + ((32 - B) & 31);
+      const hasCarry = B === 0 ? true : sum >= 32;
+      const res5 = toBin5(sum & 31);
+      const diff = A - B;
+
+      const [g, w, h] = fit(cv), narrow = w < 560;
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      const step = narrow ? Math.min(28, (w - 130) / 5) : 44;
+      const rightX = narrow ? w * 0.72 : w * 0.56;
+      const xBit = col => rightX - col * step; // col 0 = LSB, col 5 = extra carry
+      const y1 = 58, y2 = 104, yBar = 122, y3 = 160, yW = 192;
+
+      txt(g, narrow ? 'A' : 'A =', xBit(5) - (narrow ? 16 : 24), y1, C.muted, narrow ? 11 : 14, 'right', false, MONO);
+      txt(g, narrow ? '+2\'s' : '+ 2\'s(B) =', xBit(5) - (narrow ? 16 : 24), y2, C.muted, narrow ? 11 : 14, 'right', false, MONO);
+      for (let i = 0; i < 5; i++){
+        const col = 4 - i;
+        txt(g, bA[i], xBit(col), y1, C.ink, narrow ? 18 : 24, 'center', true, MONO);
+        txt(g, tcB[i], xBit(col), y2, C.ink, narrow ? 18 : 24, 'center', true, MONO);
+      }
+      g.strokeStyle = C.soft; g.lineWidth = 2;
+      g.beginPath(); g.moveTo(xBit(5) - 14, yBar); g.lineTo(xBit(0) + 18, yBar); g.stroke();
+
+      if (hasCarry && B !== 0){
+        const cx = xBit(5);
+        g.strokeStyle = C.red; g.lineWidth = 1.6;
+        g.strokeRect(cx - 12, y3 - 20, 24, 26);
+        txt(g, '1', cx, y3, C.red, narrow ? 18 : 24, 'center', true, MONO);
+        g.beginPath(); g.moveTo(cx - 10, y3 + 5); g.lineTo(cx + 10, y3 - 18); g.stroke();
+        txt(g, 'drop', cx, yW, C.red, 10, 'center', true, MONO);
+      }
+      const W = ['−16','8','4','2','1'];
+      for (let i = 0; i < 5; i++){
+        const col = 4 - i;
+        txt(g, res5[i], xBit(col), y3, diff < 0 ? C.red : C.ink, narrow ? 18 : 24, 'center', true, MONO);
+        txt(g, W[i], xBit(col), yW, i === 0 && diff < 0 ? C.red : C.muted, narrow ? 10 : 11, 'center', i === 0 && diff < 0, MONO);
+      }
+      const rx = rightX + (narrow ? 18 : 42);
+      txt(g, `(${A})`, rx, y1, C.muted, narrow ? 10 : 13, 'left', false, MONO);
+      txt(g, `(−${B})`, rx, y2, C.muted, narrow ? 10 : 13, 'left', false, MONO);
+      txt(g, `=${diff}`, rx, y3, diff < 0 ? C.red : C.ink, narrow ? 12 : 16, 'left', true, MONO);
+      txt(g, diff >= 0 ? 'extra carry → +ve' : 'no extra carry → −ve', w / 2, h - 18, diff < 0 ? C.red : C.ink, narrow ? 11 : 13, 'center', true, MONO);
+
+      q('.readout').innerHTML = `<div><b>A (5-bit)</b>(${bA})<sub>2</sub> = ${A}</div>`
+        + `<div><b>B (5-bit)</b>(${bB})<sub>2</sub> = ${B}</div>`
+        + `<div><b>2's comp(B)</b>(${tcB})<sub>2</sub></div>`
+        + `<div><b>extra carry?</b><span style="color:${diff < 0 ? C.red : C.ink}">${B === 0 ? 'B = 0 (trivial)' : hasCarry ? 'YES → discard 1' : 'NO → negative'}</span></div>`
+        + `<div><b>result</b>(${res5})<sub>2</sub> = ${diff}</div>`;
+      q('[data-verdict]').innerHTML = `<span class="tag">${diff >= 0 ? 'POSITIVE RESULT' : 'NEGATIVE RESULT'}</span><div>${
+        diff >= 0
+          ? `Sum has an extra 6th carry bit: discard it and read (${res5})<sub>2</sub> = (${diff})<sub>10</sub>.`
+          : `No extra carry bit (still 5 bits), so the answer is negative in 2's complement: (${res5})<sub>2</sub> = ${diff} using weights −16, 8, 4, 2, 1.`
+      }</div>`;
+    }
+    el.addEventListener('input', draw); addEventListener('resize', draw); draw();
+  };
+
+  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, permVsComb:290, additiveRule:290, condShrink:270, pmfToCdf:290, balanceMean:280, binomialFormula:280, zStandardize:290, memorylessExp:290, marginalSum:280, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, chainPeel:310, mvtParallel:310, concavityInflect:310, lhopitalZoom:310, frictionBars:310, binaryDivision:290, twosCompFlip:290, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
   Anim.mount = function(box, name, opts, extra){
     const hd = document.createElement('div'); hd.className = 'anim-head';
     hd.innerHTML = (box.dataset.title ? '<b>' + box.dataset.title + '</b>' : '') + (box.dataset.what ? '<span>' + box.dataset.what + '</span>' : '');

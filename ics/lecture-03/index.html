@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intro to Computer Science · Lecture 3 · Data Representation (Part 2) — FCIS Study Hub</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="../../assets/course.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../course.js"></script>
+<script defer src="../glossary.js"></script>
+<script defer src="tutorial-data.js"></script>
+<script defer src="../../assets/mathbasics.js"></script>
+<script defer src="../../assets/labs.js"></script>
+<script defer src="../../assets/lesson.js"></script>
+<script defer src="../../assets/course.js"></script>
+<script defer src="../../assets/glossary-ui.js"></script>
+<script defer src="../../assets/difficulty.js"></script>
+<script defer src="../../assets/thinkcard.js"></script>
+<script defer src="../../assets/practice.js"></script>
+</head>
+<body data-lecture="3">
+
+<header class="top">
+  <a class="brand" href="../../" style="text-decoration:none">FCIS <b>/</b> Study Hub</a>
+  <div class="crumbs">Year 1 · <span>Intro to Computer Science</span> · Lecture 3</div>
+  <div class="ctools" style="margin-left:auto;display:flex;gap:8px"></div>
+</header>
+
+<div class="cwrap">
+<nav class="cside" aria-label="Course"></nav>
+
+<main class="cmain">
+
+  <div class="lhead">
+    <div><div class="kicker">Lecture 3 · Numbering systems</div><h1>Data Representation · Part 2</h1></div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="notes-intro"><h2>Key notes</h2><span>Only from Lecture 3 slides, doctor's notes, and Sheet 1 (Q4–Q8) · 6 topics + step by step</span></div>
+
+  <!-- 1 ─────────────────────────────── -->
+  <section class="topic" id="t-binadd">
+    <h2><span class="tn">01</span>Binary addition</h2>
+    <span class="src">Slides 3–5 · Notes Slides 4–6</span>
+    <p class="lead">Binary addition works just like decimal addition (column by column from right to left), except carrying happens whenever a column reaches <b>2</b> instead of 10.</p>
+
+    <div class="tablewrap"><table class="cmp">
+      <tr><th>Addition</th><th>Binary result</th><th>Write</th><th>Carry to next column</th></tr>
+      <tr><td>$0 + 0$</td><td>$(0)_2$</td><td><b>0</b></td><td>0</td></tr>
+      <tr><td>$0 + 1$ or $1 + 0$</td><td>$(1)_2$</td><td><b>1</b></td><td>0</td></tr>
+      <tr><td>$1 + 1$</td><td>$(10)_2 = (2)_{10}$</td><td><b>0</b></td><td><b>1</b></td></tr>
+      <tr><td>$1 + 1 + 1$</td><td>$(11)_2 = (3)_{10}$</td><td><b>1</b></td><td><b>1</b></td></tr>
+    </table></div>
+
+    <div class="note fix" data-kind="Typo in doctor's notes" data-where="Notes Slide 5 · left column">In the handwritten derivation of $(3)_{10} = (11)_2$, the second division step is written as <code>1 / 2 = 1 r 1</code>. It should be <b><code>1 / 2 = 0 r 1</code></b>. The final result $(3)_{10} = (11)_2$ is still correct.</div>
+
+    <details class="more" open><summary>Slide examples + decimal double-check (slides 4–5)</summary><div class="in">
+      <p><b>Example 1 (no carry):</b></p>
+<pre><code>  1 0 1   (5)₁₀
++ 0 1 0   (2)₁₀
+-------
+  1 1 1   (7)₁₀</code></pre>
+      <p><b>Example 2 (with carries):</b></p>
+<pre><code>  1 1     ← carries
+  1 1 1   (7)₁₀
++ 1 1 0   (6)₁₀
+-------
+1 1 0 1   (13)₁₀</code></pre>
+      <p>Rightmost: $1+0=1$. Middle: $1+1=(10)_2$ → write <code>0</code>, carry <code>1</code>. Left: $1+1+1=(11)_2$ → write <code>1</code>, carry <code>1</code>.</p>
+    </div></details>
+  </section>
+
+  <!-- 2 ─────────────────────────────── -->
+  <section class="topic" id="t-hexadd">
+    <h2><span class="tn">02</span>Hexadecimal addition</h2>
+    <span class="src">Slides 6–7 · Notes Slides 7–10</span>
+    <ul class="pts">
+      <li>Add column by column from right to left in decimal (using $A=10, B=11, C=12, D=13, E=14, F=15$).</li>
+      <li>If the column sum is <b>$&lt; 16$</b>: write its hex digit directly (no carry).</li>
+      <li>If the column sum is <b>$\ge 16$</b> (for sums up to 30): <b>subtract 16</b>, write the result in hex, and <b>carry 1</b> to the next column. (Equivalently, divide by 16: remainder = digit, quotient = carry.)</li>
+    </ul>
+
+    <details class="more" open><summary>Slide examples (slides 6–7 &amp; Notes 9–10)</summary><div class="in">
+      <p><b>Example 1 (no carry):</b> $(584)_{16} + (719)_{16}$:</p>
+      <ul class="pts">
+        <li>Right: $4 + 9 = (13)_{10} = (D)_{16}$.</li>
+        <li>Middle: $8 + 1 = (9)_{10} = (9)_{16}$.</li>
+        <li>Left: $5 + 7 = (12)_{10} = (C)_{16}$.</li>
+        <li>Result: <span class="ans">$(C9D)_{16}$</span>.</li>
+      </ul>
+      <p style="margin-top:8px"><b>Example 2 (with carries):</b> $(58A)_{16} + (B49)_{16}$:</p>
+      <ul class="pts">
+        <li>Right: $A + 9 = 10 + 9 = 19 \ge 16 \implies 19 - 16 = 3$, carry <b>1</b>. (Notice $(19)_{10} = (13)_{16}$, read as "one-three", not thirteen!)</li>
+        <li>Middle: $8 + 4 + 1\text{ (carry)} = 13 = (D)_{16}$, carry 0.</li>
+        <li>Left: $5 + B = 5 + 11 = 16 \ge 16 \implies 16 - 16 = 0$, carry <b>1</b>.</li>
+        <li>Result: <span class="ans">$(10D3)_{16}$</span>.</li>
+      </ul>
+      <p style="margin-top:8px"><b>Doctor's quick drills (Notes Slide 10):</b> $(5)_{16} + (D)_{16} = 5 + 13 = 18 \implies 18 - 16 = 2$ carry $1 \Rightarrow$ <span class="ans">$(12)_{16}$</span>; and $(F)_{16} + (F)_{16} = 15 + 15 = 30 \implies 30 - 16 = 14\,(E)$ carry $1 \Rightarrow$ <span class="ans">$(1E)_{16}$</span>.</p>
+    </div></details>
+  </section>
+
+  <!-- 3 ─────────────────────────────── -->
+  <section class="topic" id="t-signmag">
+    <h2><span class="tn">03</span>Negative numbers: Sign-magnitude</h2>
+    <span class="src">Slides 8–9 · Notes Slides 11–14</span>
+    <ul class="pts">
+      <li>There are two standard formats for signed (positive &amp; negative) binary numbers: <b>A. Sign-magnitude</b> and <b>B. 2's complement</b>.</li>
+      <li>In <b>Sign-magnitude</b>, the leftmost bit (MSB) is the <b>sign bit</b> (<code>0</code> = positive, <code>1</code> = negative), and the remaining $n - 1$ bits give the <b>magnitude</b> (absolute value).</li>
+    </ul>
+
+    <div class="eq"><div class="lbl">Range in $n$-bit sign-magnitude (slide 9)</div>Largest positive: $+(2^{n-1} - 1)$ &nbsp;·&nbsp; Smallest negative: $-(2^{n-1} - 1)$</div>
+
+    <div class="tablewrap"><table class="cmp">
+      <tr><th>Decimal</th><th>4-bit Positive</th><th>4-bit Negative (Sign-magnitude)</th></tr>
+      <tr><td>1</td><td><code><b>0</b> 001</code></td><td><code><b>1</b> 001</code></td></tr>
+      <tr><td>3</td><td><code><b>0</b> 011</code></td><td><code><b>1</b> 011</code></td></tr>
+      <tr><td>4</td><td><code><b>0</b> 100</code></td><td><code><b>1</b> 100</code></td></tr>
+      <tr><td>5</td><td><code><b>0</b> 101</code></td><td><code><b>1</b> 101</code></td></tr>
+    </table></div>
+
+    <div class="key"><span class="tag">SIGNED VS UNSIGNED</span><div>Always check the question wording (Notes Slide 13)! In 4 bits, $(1111)_2$ is <span class="ans">$(-7)_{10}$</span> if <b>sign-magnitude</b> is stated, but <span class="ans">$(15)_{10}$</span> if <b>unsigned</b> (no format mentioned).</div></div>
+  </section>
+
+  <!-- 4 ─────────────────────────────── -->
+  <section class="topic" id="t-twos">
+    <h2><span class="tn">04</span>Negative numbers: 2's complement</h2>
+    <span class="src">Slides 10–13 · Notes Slides 15–19</span>
+    <ul class="pts">
+      <li><b>2's complement</b> is the most common method for representing signed integers in real computers. The MSB still indicates the sign (<code>0</code> = positive, <code>1</code> = negative).</li>
+    </ul>
+
+    <div data-anim="twosCompFlip" data-title="2's complement · fast right-to-left flip" data-what="Slide 11's rule on +6 = (0110)<sub>2</sub>: scan right to left, keep bits up to the first 1, then flip every bit to its left."></div>
+
+    <div class="qa">
+      <div><h4>How to find 2's complement (slide 11)</h4>
+        <b>Fast rule:</b> moving from <b>right to left</b>, keep every bit unchanged up to and including the <b>first <code>1</code></b>; then flip every bit after it (<code>0 ↔ 1</code>).<br>
+        • $-2$: start with $(0010)_2$ → keep <code>10</code>, flip <code>00</code> → <span class="ans">$(1110)_2$</span>.<br>
+        • $-6$: start with $(0110)_2$ → keep <code>10</code>, flip <code>01</code> → <span class="ans">$(1010)_2$</span>.<br>
+        <i>(Equivalent method: flip all bits to get 1's complement, then add 1.)</i>
+      </div>
+      <div><h4>Fast decimal conversion (slides 12–13)</h4>
+        In $n$-bit 2's complement, the leftmost bit has a <b>negative weight</b> $-2^{n-1}$, and all other bits keep positive weights $2^{n-2}, \dots, 4, 2, 1$:<br>
+        • 4-bit weights: <code>-8  4  2  1</code><br>
+        • 3-bit weights: <code>-4  2  1</code><br>
+        • $(1001)_2 = -8 + 1 =$ <span class="ans">$-7$</span> &nbsp;·&nbsp; $(0101)_2 = 4 + 1 =$ <span class="ans">$5$</span>.<br>
+        • $(101)_2 = -4 + 1 =$ <span class="ans">$-3$</span> &nbsp;·&nbsp; $(1011)_2 = -8 + 2 + 1 =$ <span class="ans">$-5$</span>.
+      </div>
+    </div>
+
+    <div class="tablewrap"><table class="cmp">
+      <tr><th>Decimal</th><th>4-bit (+ve)</th><th>4-bit (−ve) in 2's comp</th></tr>
+      <tr><td>1</td><td><code>0001</code></td><td><code>1111</code></td></tr>
+      <tr><td>2</td><td><code>0010</code></td><td><code>1110</code></td></tr>
+      <tr><td>3</td><td><code>0011</code></td><td><code>1101</code></td></tr>
+      <tr><td>4</td><td><code>0100</code></td><td><code>1100</code></td></tr>
+      <tr><td>5</td><td><code>0101</code></td><td><code>1011</code></td></tr>
+      <tr><td>6</td><td><code>0110</code></td><td><code>1010</code></td></tr>
+      <tr><td>7</td><td><code>0111</code></td><td><code>1001</code></td></tr>
+    </table></div>
+  </section>
+
+  <!-- 5 ─────────────────────────────── -->
+  <section class="topic" id="t-sub">
+    <h2><span class="tn">05</span>Binary subtraction using 2's complement</h2>
+    <span class="src">Slides 14–18 · Notes Slides 20–24</span>
+    <p class="lead">Instead of building separate subtraction hardware, computers turn $A - B$ into $A + (-B)$ using 2's complement.</p>
+
+    <div class="eq"><div class="lbl">Four rules (slide 14)</div>1. Make both numbers the <b>same bit length</b> (pad left with 0s). &nbsp;2. Keep the <b>first</b> number unchanged. &nbsp;3. Take the <b>2's complement</b> of the second number. &nbsp;4. <b>Add</b> the two numbers.</div>
+
+    <div class="qa">
+      <div><h4>Extra carry bit (length $n+1$)</h4><b>Neglect (discard) the carry</b> — the remaining $n$ bits are the <b>positive (+ve)</b> answer.</div>
+      <div><h4>No extra carry bit (length $n$)</h4>The answer is <b>negative (−ve)</b> in 2's complement. Read its decimal value using the $-2^{n-1}$ weight (or take 2's complement to get magnitude).</div>
+    </div>
+
+    <div class="lab" data-lab="twosCompSub" data-title="PRACTICAL 1 · 5-bit subtraction using 2's complement" data-what="Pick A and B (or a slide preset) to compute A − B as A + 2's comp(B) and see when an extra carry appears." data-predict="Before clicking 5 − 9, predict whether adding (00101)<sub>2</sub> + 2's comp of 9 produces an extra 6th carry bit." data-reveal="No extra carry! 5 + 23 = 28 = (11100)<sub>2</sub> stays in 5 bits, which immediately tells you the answer is negative: −16 + 8 + 4 = −4."></div>
+
+    <details class="more" open><summary>Slide examples: $5-3$, $11-5$, and $5-9$ (slides 16–18)</summary><div class="in">
+      <p><b>Example 1 (4-bit, positive result):</b> $(0101)_2 - (011)_2 \to (0101)_2 - (0011)_2$. 2's comp of <code>0011</code> is <code>1101</code>.</p>
+<pre style="overflow-x:auto"><code>  0 1 0 1   (5)
++ 1 1 0 1   (2's comp of 3)
+---------
+1 0 0 1 0   ← drop carry 1 → (0010)₂ = 2</code></pre>
+      <p><b>Example 2 (5-bit, positive result):</b> $(01011)_2 - (101)_2 \to (01011)_2 - (00101)_2$. 2's comp of <code>00101</code> is <code>11011</code>.</p>
+<pre style="overflow-x:auto"><code>  0 1 0 1 1   (11)
++ 1 1 0 1 1   (2's comp of 5)
+-----------
+1 0 0 1 1 0   ← drop carry 1 → (00110)₂ = 6</code></pre>
+      <p><b>Example 3 (5-bit, negative result):</b> $5 - 9 = (00101)_2 - (01001)_2$. 2's comp of <code>01001</code> is <code>10111</code>.</p>
+<pre style="overflow-x:auto"><code>  0 0 1 0 1   (5)
++ 1 0 1 1 1   (2's comp of 9)
+-----------
+  1 1 1 0 0   ← no carry (5 bits) → −ve</code></pre>
+      <p>Using 5-bit 2's complement weights (<code>-16, 8, 4, 2, 1</code>): $-16 + 8 + 4 =$ <span class="ans">$(-4)_{10}$</span>.</p>
+    </div></details>
+  </section>
+
+  <!-- 6 ─────────────────────────────── -->
+  <section class="topic" id="t-sheet1b">
+    <h2><span class="tn">06</span>Sheet 1 (Q4–Q8) · step by step</h2>
+    <span class="src">Sheet 1 · Signed numbers, addition &amp; subtraction</span>
+
+    <!-- Q4 -->
+    <div class="tq">
+      <div class="tq-h"><span class="tq-n">Q4</span><div>Suppose you are using 6 bits to represent signed binary numbers using <b>sign-magnitude</b>. What is the largest (positive) number that you can represent?</div></div>
+      <details class="more"><summary>Step-by-step solution</summary><div class="in">
+        <ul class="pts">
+          <li>Total bits $= 6$: 1 sign bit (<code>0</code> for positive) + 5 magnitude bits (all <code>1</code>s for largest).</li>
+          <li>Binary: <code>0 | 11111</code> $= (011111)_2$.</li>
+          <li>Magnitude $= 2^4 + 2^3 + 2^2 + 2^1 + 2^0 = 16 + 8 + 4 + 2 + 1 = 2^5 - 1 =$ <span class="ans">$31$</span>.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <!-- Q5 -->
+    <div class="tq">
+      <div class="tq-h"><span class="tq-n">Q5</span><div>What is the binary representation of the signed number $(-5)_{10}$ in the <b>sign-magnitude</b> format?</div></div>
+      <details class="more"><summary>Step-by-step solution</summary><div class="in">
+        <ul class="pts">
+          <li>Negative → sign bit $= 1$.</li>
+          <li>Magnitude $5 \to (101)_2$.</li>
+          <li>Combine: <code>1 | 101</code> $\Rightarrow$ <span class="ans">$(1101)_2$</span>.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <!-- Q6 -->
+    <div class="tq">
+      <div class="tq-h"><span class="tq-n">Q6</span><div>Given the signed binary number $(101101)_2$ represented in <b>sign-magnitude</b> format, what is its value in decimal?</div></div>
+      <details class="more"><summary>Step-by-step solution</summary><div class="in">
+        <ul class="pts">
+          <li>Leftmost sign bit $= 1 \implies$ negative.</li>
+          <li>Remaining 5 magnitude bits $= (01101)_2 = 0(16) + 1(8) + 1(4) + 0(2) + 1(1) = 13$.</li>
+          <li>Value: <span class="ans">$(-13)_{10}$</span>.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <!-- Q7 -->
+    <div class="tq">
+      <div class="tq-h"><span class="tq-n">Q7</span><div>Given the signed binary number $(10101)_2$ represented in <b>2's complement</b> format, what is its value in decimal?</div></div>
+      <details class="more"><summary>Step-by-step solution</summary><div class="in">
+        <p><b>Fast weight method:</b> 5-bit 2's complement weights are $-16, 8, 4, 2, 1$:</p>
+        <p>$$-16(1) + 8(0) + 4(1) + 2(0) + 1(1) = -16 + 4 + 1 = \mathbf{-11}$$</p>
+        <p><b>Alternative method (1's comp + 1):</b> MSB $= 1$ (negative). Flip bits: <code>01010</code>; add 1: <code>01011</code> $= 8 + 2 + 1 = 11 \implies$ <span class="ans">$(-11)_{10}$</span>.</p>
+      </div></details>
+    </div>
+
+    <!-- Q8a -->
+    <div class="tq">
+      <div class="tq-h"><span class="tq-n">Q8a</span><div><b>Binary addition:</b> calculate $(01010011)_2 + (00110110)_2$, $(1000111)_2 + (11001011)_2$, and $(1010101)_2 + (1101100)_2$.</div></div>
+      <details class="more"><summary>Step-by-step solution</summary><div class="in">
+        <p><b>1. $(01010011)_2 + (00110110)_2$:</b> $83 + 54 = 137 \Rightarrow$ <span class="ans">$(10001001)_2$</span>.</p>
+        <p><b>2. $(1000111)_2 + (11001011)_2$:</b> pad the 7-bit number to 8 bits: <code>01000111 + 11001011</code> ($71 + 203 = 274$) $\Rightarrow$ <span class="ans">$(100010010)_2$</span>.</p>
+        <p><b>3. $(1010101)_2 + (1101100)_2$:</b> $85 + 108 = 193 \Rightarrow$ <span class="ans">$(11000001)_2$</span>.</p>
+      </div></details>
+    </div>
+
+    <!-- Q8b -->
+    <div class="tq">
+      <div class="tq-h"><span class="tq-n">Q8b</span><div><b>Hexadecimal addition:</b> calculate $(3A45)_{16} + (2E71)_{16}$ and $(365)_{16} + (C4B)_{16}$.</div></div>
+      <details class="more"><summary>Step-by-step solution</summary><div class="in">
+        <p><b>1. $(3A45)_{16} + (2E71)_{16}$:</b></p>
+        <ul class="pts">
+          <li>$5 + 1 = 6$, &nbsp;$4 + 7 = 11\,(B)$, &nbsp;$A + E = 10 + 14 = 24 \implies 24 - 16 = 8$ carry $1$, &nbsp;$3 + 2 + 1 = 6$.</li>
+          <li>Result: <span class="ans">$(68B6)_{16}$</span>.</li>
+        </ul>
+        <p style="margin-top:8px"><b>2. $(365)_{16} + (C4B)_{16}$:</b></p>
+        <ul class="pts">
+          <li>$5 + B = 5 + 11 = 16 \implies 0$ carry $1$, &nbsp;$6 + 4 + 1 = 11\,(B)$, &nbsp;$3 + C = 3 + 12 = 15\,(F)$.</li>
+          <li>Result: <span class="ans">$(FB0)_{16}$</span>.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <!-- Q8c -->
+    <div class="tq">
+      <div class="tq-h"><span class="tq-n">Q8c</span><div><b>Binary subtraction using 2's complement:</b> solve $12 - 5$, $14 - 6$, and $(18)_{10} - (7)_{10}$ in binary, then convert each result back to decimal.</div></div>
+      <div class="note fix" data-kind="Typo in Sheet 1 answers" data-where="Sheet 1 answers p. 9 · 18 − 7">The official answer PDF correctly converts $(7)_{10} = (00111)_2$, then has a typo on the next line writing <code>2's complement of (00101)₂ = (11001)₂</code>. It meant <b><code>(00111)₂</code></b> (whose 2's complement is indeed <code>(11001)₂</code>). The addition and final answer $(01011)_2 = (11)_{10}$ are correct.</div>
+      <details class="more"><summary>Step-by-step solution</summary><div class="in">
+        <p><b>1. $12 - 5$ (4-bit):</b> $12 = (1100)_2$, $5 = (0101)_2$. 2's comp of <code>0101</code> is <code>1011</code>.</p>
+        <p><code>1100 + 1011 = 1 0111</code> → discard extra carry <code>1</code> $\Rightarrow$ <span class="ans">$(0111)_2 = (7)_{10}$</span>.</p>
+        <p style="margin-top:8px"><b>2. $14 - 6$ (4-bit):</b> $14 = (1110)_2$, $6 = (0110)_2$. 2's comp of <code>0110</code> is <code>1010</code>.</p>
+        <p><code>1110 + 1010 = 1 1000</code> → discard extra carry <code>1</code> $\Rightarrow$ <span class="ans">$(1000)_2 = (8)_{10}$</span>.</p>
+        <p style="margin-top:8px"><b>3. $18 - 7$ (5-bit):</b> $18 = (10010)_2$, $7 = (00111)_2$. 2's comp of <code>00111</code> is <code>11001</code>.</p>
+        <p><code>10010 + 11001 = 1 01011</code> → discard extra carry <code>1</code> $\Rightarrow$ <span class="ans">$(01011)_2 = (11)_{10}$</span>.</p>
+      </div></details>
+    </div>
+  </section>
+
+</main>
+</div>
+
+</body>
+</html>

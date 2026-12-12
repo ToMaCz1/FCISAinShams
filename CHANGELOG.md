@@ -2,6 +2,15 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · Intro to CS · Lecture 3 (Data Representation · Part 2) + Sheet 1 (Q4–Q8) (2026-12-12)
+**Why:** Adds Lecture 3 of Intro to Computer Science with full coverage of binary/hex addition, sign-magnitude, 2's complement, 2's complement subtraction, Sheet 1 Q4–Q8, live visuals, and 7 practice generators.
+- **New page `ics/lecture-03/index.html` + `tutorial-data.js`**: 6 topics, 2 `Solve it with me` cards, 7 `Your turn` generators (binary/hex addition, sign-magnitude, 2's complement, subtraction), and 2 source-typo notes (`Notes Slide 5` `1/2 = 1 r 1` → `0 r 1`; `Sheet 1 answers p. 9` `(00101)₂` → `(00111)₂`).
+- **New showreel animation `Anim.twosCompFlip`** (Topic 04): animates Slide 11's right-to-left 2's complement rule on $+6 = (0110)_2 \to -6 = (1010)_2$ with negative-weight verification.
+- **New hands-on practical `Lab.twosCompSub`** (Topic 05 · `PRACTICAL 1`): interactive 5-bit $A - B$ calculator using $A + \text{2's comp}(B)$, showing extra-carry discard for positive results vs. no-carry negative results.
+- **Updated `ics/glossary.js`, `ics/course.js`, `assets/catalog.js`**: added 8 Lecture 3 Arabic glossary terms and registered Lecture 3 in the course sidebar and catalog.
+
+**What to check:** https://fcis-ultimate.github.io/ics/lecture-03/ — watch `Anim.twosCompFlip`, test `Lab.twosCompSub` presets (`5 − 9`, `11 − 5`), try `Your turn`, and check 375 px mobile layout.
+
 ## `main` · P&S Lecture 10 · Live animation & practical backfill (2026-12-12)
 **Why:** Completes visual backfills across **all 10 P&S lectures (L1–L10)** — meaning Physics 1 (L1–L9), Calculus 1 (L1–L9), P&S (L1–L10), and Intro to CS (L1–L2) all meet the ≥1 animation + ≥1 practical requirement!
 - **New showreel animation `Anim.marginalSum`** (Topic 02): sums Slide 8–18's ballpoint pens joint table across rows for $g(x)$, down columns for $h(y)$, and tests independence at cell $(2, 2)$.
