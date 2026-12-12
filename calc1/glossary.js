@@ -42,5 +42,11 @@ window.GLOSSARY = { terms: [
   { en:['leading term'], ar:'الحد الرئيسي (أعلى أس)' },
   { en:['continuous','continuity'], ar:'مستمرة / الاستمرارية', sym:'\\lim_{x\\to a} f(x) = f(a)' },
   { en:['discontinuity','discontinuities'], ar:'انقطاع / عدم استمرارية' },
-  { en:['Intermediate Value Theorem','IVT'], ar:'نظرية القيمة المتوسطة' }
+  { en:['Intermediate Value Theorem','IVT'], ar:'نظرية القيمة المتوسطة' },
+  /* ---- Lecture 6 · Derivatives & Rules ---- */
+  { en:['derivative','derivatives'], ar:'المشتقة', sym:"f'(x) = \\frac{dy}{dx}" },
+  { en:['differentiable','differentiability'], ar:'قابلة للاشتقاق' },
+  { en:['tangent line','tangent'], ar:'خط المماس', sym:"y - y_1 = m(x - x_1)" },
+  { en:['product rule'], ar:'قاعدة الضرب', sym:"(fg)' = f'g + fg'" },
+  { en:['quotient rule'], ar:'قاعدة القسمة', sym:"(f/g)' = \\frac{f'g - fg'}{g^2}" }
 ] };

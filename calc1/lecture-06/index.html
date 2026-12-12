@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculus 1 · Lecture 6 · The Derivative &amp; Rules of Differentiation — FCIS Study Hub</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="../../assets/course.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../course.js"></script>
+<script defer src="../../assets/mathbasics.js"></script>
+<script defer src="../../assets/labs.js"></script>
+<script defer src="../../assets/lesson.js"></script>
+<script defer src="../../assets/course.js"></script>
+<link rel="stylesheet" href="../../assets/learn.css">
+<script defer src="../glossary.js"></script>
+<script defer src="tutorial-data.js"></script>
+<script defer src="../../assets/difficulty.js"></script>
+<script defer src="../../assets/glossary-ui.js"></script>
+<script defer src="../../assets/thinkcard.js"></script>
+<script defer src="../../assets/practice.js"></script>
+</head>
+<body data-lecture="6">
+
+<header class="top">
+  <a class="brand" href="../../" style="text-decoration:none">FCIS <b>/</b> Study Hub</a>
+  <div class="crumbs">Year 1 · <span>Calculus 1</span> · Lecture 6</div>
+  <div class="ctools" style="margin-left:auto;display:flex;gap:8px"></div>
+</header>
+
+<div class="cwrap">
+<nav class="cside" aria-label="Course"></nav>
+
+<main class="cmain">
+
+  <div class="lhead">
+    <div><div class="kicker">Lecture 6 · Chapter 3 (3.1–3.5)</div><h1>The Derivative &amp; Rules of Differentiation</h1></div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="notes-intro"><h2>Key notes</h2><span>Only from the lecture slides + Section 6 · limit definition, tangent lines, differentiability, power/product/quotient rules, trig limits &amp; trig derivatives · solved Section 6</span></div>
+
+  <!-- 1 ─────────────────────────────── -->
+  <section class="topic" id="t-def">
+    <h2><span class="tn">01</span>Definition of the derivative &amp; tangent line</h2>
+    <span class="src">Slides 3–16 · Section 6 p. 1, 3–6</span>
+    <div class="eqs">
+      <div class="eq"><b>Limit definition of $f'(a)$</b>$$f'(a) = \lim_{x \to a} \frac{f(x) - f(a)}{x - a} = \lim_{h \to 0} \frac{f(a + h) - f(a)}{h}$$</div>
+      <div class="eq"><b>Tangent line at $(a, f(a))$</b>$$y - f(a) = f'(a)(x - a)$$</div>
+    </div>
+    <ul class="pts">
+      <li><b>Horizontal tangent (slide 12):</b> occurs where the slope is zero, $f'(x) = 0$.</li>
+      <li><b>Theorem 3.1 (slide 13):</b> <b>Differentiable $\implies$ Continuous</b> (contrapositive: Not continuous $\implies$ Not differentiable). The converse is FALSE: $f(x) = |x|$ is continuous at $0$ but has a sharp corner (left slope $-1 \ne$ right slope $+1$, slides 15–16).</li>
+      <li><b>Three ways $f'(a)$ fails to exist (slide 14):</b> (1) discontinuity, (2) sharp corner, (3) vertical tangent (e.g., $\sqrt[3]{x}$ at $0$).</li>
+    </ul>
+    <div class="note fix" data-kind="Error in source" data-where="Section 6 · p. 1">The handwritten summary on Section 6 p. 1 writes <code>Continuity ⇒ Differentiability</code>. As stated in Lecture 6 Slide 13 (Theorem 3.1), the true direction is <b>Differentiability $\implies$ Continuity</b> (not the converse).</div>
+
+    <details class="ex"><summary><span class="ex-n">Slide 9–12</span>$f(x) = 3x^2 - 12x + 8$ via limit definition — slope &amp; horizontal tangent</summary><div class="ex-body">
+      $$f'(x) = \lim_{h\to 0}\frac{6xh + 3h^2 - 12h}{h} = 6x - 12$$
+      <p>Slope at $(3, -1)$: $f'(3) = 6$. Horizontal tangent: $6x - 12 = 0 \implies x = 2,\; f(2) = -4 \implies (2, -4)$.</p>
+    </div></details>
+
+    <div class="qc" data-title="Topic 1">
+      <div class="qc-q"><p>Which statement about $f(x) = |x|$ at $x = 0$ is true (slides 13–16)?</p><ol>
+        <li data-why="The left slope is −1 and the right slope is +1, so f'(0) does not exist.">Differentiable and continuous at $x = 0$</li>
+        <li data-ok data-why="|x| has no break at 0 (continuous), but a sharp corner prevents a unique tangent slope.">Continuous at $x = 0$, but NOT differentiable there</li>
+        <li data-why="lim_{x→0} |x| = 0 = |0|, so it IS continuous at 0.">Neither continuous nor differentiable at $x = 0$</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 2 ─────────────────────────────── -->
+  <section class="topic" id="t-rules">
+    <h2><span class="tn">02</span>Power, constant, sum &amp; higher-order rules</h2>
+    <span class="src">Slides 17–24 · Section 6 p. 2, 8</span>
+    <div class="eqs">
+      <div class="eq"><b>Constant &amp; power rules</b>$$\frac{d}{dx}(c) = 0, \qquad \frac{d}{dx}(x^n) = n x^{n-1}$$</div>
+      <div class="eq"><b>Linearity &amp; square root</b>$$(cf \pm g)' = cf' \pm g', \qquad \frac{d}{dx}(\sqrt{x}) = \frac{1}{2\sqrt{x}}$$</div>
+    </div>
+    <ul class="pts">
+      <li><b>Trap (slide 20):</b> $\dfrac{d}{dx}(2^8) = 0$ — $2^8 = 256$ is a constant, NOT a power of $x$!</li>
+      <li><b>Higher-order derivatives (slides 18, 23–24):</b> $f''(x) = (f'(x))'$, $f'''(x) = (f''(x))'$, etc.</li>
+    </ul>
+
+    <div data-anim="powerRule" data-opts='{"v":"x"}' data-title="Power rule in motion" data-what="The exponent slides down in front and drops by 1; constants become 0"></div>
+
+    <div class="qc" data-title="Topic 2">
+      <div class="qc-q"><p>What is $\dfrac{d}{dx}\!\left(\dfrac{4}{\pi^3}\right)$ (Section 6 p. 8)?</p><ol>
+        <li data-ok data-why="4/π³ has no x in it — it is a constant, so its derivative is 0.">0</li>
+        <li data-why="π is a constant (3.14159…), not a variable!">$-\dfrac{12}{\pi^4}$</li>
+        <li data-why="Constants always differentiate to 0, never to themselves.">$\dfrac{4}{\pi^3}$</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 3 ─────────────────────────────── -->
+  <section class="topic" id="t-pq">
+    <h2><span class="tn">03</span>Product &amp; quotient rules</h2>
+    <span class="src">Slides 19, 25–28 · Section 6 p. 2, 6–8</span>
+    <div class="eqs">
+      <div class="eq"><b>Product rule (Theorem 3.7)</b>$$(f \cdot g)' = f'g + fg'$$</div>
+      <div class="eq"><b>Quotient rule (Theorem 3.8)</b>$$\left(\frac{f}{g}\right)' = \frac{f'g - fg'}{g^2}$$</div>
+    </div>
+
+    <details class="ex"><summary><span class="ex-n">Slide 27–28</span>Quotient rule &amp; tangent line to $f(x) = \dfrac{x^2 + 1}{x^2 - 4}$ at $(3, 2)$</summary><div class="ex-body">
+      $$f'(x) = \frac{(x^2-4)(2x) - (x^2+1)(2x)}{(x^2-4)^2} = \frac{-10x}{(x^2-4)^2}$$
+      <p>Slope at $x = 3$: $m = f'(3) = \frac{-30}{25} = -\frac{6}{5} \implies y - 2 = -\frac{6}{5}(x - 3) \implies y = -\frac{6}{5}x + \frac{28}{5}$.</p>
+    </div></details>
+
+    <div class="qc" data-title="Topic 3">
+      <div class="qc-q"><p>What is the derivative of $f(x) = \dfrac{x}{x + 1}$ (Section 6 p. 7)?</p><ol>
+        <li data-why="The quotient rule is (f'g − fg')/g², not f'/g'!">1</li>
+        <li data-ok data-why="[(1)(x + 1) − (x)(1)] / (x + 1)² = 1 / (x + 1)².">$\dfrac{1}{(x + 1)^2}$</li>
+        <li data-why="Keep the minus sign in the numerator: (x + 1) − x = +1, not 2x + 1.">$\dfrac{2x + 1}{(x + 1)^2}$</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 4 ─────────────────────────────── -->
+  <section class="topic" id="t-trig">
+    <h2><span class="tn">04</span>Trig limits &amp; trig derivatives</h2>
+    <span class="src">Slides 29–35 · Section 6 p. 2, 9</span>
+    <div class="eqs">
+      <div class="eq"><b>Key trig limits (Theorem 3.10)</b>$$\lim_{x\to 0}\frac{\sin x}{x} = 1, \qquad \lim_{x\to 0}\frac{\cos x - 1}{x} = 0$$</div>
+      <div class="eq"><b>Useful shortcut (slides 30–31)</b>$$\lim_{x\to 0}\frac{\sin ax}{x} = a, \qquad \lim_{x\to 0}\frac{\sin ax}{\sin bx} = \frac{a}{b}$$</div>
+    </div>
+    <div class="eqs">
+      <div class="eq"><b>Positive derivatives</b>$$(\sin x)' = \cos x, \quad (\tan x)' = \sec^2 x, \quad (\sec x)' = \sec x\tan x$$</div>
+      <div class="eq"><b>"Co-" derivatives (all negative!)</b>$$(\cos x)' = -\sin x, \quad (\cot x)' = -\csc^2 x, \quad (\csc x)' = -\csc x\cot x$$</div>
+    </div>
+
+    <div class="qc" data-title="Topic 4">
+      <div class="qc-q"><p>Evaluate $\lim_{x \to 0} \dfrac{\sin 3x}{\sin 5x}$ (slide 31):</p><ol>
+        <li data-why="Match each argument: (3 sin(3x)/(3x)) / (5 sin(5x)/(5x)) = 3/5.">1</li>
+        <li data-ok data-why="lim_{x→0} sin(ax)/sin(bx) = a/b = 3/5.">$\frac{3}{5}$</li>
+        <li data-why="Don't flip the fraction — 3 is in the numerator, 5 in the denominator.">$\frac{5}{3}$</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 5 ─────────────────────────────── -->
+  <section class="topic" id="t-section">
+    <h2><span class="tn">05</span>Section 6 · step by step</h2>
+    <span class="src">Section 6 · 5 problem sets (pages 3–9)</span>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">S6.1</span><div>
+      <p><b>[1] Limit definition &amp; tangent line (p. 3–4):</b> (a) $f(x) = x^2 - 5$ at $P(3, 4)$; (b) $f(x) = 2x + 1$ at $P(0, 1)$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(a)</b> $m = \lim_{x\to 3}\frac{x^2-9}{x-3} = \lim_{x\to 3}(x+3) =$ <span class="ans">6</span> · tangent: $y - 4 = 6(x - 3) \implies$ <span class="ans">y = 6x − 14</span></li>
+        <li><b>(b)</b> $m = \lim_{h\to 0}\frac{2(x+h)+1-(2x+1)}{h} =$ <span class="ans">2</span> · tangent: $y - 1 = 2(x - 0) \implies$ <span class="ans">y = 2x + 1</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">S6.2</span><div>
+      <p><b>[2] Differentiability (p. 5–6):</b> (a) find where the graph of $g$ on $(0, 4)$ is not continuous / not differentiable; (b) test $f(x) = \sqrt[3]{x}$ at $x = 0$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(a)</b> Open circle at $x = 1 \implies$ not continuous at <span class="ans">x = 1</span>; sharp corner at $x = 2 \implies$ not differentiable at <span class="ans">x = 1, 2</span></li>
+        <li><b>(b)</b> $f'(0) = \lim_{x\to 0}\frac{x^{1/3}}{x} = \lim_{x\to 0}\frac{1}{x^{2/3}} = +\infty$ (vertical tangent) $\implies$ <span class="ans">not differentiable at x = 0</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">S6.3</span><div>
+      <p><b>[3] Product &amp; quotient rules (p. 6–7):</b> differentiate (1) $3x^4(2x^2-1)$, (2) $(x-1)(x^3+x^2+x)$, (3) $\frac{x}{x+1}$, (4) $(2\sqrt{x}-1)(4x+1)^{-1}$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(1)</b> $12x^3(2x^2-1) + 3x^4(4x) =$ <span class="ans">36x⁵ − 12x³</span> · <b>(2)</b> $(x^3+x^2+x) + (x-1)(3x^2+2x+1) =$ <span class="ans">4x³ − 1</span></li>
+        <li><b>(3)</b> $\dfrac{(x+1) - x}{(x+1)^2} =$ <span class="ans">1 / (x + 1)²</span></li>
+        <li><b>(4)</b> Rewrite $\dfrac{2\sqrt{x}-1}{4x+1}$: <span class="ans">[(4x+1)/√x − 4(2√x−1)] / (4x + 1)²</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">S6.4</span><div>
+      <p><b>[4] Power, constant &amp; mixed drills (p. 8):</b> (1) $3x^{-9}$, (2) $3x^5$, (3) $4/\pi^3$, (4) $\frac{(x-1)(2x^2-1)}{x^3-1}$, (5) $4x^2 - \frac{2x}{5x+1}$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(1)</b> <span class="ans">−27x⁻¹⁰</span> · <b>(2)</b> <span class="ans">15x⁴</span> · <b>(3)</b> <span class="ans">0</span> (constant!)</li>
+        <li><b>(4)</b> $\dfrac{[2x^2-1+4x(x-1)](x^3-1) - 3x^2(x-1)(2x^2-1)}{(x^3-1)^2}$ · <b>(5)</b> <span class="ans">8x − 2 / (5x + 1)²</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">S6.5</span><div>
+      <p><b>[5] Verify trig derivatives using the quotient rule (p. 9):</b> (1) $(\sec x)' = \sec x\tan x$ and (2) $(\cot x)' = -\csc^2 x$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(1)</b> $\left(\frac{1}{\cos x}\right)' = \frac{0 - (-\sin x)}{\cos^2 x} = \frac{1}{\cos x}\cdot\frac{\sin x}{\cos x} =$ <span class="ans">sec x tan x</span></li>
+        <li><b>(2)</b> $\left(\frac{\cos x}{\sin x}\right)' = \frac{-\sin^2 x - \cos^2 x}{\sin^2 x} = \frac{-1}{\sin^2 x} =$ <span class="ans">−csc² x</span></li>
+      </ol></details>
+    </div></div></div>
+
+  </section>
+
+</main>
+</div>
+
+</body>
+</html>

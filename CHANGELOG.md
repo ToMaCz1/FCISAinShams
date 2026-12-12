@@ -2,6 +2,15 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · Calculus 1 Lecture 6 (The Derivative & Rules of Differentiation) + Section 6 (2026-12-12)
+**Why:** Next Calculus 1 lecture in sequence. Covers Ch. 3.1–3.5 (limit definition, tangent lines, differentiability, power/product/quotient rules, trig limits &amp; trig derivatives) and solves Section 6.
+- **New page `calc1/lecture-06/`**, course layout: 4 lecture topics (with `powerRule` animation) + **Section 6 (all 5 problem sets)** solved step by step. 4 quick checks.
+- **Section 6 learning support** (`calc1/lecture-06/tutorial-data.js` + `calc1/glossary.js` +5 terms): difficulty badges, Arabic translations, 2 "Solve it with me" cards (S6.1, S6.3), and 5 "Your turn" generators (each tested 2000× in Node, 0 NaNs).
+- `calc1/course.js` and `assets/catalog.js` updated.
+- Notes: **correction note** (1) — Section 6 p. 1 writes `Continuity ⇒ Differentiability` instead of the true direction `Differentiability ⇒ Continuity` (Theorem 3.1, Slide 13).
+
+**What to check:** https://fcis-ultimate.github.io/calc1/lecture-06/?review=1 — watch the power rule animation, answer a quick check, try `عربي` and `Your turn`, and check the mobile layout.
+
 ## `main` · Calculus 1 Lecture 5 (Limits at Infinity & Continuity) + Section 5 (2026-12-12)
 **Why:** Next Calculus 1 lecture in sequence. Covers Ch. 2.5–2.6 (limits at ±∞, horizontal asymptotes, continuity checklist, discontinuities, root intervals, IVT) and solves Section 5.
 - **New page `calc1/lecture-05/`**, course layout: 4 lecture topics + **Section 5 (all 5 problem sets)** solved step by step. 4 quick checks.
