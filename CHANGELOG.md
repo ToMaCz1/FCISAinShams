@@ -2,6 +2,12 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · Calculus 1 Lecture 4: real step-by-step solutions (2026-12-12)
+- Section 4 solutions rewritten one small step at a time, saying why (same answers).
+- Two tips added; the text above the animations and practicals shortened to one sentence.
+
+**What to check:** open Calculus 1 Lecture 4, Section 4, and open any Solution.
+
 ## `main` · Intro to CS · Lecture 5 (Problem Solving · Part 2 · Loops) + Sheet 2 Part B (2026-12-12)
 **Why:** Adds Lecture 5 of Intro to Computer Science covering repetition structures (counter vs. sentinel, `WHILE`, `DO–WHILE`, `FOR`, infinite-loop traps, loop selection) and Sheet 2 Part B (Q5–Q7).
 - **New page `ics/lecture-05/index.html` + `tutorial-data.js`**: 5 topics, 2 `Solve it with me` cards, 3 `Your turn` generators (sentinel squares, minimum of $n$, odd product), and 8 Arabic glossary terms.

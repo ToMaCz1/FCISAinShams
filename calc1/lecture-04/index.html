@@ -60,7 +60,7 @@
           <li>If $\lim_{x\to a^-} f(x) \ne \lim_{x\to a^+} f(x)$ (a jump, slide 14), or if $f$ is undefined on one side (e.g., $\sqrt{x^2-4}$ as $x \to 2^-$), then the two-sided limit <b>does not exist (DNE)</b>.</li>
         </ul>
       </div>
-      <figure><div data-anim="limitApproach" data-title="Walk toward x = a from both sides: hole vs jump" data-what="First watch x approach 1 from the left (white) and right (red): both meet at the open hole y = 2, ignoring the moved dot f(1) = 3. Then watch x approach 3: left → 4 while right → 1, so the two-sided limit DNE."></div><figcaption>white = curve &amp; left approach · red = right approach &amp; target · open ring = hole</figcaption></figure>
+      <figure><div data-anim="limitApproach" data-title="Walk toward x = a from both sides: hole vs jump" data-what="Watch x move toward a point from both sides and see where f(x) is heading."></div><figcaption>white = curve &amp; left approach · red = right approach &amp; target · open ring = hole</figcaption></figure>
     </div>
 
     <details class="ex"><summary><span class="ex-n">Slide 24–25</span>Piecewise one-sided limits: $f(x) = -2x+4$ ($x \le 1$) and $\sqrt{x-1}$ ($x &gt; 1$)</summary><div class="ex-body">
@@ -87,7 +87,7 @@
         <b>(2) Multiply by the conjugate</b> when a square root appears.</li>
     </ul>
 
-    <div data-lab="limitExplorer" data-num="1" data-title="Zoom in on 0/0: why cancelling (x − a) reveals the hole" data-what="Pick a 0/0 function from the slides (or the piecewise jump) and slide Δx = x − a across 0. Right at x = a the formula says 0/0 (an open hole), yet the values from both sides point smoothly at the cancelled limit L." data-predict="For (x² + x − 6)/(x − 2) near a = 2, what value does f(x) approach at x = 1.99 and x = 2.01?" data-reveal="Factoring gives (x − 2)(x + 3)/(x − 2) = x + 3 for x ≠ 2, so f(1.99) = 4.99 and f(2.01) = 5.01 — both sides approach the open hole at y = 5." data-opts="{}"></div>
+    <div data-lab="limitExplorer" data-num="1" data-title="Zoom in on 0/0: why cancelling (x − a) reveals the hole" data-what="Slide toward the missing point and see which value both sides approach." data-predict="For (x² + x − 6)/(x − 2) near a = 2, what value does f(x) approach at x = 1.99 and x = 2.01?" data-reveal="Factoring gives (x − 2)(x + 3)/(x − 2) = x + 3 for x ≠ 2, so f(1.99) = 4.99 and f(2.01) = 5.01 — both sides approach the open hole at y = 5." data-opts="{}"></div>
 
     <details class="ex"><summary><span class="ex-n">Slide 26–28</span>Example 6: factoring &amp; conjugates for $0/0$</summary><div class="ex-body">
       <p><b>(a) Factor &amp; cancel:</b></p>
@@ -120,7 +120,7 @@
           <p>Since $\lim_{x\to 0}(-x^2) = \lim_{x\to 0} x^2 = 0$, the Squeeze Theorem gives $\lim_{x \to 0} x^2\sin(1/x) = 0$.</p>
         </div></details>
       </div>
-      <figure><div data-anim="squeeze" data-title="Pinching x² sin(1/x) between −x² and +x²" data-what="The red curve x² sin(1/x) oscillates infinitely often near x = 0, so you cannot substitute x = 0. Watch the white parabolas +x² and −x² trap it and squeeze the vertical gap down to L = 0."></div><figcaption>white = outer bounds ±x² · red = trapped curve x² sin(1/x)</figcaption></figure>
+      <figure><div data-anim="squeeze" data-title="Pinching x² sin(1/x) between −x² and +x²" data-what="The red wiggly curve is trapped between two white curves that meet at 0."></div><figcaption>white = outer bounds ±x² · red = trapped curve x² sin(1/x)</figcaption></figure>
     </div>
 
     <div class="qc" data-title="Topic 3">
@@ -141,7 +141,7 @@
       <li><b>Always cancel common factors first! (slides 43–45):</b> for $f(x) = \dfrac{x^2-4x+3}{x^2-1} = \dfrac{(x-1)(x-3)}{(x-1)(x+1)} = \dfrac{x-3}{x+1}$, $x = 1$ is a <b>hole</b> ($\lim_{x\to 1} f(x) = -1$, NOT a vertical asymptote), whereas $x = -1$ IS a vertical asymptote.</li>
     </ul>
 
-    <div data-lab="asymptoteCheck" data-num="2" data-title="Hole or vertical asymptote? Test the signs on both sides" data-what="Switch between the slide &amp; Section 4 rational functions and drag x across each denominator zero. Watch the numerator and denominator signs in the readout: nonzero/0± shoots to ±∞ (red dashed VA), while 0/0 that cancels leaves a tame open hole." data-predict="In (x² − 4x + 3)/(x² − 1), the denominator is 0 at x = 1 and x = −1. Are BOTH vertical asymptotes?" data-reveal="No! Factoring gives (x − 1)(x − 3)/[(x − 1)(x + 1)], so (x − 1) cancels → x = 1 is an open hole at (1, −1). Only x = −1 stays in the denominator as a vertical asymptote." data-opts="{}"></div>
+    <div data-lab="asymptoteCheck" data-num="2" data-title="Hole or vertical asymptote? Test the signs on both sides" data-what="Drag x toward a zero of the denominator: does the graph shoot up or down, or is it only a hole?" data-predict="In (x² − 4x + 3)/(x² − 1), the denominator is 0 at x = 1 and x = −1. Are BOTH vertical asymptotes?" data-reveal="No! Factoring gives (x − 1)(x − 3)/[(x − 1)(x + 1)], so (x − 1) cancels → x = 1 is an open hole at (1, −1). Only x = −1 stays in the denominator as a vertical asymptote." data-opts="{}"></div>
 
     <details class="ex"><summary><span class="ex-n">Slide 39–42</span>Examples 3 &amp; 4: sign check for one-sided infinite limits</summary><div class="ex-body">
       <p><b>Ex 3:</b> $\lim_{x\to 3^+} \dfrac{2 - 5x}{x - 3} = \dfrac{-13}{0^+} = -\infty$ · $\lim_{x\to 3^-} \dfrac{2 - 5x}{x - 3} = \dfrac{-13}{0^-} = +\infty$ (vertical asymptote at $x = 3$).</p>
@@ -161,56 +161,92 @@
     <h2><span class="tn">05</span>Section 4 · step by step</h2>
     <span class="src">Section 4 · 6 problem sets (pages 2–7)</span>
 
+    <div class="tip">Always <b>plug the number in first</b>. A number is your answer; 0/0 means simplify; (not 0)/0 means check the signs on both sides.</div>
+
     <div class="tq"><div class="tq-h"><span class="tq-n">S4.1</span><div>
       <p><b>[1] Read limits from the graph (p. 2):</b> find $f(1), f(2), f(3)$ and the left, right, and two-sided limits at $x = 1, 2, 3$.</p>
       <details class="sol"><summary>Solution</summary><ol class="steps">
-        <li><b>Values:</b> $f(1)=3,\; f(2)=3,\; f(3)=2$.</li>
-        <li><b>At $x=1$:</b> $\lim_{1^-}=\lim_{1^+}=\lim_{1}=$ <span class="ans">2</span> (hole at $(1,2)$, dot at $(1,3)$).</li>
-        <li><b>At $x=2$:</b> $\lim_{2^-}=\lim_{2^+}=\lim_{2}=$ <span class="ans">3</span> · <b>At $x=3$:</b> $\lim_{3^-}=4,\; \lim_{3^+}=1 \implies \lim_{3}=$ <span class="ans">DNE</span></li>
+        <li><b>How to read a graph:</b> $f(a)$ is the <b>filled dot</b> above $x=a$. The limit is the height the <b>curve walks toward</b>, even if there is only an open hole there.</li>
+        <li><b>Values (filled dots):</b> $f(1)=3,\; f(2)=3,\; f(3)=2$.</li>
+        <li><b>$x=1$:</b> from the left and from the right the curve heads to the open hole at height 2.</li>
+        <li>Both sides agree, so $\lim_{x\to1} f(x)=$ <span class="ans">2</span>, even though the dot says $f(1)=3$.</li>
+        <li><b>$x=2$:</b> both sides head to height 3, so $\lim_{x\to2} f(x)=$ <span class="ans">3</span>.</li>
+        <li><b>$x=3$:</b> the left side heads to 4, but the right side starts at 1: $\lim_{3^-}=4$, $\lim_{3^+}=1$.</li>
+        <li>$4\neq1$, so the two-sided limit at 3 is <span class="ans">DNE</span>.</li>
       </ol></details>
     </div></div></div>
 
     <div class="tq"><div class="tq-h"><span class="tq-n">S4.2</span><div>
       <p><b>[2] One-sided &amp; piecewise limits (p. 2–3):</b> (1) $f(x)=4x+1$ ($x\ne 0$), $x+1$ ($x=0$) at $x\to 0$; (2) $\sqrt{x^2-4}$ at $x\to 2$; (3) $x^2+1$ ($x&lt;-1$), $\sqrt{x+1}$ ($x\ge -1$) at $x\to -1$.</p>
       <details class="sol"><summary>Solution</summary><ol class="steps">
-        <li><b>(1)</b> Left $= 1$, Right $= 1 \implies$ <span class="ans">1</span></li>
-        <li><b>(2)</b> $\lim_{2^-} = \text{DNE}$ (negative under root for $x &lt; 2$), $\lim_{2^+} = 0 \implies$ <span class="ans">DNE</span></li>
-        <li><b>(3)</b> $\lim_{-1^-} = 2$, $\lim_{-1^+} = 0 \implies 2 \ne 0 \implies$ <span class="ans">DNE</span></li>
+        <li><b>(1)</b> Near $0$ (but not at $0$) the rule is $4x+1$. It is the same on both sides.</li>
+        <li>Put $x=0$ into it: $4(0)+1=1$. Limit $=$ <span class="ans">1</span>. The value $f(0)=0+1$ does not matter here.</li>
+        <li><b>(2)</b> $\sqrt{x^2-4}$ needs $x^2-4\ge0$.</li>
+        <li>Just left of 2 (say $x=1.9$): $1.9^2-4<0$, so there is no real value. There is no left-hand limit.</li>
+        <li>From the right: $\sqrt{4-4}=0$. A two-sided limit needs both sides, so it is <span class="ans">DNE</span>.</li>
+        <li><b>(3)</b> Left of $-1$ use $x^2+1$: $(-1)^2+1=2$.</li>
+        <li>Right of $-1$ use $\sqrt{x+1}$: $\sqrt{-1+1}=0$.</li>
+        <li>$2\neq0$, so the limit is <span class="ans">DNE</span>.</li>
       </ol></details>
     </div></div></div>
 
     <div class="tq"><div class="tq-h"><span class="tq-n">S4.3</span><div>
       <p><b>[3] Limit laws &amp; direct substitution (p. 3):</b> (4) $\lim f=8,\; \lim g=3,\; \lim h=2$ — find $\lim[f-g]$ and $\lim[fg/h]$; (5a) $\lim_{x\to 4}(3x-7)$; (5b) $\lim_{x\to 3}\frac{-5x}{\sqrt{4x-3}}$.</p>
       <details class="sol"><summary>Solution</summary><ol class="steps">
-        <li><b>(4a)</b> $8 - 3 =$ <span class="ans">5</span> · <b>(4b)</b> $(8\cdot 3)/2 =$ <span class="ans">12</span></li>
-        <li><b>(5a)</b> $3(4) - 7 =$ <span class="ans">5</span> · <b>(5b)</b> $\dfrac{-15}{\sqrt{9}} =$ <span class="ans">−5</span></li>
+        <li><b>(4a)</b> The limit of a difference is the difference of the limits: $\lim f-\lim g=8-3=$ <span class="ans">5</span>.</li>
+        <li><b>(4b)</b> Product and quotient work the same way: $\dfrac{\lim f\cdot\lim g}{\lim h}$. First check that $\lim h=2\ne0$.</li>
+        <li>$\dfrac{8\cdot3}{2}=\dfrac{24}{2}=$ <span class="ans">12</span></li>
+        <li><b>(5a)</b> $3x-7$ is a polynomial, so just put $x=4$ in: $3(4)-7=$ <span class="ans">5</span></li>
+        <li><b>(5b)</b> Check the bottom first: $\sqrt{4(3)-3}=\sqrt9=3$, not zero, so substitute.</li>
+        <li>Top: $-5(3)=-15$. So $\dfrac{-15}{3}=$ <span class="ans">−5</span></li>
       </ol></details>
     </div></div></div>
 
     <div class="tq"><div class="tq-h"><span class="tq-n">S4.4</span><div>
       <p><b>[4] Indeterminate $0/0$ limits (p. 4):</b> (5c) $\lim_{x\to 2}\frac{x^2+x-6}{x-2}$, (5d) $\lim_{x\to 4}\frac{x^2-16}{4-x}$, (5e) $\lim_{x\to 0}\frac{\sqrt{16+x}-4}{x}$.</p>
       <details class="sol"><summary>Solution</summary><ol class="steps">
-        <li><b>(5c)</b> $\lim_{x\to 2}\frac{(x-2)(x+3)}{x-2} = 2 + 3 =$ <span class="ans">5</span></li>
-        <li><b>(5d)</b> $\lim_{x\to 4}\frac{(x-4)(x+4)}{-(x-4)} = -(4+4) =$ <span class="ans">−8</span></li>
-        <li><b>(5e)</b> Multiply by $\frac{\sqrt{16+x}+4}{\sqrt{16+x}+4} \implies \lim_{x\to 0}\frac{1}{\sqrt{16+x}+4} =$ <span class="ans">1/8</span></li>
+        <li><b>Plug in first.</b> All three give $\tfrac00$, so we must simplify before substituting.</li>
+        <li><b>(5c)</b> Factorise: two numbers that multiply to $-6$ and add to $1$ are $3$ and $-2$: $x^2+x-6=(x+3)(x-2)$.</li>
+        <li>Cancel $(x-2)$, which is allowed because $x\ne2$: what is left is $x+3$.</li>
+        <li>Now substitute: $2+3=$ <span class="ans">5</span></li>
+        <li><b>(5d)</b> Difference of squares: $x^2-16=(x-4)(x+4)$.</li>
+        <li>The bottom is $4-x=-(x-4)$. Cancel $(x-4)$: what is left is $-(x+4)$.</li>
+        <li>Substitute: $-(4+4)=$ <span class="ans">−8</span></li>
+        <li><b>(5e)</b> There is a square root, so multiply top and bottom by the conjugate $\sqrt{16+x}+4$.</li>
+        <li>The top becomes $(16+x)-16=x$, giving $\dfrac{x}{x(\sqrt{16+x}+4)}$.</li>
+        <li>Cancel $x$, then put $x=0$: $\dfrac{1}{\sqrt{16}+4}=$ <span class="ans">1/8</span></li>
       </ol></details>
     </div></div></div>
 
     <div class="tq"><div class="tq-h"><span class="tq-n">S4.5</span><div>
       <p><b>[5] Squeeze Theorem (p. 5):</b> (1) $-4x+12 \le g(x) \le 8-x^2$ at $x\to 2$; (2) $1-\frac{x^2}{6} \le \frac{\sin x}{x} \le 1$ at $x\to 0$.</p>
       <details class="sol"><summary>Solution</summary><ol class="steps">
-        <li><b>(1)</b> $\lim_{x\to 2}(-4x+12) = 4$ and $\lim_{x\to 2}(8-x^2) = 4 \implies \lim_{x\to 2} g(x) =$ <span class="ans">4</span></li>
-        <li><b>(2)</b> $\lim_{x\to 0}(1 - x^2/6) = 1$ and $\lim_{x\to 0} 1 = 1 \implies \lim_{x\to 0}\frac{\sin x}{x} =$ <span class="ans">1</span></li>
+        <li><b>The idea:</b> if a function is trapped between two others that reach the same number, it must reach that number too.</li>
+        <li><b>(1)</b> Lower bound at $x=2$: $-4(2)+12=4$.</li>
+        <li>Upper bound at $x=2$: $8-2^2=4$.</li>
+        <li>Both give 4, so $\lim_{x\to2}g(x)=$ <span class="ans">4</span></li>
+        <li><b>(2)</b> Lower bound at $x\to0$: $1-\dfrac{0}{6}=1$.</li>
+        <li>Upper bound is always $1$. So $\lim_{x\to0}\dfrac{\sin x}{x}=$ <span class="ans">1</span></li>
       </ol></details>
     </div></div></div>
+
+    <div class="tip ai">Not sure of the sign? Try a number very close to the point, such as 0.99 and 1.01 for x → 1.</div>
 
     <div class="tq"><div class="tq-h"><span class="tq-n">S4.6</span><div>
       <p><b>[6] Infinite limits &amp; vertical asymptotes (p. 6–7):</b> (a) $\frac{x-2}{(x-1)^3}$ at $x\to 1^\pm$; (b) $\frac{x-5}{x^2-25}$; (c) $\frac{x^2-9x+14}{x^2-5x+6}$; (d) $\frac{\cos x}{x(x+2)}$.</p>
       <details class="sol"><summary>Solution</summary><ol class="steps">
-        <li><b>(a)</b> $x\to 1^+: \frac{-1}{0^+} =$ <span class="ans">−∞</span> · $x\to 1^-: \frac{-1}{0^-} =$ <span class="ans">+∞</span> · two-sided: <span class="ans">DNE</span></li>
-        <li><b>(b)</b> $\frac{1}{x+5}$ ($x\ne 5$): $\lim_{x\to 5} = \frac{1}{10}$ (no VA); VA at <span class="ans">x = −5</span> ($\lim_{-5^+}=+\infty,\; \lim_{-5^-}=-\infty$).</li>
-        <li><b>(c)</b> $\frac{(x-2)(x-7)}{(x-2)(x-3)} = \frac{x-7}{x-3}$ ($x\ne 2$): VA at <span class="ans">x = 3</span> ($\lim_{3^-}=+\infty,\; \lim_{3^+}=-\infty$).</li>
-        <li><b>(d)</b> $x(x+2) = 0 \implies$ VAs at <span class="ans">x = 0, x = −2</span> (at $x=0$: $\lim_{0^-}=-\infty,\; \lim_{0^+}=+\infty$; at $x=-2$: $\cos(-2) &lt; 0$, so $\lim_{-2^-}=-\infty,\; \lim_{-2^+}=+\infty$).</li>
+        <li><b>The idea:</b> if the bottom goes to 0 and the top does not, the value shoots to $\pm\infty$. The signs decide which one. If a factor cancels, it is only a hole.</li>
+        <li><b>(a)</b> At $x=1$ the top is $1-2=-1$ (negative) and the bottom goes to 0.</li>
+        <li>Right of 1: $(x-1)^3$ is a tiny <b>positive</b> number, so negative ÷ positive $=$ <span class="ans">−∞</span>.</li>
+        <li>Left of 1: $(x-1)^3$ is a tiny <b>negative</b> number, so the result is <span class="ans">+∞</span>. The two sides differ: two-sided <span class="ans">DNE</span>.</li>
+        <li><b>(b)</b> $x^2-25=(x-5)(x+5)$. Cancel $(x-5)$ to get $\dfrac{1}{x+5}$ (for $x\ne5$).</li>
+        <li>At $x=5$: $\lim=\tfrac1{10}$, so it is only a hole, not an asymptote.</li>
+        <li>At $x=-5$ the bottom is still 0: vertical asymptote <span class="ans">x = −5</span> ($\lim_{-5^+}=+\infty$, $\lim_{-5^-}=-\infty$).</li>
+        <li><b>(c)</b> Factorise: $\dfrac{(x-2)(x-7)}{(x-2)(x-3)}=\dfrac{x-7}{x-3}$ (for $x\ne2$), so $x=2$ is only a hole.</li>
+        <li>Vertical asymptote <span class="ans">x = 3</span>. Near 3 the top is about $-4$, so $\lim_{3^-}=+\infty$ and $\lim_{3^+}=-\infty$.</li>
+        <li><b>(d)</b> The bottom $x(x+2)$ is 0 at <span class="ans">x = 0 and x = −2</span>, and nothing cancels.</li>
+        <li>At $0$: $\cos 0=1>0$. So $\lim_{0^-}=-\infty$ and $\lim_{0^+}=+\infty$.</li>
+        <li>At $-2$: $\cos(-2)<0$. Just left of $-2$ the bottom is positive, so $-\infty$; just right it is negative, so $+\infty$.</li>
       </ol>
       <div class="note fix" data-kind="Error in source" data-where="Section 4 · p. 7 item (2)">For $\frac{\cos x}{x(x+2)}$ at $x = -2$, $\cos(-2) \approx -0.416 &lt; 0$ (Quadrant III). As $x\to -2^-$, $x(x+2) \to 0^+$ giving $-\infty$; as $x\to -2^+$, $x(x+2) \to 0^-$ giving $+\infty$. The handwritten sheet swaps $+\infty$ and $-\infty$ at $x = -2$ (though $x = -2$ is still a vertical asymptote).</div>
       </details>
