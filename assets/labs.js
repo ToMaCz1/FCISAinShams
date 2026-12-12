@@ -4160,6 +4160,73 @@
     setP(0); el.addEventListener('input', draw); addEventListener('resize', draw); draw();
   };
 
+  /* ---------- frictionBars (Physics 1 Lecture 9): Example 5 — 6 kg block pulled 3 m with friction ΔE_int = f_k d ---------- */
+  Anim.frictionBars = function(cv, o){
+    const CAP = [
+      'A 6.0 kg block starts from rest on a rough floor (μ_k = 0.15, so f_k = 8.82 N). Pull force F = 12 N',
+      'As it slides d = 3.0 m, the pull puts in W_F = F d = 12 × 3.0 = 36 J of work',
+      'Friction steals ΔE_{int} = f_k d = 8.82 × 3.0 = 26.5 J into warmth (red), leaving K_f = 9.5 J for motion (white)',
+      'From ½ m v_f² = 9.54 J, the block reaches v_f = √(2 × 9.54 / 6.0) = 1.78 ≈ 1.8 m/s (Example 5)'
+    ];
+    const SEG = [
+      { k: 'stop',  d: 3.4, i: 0, p: 0 },
+      { k: 'slide', d: 2.4 }, { k: 'stop', d: 3.6, i: 1, p: 1 },
+      { k: 'split', d: 1.0 }, { k: 'stop', d: 4.0, i: 2, p: 1 },
+      { k: 'stop',  d: 4.0, i: 3, p: 1 },
+      { k: 'fade',  d: 0.7, p: 1 }
+    ];
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0);
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg, u] = findSeg(SEG, t), idx = SEG.indexOf(seg), narrow = w < 560;
+      const p = seg.k === 'slide' ? ease(u) : seg.p;
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      g.globalAlpha = seg.k === 'fade' ? 1 - u : 1;
+
+      const floorY = h * 0.62, x0 = narrow ? 28 : 60, x1 = narrow ? w * 0.23 : w * 0.36;
+      const bx = x0 + (x1 - x0) * p, bw = narrow ? 44 : 66, bh = narrow ? 34 : 46;
+
+      // rough floor
+      g.strokeStyle = C.soft; g.lineWidth = 2;
+      g.beginPath(); g.moveTo(x0 - 18, floorY); g.lineTo(x1 + bw + (narrow ? 34 : 52), floorY); g.stroke();
+      // warm red friction trail behind block
+      if (p > 0.02){
+        g.save(); g.strokeStyle = 'rgba(231,119,111,.65)'; g.lineWidth = 4;
+        g.beginPath(); g.moveTo(x0, floorY); g.lineTo(bx, floorY); g.stroke(); g.restore();
+      }
+      // block
+      g.fillStyle = '#1D242D'; g.strokeStyle = C.ink; g.lineWidth = 2;
+      g.fillRect(bx, floorY - bh, bw, bh); g.strokeRect(bx, floorY - bh, bw, bh);
+      txt(g, '6 kg', bx + bw / 2, floorY - bh / 2 + 4, C.ink, narrow ? 10 : 13, 'center', true, MONO);
+      // forces
+      const fLen = narrow ? 24 : 42;
+      arrow(g, bx + bw, floorY - bh / 2, bx + bw + fLen, floorY - bh / 2, C.ink, 2.4);
+      txt(g, narrow ? 'F' : 'F = 12 N', bx + bw + 4, floorY - bh / 2 - 10, C.ink, narrow ? 10 : 11, 'left', true, MONO);
+      arrow(g, bx, floorY - 8, bx - (narrow ? 20 : 32), floorY - 8, C.red, 2.2);
+      txt(g, 'f_k', bx - (narrow ? 22 : 34), floorY - 12, C.red, narrow ? 10 : 11, 'right', true, MONO);
+      txt(g, `d = ${(3 * p).toFixed(1)} m`, (x0 + bx) / 2 + bw / 2, floorY + 20, C.muted, 11, 'center', false, MONO);
+
+      // energy bars on the right
+      const barBase = h - 52, maxH = h - 120, barW = narrow ? 28 : 44, gap = narrow ? 12 : 22;
+      const bx0 = narrow ? w * 0.56 : w * 0.60;
+      const Wf = 36 * p, Eint = 26.46 * p, Kf = 9.54 * p;
+      const drawBar = (x, val, col, lab) => {
+        const bh0 = (val / 40) * maxH;
+        g.fillStyle = col; g.fillRect(x, barBase - bh0, barW, bh0);
+        g.strokeStyle = C.soft; g.lineWidth = 1; g.strokeRect(x, barBase - maxH, barW, maxH);
+        txt(g, lab, x + barW / 2, barBase + 16, col, narrow ? 10 : 12, 'center', true, MONO);
+        if (val > 0.5) txt(g, `${val.toFixed(1)} J`, x + barW / 2, barBase - bh0 - 7, col, narrow ? 9 : 11, 'center', true, MONO);
+      };
+      drawBar(bx0, Wf, '#8E99A7', 'W_F');
+      drawBar(bx0 + barW + gap, Eint, C.red, 'ΔE_{int}');
+      drawBar(bx0 + 2 * (barW + gap), Kf, C.ink, 'K_f');
+
+      g.globalAlpha = 1;
+      const stops = SEG.filter(s => s.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, narrow ? 'friction & energy' : 'nonisolated energy · work vs friction', si >= 0 ? `0${si + 1} / 0${stops.length}` : '', t / TOTAL, '');
+      if (seg.k === 'stop') keyCard(g, w, CAP[seg.i]);
+    };
+  };
+
   /* ---------- functionMachine: each input gets exactly one output ---------- */
   Anim.functionMachine = function(cv, o){
     const IN = {m2:{v:'−2', o:0, out:'4', oo:0}, p2:{v:'2', o:1, out:'4', oo:0}, p3:{v:'3', o:2, out:'9', oo:1}}, GI = 3;
@@ -4531,7 +4598,7 @@
     };
   };
 
-  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, chainPeel:310, mvtParallel:310, concavityInflect:310, lhopitalZoom:310, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
+  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, chainPeel:310, mvtParallel:310, concavityInflect:310, lhopitalZoom:310, frictionBars:310, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
   Anim.mount = function(box, name, opts, extra){
     const hd = document.createElement('div'); hd.className = 'anim-head';
     hd.innerHTML = (box.dataset.title ? '<b>' + box.dataset.title + '</b>' : '') + (box.dataset.what ? '<span>' + box.dataset.what + '</span>' : '');

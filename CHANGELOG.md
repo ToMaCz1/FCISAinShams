@@ -2,6 +2,12 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · Physics 1 Lecture 9 · Live animation backfill (2026-12-12)
+**Why:** Completes visual requirements across **all 9 Physics 1 lectures (L1–L9)**! Adds `Anim.frictionBars` to Lecture 9 alongside its existing `Lab.powerLift` practical.
+- **New showreel animation `Anim.frictionBars`** (Topic 04): animates Example 5 (6.0 kg block pulled 3.0 m by 12 N against $f_k = 8.82\text{ N}$), showing live energy bars splitting $W_F = 36\text{ J}$ into $\Delta E_{\text{int}} = 26.5\text{ J}$ (warmth) + $K_f = 9.5\text{ J}$ ($v_f = 1.8\text{ m/s}$).
+
+**What to check:** https://fcis-ultimate.github.io/physics/lecture-09/ — watch `Anim.frictionBars` in Topic 4, open Practical 1 (`Lab.powerLift`) in Topic 5, and check 375 px mobile layout.
+
 ## `main` · Calculus 1 Lecture 9 · Live animation & practical backfill (2026-12-12)
 **Why:** Completes the visual backfill for **all 9 Calculus 1 lectures (L1–L9)**! Adds a L'Hôpital zoom animation and a slant-asymptote/symmetry practical to Lecture 9.
 - **New showreel animation `Anim.lhopitalZoom`** (Topic 03): zooms 12× into $(0, 0)$ on $(3x - \sin x)/x$ to show why the $0/0$ ratio becomes the slope ratio $f'(0)/g'(0) = 2/1$.
