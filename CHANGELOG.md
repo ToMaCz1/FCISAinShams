@@ -2,6 +2,15 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · P&S Lecture 6 (Mathematical Expectation) + Section 7 (2026-12-12)
+**Why:** Next P&S lecture in sequence. Covers Ch. 4.1–4.3 (mean $E(X)$ &amp; $E(g(X))$, variance &amp; standard deviation, linear combinations) and solves Section 7.
+- **New page `ps/lecture-06/`**, course layout: 3 lecture topics (mean of a random variable · variance &amp; standard deviation · linear combinations) + **Section 7 (9 exercises)** solved step by step. 3 quick checks.
+- **Tutorial learning support** (`ps/lecture-06/tutorial-data.js` + `ps/glossary.js` +6 terms): difficulty badges, Arabic translations, 2 "Solve it with me" cards, and 9 "Your turn" generators (each tested 2000× in Node, 0 NaNs).
+- `ps/course.js` (with real Slides + Section 7 links) and `assets/catalog.js` updated.
+- Notes: **correction notes** (2) — Section 7 Ex 4.17 writes $f(-3) = 1/16$ (typo for $1/6$, making $\sum f(x) = 43/48 \neq 1$; with $1/6$, $E[(2X+1)^2] = 209$); Section 7 Ex 4.46 computes $\text{Var}(X^2) = 0.0922$ and stops before multiplying by $9$ for $\sigma_{g(X)}^2 = 9\text{Var}(X^2) = 0.83$. Also 1 **review note** on Slide 52 swapping $E(X^2)$ and $E(X)$ in the displayed subtraction while still writing the right result $0.6375$.
+
+**What to check:** https://fcis-ultimate.github.io/ps/lecture-06/?review=1 — answer a quick check, try `عربي` and `Your turn`, and check the mobile layout.
+
 ## `main` · P&S Lecture 5 (Random Variables & Probability Distributions) + Section 6 (2026-12-12)
 **Why:** Next P&S lecture in sequence. Covers Ch. 3.1–3.3 (discrete/continuous random variables, PMF, PDF, CDF) and solves Section 6.
 - **New page `ps/lecture-05/`**, course layout: 4 lecture topics (discrete vs. continuous random variables · discrete PMF · continuous PDF · cumulative distribution function CDF) + **Section 6 (11 exercises)** solved step by step. 4 quick checks, 1 tip.

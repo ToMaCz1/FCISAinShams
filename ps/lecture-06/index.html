@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probability &amp; Statistics · Lecture 6 · Mathematical Expectation — FCIS Study Hub</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="../../assets/course.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../course.js"></script>
+<script defer src="../../assets/mathbasics.js"></script>
+<script defer src="../../assets/labs.js"></script>
+<script defer src="../../assets/lesson.js"></script>
+<script defer src="../../assets/course.js"></script>
+<link rel="stylesheet" href="../../assets/learn.css">
+<script defer src="../glossary.js"></script>
+<script defer src="tutorial-data.js"></script>
+<script defer src="../../assets/difficulty.js"></script>
+<script defer src="../../assets/glossary-ui.js"></script>
+<script defer src="../../assets/thinkcard.js"></script>
+<script defer src="../../assets/practice.js"></script>
+</head>
+<body data-lecture="6">
+
+<header class="top">
+  <a class="brand" href="../../" style="text-decoration:none">FCIS <b>/</b> Study Hub</a>
+  <div class="crumbs">Year 1 · <span>Probability &amp; Statistics</span> · Lecture 6</div>
+  <div class="ctools" style="margin-left:auto;display:flex;gap:8px"></div>
+</header>
+
+<div class="cwrap">
+<nav class="cside" aria-label="Course"></nav>
+
+<main class="cmain">
+
+  <div class="lhead">
+    <div><div class="kicker">Lecture 6 · Chapter 4 (4.1–4.3) · Dr. Soad Bakry</div><h1>Mathematical Expectation</h1></div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="notes-intro"><h2>Key notes</h2><span>Only from the lecture slides + Section 7 · mean E(X) &amp; E(g(X)), variance &amp; standard deviation, linear combinations · solved Section 7</span></div>
+
+  <!-- 1 ─────────────────────────────── -->
+  <section class="topic" id="t-mean">
+    <h2><span class="tn">01</span>Mean of a random variable</h2>
+    <span class="src">Slides 3–20 · Section 7 p. 1</span>
+    <ul class="pts">
+      <li>The <b>mean</b> (or <b>expected value</b>) $\mu_X = E(X)$ weights each possible value $x$ by its probability — the long-run average over many repetitions (slides 3–4).</li>
+    </ul>
+    <div class="eqs">
+      <div class="eq"><b>Discrete $X$</b>$$\mu_X = E(X) = \sum_x x\,f(x)$$</div>
+      <div class="eq"><b>Continuous $X$</b>$$\mu_X = E(X) = \int_x x\,f(x)\,dx$$</div>
+    </div>
+    <ul class="pts">
+      <li><b>Function of $X$ (slides 16–20):</b> for any function $g(X)$, replace $x$ by $g(x)$ inside the sum or integral:</li>
+    </ul>
+    <div class="eqs">
+      <div class="eq"><b>Discrete $g(X)$</b>$$\mu_{g(X)} = E(g(X)) = \sum_x g(x)\,f(x)$$</div>
+      <div class="eq"><b>Continuous $g(X)$</b>$$\mu_{g(X)} = E(g(X)) = \int_x g(x)\,f(x)\,dx$$</div>
+    </div>
+    <ul class="pts">
+      <li><b>Fair vs. unfair coin tossed twice (slides 5–7):</b> let $X$ = number of Heads ($0, 1, 2$).
+        Fair ($p(H)=\frac{1}{2}$): $E(X) = 1$ (middle).
+        Biased $p(H)=\frac{1}{4}$: $E(X) = 0.5$ (pulled left).
+        Biased $p(H)=\frac{3}{4}$: $E(X) = 1.5$ (pulled right).</li>
+      <li><b>Fair game (Section 7 Ex 4.9):</b> a game is <b>fair</b> when the expected net gain is zero, $E(X) = 0$.</li>
+    </ul>
+
+    <details class="ex"><summary><span class="ex-n">Slide 8–9</span>Sample of 3 from 7 components (4 good, 3 defective) — find $E(X)$</summary><div class="ex-body">
+      <p>$f(x) = \dfrac{\binom{4}{x}\binom{3}{3-x}}{\binom{7}{3}}$ gives $f(0)=\frac{1}{35},\; f(1)=\frac{12}{35},\; f(2)=\frac{18}{35},\; f(3)=\frac{4}{35}$.</p>
+      $$E(X) = 0\!\cdot\!\frac{1}{35} + 1\!\cdot\!\frac{12}{35} + 2\!\cdot\!\frac{18}{35} + 3\!\cdot\!\frac{4}{35}$$
+      $$= \frac{60}{35} = \frac{12}{7} \approx 1.71 \text{ (slides round to } 1.7\text{)}$$
+    </div></details>
+
+    <details class="ex"><summary><span class="ex-n">Slide 10–13</span>Salesperson with two independent appointments ($70\%$ for $\$1000$, $40\%$ for $\$1500$)</summary><div class="ex-body">
+      <p>Four commission outcomes $X \in \{0,\, 1000,\, 1500,\, 2500\}$ with probabilities $0.18,\; 0.42,\; 0.12,\; 0.28$:</p>
+      $$E(X) = 0(0.18) + 1000(0.42) + 1500(0.12) + 2500(0.28)$$
+      $$= 420 + 180 + 700 = \$1300$$
+    </div></details>
+
+    <details class="ex"><summary><span class="ex-n">Slide 14–15</span>Continuous life $f(x) = 20\,000/x^3$ for $x &gt; 100$ — find $E(X)$</summary><div class="ex-body">
+      $$E(X) = \int_{100}^{\infty} x \cdot \frac{20\,000}{x^3}\,dx = 20\,000 \int_{100}^{\infty} x^{-2}\,dx$$
+      $$= \left[-\frac{20\,000}{x}\right]_{100}^{\infty} = 0 - \left(-\frac{20\,000}{100}\right) = 200\text{ hours}$$
+    </div></details>
+
+    <details class="ex"><summary><span class="ex-n">Slide 17–20</span>Expected value of $g(X)$ — discrete car wash &amp; continuous $f(x)=x^2/3$</summary><div class="ex-body">
+      <p><b>Car wash (slides 17–18):</b> $g(X) = 2X - 1$ with $x=4..9$ and $f(x) = \frac{1}{12},\frac{1}{12},\frac{1}{4},\frac{1}{4},\frac{1}{6},\frac{1}{6}$:</p>
+      $$E(2X-1) = \frac{7+9}{12} + \frac{11+13}{4} + \frac{15+17}{6} = \frac{38}{3} \approx \$12.67$$
+      <p><b>Continuous (slides 19–20):</b> $f(x) = x^2/3$ on $(-1, 2)$, $g(X) = 4X + 3$:</p>
+      $$E(4X+3) = \int_{-1}^{2} (4x+3)\frac{x^2}{3}\,dx = \frac{1}{3}\Big[x^4 + x^3\Big]_{-1}^{2} = 8$$
+    </div></details>
+
+    <div class="qc" data-title="Topic 1">
+      <div class="qc-q"><p>A discrete r.v. takes $x = 0, 1, 2$ with probabilities $f(0) = 0.2,\; f(1) = 0.5,\; f(2) = 0.3$. What is $E(X)$?</p><ol>
+        <li data-why="0(0.2) + 1(0.5) + 2(0.3) = 0 + 0.5 + 0.6 = 1.1, not 1.0.">1.0</li>
+        <li data-ok data-why="E(X) = 0(0.2) + 1(0.5) + 2(0.3) = 0.5 + 0.6 = 1.1.">1.1</li>
+        <li data-why="Don't add the x values without weighting by f(x).">1.5</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 2 ─────────────────────────────── -->
+  <section class="topic" id="t-var">
+    <h2><span class="tn">02</span>Variance &amp; standard deviation</h2>
+    <span class="src">Slides 32–45 · Section 7 p. 2</span>
+    <ul class="pts">
+      <li><b>Variance</b> measures how spread out $X$ is around its mean $\mu_X$: $\sigma_X^2 = \text{Var}(X) = E[(X - \mu_X)^2]$ (slide 32).</li>
+      <li>Expanding $(X - \mu_X)^2$ gives the fast computational formula (slide 33, Section 7 p. 2):</li>
+    </ul>
+    <div class="eqs">
+      <div class="eq"><b>Variance shortcut</b>$$\sigma_X^2 = \text{Var}(X) = E(X^2) - [E(X)]^2$$</div>
+      <div class="eq"><b>Standard deviation</b>$$\sigma_X = \text{SD}(X) = \sqrt{\sigma_X^2}$$</div>
+    </div>
+    <ul class="pts">
+      <li>Because $\sigma_X^2 \ge 0$, we always have $E(X^2) \ge [E(X)]^2$ (Section 7 p. 2). If you ever get a negative variance, recheck your arithmetic.</li>
+      <li><b>Variance of $g(X)$ (slide 40):</b> $\sigma_{g(X)}^2 = \text{Var}(g(X)) = E[(g(X))^2] - [E(g(X))]^2$.</li>
+    </ul>
+
+    <details class="ex"><summary><span class="ex-n">Slide 35–36</span>Defective parts PMF — find $\sigma_X$</summary><div class="ex-body">
+      <p>$x = 0,1,2,3$ with $f(x) = 0.51,\; 0.38,\; 0.10,\; 0.01$:</p>
+      $$E(X) = 0(0.51) + 1(0.38) + 2(0.10) + 3(0.01) = 0.61$$
+      $$E(X^2) = 0(0.51) + 1(0.38) + 4(0.10) + 9(0.01) = 0.87$$
+      $$\sigma_X^2 = 0.87 - (0.61)^2 = 0.4979 \implies \sigma_X = \sqrt{0.4979} \approx 0.7056$$
+    </div></details>
+
+    <details class="ex"><summary><span class="ex-n">Slide 37–39</span>Continuous $f(x) = 2(x - 1)$ on $1 &lt; x &lt; 2$ — find $\mu_X$ and $\sigma_X$</summary><div class="ex-body">
+      $$E(X) = 2\int_1^2 (x^2 - x)\,dx = 2\left[\frac{x^3}{3} - \frac{x^2}{2}\right]_1^2 = \frac{5}{3}$$
+      $$E(X^2) = 2\int_1^2 (x^3 - x^2)\,dx = 2\left[\frac{x^4}{4} - \frac{x^3}{3}\right]_1^2 = \frac{17}{6}$$
+      $$\sigma_X^2 = \frac{17}{6} - \left(\frac{5}{3}\right)^2 = \frac{1}{18} \implies \sigma_X = \sqrt{\frac{1}{18}} \approx 0.2357$$
+    </div></details>
+
+    <div class="qc" data-title="Topic 2">
+      <div class="qc-q"><p>If $E(X) = 3$ and $E(X^2) = 13$, what are $\text{Var}(X)$ and $\sigma_X$?</p><ol>
+        <li data-why="Subtract [E(X)]², not E(X): 13 − 3² = 4, not 13 − 3 = 10.">$\text{Var}(X) = 10,\; \sigma_X = \sqrt{10}$</li>
+        <li data-ok data-why="Var(X) = E(X²) − [E(X)]² = 13 − 9 = 4, and σ = √4 = 2.">$\text{Var}(X) = 4,\; \sigma_X = 2$</li>
+        <li data-why="Variance is E(X²) − [E(X)]², never [E(X)]² − E(X²).">$\text{Var}(X) = -4$</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 3 ─────────────────────────────── -->
+  <section class="topic" id="t-lin">
+    <h2><span class="tn">03</span>Linear combinations of random variables</h2>
+    <span class="src">Slides 21–31, 46–52 · Section 7 p. 3–4</span>
+    <ul class="pts">
+      <li>These properties work for both discrete and continuous random variables and save huge amounts of algebra when $g(X)$ is linear or a sum of terms.</li>
+    </ul>
+    <div class="eqs">
+      <div class="eq"><b>Mean of a linear combo</b>$$E(a) = a, \qquad E(aX \pm b) = a\,E(X) \pm b$$</div>
+      <div class="eq"><b>Sum / difference of functions</b>$$E(g(X) \pm h(X)) = E(g(X)) \pm E(h(X))$$</div>
+    </div>
+    <div class="eqs">
+      <div class="eq"><b>Variance of a linear combo</b>$$\text{Var}(a) = 0, \qquad \text{Var}(aX \pm b) = a^2\,\text{Var}(X)$$</div>
+      <div class="eq"><b>Two independent r.v.s (Section 7 p. 4)</b>$$\text{Var}(aX \pm bY) = a^2\text{Var}(X) + b^2\text{Var}(Y)$$</div>
+    </div>
+    <ul class="pts">
+      <li>Notice two key traps: adding a constant $+b$ <b>shifts</b> the mean by $+b$ but adds <b>zero</b> to the variance; multiplying by $a$ scales the variance by $a^2$ (and $\sigma$ by $|a|$). Even a minus sign in $aX - bY$ gives $+ b^2\text{Var}(Y)$ because $(-b)^2 = +b^2$.</li>
+    </ul>
+
+    <details class="ex"><summary><span class="ex-n">Slide 28–29</span>Find $E[(X - 1)^2]$ by expanding first</summary><div class="ex-body">
+      <p>$x = 0,1,2,3$ with $f(x) = \frac{1}{3},\frac{1}{2},0,\frac{1}{6}$:</p>
+      $$E[(X-1)^2] = E(X^2 - 2X + 1) = E(X^2) - 2E(X) + 1$$
+      $$E(X) = 1, \qquad E(X^2) = 2$$
+      $$E[(X-1)^2] = 2 - 2(1) + 1 = 1$$
+    </div></details>
+
+    <details class="ex"><summary><span class="ex-n">Slide 49–52</span>Shortcuts for $\text{Var}(2X + 3)$ and $\text{Var}(4X + 3)$</summary><div class="ex-body">
+      <p><b>Discrete (slides 49–50):</b> $x=0,1,2,3$ with $f(x)=\frac{1}{4},\frac{1}{8},\frac{1}{2},\frac{1}{8}$ gives $E(X)=1.5$, $E(X^2)=3.25$, $\text{Var}(X)=1$:</p>
+      $$\text{Var}(2X+3) = 2^2\text{Var}(X) = 4(1) = 4$$
+      <p><b>Continuous (slides 51–52):</b> $f(x) = x^2/3$ on $(-1,2)$ gives $E(X) = \frac{5}{4} = 1.25$ and $E(X^2) = \frac{11}{5} = 2.2$:</p>
+      $$\text{Var}(X) = \frac{11}{5} - \left(\frac{5}{4}\right)^2 = 2.2 - 1.5625 = 0.6375$$
+      $$\text{Var}(4X+3) = 4^2\text{Var}(X) = 16(0.6375) = 10.2$$
+      <div class="note rev" data-kind="Possible error in source" data-where="Lecture 6 · Slide 52">Slide 52 writes <code>5/4 − (11/5)² = 0.6375</code> (swapping $E(X^2)$ and $E(X)$ on paper), while computing the right value $\frac{11}{5} - \left(\frac{5}{4}\right)^2 = 0.6375$.</div>
+    </div></details>
+
+    <div class="qc" data-title="Topic 3">
+      <div class="qc-q"><p>Suppose $E(X) = 4$ and $\text{Var}(X) = 5$. What are $E(3X - 2)$ and $\text{Var}(3X - 2)$?</p><ol>
+        <li data-why="Variance scales by a² = 9, not a = 3, and the −2 disappears from variance.">$E = 10,\; \text{Var} = 15$</li>
+        <li data-ok data-why="E(3X − 2) = 3(4) − 2 = 10; Var(3X − 2) = 3²·Var(X) = 9(5) = 45.">$E = 10,\; \text{Var} = 45$</li>
+        <li data-why="Adding or subtracting a constant (−2) never changes the variance.">$E = 10,\; \text{Var} = 43$</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 4 ─────────────────────────────── -->
+  <section class="topic" id="t-tutorial">
+    <h2><span class="tn">04</span>Section 7 · step by step</h2>
+    <span class="src">Section 7 · 9 exercises (Ch. 4)</span>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">4.3</span><div>
+      <p>Find the mean of the random variable $T$ representing the total of the three coins in Ex 3.25: $T \in \{30, 25, 20\}$ with $f(t) = \frac{1}{5},\; \frac{3}{5},\; \frac{1}{5}$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>$E(T) = 30\left(\frac{1}{5}\right) + 25\left(\frac{3}{5}\right) + 20\left(\frac{1}{5}\right) = 6 + 15 + 4 =$ <span class="ans">25</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">4.4</span><div>
+      <p>A coin is biased so that a head is three times as likely to occur as a tail. Find the expected number of tails when this coin is tossed twice.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>$P(H) = 3P(T)$ and $P(H) + P(T) = 1 \implies 4P(T) = 1 \implies P(T) = \frac{1}{4},\; P(H) = \frac{3}{4}$.</li>
+        <li>Let $X$ = number of tails in 2 tosses: $f(0) = \frac{9}{16},\; f(1) = 2\left(\frac{3}{4}\right)\left(\frac{1}{4}\right) = \frac{6}{16},\; f(2) = \frac{1}{16}$.</li>
+        <li>$E(X) = 0\!\cdot\!\frac{9}{16} + 1\!\cdot\!\frac{6}{16} + 2\!\cdot\!\frac{1}{16} = \frac{8}{16} =$ <span class="ans">1/2</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">4.13</span><div>
+      <p>Find the expected value of $X$ if $f(x) = \dfrac{4}{\pi(1 + x^2)}$ for $0 &lt; x &lt; 1$ ($0$ otherwise).</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>$E(X) = \displaystyle\int_0^1 \frac{4x}{\pi(1+x^2)}\,dx = \frac{2}{\pi}\int_0^1 \frac{2x}{1+x^2}\,dx$.</li>
+        <li>$= \dfrac{2}{\pi}\Big[\ln(1+x^2)\Big]_0^1 = \dfrac{2}{\pi}(\ln 2 - \ln 1) =$ <span class="ans">(2/π) ln 2</span> ($\approx 0.441$)</li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">4.17</span><div>
+      <p>Find $\mu_{g(X)}$ where $g(X) = (2X + 1)^2$ for $X \in \{-3, 6, 9\}$ with $f(-3) = \frac{1}{6},\; f(6) = \frac{1}{2},\; f(9) = \frac{1}{3}$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Expand $g(X) = (2X+1)^2 = 4X^2 + 4X + 1 \implies E(g(X)) = 4E(X^2) + 4E(X) + 1$.</li>
+        <li>$E(X) = (-3)\frac{1}{6} + 6\frac{1}{2} + 9\frac{1}{3} = \frac{11}{2}$ · $E(X^2) = 9\frac{1}{6} + 36\frac{1}{2} + 81\frac{1}{3} = \frac{93}{2}$.</li>
+        <li>$E[(2X+1)^2] = 4\left(\frac{93}{2}\right) + 4\left(\frac{11}{2}\right) + 1 = 186 + 22 + 1 =$ <span class="ans">209</span></li>
+      </ol>
+      <div class="note fix" data-kind="Error in source" data-where="Section 7 · Ex 4.17 (pages 7–8)">The handwritten sheet writes $f(-3) = \frac{1}{16}$ instead of $\frac{1}{6}$, so $\sum f(x) = \frac{43}{48} \ne 1$. With $\frac{1}{16}$, the direct sum equals $\frac{9907}{48} \approx 206.40$, whereas the sheet's alternate method gives $\frac{413}{2} = 206.5$ because it assumes $E(1) = 1$. With the textbook's $f(-3) = \frac{1}{6}$, both methods give $209$.</div>
+      </details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">4.20</span><div>
+      <p>Given $f(x) = e^{-x}$ for $x &gt; 0$ ($0$ otherwise), find the expected value of $g(X) = e^{\frac{2}{3}X}$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>$E\!\left(e^{\frac{2}{3}X}\right) = \displaystyle\int_0^{\infty} e^{\frac{2}{3}x} e^{-x}\,dx = \int_0^{\infty} e^{-\frac{1}{3}x}\,dx$.</li>
+        <li>$= \Big[-3e^{-\frac{1}{3}x}\Big]_0^{\infty} = 0 - (-3) =$ <span class="ans">3</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">4.34</span><div>
+      <p>Find the standard deviation of $X \in \{-2, 3, 5\}$ with $f(x) = 0.3,\; 0.2,\; 0.5$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>$E(X) = (-2)(0.3) + 3(0.2) + 5(0.5) = 2.5$ · $E(X^2) = 4(0.3) + 9(0.2) + 25(0.5) = 15.5$.</li>
+        <li>$\sigma^2 = 15.5 - (2.5)^2 = 9.25 \implies \sigma = \sqrt{9.25} =$ <span class="ans">3.041</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">4.50</span><div>
+      <p>Given $f(x) = 2(1 - x)$ for $0 &lt; x \le 1$ ($0$ otherwise), find the variance and standard deviation of $X$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>$E(X) = 2\displaystyle\int_0^1 (x - x^2)\,dx = 2\left(\frac{1}{2} - \frac{1}{3}\right) = \frac{1}{3}$.</li>
+        <li>$E(X^2) = 2\displaystyle\int_0^1 (x^2 - x^3)\,dx = 2\left(\frac{1}{3} - \frac{1}{4}\right) = \frac{1}{6}$.</li>
+        <li>$\sigma^2 = \frac{1}{6} - \left(\frac{1}{3}\right)^2 =$ <span class="ans">1/18</span> · $\sigma = \sqrt{\frac{1}{18}} =$ <span class="ans">0.236</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">4.46</span><div>
+      <p>Given $f(x) = \frac{2}{5}(x + 2)$ for $0 &lt; x &lt; 1$ ($0$ otherwise), find $\sigma_{g(X)}^2$ for $g(X) = 3X^2 + 4$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>$\sigma_{g(X)}^2 = \text{Var}(3X^2 + 4) = 9\,\text{Var}(X^2) = 9\big(E(X^4) - [E(X^2)]^2\big)$.</li>
+        <li>$E(X^2) = \frac{2}{5}\displaystyle\int_0^1 (x^3+2x^2)\,dx = \frac{11}{30}$ · $E(X^4) = \frac{2}{5}\displaystyle\int_0^1 (x^5+2x^4)\,dx = \frac{17}{75}$.</li>
+        <li>$\text{Var}(X^2) = \frac{17}{75} - \left(\frac{11}{30}\right)^2 = \frac{83}{900} \approx 0.0922 \implies \sigma_{g(X)}^2 = 9\cdot\frac{83}{900} =$ <span class="ans">0.83</span></li>
+      </ol>
+      <div class="note fix" data-kind="Error in source" data-where="Section 7 · Ex 4.46 (page 12)">The handwritten sheet stops at $\text{Var}(X^2) = 0.0922$ and omits the final multiplication by $9$ for $\sigma_{g(X)}^2 = 9\,\text{Var}(X^2) = 0.83$.</div>
+      </details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">4.9</span><div>
+      <p>A woman draws one card from a 52-card deck: she is paid $\$3$ for a Jack or Queen, $\$5$ for a King or Ace, and $\$0$ otherwise. How much should she pay to play if the game is fair?</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Let $C$ be the entry fee and $X = \text{payout} - C$. Probabilities: $8/52$ (J/Q), $8/52$ (K/A), $36/52$ (other).</li>
+        <li>Fair game $\implies E(X) = (3-C)\frac{8}{52} + (5-C)\frac{8}{52} + (-C)\frac{36}{52} = 0$.</li>
+        <li>$\dfrac{24 + 40 - 52C}{52} = 0 \implies C = \dfrac{64}{52} = \dfrac{16}{13} \approx$ <span class="ans">$1.23</span></li>
+      </ol></details>
+    </div></div></div>
+
+  </section>
+
+</main>
+</div>
+
+</body>
+</html>

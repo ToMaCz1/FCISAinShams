@@ -56,5 +56,12 @@ window.GLOSSARY = { terms: [
   { en:['probability density function','p.d.f','PDF'], ar:'دالة الكثافة الاحتمالية', sym:'\\int f(x)\\,dx = 1' },
   { en:['cumulative distribution function','CDF'], ar:'دالة التوزيع التراكمي', sym:'F(x) = P(X \\le x)' },
   { en:['biased','unfair'], ar:'غير متزن / متحيز' },
-  { en:['fair','unbiased','balanced'], ar:'متزن / عادل' }
+  { en:['fair','unbiased','balanced'], ar:'متزن / عادل' },
+  /* ---- Lecture 6 · Mathematical Expectation + Section 7 ---- */
+  { en:['mathematical expectation','expected value','expectation'], ar:'التوقع الرياضي / القيمة المتوقعة', sym:'E(X) = \\mu_X' },
+  { en:['mean'], ar:'المتوسط / الوسط الحسابي', sym:'\\mu_X' },
+  { en:['variance'], ar:'التباين', sym:'\\sigma_X^2 = E(X^2) - [E(X)]^2' },
+  { en:['standard deviation'], ar:'الانحراف المعياري', sym:'\\sigma_X = \\sqrt{\\sigma_X^2}' },
+  { en:['linear combination','linear combinations'], ar:'تركيبة خطية', sym:'aX + b' },
+  { en:['fair game'], ar:'لعبة عادلة', sym:'E(X) = 0' }
 ] };
