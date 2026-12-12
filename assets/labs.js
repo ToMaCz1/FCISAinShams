@@ -3730,6 +3730,120 @@
     setP(0); el.addEventListener('input', draw); addEventListener('resize', draw); draw();
   };
 
+  /* ---------- chainPeel (Calculus 1 Lecture 7): peel 3 nested layers of tan³(4x) outside-in (Slide 12) ---------- */
+  Anim.chainPeel = function(cv, o){
+    const CAP = [
+      'Layer 1 (outermost power u³): bring down 3, drop power to 2 → 3 tan²(4x) (keep inside untouched!)',
+      'Layer 2 (middle tan v): multiply by the derivative of tan → × sec²(4x)',
+      'Layer 3 (innermost 4x): multiply by the derivative of 4x → × 4',
+      'Combine all three factors: (tan³(4x))′ = 12 tan²(4x) sec²(4x)'
+    ];
+    const SEG = [
+      { k: 'L1', d: 0.9 }, { k: 'stop', d: 3.8, i: 0 },
+      { k: 'L2', d: 0.9 }, { k: 'stop', d: 3.6, i: 1 },
+      { k: 'L3', d: 0.9 }, { k: 'stop', d: 3.6, i: 2 },
+      { k: 'all', d: 0.8 }, { k: 'stop', d: 4.2, i: 3 },
+      { k: 'fade', d: 0.7 }
+    ];
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0);
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg, u] = findSeg(SEG, t), idx = SEG.indexOf(seg), narrow = w < 560;
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      g.globalAlpha = seg.k === 'fade' ? 1 - u : 1;
+
+      const cx = w / 2, cy = h * 0.44;
+      const box = (bw, bh, col, glow, label, ly) => {
+        g.save(); if (glow){ g.shadowColor = col; g.shadowBlur = 16; }
+        g.fillStyle = glow ? 'rgba(231,119,111,.14)' : 'rgba(29,36,45,.88)';
+        g.strokeStyle = col; g.lineWidth = glow ? 2.4 : 1.5;
+        g.fillRect(cx - bw / 2, cy - bh / 2, bw, bh); g.strokeRect(cx - bw / 2, cy - bh / 2, bw, bh); g.restore();
+        txt(g, label, cx, ly, glow ? C.red : C.muted, narrow ? 10 : 12, 'center', glow, MONO);
+      };
+
+      const act1 = idx === 0 || idx === 1, act2 = idx === 2 || idx === 3, act3 = idx === 4 || idx === 5;
+      const w1 = Math.min(w * 0.84, 420), h1 = narrow ? 136 : 154;
+      const w2 = w1 * 0.70, h2 = h1 * 0.68;
+      const w3 = w1 * 0.36, h3 = h1 * 0.36;
+      box(w1, h1, act1 ? C.red : '#4B5766', act1, 'OUTER: ( · )³', cy - h1 / 2 + 16);
+      box(w2, h2, act2 ? C.red : '#4B5766', act2, 'MIDDLE: tan( · )', cy - h2 / 2 + 16);
+      box(w3, h3, act3 ? C.red : '#4B5766', act3, 'INNER', cy - h3 / 2 + 14);
+      txt(g, '4x', cx, cy + 12, act3 ? C.red : C.ink, narrow ? 15 : 18, 'center', true, MONO);
+
+      // running product bar at bottom of drawing
+      const py = h - 54;
+      const pieces = [];
+      if (idx >= 0) pieces.push('3 tan²(4x)');
+      if (idx >= 2) pieces.push('· sec²(4x)');
+      if (idx >= 4) pieces.push('· 4');
+      const prod = idx >= 6 ? '= 12 tan²(4x) sec²(4x)' : pieces.join(' ');
+      txt(g, prod, cx, py, idx >= 6 ? C.red : C.ink, narrow ? 12 : 16, 'center', true, MONO);
+
+      g.globalAlpha = 1;
+      const stops = SEG.filter(s => s.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, narrow ? 'chain rule' : 'chain rule · peel outside-in', si >= 0 ? `0${si + 1} / 0${stops.length}` : '', t / TOTAL, '');
+      if (seg.k === 'stop') keyCard(g, w, CAP[seg.i]);
+    };
+  };
+
+  /* ---------- implicitCircle (Calculus 1 Lecture 7): implicit curves x² + y² = 1 & x⁴ + y⁴ = 2 (Slide 16 & Section 7) ---------- */
+  Lab.implicitCircle = function(el, o){
+    const PRESETS = [
+      { label: 'x² + y² = 1 (Slide 16)', pwr: 2, rhs: 1, formula: 'y′ = −x / y', note: '2x + 2y y′ = 0 → y′ = −x/y. Tangent is horizontal at x = 0 (top/bottom) and vertical at y = 0 (left/right).' },
+      { label: 'x⁴ + y⁴ = 2 (Section 7)', pwr: 4, rhs: 2, formula: 'y′ = −x³ / y³', note: '4x³ + 4y³ y′ = 0 → y′ = −x³/y³. At (1, −1) (θ = 315°), slope = −(1)/(−1) = +1!' }
+    ];
+    let pi = 0;
+    const q = shell(el, `<div class="choices">${PRESETS.map((p, i) => `<button class="ghost" type="button" data-p="${i}">${p.label}</button>`).join('')}</div>
+      <canvas width="900" height="290" data-minh="230"></canvas>
+      <div class="ctrls">${slider('deg', 'angle θ around curve', 0, 360, 5, 315)}</div>
+      <div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>`);
+    const cv = q('canvas'), sl = q('[data-k=deg]');
+    el.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { pi = +b.dataset.p; draw(); });
+    function draw(){
+      const p = PRESETS[pi];
+      el.querySelectorAll('[data-p]').forEach(b => b.classList.toggle('on', +b.dataset.p === pi));
+      const deg = +sl.value, th = deg * D2R;
+      q('[data-o=deg]').textContent = deg + '°';
+      const ptAt = a => {
+        const c = Math.cos(a), s = Math.sin(a);
+        const r = Math.pow(p.rhs / (Math.pow(Math.abs(c), p.pwr) + Math.pow(Math.abs(s), p.pwr)), 1 / p.pwr);
+        return [r * c, r * s];
+      };
+      const [px0, py0] = ptAt(th);
+      const slope = Math.abs(py0) < 0.03 ? NaN : -Math.pow(px0, p.pwr - 1) / Math.pow(py0, p.pwr - 1);
+      const [g, w, h] = fit(cv); g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      const cx = w / 2, cy = h / 2, R = Math.min(w * 0.3, h * 0.34);
+      const scale = R / Math.pow(p.rhs, 1 / p.pwr);
+      const PX = x => cx + x * scale, PY = y => cy - y * scale;
+
+      g.strokeStyle = C.faint; g.lineWidth = 1;
+      g.beginPath(); g.moveTo(cx - R - 30, cy); g.lineTo(cx + R + 30, cy); g.moveTo(cx, cy - R - 20); g.lineTo(cx, cy + R + 20); g.stroke();
+      g.strokeStyle = C.ink; g.lineWidth = 2.6; g.beginPath();
+      for (let i = 0; i <= 240; i++){
+        const [x, y] = ptAt(i / 240 * 2 * Math.PI);
+        i ? g.lineTo(PX(x), PY(y)) : g.moveTo(PX(x), PY(y));
+      }
+      g.closePath(); g.stroke();
+
+      // tangent segment at (px0, py0)
+      g.strokeStyle = C.red; g.lineWidth = 2.2; g.beginPath();
+      if (isFinite(slope)){
+        const dx = 0.65 / Math.sqrt(1 + slope * slope), dy = slope * dx;
+        g.moveTo(PX(px0 - dx), PY(py0 - dy)); g.lineTo(PX(px0 + dx), PY(py0 + dy));
+      } else {
+        g.moveTo(PX(px0), PY(py0 - 0.65)); g.lineTo(PX(px0), PY(py0 + 0.65));
+      }
+      g.stroke();
+      g.save(); g.shadowColor = C.red; g.shadowBlur = 12; g.fillStyle = C.red;
+      g.beginPath(); g.arc(PX(px0), PY(py0), 6, 0, 7); g.fill(); g.restore();
+
+      q('.readout').innerHTML = `<div><b>point (x, y)</b>(${px0.toFixed(2)}, ${py0.toFixed(2)})</div>`
+        + `<div><b>formula</b>${p.formula}</div>`
+        + `<div><b>slope y′</b><span style="color:${C.red}">${isFinite(slope) ? slope.toFixed(2) : 'vertical (undefined)'}</span></div>`;
+      q('[data-verdict]').innerHTML = `<span class="tag">IMPLICIT</span><div>${p.note}</div>`;
+    }
+    el.addEventListener('input', draw); addEventListener('resize', draw); draw();
+  };
+
   /* ---------- functionMachine: each input gets exactly one output ---------- */
   Anim.functionMachine = function(cv, o){
     const IN = {m2:{v:'−2', o:0, out:'4', oo:0}, p2:{v:'2', o:1, out:'4', oo:0}, p3:{v:'3', o:2, out:'9', oo:1}}, GI = 3;
@@ -4101,7 +4215,7 @@
     };
   };
 
-  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
+  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, chainPeel:310, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
   Anim.mount = function(box, name, opts, extra){
     const hd = document.createElement('div'); hd.className = 'anim-head';
     hd.innerHTML = (box.dataset.title ? '<b>' + box.dataset.title + '</b>' : '') + (box.dataset.what ? '<span>' + box.dataset.what + '</span>' : '');

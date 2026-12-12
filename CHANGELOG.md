@@ -2,6 +2,13 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · Calculus 1 Lecture 7 · Live animation & practical backfill (2026-12-12)
+**Why:** Adds a multi-layer Chain Rule animation and an interactive implicit-curve tangent practical to Calculus 1 Lecture 7.
+- **New showreel animation `Anim.chainPeel`** (Topic 01): peels the 3 nested layers of $\tan^3(4x)$ outside-in (Slide 12), building $3\tan^2(4x)\cdot\sec^2(4x)\cdot 4 = 12\tan^2(4x)\sec^2(4x)$.
+- **New hands-on practical `Lab.implicitCircle`** (Topic 02 · `PRACTICAL 1`): slide $\theta$ around $x^2 + y^2 = 1$ (Slide 16) and $x^4 + y^4 = 2$ (Section 7 p. 4) to watch $y'$ compute tangent slopes on closed implicit curves.
+
+**What to check:** https://fcis-ultimate.github.io/calc1/lecture-07/ — watch `Anim.chainPeel`, open Practical 1, and check 375 px mobile layout.
+
 ## `main` · Calculus 1 Lecture 6 · Live animation & practical backfill (2026-12-12)
 **Why:** Adds a secant-to-tangent animation and an interactive tangent/differentiability practical to Calculus 1 Lecture 6 alongside its existing `Anim.powerRule`.
 - **New showreel animation `Anim.secantToTangent`** (Topic 01): slides $Q(1+h, (1+h)^2)$ toward $P(1, 1)$ on $y = x^2$ as $h \to 0$, rotating the red secant line into the tangent line of slope $f'(1) = 2$.
