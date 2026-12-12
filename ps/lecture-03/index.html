@@ -85,20 +85,25 @@
   <section class="topic" id="t-add">
     <h2><span class="tn">02</span>Additive rules &amp; Venn probability identities</h2>
     <span class="src">Slides 14–22, 26–39</span>
-    <ul class="pts">
-      <li>When adding $P(A) + P(B)$, the overlap $P(A \cap B)$ is counted twice — subtract it once (slide 15).</li>
-    </ul>
-    <div class="tablewrap"><table class="cmp">
-      <thead><tr><th>Meaning in words</th><th>Notation</th><th>Formula (slides 15–22)</th></tr></thead>
-      <tbody>
-        <tr><td>$A$ or $B$ (at least one)</td><td>$P(A \cup B)$</td><td>$P(A) + P(B) - P(A \cap B)$</td></tr>
-        <tr><td>$A$ or $B$ (mutually exclusive)</td><td>$P(A \cup B)$</td><td>$P(A) + P(B)$</td></tr>
-        <tr><td>Not $A$ (complement)</td><td>$P(A')$</td><td>$1 - P(A)$</td></tr>
-        <tr><td>Neither $A$ nor $B$</td><td>$P(A' \cap B')$</td><td>$1 - P(A \cup B)$</td></tr>
-        <tr><td>$A$ but not $B$</td><td>$P(A \cap B')$</td><td>$P(A) - P(A \cap B)$</td></tr>
-        <tr><td>Exactly one of $A$ or $B$</td><td>$P(A \cap B') + P(A' \cap B)$</td><td>$P(A) + P(B) - 2P(A \cap B)$</td></tr>
-      </tbody>
-    </table></div>
+    <div class="pair">
+      <div>
+        <ul class="pts">
+          <li>When adding $P(A) + P(B)$, the overlap $P(A \cap B)$ is counted twice — subtract it once (slide 15).</li>
+        </ul>
+        <div class="tablewrap"><table class="cmp">
+          <thead><tr><th>Meaning in words</th><th>Notation</th><th>Formula (slides 15–22)</th></tr></thead>
+          <tbody>
+            <tr><td>$A$ or $B$ (at least one)</td><td>$P(A \cup B)$</td><td>$P(A) + P(B) - P(A \cap B)$</td></tr>
+            <tr><td>$A$ or $B$ (mutually exclusive)</td><td>$P(A \cup B)$</td><td>$P(A) + P(B)$</td></tr>
+            <tr><td>Not $A$ (complement)</td><td>$P(A')$</td><td>$1 - P(A)$</td></tr>
+            <tr><td>Neither $A$ nor $B$</td><td>$P(A' \cap B')$</td><td>$1 - P(A \cup B)$</td></tr>
+            <tr><td>$A$ but not $B$</td><td>$P(A \cap B')$</td><td>$P(A) - P(A \cap B)$</td></tr>
+            <tr><td>Exactly one of $A$ or $B$</td><td>$P(A \cap B') + P(A' \cap B)$</td><td>$P(A) + P(B) - 2P(A \cap B)$</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <figure><div data-anim="additiveRule" data-title="Why P(A ∪ B) subtracts P(A ∩ B) once" data-what="Using Slide 31–32's job offers (P(A) = 0.8, P(B) = 0.6, overlap = 0.5), watch 0.8 + 0.6 double-count the middle lens, then subtract 0.5 once to get P(A ∪ B) = 0.9."></div><figcaption>white = A · red = B · glowing lens = overlap counted twice</figcaption></figure>
+    </div>
     <div class="eq"><div class="lbl">Three events (slide 16)</div>$$P(A \cup B \cup C) = P(A) + P(B) + P(C) - P(A \cap B) - P(A \cap C) - P(B \cap C) + P(A \cap B \cap C)$$</div>
     <div data-lab="vennDie" data-num="1" data-title="Venn explorer on a die (S = {1..6})" data-what="Pick events A and B and switch between ∩, ∪, ′, and − to see why P(A ∪ B) subtracts the overlap once and why A ∩ B′ is the crescent of A outside B."></div>
     <details class="more"><summary>Slides 26–39: worked lecture examples (offers, dice, cars, mechanic, independent X &amp; Y)</summary><div class="in">

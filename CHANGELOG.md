@@ -2,6 +2,12 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · P&S Lecture 3 · Live animation backfill (2026-12-12)
+**Why:** Adds `Anim.additiveRule` to P&S Lecture 3 alongside its existing `Lab.vennDie` practical.
+- **New showreel animation `Anim.additiveRule`** (Topic 02): animates Slide 31–32's job-offer Venn diagram ($P(A)=0.8, P(B)=0.6, P(A\cap B)=0.5$) showing why $0.8 + 0.6$ double-counts the overlap and must subtract $0.5$ once.
+
+**What to check:** https://fcis-ultimate.github.io/ps/lecture-03/ — watch `Anim.additiveRule` in Topic 2 and check 375 px mobile layout.
+
 ## `main` · P&S Lecture 2 · Live animation backfill (2026-12-12)
 **Why:** Adds `Anim.permVsComb` to P&S Lecture 2 (Counting Sample Points) alongside its existing `Lab.countSlots` practical.
 - **New showreel animation `Anim.permVsComb`** (Topic 04): fills 3 ordered slots ($5 \times 4 \times 3 = 60$) and collapses the $3! = 6$ orderings of $\{A, B, C\}$ into 1 unordered team ($60 / 3! = 10$).

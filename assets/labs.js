@@ -4344,6 +4344,59 @@
     };
   };
 
+  /* ---------- additiveRule (P&S Lecture 3): Slide 31–32 job offers P(A)=0.8, P(B)=0.6, P(A∩B)=0.5 ---------- */
+  Anim.additiveRule = function(cv, o){
+    const CAP = [
+      'Take P(A) = 0.8 (white circle) and P(B) = 0.6 (red circle) with overlap P(A ∩ B) = 0.5',
+      'If you just add 0.8 + 0.6 = 1.4, the middle lens (0.5) was counted TWICE — impossible (> 1)!',
+      'Subtract the overlap once: P(A ∪ B) = 0.8 + 0.6 − 0.5 = 0.9 (leaving 0.1 outside for neither)'
+    ];
+    const SEG = [
+      { k: 'show', d: 1.0 }, { k: 'stop', d: 3.6, i: 0 },
+      { k: 'dbl',  d: 1.2 }, { k: 'stop', d: 3.8, i: 1 },
+      { k: 'sub',  d: 1.2 }, { k: 'stop', d: 4.2, i: 2 },
+      { k: 'fade', d: 0.7 }
+    ];
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0);
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg, u] = findSeg(SEG, t), idx = SEG.indexOf(seg), narrow = w < 560;
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      g.globalAlpha = seg.k === 'fade' ? 1 - u : 1;
+
+      const cy = h * 0.48, R = Math.min(w * 0.22, h * 0.30, 84), dx = R * 0.55;
+      const ax = w / 2 - dx, bx = w / 2 + dx;
+      // sample space box
+      g.strokeStyle = C.soft; g.lineWidth = 1.3;
+      g.strokeRect(w / 2 - R * 2.1, cy - R - 18, R * 4.2, R * 2 + 36);
+      txt(g, 'S (total = 1.0)', w / 2 - R * 2.1 + 8, cy - R - 4, C.muted, 10, 'left', false, MONO);
+
+      // fills
+      g.save(); g.beginPath(); g.arc(ax, cy, R, 0, 7); g.fillStyle = 'rgba(196,205,215,.14)'; g.fill(); g.restore();
+      g.save(); g.beginPath(); g.arc(bx, cy, R, 0, 7); g.fillStyle = 'rgba(231,119,111,.16)'; g.fill(); g.restore();
+      // highlight overlap lens on step 2 (double counted)
+      if (idx === 2 || idx === 3){
+        g.save(); g.beginPath(); g.arc(ax, cy, R, 0, 7); g.clip();
+        g.beginPath(); g.arc(bx, cy, R, 0, 7); g.fillStyle = 'rgba(231,119,111,.42)'; g.fill(); g.restore();
+      }
+      g.strokeStyle = C.ink; g.lineWidth = 2.2; g.beginPath(); g.arc(ax, cy, R, 0, 7); g.stroke();
+      g.strokeStyle = C.red; g.lineWidth = 2.2; g.beginPath(); g.arc(bx, cy, R, 0, 7); g.stroke();
+
+      txt(g, '0.3', ax - R * 0.45, cy + 5, C.ink, 14, 'center', true, MONO);
+      txt(g, '0.5', w / 2, cy + 5, idx === 2 || idx === 3 ? C.red : C.ink, 15, 'center', true, MONO);
+      txt(g, '0.1', bx + R * 0.45, cy + 5, C.red, 14, 'center', true, MONO);
+      txt(g, 'A', ax - R * 0.65, cy - R + 12, C.ink, 13, 'center', true, MONO);
+      txt(g, 'B', bx + R * 0.65, cy - R + 12, C.red, 13, 'center', true, MONO);
+
+      const eqStr = idx <= 1 ? 'P(A) = 0.8   ·   P(B) = 0.6' : idx <= 3 ? '0.8 + 0.6 = 1.4  (0.5 counted 2×!)' : '0.8 + 0.6 − 0.5 = 0.9  (neither = 0.1)';
+      txt(g, eqStr, w / 2, h - 34, idx >= 2 ? C.red : C.ink, narrow ? 11 : 14, 'center', true, MONO);
+
+      g.globalAlpha = 1;
+      const stops = SEG.filter(s => s.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, narrow ? 'additive rule' : 'additive rule · subtract the overlap once', si >= 0 ? `0${si + 1} / 0${stops.length}` : '', t / TOTAL, '');
+      if (seg.k === 'stop') keyCard(g, w, CAP[seg.i]);
+    };
+  };
+
   /* ---------- functionMachine: each input gets exactly one output ---------- */
   Anim.functionMachine = function(cv, o){
     const IN = {m2:{v:'−2', o:0, out:'4', oo:0}, p2:{v:'2', o:1, out:'4', oo:0}, p3:{v:'3', o:2, out:'9', oo:1}}, GI = 3;
@@ -4715,7 +4768,7 @@
     };
   };
 
-  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, permVsComb:290, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, chainPeel:310, mvtParallel:310, concavityInflect:310, lhopitalZoom:310, frictionBars:310, binaryDivision:290, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
+  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, permVsComb:290, additiveRule:290, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, chainPeel:310, mvtParallel:310, concavityInflect:310, lhopitalZoom:310, frictionBars:310, binaryDivision:290, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
   Anim.mount = function(box, name, opts, extra){
     const hd = document.createElement('div'); hd.className = 'anim-head';
     hd.innerHTML = (box.dataset.title ? '<b>' + box.dataset.title + '</b>' : '') + (box.dataset.what ? '<span>' + box.dataset.what + '</span>' : '');
