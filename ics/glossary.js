@@ -60,5 +60,19 @@ window.GLOSSARY = { terms: [
   { en:['scope'], ar:'نطاق المتغير (الجزء من البرنامج الذي يمكن استخدامه فيه)' },
   { en:['escape sequence','escape character'], ar:'رمز هروب يبدأ بـ \\ مثل \\n للسطر الجديد' },
   { en:['precedence'], ar:'أولوية تنفيذ العمليات الحسابية' },
-  { en:['modulus'], ar:'عامل باقي القسمة (%)' }
+  { en:['modulus'], ar:'عامل باقي القسمة (%)' },
+  /* ---- Lecture 7 · Conditional statements ---- */
+  { en:['relational operator','relational operators'], ar:'عوامل المقارنة (> < >= <=)' },
+  { en:['logical operator','logical operators'], ar:'العوامل المنطقية (و، أو، ليس)' },
+  { en:['short-circuit'], ar:'التقييم المختصر (يتوقف عند معرفة النتيجة)' },
+  { en:['syntax error','syntax errors'], ar:'خطأ في قواعد اللغة (يظهر عند الترجمة)' },
+  { en:['logic error','logic errors'], ar:'خطأ منطقي (النتيجة خاطئة بلا رسالة)' },
+  { en:['runtime error','runtime errors'], ar:'خطأ أثناء التشغيل' },
+  { en:['overflow'], ar:'تجاوز أكبر قيمة للنوع' },
+  { en:['input validation'], ar:'التحقق من صحة المدخلات' },
+  { en:['switch'], ar:'جملة الاختيار المتعدد switch' },
+  { en:['fall through','fall-through'], ar:'الاستمرار إلى الحالة التالية لعدم وجود break' },
+  { en:['gross pay'], ar:'الأجر الإجمالي' },
+  { en:['overtime'], ar:'ساعات العمل الإضافي' },
+  { en:['uninitialized'], ar:'متغير بلا قيمة ابتدائية' }
 ]};

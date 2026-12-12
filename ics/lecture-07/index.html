@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intro to Computer Science · Lecture 7 · Conditional Statements (Part 1) — FCIS Study Hub</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="../../assets/course.css">
+<style>.topic,.topic .in,.tq,.tq-h>div,.qa>div,.key>div{min-width:0;max-width:100%}.topic pre{overflow-x:auto;max-width:100%;box-sizing:border-box}.topic p code,.topic li code{white-space:normal;word-break:break-word}@media(max-width:560px){.key{flex-direction:column;align-items:flex-start}}</style>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../course.js"></script>
+<script defer src="../glossary.js"></script>
+<script defer src="tutorial-data.js"></script>
+<script defer src="../../assets/mathbasics.js"></script>
+<script defer src="../../assets/labs.js"></script>
+<script defer src="../../assets/lesson.js"></script>
+<script defer src="../../assets/course.js"></script>
+<script defer src="../../assets/glossary-ui.js"></script>
+<script defer src="../../assets/difficulty.js"></script>
+<script defer src="../../assets/thinkcard.js"></script>
+<script defer src="../../assets/practice.js"></script>
+</head>
+<body data-lecture="7">
+
+<header class="top">
+  <a class="brand" href="../../" style="text-decoration:none">FCIS <b>/</b> Study Hub</a>
+  <div class="crumbs">Year 1 · <span>Intro to Computer Science</span> · Lecture 7</div>
+  <div class="ctools" style="margin-left:auto;display:flex;gap:8px"></div>
+</header>
+
+<div class="cwrap">
+<nav class="cside" aria-label="Course"></nav>
+
+<main class="cmain">
+
+  <div class="lhead">
+    <div><div class="kicker">Lecture 7 · C++</div><h1>Conditional Statements · Part 1</h1></div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="notes-intro"><h2>Key notes</h2><span>From the Lecture 7 slides and the doctor’s notes · 5 topics + step by step</span></div>
+
+  <!-- 1 ─────────────────────────────── -->
+  <section class="topic" id="t-errors">
+    <h2><span class="tn">01</span>Three kinds of errors</h2>
+    <span class="src">Slides 3–12</span>
+    <div class="tablewrap"><table class="cmp">
+      <tr><th>Error</th><th>When you see it</th><th>Examples from the slides</th></tr>
+      <tr><td><b>Syntax</b></td><td>At compile time. The program will not run until it is fixed.</td><td>Missing <code>;</code>, braces or quotes · undeclared identifier · misspelled name · a variable declared twice</td></tr>
+      <tr><td><b>Logic</b></td><td>Nothing on screen. The result is just wrong.</td><td>An infinite loop · multiplication instead of division</td></tr>
+      <tr><td><b>Runtime</b></td><td>While the program is running (it crashes).</td><td>Division by 0</td></tr>
+    </table></div>
+
+    <div class="lab" data-lab="sorter" data-num="1" data-title="Which kind of error?" data-what="Read each mistake and put it in its box (slides 3–10)." data-opts='{"presets":[{"label":"Syntax, logic or runtime","how":"Ask when you would notice it: while compiling, only in the wrong answer, or as a crash.","bins":["Syntax error","Logic error","Runtime error"],"items":[["A missing ; at the end of a line",0],["A string without its closing quote",0],["Using a variable you never declared",0],["An opening { with no closing }",0],["Writing * where / was needed",1],["An infinite loop",1],["Dividing by zero",2]]}]}'></div>
+
+    <div class="qc" data-title="Topic 1">
+      <div class="qc-q"><p>Your program runs, but prints a wrong total. No message appears. Which error is it?</p><ol>
+        <li data-why="A syntax error stops the program before it runs (slide 4).">Syntax error</li>
+        <li data-ok data-why="A logic error shows no message, only wrong results (slide 8).">Logic error</li>
+        <li data-why="A runtime error stops the program while it runs (slide 10).">Runtime error</li>
+      </ol></div>
+    </div>
+  </section>
+
+  <!-- 2 ─────────────────────────────── -->
+  <section class="topic" id="t-if">
+    <h2><span class="tn">02</span>Deciding with if and if … else</h2>
+    <span class="src">Slides 13–25</span>
+
+    <div class="qa">
+      <div><h4>if</h4><pre><code>if (condition)
+   statement;</code></pre>Runs the statement only when the condition is true (1). When false (0), it is skipped.</div>
+      <div><h4>if … else</h4><pre><code>if (condition)
+   statement1;
+else
+   statement2;</code></pre>Exactly one of the two runs.</div>
+    </div>
+
+    <div class="key"><span class="tag">BRACES</span><div>For <b>more than one statement</b> put them in a block <code>{ }</code> (slide 20). Without braces, only the <b>first</b> statement belongs to the <code>if</code>; the next line <b>always runs</b> (slide 24).</div></div>
+
+    <div class="tablewrap"><table class="cmp">
+      <tr><th>Math</th><th>C++</th><th>Meaning (slide 14)</th></tr>
+      <tr><td>&gt; &nbsp; &lt;</td><td><code>x &gt; y</code> &nbsp; <code>x &lt; y</code></td><td>greater than · less than</td></tr>
+      <tr><td>≥ &nbsp; ≤</td><td><code>x &gt;= y</code> &nbsp; <code>x &lt;= y</code></td><td>greater than or equal · less than or equal</td></tr>
+      <tr><td>=</td><td><code>x == y</code></td><td>is x equal to y?</td></tr>
+      <tr><td>≠</td><td><code>x != y</code></td><td>is x not equal to y?</td></tr>
+    </table></div>
+
+    <details class="more"><summary>Two players, one winner (slides 19–21)</summary><div>
+<pre><code>cin &gt;&gt; score1 &gt;&gt; score2;
+if (score1 &gt; score2)
+   cout &lt;&lt; "Winner is player number 1" &lt;&lt; endl;
+else if (score1 &lt; score2)
+   cout &lt;&lt; "Winner is player number 2" &lt;&lt; endl;
+else
+   cout &lt;&lt; "Tie" &lt;&lt; endl;</code></pre>
+      <p>Slide 21 splits each winner message into two <code>cout</code> lines, so it needs braces <code>{ }</code>.</p>
+    </div></details>
+
+    <details class="more"><summary>Separate <code>if</code>s: more than one can run (slides 15–17)</summary><div>
+      <p>The slide program tests <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code> and <code>&gt;=</code> with six separate <code>if</code>s, so nothing stops the later ones. For 7 and 7 it prints “is equal to”, “is less than or equal to” and “is greater than or equal to”. An <b>if … else if ladder</b> is different: only one branch runs.</p>
+    </div></details>
+
+    <div class="key"><span class="tag">= IS NOT ==</span><div><code>=</code> <b>stores</b> a value, <code>==</code> <b>compares</b> (slide 25). <code>if (count = 100)</code> puts 100 into <code>count</code> and is then almost always true. It is a <b>logic error</b>.</div></div>
+
+    <div class="qc" data-title="Topic 2">
+      <div class="qc-q"><p><code>x</code> is 100. How many messages appear?<br><code>if (x == 100)</code><br><code>&nbsp;&nbsp;&nbsp;cout &lt;&lt; "x is 100";</code><br><code>cout &lt;&lt; "x is not 100";</code></p><ol>
+        <li data-why="The second cout is not inside the if, so it always runs (slide 24).">One</li>
+        <li data-ok data-why="The if prints the first; the second line always runs (slide 24).">Two</li>
+        <li data-why="The condition is true, so the first one prints.">None</li>
+      </ol></div>
+      <div class="qc-q"><p><code>int count = 50; if (count = 100) cout &lt;&lt; "equals"; else cout &lt;&lt; "does not";</code> What prints?</p><ol>
+        <li data-why="The = sign stores 100 first; it does not compare with 50.">does not</li>
+        <li data-ok data-why="count = 100 assigns 100, which counts as true (slide 25).">equals</li>
+      </ol></div>
+    </div>
+  </section>
+
+  <!-- 3 ─────────────────────────────── -->
+  <section class="topic" id="t-logic">
+    <h2><span class="tn">03</span>Checking input &amp; logical operators</h2>
+    <span class="src">Slides 26–32</span>
+
+    <p class="lead"><b>Even or odd (slide 26):</b> <code>number % 2</code> is the remainder after dividing by 2. Remainder 0 means even.</p>
+<pre><code>if (number % 2 == 0)
+   cout &lt;&lt; number &lt;&lt; "is Even\n";
+else
+   cout &lt;&lt; number &lt;&lt; "is Odd\n";</code></pre>
+    <ul class="pts">
+      <li>If the user types a letter for an <code>int</code>, the conversion fails and the value becomes 0 (in VS 2019). That gives a wrong answer, a logic error (slide 27).</li>
+      <li><b>Input validation (slide 28):</b> check that what the user typed is valid before you use it in a calculation.</li>
+    </ul>
+
+    <div class="tablewrap"><table class="cmp">
+      <tr><th>a</th><th>b</th><th><code>a &amp;&amp; b</code> (AND)</th><th><code>a || b</code> (OR)</th><th><code>!a</code> (NOT)</th></tr>
+      <tr><td>false</td><td>false</td><td>false</td><td>false</td><td>true</td></tr>
+      <tr><td>false</td><td>true</td><td>false</td><td>true</td><td>true</td></tr>
+      <tr><td>true</td><td>false</td><td>false</td><td>true</td><td>false</td></tr>
+      <tr><td>true</td><td>true</td><td>true</td><td>true</td><td>false</td></tr>
+    </table></div>
+
+    <div class="key"><span class="tag">RANGE CHECK</span><div>Math writes <code>2 &lt; x &lt; 10</code>, C++ does not. Write <code>(2 &lt; x) &amp;&amp; (x &lt; 10)</code> (slide 31).</div></div>
+
+    <details class="more"><summary>Why <code>if (2 &lt; x &lt; 10)</code> fails for x = 11 (slide 31)</summary><div>
+      <p>First <code>2 &lt; 11</code> is true, so it becomes <b>1</b>. Then C++ checks <code>1 &lt; 10</code>, which is true. The program says 11 is in the range, which is wrong.</p>
+    </div></details>
+
+    <div class="tip"><b>Short-circuit (slide 32):</b> with <code>&amp;&amp;</code> put the condition most likely to be <b>false</b> first; with <code>||</code> the one most likely to be <b>true</b>. In <code>(x==5)||(x&gt;6)</code>, if <code>x==5</code> is true, <code>x&gt;6</code> is never checked.</div>
+
+    <div class="qc" data-title="Topic 3">
+      <div class="qc-q"><p><code>weight = 140</code>, <code>age = 24</code>. What is <code>!(age &gt; 18)</code>?</p><ol>
+        <li data-why="The inside is true, and ! reverses it (slide 30).">true</li>
+        <li data-ok data-why="age > 18 is true, so ! gives false.">false</li>
+      </ol></div>
+      <div class="qc-q"><p>Which checks that <code>x</code> is between 2 and 10?</p><ol>
+        <li data-why="This compares (2 < x), which is 0 or 1, with 10. It is always true."><code>if (2 &lt; x &lt; 10)</code></li>
+        <li data-ok data-why="Two comparisons joined with && (slide 31)."><code>if ((2 &lt; x) &amp;&amp; (x &lt; 10))</code></li>
+        <li data-why="|| is true if only one side is true, so 100 would pass."><code>if ((2 &lt; x) || (x &lt; 10))</code></li>
+      </ol></div>
+    </div>
+  </section>
+
+  <!-- 4 ─────────────────────────────── -->
+  <section class="topic" id="t-ladder">
+    <h2><span class="tn">04</span>The else if ladder and pow</h2>
+    <span class="src">Slides 33–38</span>
+
+    <p class="lead"><b>BMI problem (slide 33):</b> read weight (kg) and height (m); BMI = weight ÷ height².</p>
+    <div class="tablewrap"><table class="cmp">
+      <tr><th>BMI</th><th>Interpretation</th></tr>
+      <tr><td>BMI &lt; 18.5</td><td>underweight</td></tr>
+      <tr><td>18.5 ≤ BMI &lt; 25</td><td>normal</td></tr>
+      <tr><td>25 ≤ BMI &lt; 30</td><td>overweight</td></tr>
+      <tr><td>BMI ≥ 30</td><td>seriously overweight</td></tr>
+    </table></div>
+
+<pre><code>float bmi = weight / (height * height);
+cout &lt;&lt; "BMI is " &lt;&lt; bmi &lt;&lt; endl;
+if (bmi &lt; 18.5)
+   cout &lt;&lt; "Underweight" &lt;&lt; endl;
+else if (bmi &lt; 25)
+   cout &lt;&lt; "Normal" &lt;&lt; endl;
+else if (bmi &lt; 30)
+   cout &lt;&lt; "Overweight" &lt;&lt; endl;
+else
+   cout &lt;&lt; "Seriously Overweight" &lt;&lt; endl;</code></pre>
+
+    <div class="key"><span class="tag">KEY POINT</span><div>The ladder is checked from the top. The <b>first true</b> condition runs and the rest are skipped, so <code>bmi &lt; 25</code> already means “18.5 ≤ bmi &lt; 25”.</div></div>
+
+    <div class="lab" data-lab="ifLadder" data-num="2" data-title="Ladder or separate ifs?" data-what="Move the BMI slider and see which lines print in each version."></div>
+
+    <ul class="pts">
+      <li>With <b>separate <code>if</code>s</b> (the doctor’s second solution) each condition must be the <b>full range</b>, e.g. <code>if (bmi &gt;= 18.5 &amp;&amp; bmi &lt; 25)</code>, because every <code>if</code> is checked.</li>
+      <li><code>else</code> takes <b>no condition</b>. To test one, write <code>else if (bmi &gt;= 30)</code>.</li>
+      <li><b>Built-in functions (slides 35–36):</b> ready-made commands in header files; <code>&lt;cmath&gt;</code> holds the math ones. So <code>bmi = weight / pow(height, 2);</code> (slide 37, with <code>#include &lt;cmath&gt;</code>).</li>
+    </ul>
+    <div class="tablewrap"><table class="cmp">
+      <tr><th>Function</th><th>Gives</th><th>Function</th><th>Gives</th></tr>
+      <tr><td><code>sqrt(x)</code></td><td>√x</td><td><code>sin(x)</code></td><td>sine of x (radians)</td></tr>
+      <tr><td><code>pow(x, n)</code></td><td>x<sup>n</sup> (base, exponent)</td><td><code>cos(x)</code></td><td>cosine of x</td></tr>
+      <tr><td><code>abs(x)</code></td><td>|x|</td><td><code>tan(x)</code></td><td>tangent of x</td></tr>
+      <tr><td><code>log10(x)</code></td><td>decimal log</td><td></td><td></td></tr>
+    </table></div>
+
+    <details class="more"><summary>Letter grades with <code>||</code> (slide 38)</summary><div>
+<pre><code>char grade;
+cout &lt;&lt; "Enter student grade\n";
+cin &gt;&gt; grade;
+if (grade == 'A' || grade == 'a')
+   cout &lt;&lt; "Excellent\n";
+else if (grade == 'B' || grade == 'b')
+   cout &lt;&lt; "Very Good\n";
+else if (grade == 'C' || grade == 'c')
+   cout &lt;&lt; "Good\n";
+else if (grade == 'D' || grade == 'd')
+   cout &lt;&lt; "Pass\n";
+else if (grade == 'F' || grade == 'f')
+   cout &lt;&lt; "Fail\n";
+else
+   cout &lt;&lt; "Invalid Grade\n" &lt;&lt; endl;</code></pre>
+      <p>Only <b>one</b> branch runs. Characters go in single quotes.</p>
+    </div></details>
+
+    <div class="tip">Do not write <code>if (grade == 'A' || 'a')</code>. The <code>'a'</code> alone is not a comparison, so the whole condition is always true (doctor’s note, slide 38).</div>
+
+    <div class="qc" data-title="Topic 4">
+      <div class="qc-q"><p>In the ladder above, <code>bmi = 27</code>. What prints?</p><ol>
+        <li data-why="27 < 25 is false, so the ladder moves on.">Normal</li>
+        <li data-ok data-why="The first two conditions are false, and 27 < 30 is true.">Overweight</li>
+        <li data-why="It stops at the first true condition, before else.">Seriously Overweight</li>
+      </ol></div>
+    </div>
+  </section>
+
+  <!-- 5 ─────────────────────────────── -->
+  <section class="topic" id="t-switch">
+    <h2><span class="tn">05</span>The switch statement</h2>
+    <span class="src">Slides 39–44</span>
+
+<pre><code>switch (expression)
+{
+  case constant1:
+     group of statements 1;
+     break;
+  case constant2:
+     group of statements 2;
+     break;
+  default:
+     default group of statements;
+}</code></pre>
+
+    <ul class="pts">
+      <li><code>switch</code> compares one value with <b>constants only</b>. A variable or a range cannot be a <code>case</code> label (slide 41).</li>
+      <li><code>break</code> leaves the <code>switch</code>. Without it, the <b>next cases also run</b> (slide 40).</li>
+      <li><code>default</code> catches everything else, and it is <b>optional</b>.</li>
+      <li>Like a ladder: <code>case 1:</code> is <code>if (x == 1)</code>, <code>case 2:</code> is <code>else if (x == 2)</code>, <code>default:</code> is <code>else</code>.</li>
+    </ul>
+
+    <div data-anim="switchFall" data-title="What does break do?" data-what="The same input, B, with break and then without it."></div>
+
+    <details class="more"><summary>Using fall-through on purpose (slides 43–44)</summary><div>
+<pre><code>switch (grade)
+{
+  case 'A':            // falls through to the next case
+  case 'a':
+     cout &lt;&lt; "Excellent\n"; break;
+  case 'B':
+  case 'b':
+     cout &lt;&lt; "Very Good\n"; break;
+  // C, D and F work the same way
+  default:
+     cout &lt;&lt; "Invalid Grade\n";
+}</code></pre>
+<pre><code>switch (day)
+{
+  case 1: case 2: case 3: case 4: case 5:
+     cout &lt;&lt; "Weekday\n"; break;
+  case 6: case 7:
+     cout &lt;&lt; "Weekend\n"; break;
+  default:
+     cout &lt;&lt; "Invalid day\n";
+}</code></pre>
+    </div></details>
+
+    <div class="qc" data-title="Topic 5">
+      <div class="qc-q"><p>Which can be a <code>case</code> label?</p><ol>
+        <li data-why="Ranges are not valid constants (slide 41)."><code>case 1 to 5:</code></li>
+        <li data-why="Variables are not constants (slide 41)."><code>case x:</code></li>
+        <li data-ok data-why="A character constant is allowed (slide 42)."><code>case 'A':</code></li>
+      </ol></div>
+      <div class="qc-q"><p>With <code>day = 3</code> in the weekday program, what prints?</p><ol>
+        <li data-ok data-why="case 3 falls down to case 5's cout (slide 44).">Weekday</li>
+        <li data-why="case 3 has no break of its own, but it falls to the Weekday line.">Nothing</li>
+        <li data-why="Only 6 and 7 reach that line.">Weekend</li>
+      </ol></div>
+    </div>
+  </section>
+
+  <!-- 6 ─────────────────────────────── -->
+  <section class="topic" id="t-tutorial">
+    <h2><span class="tn">06</span>Slide exercises · step by step</h2>
+    <span class="src">Slides 6–53</span>
+    <p>Lecture 7 has no sheet in the Drive, so these are all the exercises on the slides.</p>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q1</span><div>
+      <p>Fix the two errors (slide 6): <code>using namespace std</code> and <code>cout &lt;&lt; "Programming is fun &lt;&lt; endl;</code></p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Every statement ends with <code>;</code>, and <code>using namespace std</code> is a statement.</li>
+        <li>So write <code>using namespace std;</code>.</li>
+        <li>A string needs a quote at <b>both</b> ends, and this one has only the opening one.</li>
+        <li>So write <code>cout &lt;&lt; "Programming is fun" &lt;&lt; endl;</code>.</li>
+        <li>Both are <b>syntax errors</b>: the compiler reports them and the program cannot run.</li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q2</span><div>
+      <p>This should convert 35 °C to Fahrenheit: <code>cout &lt;&lt; (9 / 5) * 35 + 32 &lt;&lt; endl;</code> What prints, why, and how do you fix it (slide 9)?</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Brackets first: <code>9 / 5</code> has two <code>int</code>s, so the decimals are cut: it gives 1, not 1.8.</li>
+        <li>Then 1 × 35 = 35, and 35 + 32 = 67.</li>
+        <li>So it prints <span class="ans">67</span>. This is a <b>logic error</b>.</li>
+        <li>Make one number a decimal: <code>(9.0 / 5) * 35 + 32</code>, so the division gives 1.8.</li>
+        <li>1.8 × 35 = 63, and 63 + 32 = 95. It now prints <span class="ans">95</span>.</li>
+      </ol></details>
+      <div class="note fix" data-kind="Possible error in source" data-where="Slide 9">The solution box on the slide writes <code>(9.0 / 5) * 35 + 12</code>, which gives 75. It should end with <code>+ 32</code>, as in the program above it; that gives the slide’s correct answer 95.</div>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q3</span><div>
+      <p><code>unsigned int</code> holds at most 4294967295. The program does <code>zeroNumber = maxUnsigned + 1;</code> and then <code>100 / zeroNumber</code>. What happens (slides 10–12)?</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><code>maxUnsigned</code> is already the largest value this type can hold.</li>
+        <li>Adding 1 overflows, so the value wraps around to 0.</li>
+        <li>The first <code>cout</code> prints that it wrapped around to 0.</li>
+        <li>Then <code>100 / zeroNumber</code> divides by zero.</li>
+        <li>That is a <b>runtime error</b>: the program <span class="ans">crashes</span>, and the last <code>cout</code> never runs.</li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q4</span><div>
+      <p>Gross pay (slides 22–23): overtime is 1.5 × the rate for hours after 40. Write the program, and find the pay for rate 10 and 50 hours.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Declare the variables: <code>int hours; double gross_pay, rate;</code></li>
+        <li>Ask for the rate and read it: <code>cin &gt;&gt; rate;</code></li>
+        <li>Ask for the hours and read them: <code>cin &gt;&gt; hours;</code></li>
+        <li>More than 40 hours means overtime: <code>if (hours &gt; 40) gross_pay = rate * 40 + 1.5 * rate * (hours - 40);</code></li>
+        <li>Otherwise all hours are normal: <code>else gross_pay = rate * hours;</code></li>
+        <li>Print it: <code>cout &lt;&lt; "Gross pay = $" &lt;&lt; gross_pay &lt;&lt; endl;</code></li>
+        <li>For 50 hours: 10 × 40 = 400.</li>
+        <li>Overtime: 1.5 × 10 × (50 − 40) = 150.</li>
+        <li>Total: 400 + 150 = <span class="ans">550</span>, as in the slide’s run.</li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q5</span><div>
+      <p><code>x = 100</code>. How many messages does each block print (slide 24)? (a) <code>if (x == 100) cout &lt;&lt; "x is 100"; else cout &lt;&lt; "x is not 100";</code> (b) <code>if (x == 100) cout &lt;&lt; "x is 100"; cout &lt;&lt; "x is not 100";</code></p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>In (a) there is an <code>else</code>, so exactly one of the two runs.</li>
+        <li>The condition is true, so (a) prints <span class="ans">1 message</span>.</li>
+        <li>In (b) there are no braces, so only the first <code>cout</code> belongs to the <code>if</code>.</li>
+        <li>The second <code>cout</code> is a normal line that always runs.</li>
+        <li>So (b) prints <span class="ans">2 messages</span>. Writing them on one line or two does not matter.</li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q6</span><div>
+      <p><code>weight = 140</code>, <code>age = 24</code>. Evaluate: <code>!(age &gt; 18)</code>, <code>!(weight == 150)</code>, <code>(age &gt; 18) || (weight &gt;= 150)</code>, <code>(age &gt; 18) &amp;&amp; (weight &gt;= 140)</code>, <code>(weight == 150) || (age &lt; 45)</code>, <code>(age &gt; 34) || (weight &lt; 140)</code>, <code>(weight &gt;= 120) &amp;&amp; (age &gt;= 30)</code> (slide 30).</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><code>!(age &gt; 18)</code>: 24 &gt; 18 is true, reversed: <span class="ans">false</span>.</li>
+        <li><code>!(weight == 150)</code>: 140 == 150 is false, reversed: <span class="ans">true</span>.</li>
+        <li><code>||</code>: age &gt; 18 is already true: <span class="ans">true</span>.</li>
+        <li><code>&amp;&amp;</code>: 24 &gt; 18 and 140 ≥ 140 are both true: <span class="ans">true</span>.</li>
+        <li><code>||</code>: 140 == 150 is false, but 24 &lt; 45 is true: <span class="ans">true</span>.</li>
+        <li><code>||</code>: 24 &gt; 34 is false and 140 &lt; 140 is false: <span class="ans">false</span>.</li>
+        <li><code>&amp;&amp;</code>: 140 ≥ 120 is true, but 24 ≥ 30 is false: <span class="ans">false</span>.</li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q7</span><div>
+      <p><code>x = 11</code>. What is the value of <code>(2 &lt; x &lt; 10)</code>, and how do you write the range check correctly (slide 31)?</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>C++ reads it left to right: first <code>2 &lt; x</code>.</li>
+        <li>2 &lt; 11 is true, which becomes <b>1</b>.</li>
+        <li>Now it checks <code>1 &lt; 10</code>, not <code>11 &lt; 10</code>.</li>
+        <li>1 &lt; 10 is true, so the result is <span class="ans">true</span> (wrong: 11 is not in the range).</li>
+        <li>Correct code: <code>if ((2 &lt; x) &amp;&amp; (x &lt; 10))</code>.</li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q8</span><div>
+      <p>In the grade <code>switch</code> (slide 42), remove <code>break;</code> from <code>case 'A'</code> and <code>case 'B'</code>. The input is <code>B</code>. What is the output?</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>The value is <code>'B'</code>, so execution starts at <code>case 'B':</code> (case A is skipped).</li>
+        <li>It prints <code>Very Good</code>.</li>
+        <li>There is no <code>break</code>, so it falls into <code>case 'C':</code> without checking C.</li>
+        <li>It prints <code>Good</code>.</li>
+        <li><code>case 'C'</code> still has <code>break</code>, so the <code>switch</code> ends.</li>
+        <li>Output: <span class="ans">Very Good</span> then <span class="ans">Good</span>.</li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q9</span><div>
+      <p>Correct the code (slide 45): <code>int Main() { int a, b; cin&lt;&lt;a; b=a; cout &lt;&lt;"b=", a; };</code></p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>C++ is case sensitive: the function is <code>main</code>, not <code>Main</code>.</li>
+        <li><code>cin</code> reads <b>into</b> a variable, so the arrows point the other way: <code>cin &gt;&gt; a;</code></li>
+        <li><code>b = a;</code> is fine: it copies <code>a</code> into <code>b</code>.</li>
+        <li>Every value sent to <code>cout</code> needs its own <code>&lt;&lt;</code>, not a comma: <code>cout &lt;&lt; "b=" &lt;&lt; a;</code></li>
+        <li>No <code>;</code> is needed after the closing <code>}</code>.</li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q10</span><div>
+      <p>Why does the compiler say <code>'x' : undeclared identifier</code> (slide 46)? <code>{ int x; cin &gt;&gt; x; cout &lt;&lt; x; } cin &gt;&gt; x; cout &lt;&lt; x;</code></p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><code>x</code> is declared <b>inside</b> the first pair of braces.</li>
+        <li>So it only exists until that closing <code>}</code>.</li>
+        <li>The last <code>cin</code> and <code>cout</code> are outside, so there is no <code>x</code> there.</li>
+        <li>Declare <code>x</code> before both parts (outside the inner braces), and it is known everywhere after that.</li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q11</span><div>
+      <p>Correct the code (slide 47): <code>int x; cin &gt;&gt; x; if (x == 5) } cout &lt;&lt; x; cout &lt;&lt; x*2; {</code></p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>A block <b>starts</b> with <code>{</code> and <b>ends</b> with <code>}</code>; here they are swapped.</li>
+        <li>Write <code>if (x == 5) {</code> then both <code>cout</code> lines, then <code>}</code>.</li>
+        <li>The braces matter: two statements belong to this <code>if</code>.</li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q12</span><div>
+      <p>What is wrong with <code>int x = 10; if (x &lt; 7); cout &lt;&lt; "x is less than 7\n";</code> (slide 48)?</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Look right after the condition: there is a <code>;</code>.</li>
+        <li>That <code>;</code> is an empty statement, and it is the whole body of the <code>if</code>.</li>
+        <li>So the <code>cout</code> is a normal line: it <b>always</b> runs, even though 10 &lt; 7 is false.</li>
+        <li>This is a <b>logic error</b>.</li>
+        <li>Fix: remove the <code>;</code> after <code>(x &lt; 7)</code>.</li>
+      </ol></details>
+      <div class="note rev" data-kind="Possible error in source" data-where="Slide 48">The corrected code on the slide writes <code>int x;</code> and drops <code>= 10</code>, which would leave <code>x</code> with no value. Keep <code>int x = 10;</code> and only remove the semicolon.</div>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q13</span><div>
+      <p>Correct the code (slide 49): <code>int a, b; int sum = a + b; cout &lt;&lt; "Enter two numbers "; cin &gt;&gt; a; cin &gt;&gt; b; cout &lt;&lt; "The sum is: " &lt;&lt; sum;</code></p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><code>a + b</code> is worked out on that line, before the user has typed anything.</li>
+        <li>So <code>a</code> and <code>b</code> are still uninitialized (error C4700).</li>
+        <li>Declare only: <code>int sum;</code></li>
+        <li>Move the addition after the input: <code>cin &gt;&gt; a; cin &gt;&gt; b; sum = a + b;</code></li>
+        <li>Then print <code>sum</code>.</li>
+      </ol></details>
+      <div class="note rev" data-kind="Possible error in source" data-where="Slides 49–50">The slides call C4700 a “syntax error”. It is really the “uninitialized local variable” message: the grammar of the code is correct, the variable just has no value yet.</div>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q14</span><div>
+      <p>Correct the code (slide 50): <code>int count; if (count &lt; 100) { cout &lt;&lt; count; count = 3250; }</code></p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><code>if (count &lt; 100)</code> reads <code>count</code>.</li>
+        <li>But <code>count</code> was never given a value.</li>
+        <li>Give it one when you declare it: <code>int count = 0;</code></li>
+        <li>Now 0 &lt; 100 is true: it prints <span class="ans">0</span>, then stores 3250.</li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q15</span><div>
+      <p>True or false (slide 51)? (1) <code>number</code> and <code>NuMbEr</code> are identical. (2) <code>{ }</code> make a block when an <code>if</code> needs more than one statement. (3) Division by zero and overflow are logic errors. (4) Variables of one type can be declared in one statement, separated by commas.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>(1) <span class="ans">False</span>: C++ is case sensitive.</li>
+        <li>(2) <span class="ans">True</span>: that is exactly what braces are for.</li>
+        <li>(3) <span class="ans">False</span>: they happen while the program runs (runtime errors).</li>
+        <li>(4) <span class="ans">True</span>: e.g. <code>int a, b, c;</code></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q16</span><div>
+      <p>Complete (slide 52): (1) The system allocates memory based on the ___ of a variable. (2) Most statements end with a ___. (3) A ___ is the smallest amount of memory we manage in C++. (4) The ___ creates object code. (5) The object program is linked with library code to make ___. (6) ___ indicates a single-line comment.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>(1) <span class="ans">data type</span>: <code>int</code> takes 4 bytes, <code>char</code> takes 1.</li>
+        <li>(2) <span class="ans">semicolon ;</span></li>
+        <li>(3) <span class="ans">byte</span></li>
+        <li>(4) <span class="ans">compiler</span></li>
+        <li>(5) <span class="ans">an executable (.exe) file</span>: the linker makes it.</li>
+        <li>(6) <span class="ans">//</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">Q17</span><div>
+      <p>Complete (slide 53): (1) Every program begins at function ___. (2) All variables must be given a ___ when they are declared. (3) The ___ statement is used to make a decision. (4) The ___ operator can be used as a prefix or a suffix. (5) In a case statement, the ___ is optional. (6) ___ is the only ternary operator in C++.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>(1) <span class="ans">main</span></li>
+        <li>(2) <span class="ans">data type</span> (and a name).</li>
+        <li>(3) <span class="ans">if</span> (<code>switch</code> also makes decisions).</li>
+        <li>(4) <span class="ans">++</span> or <span class="ans">--</span> (increment / decrement).</li>
+        <li>(5) <span class="ans">default</span></li>
+        <li>(6) <span class="ans">?:</span>, the conditional operator.</li>
+      </ol></details>
+      <div class="note rev" data-kind="Question unclear" data-where="Slide 53">(2) could also be “name” or “type”. (4) <code>++</code>/<code>--</code> and (6) <code>?:</code> are not explained in the slides of this lecture, so those two answers are ours.</div>
+    </div></div></div>
+
+    <div class="note rev" data-kind="Answer missing steps" data-where="Q1–Q17">There is no answer sheet for Lecture 7. The answers on slides 6, 9, 30, 31, 46–51 are the slides’ own; the steps were written for this page. Slides 52–53 have no answers.</div>
+  </section>
+
+</main>
+</div>
+
+</body>
+</html>

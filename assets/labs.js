@@ -5790,7 +5790,81 @@
     };
   };
 
-  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, permVsComb:290, additiveRule:290, condShrink:270, pmfToCdf:290, balanceMean:280, binomialFormula:280, zStandardize:290, memorylessExp:290, marginalSum:280, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, chainPeel:310, mvtParallel:310, concavityInflect:310, lhopitalZoom:310, frictionBars:310, binaryDivision:290, twosCompFlip:290, flowchartTrace:310, loopTrace:300, cppBuild:290, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
+  /* ---------- switchFall (ICS Lecture 7): the same switch with and without break (slide 42) ---------- */
+  Anim.switchFall = function(cv){
+    const ROWS = [ ["case 'A':", 'Excellent'], ["case 'B':", 'Very Good'], ["case 'C':", 'Good'], ['default:', 'Invalid Grade'] ];
+    const SEG = [
+      { d:2.6, row:-1, br:true,  out:0, cap:"grade is 'B'. switch looks for the matching case." },
+      { d:2.8, row:1,  br:true,  out:1, cap:"case 'B' matches: print Very Good." },
+      { d:3.2, row:1,  br:true,  out:1, stop:true, cap:'break: leave the switch. Only one message.' },
+      { d:2.8, row:-1, br:false, out:0, cap:'Now remove break from case A and case B. Same input.' },
+      { d:2.6, row:1,  br:false, out:1, cap:"case 'B' matches: print Very Good." },
+      { d:3.2, row:2,  br:false, out:2, cap:'No break, so it falls into case C without checking it: print Good.' },
+      { d:3.4, row:2,  br:false, out:2, stop:true, cap:'This break ends it. Two messages from one input.' }
+    ];
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0);
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg] = findSeg(SEG, t), narrow = w < 560;
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      const pad = narrow ? 14 : 32, lw = narrow ? w - 2*pad : w * 0.62, topY = 40, rowH = narrow ? 42 : (h - topY - 30) / 4;
+      ROWS.forEach((r, i) => {
+        const y = topY + i*rowH, bh = rowH - 8, cy = y + bh/2 + 4, act = i === seg.row;
+        const hasBreak = i === 2 || (i < 2 && seg.br);
+        g.fillStyle = act ? 'rgba(231,119,111,.16)' : '#1D242D'; g.strokeStyle = act ? C.red : '#455060'; g.lineWidth = act ? 2 : 1.2;
+        g.fillRect(pad, y, lw, bh); g.strokeRect(pad, y, lw, bh);
+        txt(g, r[0], pad + 8, cy, act ? C.red : C.ink, narrow ? 11 : 13, 'left', act, MONO);
+        txt(g, 'print ' + r[1], pad + (narrow ? 82 : 116), cy, act ? C.ink : C.muted, narrow ? 10 : 12, 'left', false, MONO);
+        if (i < 3){
+          const bx = pad + lw - 8;
+          txt(g, hasBreak ? 'break;' : 'removed', bx, cy, hasBreak ? (act && seg.stop ? C.red : C.ink) : C.muted, narrow ? 10 : 12, 'right', hasBreak && act, MONO);
+        }
+      });
+      // output panel
+      const ox = narrow ? pad : pad + lw + 18, oy = narrow ? topY + 4*rowH + 6 : topY, ow = narrow ? w - 2*pad : w - ox - pad, oh = narrow ? 66 : 4*rowH - 8;
+      g.fillStyle = '#192028'; g.strokeStyle = '#37414F'; g.lineWidth = 1.2; g.fillRect(ox, oy, ow, oh); g.strokeRect(ox, oy, ow, oh);
+      txt(g, 'output', ox + 10, oy + 18, C.muted, 11, 'left', true, MONO);
+      const lines = ['Very Good', 'Good'].slice(0, seg.out);
+      lines.forEach((l, k) => txt(g, l, ox + 10, oy + (narrow ? 36 : 46) + k*(narrow ? 18 : 24), C.ink, narrow ? 12 : 14, 'left', true, MONO));
+      frame(g, w, h, seg.br ? 'with break' : 'without break', '', t / TOTAL, '');
+      keyCard(g, w, seg.cap, 20, 44);
+    };
+  };
+
+  /* ---------- ifLadder (ICS Lecture 7): BMI as an else-if ladder vs separate ifs (slide 34 notes) ---------- */
+  Lab.ifLadder = function(el){
+    const N = ['Underweight', 'Normal', 'Overweight', 'Seriously Overweight'];
+    const MODES = [
+      { label:'else if ladder', code:['if (bmi < 18.5)', 'else if (bmi < 25)', 'else if (bmi < 30)', 'else'], test:[v => v < 18.5, v => v < 25, v => v < 30, () => true], ladder:true },
+      { label:'separate ifs, short conditions', code:['if (bmi < 18.5)', 'if (bmi < 25)', 'if (bmi < 30)', 'if (bmi >= 30)'], test:[v => v < 18.5, v => v < 25, v => v < 30, v => v >= 30] },
+      { label:'separate ifs, full ranges', code:['if (bmi < 18.5)', 'if (bmi >= 18.5 && bmi < 25)', 'if (bmi >= 25 && bmi < 30)', 'if (bmi >= 30)'], test:[v => v < 18.5, v => v >= 18.5 && v < 25, v => v >= 25 && v < 30, v => v >= 30] }
+    ];
+    let mode = 0;
+    const q = shell(el, `<div class="choices">${MODES.map((m,i) => `<button class="ghost" type="button" data-m="${i}">${m.label}</button>`).join('')}</div>
+      <div class="ctrls">${slider('bmi', 'bmi', 14, 36, 0.5, 17)}</div>
+      <div data-rows style="display:grid;gap:6px;margin-top:10px;font-family:var(--mono);font-size:13px"></div>
+      <div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>`);
+    el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { mode = +b.dataset.m; draw(); });
+    function draw(){
+      const M = MODES[mode], v = +q('[data-k=bmi]').value; q('[data-o=bmi]').textContent = v;
+      el.querySelectorAll('[data-m]').forEach(b => b.classList.toggle('on', +b.dataset.m === mode));
+      let done = false; const out = [];
+      q('[data-rows]').innerHTML = M.code.map((c, i) => {
+        const skip = M.ladder && done, ok = !skip && M.test[i](v);
+        if (ok){ out.push(N[i]); done = true; }
+        const st = skip ? 'skipped' : ok ? 'true: prints' : 'false';
+        return `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:7px 10px;border:1px solid ${ok ? 'var(--red)' : 'var(--rule)'};opacity:${skip ? .45 : 1}"><span>${c.replace(/</g,'&lt;')} "${N[i]}"</span><span style="color:${ok ? 'var(--red)' : 'var(--muted)'}">${st}</span></div>`;
+      }).join('');
+      q('.readout').innerHTML = `<div><b>printed</b>${out.join(', ')}</div><div><b>messages</b>${out.length}</div>`;
+      q('[data-verdict]').innerHTML = `<span class="tag">${out.length === 1 ? 'ONE ANSWER' : 'TOO MANY'}</span><div>${
+        out.length > 1 ? 'Every if is checked on its own, so a short condition lets several messages print.'
+        : M.ladder ? 'The first true line wins; everything under it is skipped.'
+        : mode === 2 ? 'Full ranges: only one condition can be true.'
+        : 'Only one is true for this value. Try a BMI below 30.'}</div>`;
+    }
+    el.addEventListener('input', draw); draw();
+  };
+
+  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, permVsComb:290, additiveRule:290, condShrink:270, pmfToCdf:290, balanceMean:280, binomialFormula:280, zStandardize:290, memorylessExp:290, marginalSum:280, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, chainPeel:310, mvtParallel:310, concavityInflect:310, lhopitalZoom:310, frictionBars:310, binaryDivision:290, twosCompFlip:290, flowchartTrace:310, loopTrace:300, cppBuild:290, switchFall:320, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
   Anim.mount = function(box, name, opts, extra){
     const hd = document.createElement('div'); hd.className = 'anim-head';
     hd.innerHTML = (box.dataset.title ? '<b>' + box.dataset.title + '</b>' : '') + (box.dataset.what ? '<span>' + box.dataset.what + '</span>' : '');

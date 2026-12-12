@@ -2,6 +2,15 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · Intro to CS · Lecture 7 (Conditional Statements · Part 1) (2026-12-12)
+**Why:** adds Lecture 7: error types, if / if … else, logical operators, the else if ladder with `pow`, `switch`, and all slide exercises step by step (17 questions).
+- New in `assets/labs.js`: `Anim.switchFall` (with and without `break`) and `Lab.ifLadder` (ladder vs separate ifs).
+- Added `tutorial-data.js`, glossary words, course and catalog entries.
+- Fix note: slide 9's solution ends with `+ 12`; it should be `+ 32`.
+- No answer sheet exists for this lecture; review notes mark the steps that are ours.
+
+**What to check:** open Intro to CS Lecture 7; in Review mode (🔍) read the notes, especially Q17 (slide 53, the slides give no answers).
+
 ## `main` · Calculus 1 Lecture 4: real step-by-step solutions (2026-12-12)
 - Section 4 solutions rewritten one small step at a time, saying why (same answers).
 - Two tips added; the text above the animations and practicals shortened to one sentence.
