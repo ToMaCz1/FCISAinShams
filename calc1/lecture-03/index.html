@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculus 1 · Lecture 3 · Trigonometric &amp; Inverse Trig Functions — FCIS Study Hub</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="../../assets/course.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../course.js"></script>
+<script defer src="../../assets/mathbasics.js"></script>
+<script defer src="../../assets/labs.js"></script>
+<script defer src="../../assets/lesson.js"></script>
+<script defer src="../../assets/course.js"></script>
+<link rel="stylesheet" href="../../assets/learn.css">
+<script defer src="../glossary.js"></script>
+<script defer src="tutorial-data.js"></script>
+<script defer src="../../assets/difficulty.js"></script>
+<script defer src="../../assets/glossary-ui.js"></script>
+<script defer src="../../assets/thinkcard.js"></script>
+<script defer src="../../assets/practice.js"></script>
+</head>
+<body data-lecture="3">
+
+<header class="top">
+  <a class="brand" href="../../" style="text-decoration:none">FCIS <b>/</b> Study Hub</a>
+  <div class="crumbs">Year 1 · <span>Calculus 1</span> · Lecture 3</div>
+  <div class="ctools" style="margin-left:auto;display:flex;gap:8px"></div>
+</header>
+
+<div class="cwrap">
+<nav class="cside" aria-label="Course"></nav>
+
+<main class="cmain">
+
+  <div class="lhead">
+    <div><div class="kicker">Lecture 3 · Chapter 1 (1.4)</div><h1>Trigonometric &amp; Inverse Trig Functions</h1></div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="notes-intro"><h2>Key notes</h2><span>Only from the lecture slides + Section 3 · radian measure, unit circle, identities, domains/periods, inverse trig &amp; right-triangle simplifications · solved Section 3</span></div>
+
+  <!-- 1 ─────────────────────────────── -->
+  <section class="topic" id="t-unit">
+    <h2><span class="tn">01</span>Radian measure &amp; the unit circle</h2>
+    <span class="src">Slides 3–8 · Section 3 p. 4</span>
+    <ul class="pts">
+      <li><b>Radian measure</b> (slide 3): $\theta = \dfrac{s}{r}$ (arc length divided by radius). Convert degrees to radians by $\text{rad} = \text{deg} \times \dfrac{\pi}{180}$.</li>
+      <li><b>Unit circle ($r = 1$, slides 5–7):</b> every angle $\theta$ lands at point $(x, y) = (\cos\theta, \sin\theta)$ with $\tan\theta = \frac{y}{x}$, $\cot\theta = \frac{x}{y}$, $\sec\theta = \frac{1}{x}$, $\csc\theta = \frac{1}{y}$.</li>
+    </ul>
+
+    <div class="lab" data-lab="unitCircle" data-title="Unit Circle &amp; Sine Wave Explorer" data-what="Drag θ to watch (cos θ, sin θ) move around the unit circle and trace y = sin θ"></div>
+
+    <details class="ex"><summary><span class="ex-n">Slide 8</span>Example 1: evaluate $\sin\!\left(\frac{8\pi}{3}\right)$</summary><div class="ex-body">
+      $$\frac{8\pi}{3} = 2\pi + \frac{2\pi}{3} \implies \sin\!\left(\frac{8\pi}{3}\right) = \sin\!\left(\frac{2\pi}{3}\right) = \frac{\sqrt{3}}{2}$$
+    </div></details>
+
+    <div class="qc" data-title="Topic 1">
+      <div class="qc-q"><p>On the unit circle, which coordinate equals $\sin\theta$?</p><ol>
+        <li data-why="x = cos θ, while y = sin θ (slide 6).">The $x$-coordinate</li>
+        <li data-ok data-why="P(x, y) = (cos θ, sin θ) on the unit circle r = 1.">The $y$-coordinate</li>
+        <li data-why="y/x = tan θ.">The ratio $y/x$</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 2 ─────────────────────────────── -->
+  <section class="topic" id="t-id">
+    <h2><span class="tn">02</span>Trig identities, domains, ranges &amp; periods</h2>
+    <span class="src">Slides 9–17 · Section 3 p. 4–5</span>
+    <div class="eqs">
+      <div class="eq"><b>Pythagorean identities (slide 9)</b>$$\sin^2\theta + \cos^2\theta = 1, \quad 1 + \cot^2\theta = \csc^2\theta, \quad \tan^2\theta + 1 = \sec^2\theta$$</div>
+      <div class="eq"><b>Double- &amp; half-angle (slides 10–12)</b>$$\sin 2\theta = 2\sin\theta\cos\theta, \quad \cos 2\theta = \cos^2\theta - \sin^2\theta$$</div>
+    </div>
+    <div class="eqs">
+      <div class="eq"><b>Power-reduction (slide 12)</b>$$\cos^2\theta = \frac{1 + \cos 2\theta}{2}, \qquad \sin^2\theta = \frac{1 - \cos 2\theta}{2}$$</div>
+    </div>
+    <ul class="pts">
+      <li><b>Domains, ranges &amp; periods (slide 17 · Section 3 p. 4):</b>
+        $\sin\theta, \cos\theta$: $D = \mathbb{R}$, $R = [-1, 1]$, period $2\pi$.
+        $\tan\theta$: $D = \mathbb{R} - \{n\pi + \frac{\pi}{2}\}$, $R = \mathbb{R}$, period $\pi$.
+        $\cot\theta$: $D = \mathbb{R} - \{n\pi\}$, $R = \mathbb{R}$, period $\pi$.
+        $\sec\theta$: $D = \mathbb{R} - \{n\pi + \frac{\pi}{2}\}$, $R = (-\infty,-1]\cup[1,\infty)$, period $2\pi$.
+        $\csc\theta$: $D = \mathbb{R} - \{n\pi\}$, $R = (-\infty,-1]\cup[1,\infty)$, period $2\pi$.</li>
+    </ul>
+
+    <details class="ex"><summary><span class="ex-n">Slide 13</span>Example 2: solve $\sqrt{2}\sin x + 1 = 0$</summary><div class="ex-body">
+      $$\sin x = -\frac{1}{\sqrt{2}} = -\frac{\sqrt{2}}{2} \implies x = \frac{5\pi}{4} + 2n\pi \;\text{ or }\; x = \frac{7\pi}{4} + 2n\pi \quad (n \in \mathbb{Z})$$
+    </div></details>
+
+    <div class="qc" data-title="Topic 2">
+      <div class="qc-q"><p>What are the period and range of $\tan\theta$ (slide 17)?</p><ol>
+        <li data-why="sin and cos have period 2π and range [−1, 1]; tan repeats every π and covers all of ℝ.">Period $2\pi$, range $[-1, 1]$</li>
+        <li data-ok data-why="tan(θ + π) = tan θ (period π) and its values span (−∞, ∞) = ℝ.">Period $\pi$, range $\mathbb{R}$</li>
+        <li data-why="Range (−∞, −1] ∪ [1, ∞) belongs to sec and csc.">Period $\pi$, range $\mathbb{R} - (-1, 1)$</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 3 ─────────────────────────────── -->
+  <section class="topic" id="t-inv">
+    <h2><span class="tn">03</span>One-to-one &amp; inverse trig functions</h2>
+    <span class="src">Slides 18–19, 23–25 · Section 3 p. 6–10</span>
+    <ul class="pts">
+      <li><b>Horizontal Line Test (Section 3 p. 6):</b> a function is <b>one-to-one</b> (and therefore has an inverse $f^{-1}$) if every horizontal line hits its graph at most once.</li>
+      <li>Because trig functions repeat, we restrict their domains to define their <b>principal ranges</b> (slides 18, 23):</li>
+    </ul>
+    <div class="eqs">
+      <div class="eq"><b>$\sin^{-1} x$ &amp; $\cos^{-1} x$ ($D = [-1, 1]$)</b>$$\sin^{-1} x \in \left[-\frac{\pi}{2}, \frac{\pi}{2}\right], \qquad \cos^{-1} x \in [0, \pi]$$</div>
+      <div class="eq"><b>$\tan^{-1} x$ &amp; $\cot^{-1} x$ ($D = \mathbb{R}$)</b>$$\tan^{-1} x \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right), \qquad \cot^{-1} x \in (0, \pi)$$</div>
+    </div>
+    <ul class="pts">
+      <li>Also for $|x| \ge 1$ (slide 23): $\sec^{-1} x \in [0, \pi],\; y \ne \frac{\pi}{2}$; $\csc^{-1} x \in [-\frac{\pi}{2}, \frac{\pi}{2}],\; y \ne 0$.</li>
+      <li><b>Watch the range! (slide 19):</b> $\cos^{-1}(\cos 3\pi) \ne 3\pi$ because $3\pi \notin [0, \pi]$! Instead, $\cos 3\pi = -1 \implies \cos^{-1}(-1) = \pi$.</li>
+    </ul>
+
+    <details class="ex"><summary><span class="ex-n">Slide 19 &amp; 25</span>Examples 3 &amp; 6: evaluating inverse trig expressions</summary><div class="ex-body">
+      <p><b>Ex 3:</b> $\sin^{-1}(\sqrt{3}/2) = \frac{\pi}{3}$ · $\cos^{-1}(-\sqrt{3}/2) = \frac{5\pi}{6}$ · $\cos^{-1}(\cos 3\pi) = \pi$ · $\sin^{-1}(\sin \frac{3\pi}{4}) = \sin^{-1}(\frac{\sqrt{2}}{2}) = \frac{\pi}{4}$.</p>
+      <p><b>Ex 6:</b> $\tan^{-1}(-1/\sqrt{3}) = -\frac{\pi}{6}$ · $\sec^{-1}(-2) = \frac{2\pi}{3}$.</p>
+    </div></details>
+
+    <div class="qc" data-title="Topic 3">
+      <div class="qc-q"><p>What is $\sin^{-1}\!\left(\sin\frac{3\pi}{4}\right)$ (slide 19)?</p><ol>
+        <li data-why="3π/4 is outside the principal range [−π/2, π/2] of sin⁻¹!">$\frac{3\pi}{4}$</li>
+        <li data-ok data-why="sin(3π/4) = √2/2, and the angle in [−π/2, π/2] with sin = √2/2 is π/4.">$\frac{\pi}{4}$</li>
+        <li data-why="sin(3π/4) is positive, so the result is +π/4, not −π/4.">$-\frac{\pi}{4}$</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 4 ─────────────────────────────── -->
+  <section class="topic" id="t-tri">
+    <h2><span class="tn">04</span>Right-triangle simplifications</h2>
+    <span class="src">Slides 20–22, 26 · Section 3 p. 11–12</span>
+    <ul class="pts">
+      <li>To simplify $\text{trig}(\text{trig}^{-1}(u))$: <b>(1)</b> set $\theta = \text{trig}^{-1}(u)$, <b>(2)</b> draw a right triangle with angle $\theta$ and label the two sides from $\text{trig}\,\theta = u$, <b>(3)</b> find the third side with Pythagoras, and <b>(4)</b> read off the outer trig ratio.</li>
+    </ul>
+
+    <details class="ex"><summary><span class="ex-n">Slide 20–22</span>Example 4: $\theta = \sin^{-1}(2/5)$ and $\cot(\cos^{-1}(x/4))$</summary><div class="ex-body">
+      <p><b>(a)</b> $\sin\theta = \frac{2}{5} \implies \text{opp}=2,\; \text{hyp}=5,\; \text{adj}=\sqrt{25-4}=\sqrt{21}$, so $\cos\theta = \dfrac{\sqrt{21}}{5}$ and $\tan\theta = \dfrac{2}{\sqrt{21}}$.</p>
+      <p><b>(b)</b> $\cos\theta = \frac{x}{4} \implies \text{adj}=x,\; \text{hyp}=4,\; \text{opp}=\sqrt{16-x^2}$, so $\cot(\cos^{-1}(x/4)) = \dfrac{x}{\sqrt{16 - x^2}}$ ($|x| &lt; 4$).</p>
+    </div></details>
+
+    <details class="ex"><summary><span class="ex-n">Slide 26</span>Example 6(c): simplify $\sin(\tan^{-1} x)$</summary><div class="ex-body">
+      <p>Let $\theta = \tan^{-1} x \implies \tan\theta = \frac{x}{1} \implies \text{opp}=x,\; \text{adj}=1,\; \text{hyp}=\sqrt{1+x^2}$:</p>
+      $$\sin(\tan^{-1} x) = \frac{x}{\sqrt{1 + x^2}}$$
+    </div></details>
+
+    <div class="qc" data-title="Topic 4">
+      <div class="qc-q"><p>Using a right triangle, what is $\cos(\tan^{-1} x)$ (Section 3 p. 12)?</p><ol>
+        <li data-why="x / √(x² + 1) is sin(tan⁻¹ x), not cos(tan⁻¹ x).">$\dfrac{x}{\sqrt{x^2 + 1}}$</li>
+        <li data-ok data-why="tan θ = x/1 ⇒ adj = 1, opp = x, hyp = √(x²+1) ⇒ cos θ = 1/√(x²+1).">$\dfrac{1}{\sqrt{x^2 + 1}}$</li>
+        <li data-why="For tan θ = x/1, the hypotenuse is √(x² + 1), not √(1 − x²).">$\sqrt{1 - x^2}$</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 5 ─────────────────────────────── -->
+  <section class="topic" id="t-section">
+    <h2><span class="tn">05</span>Section 3 · step by step</h2>
+    <span class="src">Section 3 · 6 problem sets (pages 3–12)</span>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">S3.1</span><div>
+      <p><b>[1] Transform $f(x) = x^2$ (p. 3):</b> describe (a) $f(x-3)$, (b) $f(2x-4)$, and (c) $-3f(x-2)+3$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(a)</b> $(x-3)^2$: <span class="ans">shift right 3</span></li>
+        <li><b>(b)</b> $(2(x-2))^2$: <span class="ans">horiz compress ×½, shift right 2</span></li>
+        <li><b>(c)</b> $-3(x-2)^2 + 3$: <span class="ans">vert stretch ×3 &amp; reflect x-axis, right 2, up 3</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">S3.2</span><div>
+      <p><b>[2] Trig domain, range &amp; period (p. 5):</b> (1) $\cos\theta$, (2) $\tan\theta$, and (3) where is $f(x) = \sec(x/2)$ undefined?</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(1) $\cos\theta$:</b> $D = \mathbb{R}$, $R = [-1, 1]$, period $= 2\pi$ · <b>(2) $\tan\theta$:</b> $D = \mathbb{R} - \{n\pi + \frac{\pi}{2}\}$, $R = \mathbb{R}$, period $= \pi$.</li>
+        <li><b>(3) $\sec(x/2) = 1/\cos(x/2)$:</b> undefined when $\cos(x/2) = 0 \implies \frac{x}{2} = \pm\frac{\pi}{2}, \pm\frac{3\pi}{2}, \dots \implies$ <span class="ans">x = ±π, ±3π, … (choice a)</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">S3.3</span><div>
+      <p><b>[3] One-to-one &amp; inverse functions (p. 6–8):</b> find 3 one-to-one intervals on the p. 6 graph; find &amp; verify $f^{-1}(x)$ for (1) $f(x) = 6 - 4x$ and (2) $f(x) = \sqrt{x+2}$ ($x \ge -2$).</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>One-to-one intervals (p. 6):</b> <span class="ans">(−∞, −1], [−1, 1], [1, ∞)</span></li>
+        <li><b>(1)</b> $y = 6 - 4x \implies x = \frac{6-y}{4} \implies$ <span class="ans">f⁻¹(x) = (6 − x)/4</span> (verified: $f(f^{-1}(x)) = f^{-1}(f(x)) = x$).</li>
+        <li><b>(2)</b> $y = \sqrt{x+2}$ ($R = [0,\infty)$) $\implies x = y^2 - 2 \implies$ <span class="ans">f⁻¹(x) = x² − 2 (x ≥ 0)</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">S3.4</span><div>
+      <p><b>[4] Evaluate without a calculator (p. 9):</b> (1) $x = \cos(\cos^{-1}(-1))$ and (2) $x = \sin^{-1}(\sqrt{3}/2)$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(1)</b> $\cos(\cos^{-1}(-1)) =$ <span class="ans">−1</span> (since $-1 \in [-1, 1]$).</li>
+        <li><b>(2)</b> $\sin x = \frac{\sqrt{3}}{2}$ with $x \in [-\frac{\pi}{2}, \frac{\pi}{2}] \implies$ <span class="ans">x = π/3</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">S3.5</span><div>
+      <p><b>[5] Evaluate inverse trig functions (p. 10):</b> (1) $\tan^{-1}(\sqrt{3})$, (2) $\sec^{-1}(2)$, (3) $\csc^{-1}(\sec 2)$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(1)</b> $\tan x = \sqrt{3} \implies$ <span class="ans">π/3</span> · <b>(2)</b> $\sec x = 2 \implies \cos x = \frac{1}{2} \implies$ <span class="ans">π/3</span></li>
+        <li><b>(3)</b> $\csc x = \sec 2 \implies \sin x = \cos 2 = \sin(\frac{\pi}{2} - 2) \implies$ <span class="ans">π/2 − 2</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">S3.6</span><div>
+      <p><b>[6] Right-triangle simplifications (p. 11–12):</b> (1) $\cos(\sin^{-1} x)$, (2) $\sin(\cos^{-1}(x/2))$, (3) $\sin(2\cos^{-1} x)$, (4) $\sin(\sec^{-1}(\frac{\sqrt{x^2+16}}{4}))$, (5) $\cos(\tan^{-1} x)$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(1)</b> $\text{opp}=x,\; \text{hyp}=1 \implies \text{adj}=\sqrt{1-x^2} \implies$ <span class="ans">√(1 − x²)</span></li>
+        <li><b>(2)</b> $\text{adj}=x,\; \text{hyp}=2 \implies \text{opp}=\sqrt{4-x^2} \implies$ <span class="ans">√(4 − x²) / 2</span></li>
+        <li><b>(3)</b> $\sin(2\theta) = 2\sin\theta\cos\theta = 2(\sqrt{1-x^2})(x) =$ <span class="ans">2x √(1 − x²)</span></li>
+        <li><b>(4)</b> $\cos\theta = \frac{4}{\sqrt{x^2+16}} \implies \text{opp}=x \implies$ <span class="ans">x / √(x² + 16)</span> · <b>(5)</b> <span class="ans">1 / √(x² + 1)</span></li>
+      </ol>
+      <div class="note rev" data-kind="Possible error in source" data-where="Section 3 · p. 11 item (2)">The handwritten sheet writes $\sin(\cos^{-1}(\pi/2))$ on the final line (typo for $x/2$), while its answer $\frac{\sqrt{4-x^2}}{2}$ is right.</div>
+      </details>
+    </div></div></div>
+
+  </section>
+
+</main>
+</div>
+
+</body>
+</html>

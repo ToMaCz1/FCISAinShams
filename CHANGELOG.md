@@ -2,6 +2,16 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · Calculus 1 Lecture 3 (Trigonometric & Inverse Trig Functions) + Section 3 (2026-12-12)
+**Why:** Next Calculus 1 lecture in sequence. Covers Ch. 1.4 (radian measure, unit circle, trig identities, domains/ranges/periods, inverse trig, right-triangle simplifications) and solves Section 3.
+- **New page `calc1/lecture-03/`**, course layout: 4 lecture topics + **Section 3 (all 6 problem sets)** solved step by step. 4 quick checks.
+- **New interactive practical `unitCircle`** in `assets/labs.js`: drag $\theta$ on the unit circle to see $(\cos\theta, \sin\theta)$ and the sine wave update live (white/red/grey palette, no amber).
+- **Section 3 learning support** (`calc1/lecture-03/tutorial-data.js` + `calc1/glossary.js` +7 terms): difficulty badges, Arabic translations, 2 "Solve it with me" cards (S3.3, S3.6), and 6 "Your turn" generators (each tested 2000× in Node, 0 NaNs).
+- `calc1/course.js` and `assets/catalog.js` updated.
+- Notes: 1 **review note** on Section 3 p. 11 item (2) writing $\pi/2$ instead of $x/2$ on the final line while giving the right answer $\sqrt{4-x^2}/2$.
+
+**What to check:** https://fcis-ultimate.github.io/calc1/lecture-03/?review=1 — drag $\theta$ in the Unit Circle Explorer, answer a quick check, try `عربي` and `Your turn`, and check the mobile layout.
+
 ## `main` · Calculus 1 Lecture 2 (Representing Functions) + Section 2 (2026-12-12)
 **Why:** First new Calculus 1 lecture in sequence. Covers Ch. 1.2 (function families, exponentials &amp; logarithms, composite functions &amp; domains, graph transformations) and solves Section 2.
 - **New page `calc1/lecture-02/`**, course layout: 4 lecture topics + **Section 2 (all 6 problem sets)** solved step by step. 4 quick checks.

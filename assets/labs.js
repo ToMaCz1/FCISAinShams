@@ -2522,6 +2522,54 @@
     el.addEventListener('input', draw); addEventListener('resize', draw); draw();
   };
 
+  /* ---------- unitCircle (Calculus 1 Lecture 3): drag θ on the unit circle → (cos θ, sin θ) + sine wave (white/red/grey, no amber) ---------- */
+  Lab.unitCircle = function(el, o){
+    const q = shell(el, `<canvas width="900" height="300" data-minh="240"></canvas><div class="ctrls">
+      ${slider('deg', 'angle θ (degrees)', 0, 360, 15, o.deg ?? 60)}</div>
+      <div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>`);
+    const cv = q('canvas');
+    const RAD_LABELS = {0:'0',30:'π/6',45:'π/4',60:'π/3',90:'π/2',120:'2π/3',135:'3π/4',150:'5π/6',180:'π',210:'7π/6',225:'5π/4',240:'4π/3',270:'3π/2',300:'5π/3',315:'7π/4',330:'11π/6',360:'2π'};
+    function draw(){
+      const deg = +q('[data-k=deg]').value, rad = deg * D2R;
+      const c = Math.cos(rad), s = Math.sin(rad), t = Math.abs(c) < 1e-9 ? null : s / c;
+      const rLab = RAD_LABELS[deg] || (rad / Math.PI).toFixed(2) + 'π';
+      q('[data-o=deg]').textContent = `${deg}° (${rLab})`;
+      const [g, w, h] = fit(cv); g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      const narrow = w < 560, cy = h * .5, R = Math.min(narrow ? w * .26 : w * .17, h * .37);
+      const cx = narrow ? w * .34 : w * .23;
+      // unit circle
+      g.strokeStyle = C.faint; g.lineWidth = 1;
+      g.beginPath(); g.moveTo(cx - R - 18, cy); g.lineTo(cx + R + 18, cy); g.moveTo(cx, cy - R - 18); g.lineTo(cx, cy + R + 18); g.stroke();
+      g.strokeStyle = C.soft; g.lineWidth = 1.6; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.stroke();
+      const px = cx + R * c, py = cy - R * s;
+      // cos (white) & sin (red) legs
+      g.strokeStyle = C.ink; g.lineWidth = 2.4; g.beginPath(); g.moveTo(cx, cy); g.lineTo(px, cy); g.stroke();
+      g.strokeStyle = C.red; g.lineWidth = 2.6; g.beginPath(); g.moveTo(px, cy); g.lineTo(px, py); g.stroke();
+      g.strokeStyle = '#9DA8B5'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(cx, cy); g.lineTo(px, py); g.stroke();
+      // angle arc
+      g.strokeStyle = C.red; g.lineWidth = 1.4; g.beginPath(); g.arc(cx, cy, R * .24, -rad, 0); g.stroke();
+      g.save(); g.shadowColor = C.red; g.shadowBlur = 10; g.fillStyle = C.red; g.beginPath(); g.arc(px, py, 5.5, 0, 7); g.fill(); g.restore();
+      txt(g, '(cos θ, sin θ)', cx, cy + R + 24, C.muted, 11, 'center', false, MONO);
+      // sine wave on the right (desktop)
+      if (!narrow){
+        const wx0 = w * .48, wx1 = w - 24, ww = wx1 - wx0;
+        g.strokeStyle = C.faint; g.lineWidth = 1;
+        g.beginPath(); g.moveTo(wx0, cy); g.lineTo(wx1, cy); g.moveTo(wx0, cy - R); g.lineTo(wx0, cy + R); g.stroke();
+        g.strokeStyle = '#788492'; g.lineWidth = 1.8; g.beginPath();
+        for (let i = 0; i <= 180; i++){ const a = (i / 180) * 2 * Math.PI, x = wx0 + (i / 180) * ww, y = cy - R * Math.sin(a); i ? g.lineTo(x, y) : g.moveTo(x, y); }
+        g.stroke();
+        const wx = wx0 + (deg / 360) * ww;
+        g.strokeStyle = 'rgba(231,119,111,.45)'; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(px, py); g.lineTo(wx, py); g.stroke(); g.setLineDash([]);
+        g.fillStyle = C.red; g.beginPath(); g.arc(wx, py, 5, 0, 7); g.fill();
+        txt(g, 'y = sin θ (period 2π)', (wx0 + wx1) / 2, cy + R + 24, C.muted, 11, 'center', false, MONO);
+      }
+      q('.readout').innerHTML = `<div><b>θ</b>${deg}° = ${rLab}</div><div><b>cos θ (x)</b>${c.toFixed(4)}</div>`
+        + `<div><b>sin θ (y)</b><span style="color:${C.red}">${s.toFixed(4)}</span></div><div><b>tan θ = sin/cos</b>${t === null ? 'undefined' : t.toFixed(4)}</div>`;
+      q('[data-verdict]').innerHTML = `<span class="tag">UNIT CIRCLE</span><div>On the unit circle (r = 1), the point at angle θ = <b>${deg}° (${rLab})</b> is (cos θ, sin θ) = <b>(${c.toFixed(3)}, ${s.toFixed(3)})</b>. Check: cos²θ + sin²θ = ${(c*c + s*s).toFixed(2)}.</div>`;
+    }
+    el.addEventListener('input', draw); addEventListener('resize', draw); draw();
+  };
+
   /* ---------- functionMachine: each input gets exactly one output ---------- */
   Anim.functionMachine = function(cv, o){
     const IN = {m2:{v:'−2', o:0, out:'4', oo:0}, p2:{v:'2', o:1, out:'4', oo:0}, p3:{v:'3', o:2, out:'9', oo:1}}, GI = 3;

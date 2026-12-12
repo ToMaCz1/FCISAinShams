@@ -21,5 +21,13 @@ window.GLOSSARY = { terms: [
   { en:['vertical shift'], ar:'إزاحة رأسية', sym:'f(x) + d' },
   { en:['horizontal shift'], ar:'إزاحة أفقية', sym:'f(x - b)' },
   { en:['reflection'], ar:'انعكاس' },
-  { en:['parallel'], ar:'موازي (نفس الميل)' }
+  { en:['parallel'], ar:'موازي (نفس الميل)' },
+  /* ---- Lecture 3 · Trig & Inverse Trig ---- */
+  { en:['radian','radian measure','radians'], ar:'التقدير الدائري (راديان)', sym:'\\theta = s/r' },
+  { en:['unit circle'], ar:'دائرة الوحدة', sym:'x^2 + y^2 = 1' },
+  { en:['period','periodic'], ar:'الدورة' },
+  { en:['one-to-one'], ar:'أحادية (واحد لواحد)' },
+  { en:['inverse','inverse function'], ar:'الدالة العكسية', sym:'f^{-1}(x)' },
+  { en:['horizontal line test'], ar:'اختبار الخط الأفقي' },
+  { en:['hypotenuse'], ar:'الوتر' }
 ] };
