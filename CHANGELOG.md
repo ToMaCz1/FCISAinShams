@@ -2,6 +2,15 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · P&S Lecture 5 (Random Variables & Probability Distributions) + Section 6 (2026-12-12)
+**Why:** Next P&S lecture in sequence. Covers Ch. 3.1–3.3 (discrete/continuous random variables, PMF, PDF, CDF) and solves Section 6.
+- **New page `ps/lecture-05/`**, course layout: 4 lecture topics (discrete vs. continuous random variables · discrete PMF · continuous PDF · cumulative distribution function CDF) + **Section 6 (11 exercises)** solved step by step. 4 quick checks, 1 tip.
+- **Tutorial learning support** (`ps/lecture-05/tutorial-data.js` + `ps/glossary.js` +8 terms): difficulty badges, Arabic translations, 2 "Solve it with me" cards (3.30, 3.12), and 11 "Your turn" generators (each tested 2000× in Node, 0 NaNs).
+- `ps/course.js` (with real Recording + Slides + Section 6 links) and `assets/catalog.js` updated.
+- Notes: **review notes** (3) — Slide 17 &amp; Section 6 p.1 write $0 \le f(x) \le 1$ for a continuous PDF (true condition is $f(x) \ge 0$); Section 6 Ex 3.5(a) writes $16$ instead of $13$ on one line while still summing to $30 \Rightarrow c = 1/30$; Ex 3.25 swaps numerators of $f(20)$ and $f(30)$ (both $= 1/5$).
+
+**What to check:** https://fcis-ultimate.github.io/ps/lecture-05/?review=1 — answer a quick check, try `عربي` and `Your turn` on 3.30, and check the mobile layout.
+
 ## `main` · P&S Lecture 4 (Conditional Probability & Bayes' Rule) + Section 5 (2026-12-12)
 **Why:** Next P&S lecture in sequence. Covers Ch. 2.6–2.7 (conditional probability, independence, product rule, total probability &amp; Bayes' rule) and solves Section 5.
 - **New page `ps/lecture-04/`**, course layout: 3 lecture topics (conditional probability &amp; independence · product rule &amp; two-stage trees · total probability &amp; Bayes' rule with `bayesTree` practical) + **Section 5 (9 exercises)** solved step by step. 4 quick-check questions in 3 quick checks, 1 tip.

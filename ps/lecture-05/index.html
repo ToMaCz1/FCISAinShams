@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probability &amp; Statistics · Lecture 5 · Random Variables &amp; Probability Distributions — FCIS Study Hub</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="../../assets/course.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../course.js"></script>
+<script defer src="../../assets/mathbasics.js"></script>
+<script defer src="../../assets/labs.js"></script>
+<script defer src="../../assets/lesson.js"></script>
+<script defer src="../../assets/course.js"></script>
+<link rel="stylesheet" href="../../assets/learn.css">
+<script defer src="../glossary.js"></script>
+<script defer src="tutorial-data.js"></script>
+<script defer src="../../assets/difficulty.js"></script>
+<script defer src="../../assets/glossary-ui.js"></script>
+<script defer src="../../assets/thinkcard.js"></script>
+<script defer src="../../assets/practice.js"></script>
+</head>
+<body data-lecture="5">
+
+<header class="top">
+  <a class="brand" href="../../" style="text-decoration:none">FCIS <b>/</b> Study Hub</a>
+  <div class="crumbs">Year 1 · <span>Probability &amp; Statistics</span> · Lecture 5</div>
+  <div class="ctools" style="margin-left:auto;display:flex;gap:8px"></div>
+</header>
+
+<div class="cwrap">
+<nav class="cside" aria-label="Course"></nav>
+
+<main class="cmain">
+
+  <div class="lhead">
+    <div><div class="kicker">Lecture 5 · Chapter 3 (3.1–3.3) · Dr. Soad Bakry</div><h1>Random Variables &amp; Probability Distributions</h1></div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="notes-intro"><h2>Key notes</h2><span>Only from the lecture slides + Section 6 · discrete PMF, continuous PDF, and cumulative distribution function CDF · solved Section 6</span></div>
+
+  <!-- 1 ─────────────────────────────── -->
+  <section class="topic" id="t-rv">
+    <h2><span class="tn">01</span>Random variables: discrete vs. continuous</h2>
+    <span class="src">Slides 3–14</span>
+    <ul class="pts">
+      <li>A <b>random variable</b> (capital $X$) assigns a real number to each outcome of a random experiment; its specific values use lowercase $x$ (slides 5–6).</li>
+      <li><b>Discrete r.v.</b> (slides 7–11, 14): <b>countable</b> values — count data (finite like heads in 5 flips $\{0..5\}$, or countably infinite like tosses until a 5).</li>
+      <li><b>Continuous r.v.</b> (slides 7, 12–14): <b>uncountable</b> interval of real numbers — measured data (heights, weights, temperatures, waiting times $x \ge 0$, proportions $0 \le x \le 1$).</li>
+    </ul>
+    <div class="qc" data-title="Topic 1">
+      <div class="qc-q"><p>Which of these is a <b>continuous</b> random variable (slides 12–14)?</p><ol>
+        <li data-why="Number of defectives is count data (0, 1, 2, …) → discrete.">Number of defective laptops in a box of 20</li>
+        <li data-ok data-why="Waiting time is measured data on an interval (x ≥ 0) → continuous (slide 13).">Waiting time (in hours) between speeders passing a radar</li>
+        <li data-why="Coin flips until a head is countably infinite → discrete.">Number of coin flips until the first head</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 2 ─────────────────────────────── -->
+  <section class="topic" id="t-pmf">
+    <h2><span class="tn">02</span>Discrete probability distributions (PMF)</h2>
+    <span class="src">Slides 15–16, 18–25</span>
+    <ul class="pts">
+      <li>For a discrete r.v. $X$, $f(x) = P(X = x)$ is the <b>probability mass function (PMF)</b>.</li>
+      <li><b>Two validity conditions</b> (slide 16): (1) $0 \le f(x) \le 1$ for every $x$, and (2) $\displaystyle\sum_x f(x) = 1$.</li>
+    </ul>
+    <div class="eq"><div class="lbl">Discrete PMF (slide 16)</div>$$0 \le f(x) \le 1, \qquad \sum_x f(x) = 1, \qquad P(X = x) = f(x)$$</div>
+    <details class="more"><summary>Slides 18–25: worked PMF examples (urn balls, 3 helmets, 20 laptops, finding c)</summary><div class="in">
+      <ol class="steps">
+        <li><b>2 balls without replacement from 4R, 3B</b> ($Y$ = red balls, slide 18): $f(0) = \tfrac{1}{7}$, $f(1) = \tfrac{4}{7}$, $f(2) = \tfrac{2}{7}$ (sum $= 1$).</li>
+        <li><b>3 safety helmets returned at random</b> ($M$ = matches, slides 19–21): 6 orders → $f(0) = \tfrac{2}{6}$, $f(1) = \tfrac{3}{6}$, $f(3) = \tfrac{1}{6}$ (note $M = 2$ is impossible!).</li>
+        <li><b>2 laptops from 20 (3 defective)</b> (slide 22): $f(x) = \dfrac{\binom{3}{x}\binom{17}{2-x}}{\binom{20}{2}},\ x = 0, 1, 2$.</li>
+        <li><b>Check validity</b> ($0.2, 0.3, 0.25, 0.3$, slide 24): sum $= 1.05 \neq 1 \implies$ <span class="ans">not a valid PMF</span></li>
+        <li><b>Find $c$</b> ($0.2, c, 0.3$, slide 25): $0.2 + c + 0.3 = 1 \implies c =$ <span class="ans">0.5</span></li>
+      </ol>
+    </div></details>
+    <div class="qc" data-title="Topic 2">
+      <div class="qc-q"><p>In the 3-helmet matching problem (slides 19–21), why is $M = 2$ not in the PMF table?</p><ol>
+        <li data-ok data-why="If 2 of the 3 people get their own helmet, the 3rd person MUST get their own too (so M = 3, never 2).">If 2 people get the right helmet, the 3rd automatically gets theirs too ($M = 3$)</li>
+        <li data-why="M can be 0 (2 ways: JBS, BSJ), 1 (3 ways), or 3 (1 way).">Because $M$ can only be odd</li>
+        <li data-why="All 6 permutations are equally likely (1/6 each).">Because probabilities must sum to 6</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 3 ─────────────────────────────── -->
+  <section class="topic" id="t-pdf">
+    <h2><span class="tn">03</span>Continuous probability distributions (PDF)</h2>
+    <span class="src">Slides 17, 26–29</span>
+    <ul class="pts">
+      <li>For a continuous r.v. $X$, probabilities are <b>areas under the curve</b> of the <b>probability density function (PDF)</b> $f(x)$:</li>
+    </ul>
+    <div class="eq"><div class="lbl">Continuous PDF (slide 17)</div>$$f(x) \ge 0, \qquad \int_{-\infty}^{\infty} f(x)\,dx = 1, \qquad P(a < X < b) = \int_a^b f(x)\,dx$$</div>
+    <div class="note rev" data-kind="Possible error in source" data-where="Slide 17 & Section 6 page 1">Both slide 17 and Section 6 page 1 write $0 \le f(x) \le 1$ for a continuous PDF; the true condition is $f(x) \ge 0$ (a density can exceed 1 on a narrow interval, like $f(x) = 3x^2$ on $(0,1)$ reaching $3$ on slide 34 — only the <i>integral</i> must equal 1).</div>
+    <details class="more"><summary>Slides 26–29: temperature error f(x) = x²/3 &amp; DOE bid constant b</summary><div class="in">
+      <ol class="steps">
+        <li><b>$f(x) = x^2/3$ on $-1 < x < 2$</b> (slides 26–27):
+          (a) $\displaystyle\int_{-1}^{2} \frac{x^2}{3}\,dx = \left[\frac{x^3}{9}\right]_{-1}^{2} = \frac{8 - (-1)}{9} = 1$ (valid PDF).
+          (b) $P(0 < X \le 1) = \displaystyle\int_0^1 \frac{x^2}{3}\,dx = \left[\frac{x^3}{9}\right]_0^1 =$ <span class="ans">1/9</span></li>
+        <li><b>DOE bid: $f(y) = \dfrac{5}{8b}$ on $\tfrac{2}{5}b^2 < y < 2b^2$</b> (slides 28–29):
+          $$\int_{2b^2/5}^{2b^2} \frac{5}{8b}\,dy = \frac{5}{8b}\left(2b^2 - \frac{2}{5}b^2\right) = \frac{5}{8b}\cdot\frac{8b^2}{5} = b = 1 \implies b =$$ <span class="ans">1</span></li>
+      </ol>
+    </div></details>
+    <div class="tip">For any continuous r.v., the probability at a single exact point is zero ($P(X = a) = 0$), so $P(a < X < b) = P(a \le X \le b)$ — strict vs. non-strict inequalities don't change the integral!</div>
+    <div class="qc" data-title="Topic 3">
+      <div class="qc-q"><p>For a continuous r.v. $X$ with PDF $f(x) = x^2/3$ on $(-1, 2)$, how do $P(0 < X < 1)$ and $P(0 \le X \le 1)$ compare?</p><ol>
+        <li data-ok data-why="For continuous variables, single points have zero area, so both equal ∫₀¹ (x²/3) dx = 1/9.">They are equal (both $1/9$)</li>
+        <li data-why="Single-point probabilities are non-zero only for discrete variables.">The second is larger by $f(0) + f(1)$</li>
+        <li data-why="The integral on [0, 1] is 1/9, not 0.">Both are zero</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 4 ─────────────────────────────── -->
+  <section class="topic" id="t-cdf">
+    <h2><span class="tn">04</span>Cumulative distribution function (CDF): F(x) = P(X ≤ x)</h2>
+    <span class="src">Slides 30–34 · Section 6 pages 2, 4, 9</span>
+    <ul class="pts">
+      <li><b>Discrete CDF:</b> running sum $F(x) = \displaystyle\sum_{t \le x} f(t)$ (a step function that jumps by $f(x_i)$ at each value and ends at $1$, slides 31–33).</li>
+      <li><b>Continuous CDF:</b> $F(x) = \displaystyle\int_{-\infty}^{x} f(t)\,dt$, and conversely $f(x) = \dfrac{d}{dx}F(x)$ (slide 34 &amp; Section 6 page 9).</li>
+    </ul>
+    <div class="eqrow">
+      <div class="eq"><div class="lbl">Discrete CDF (slide 30)</div>$$F(x) = P(X \le x) = \sum_{t \le x} f(t)$$</div>
+      <div class="eq"><div class="lbl">Continuous CDF (slides 30, 34)</div>$$F(x) = \int_a^x f(t)\,dt \iff f(x) = F'(x)$$</div>
+    </div>
+    <details class="more"><summary>Slides 31–34: discrete step CDF &amp; continuous f(x) = 3x²</summary><div class="in">
+      <ol class="steps">
+        <li><b>Discrete ($f = \tfrac{1}{16}, \tfrac{4}{16}, \tfrac{6}{16}, \tfrac{4}{16}, \tfrac{1}{16}$ for $x = 0..4$)</b> (slides 31–33):
+          $F(0) = \tfrac{1}{16}$, $F(1) = \tfrac{5}{16}$, $F(2) = \tfrac{11}{16}$, $F(3) = \tfrac{15}{16}$, $F(4) = 1$.</li>
+        <li><b>Continuous ($f(x) = 3x^2,\ 0 < x < 1$)</b> (slide 34):
+          $F(x) = \displaystyle\int_0^x 3t^2\,dt = \left[t^3\right]_0^x =$ <span class="ans">x³</span> (for $0 < x < 1$; $0$ for $x \le 0$; $1$ for $x \ge 1$).</li>
+      </ol>
+    </div></details>
+    <div class="qc" data-title="Topic 4">
+      <div class="qc-q"><p>If a continuous r.v. has CDF $F(x) = 1 - e^{-8x}$ for $x > 0$ (Section 6 Ex 3.14), how do you recover its PDF $f(x)$?</p><ol>
+        <li data-ok data-why="Differentiate the CDF: f(x) = d/dx (1 − e^(−8x)) = 8e^(−8x) (Section 6 page 9).">Differentiate $F(x)$: $f(x) = 8e^{-8x}$</li>
+        <li data-why="Integrating goes from PDF to CDF, not CDF to PDF.">Integrate $F(x)$</li>
+        <li data-why="1 − F(x) gives P(X > x), not the PDF.">Compute $1 - F(x)$</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 5 ─────────────────────────────── -->
+  <section class="topic" id="t-tutorial">
+    <h2><span class="tn">05</span>Section 6 (Random Variables) · step by step</h2>
+    <span class="src">Section 6 · 11 exercises</span>
+    <p class="muted">Sheet: <a class="src" href="https://drive.google.com/file/d/1P_5VS0ZrgUHnQtn_ZiB2DXZLnFCZnPJ6/view" target="_blank" rel="noopener">Section 6 · Random variables ↗</a>. Final answers match the official sheet.</p>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">3.5</span><div>
+      <p>Find $c$ so each function is a valid PMF: (a) $f(x) = c(x^2 + 4),\ x = 0,1,2,3$; (b) $f(x) = c\binom{2}{x}\binom{3}{3-x},\ x = 0,1,2$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(a)</b> $c[(0+4) + (1+4) + (4+4) + (9+4)] = c(4 + 5 + 8 + 13) = 30c = 1 \implies c =$ <span class="ans">1/30</span></li>
+        <li><b>(b)</b> $c[\binom{2}{0}\binom{3}{3} + \binom{2}{1}\binom{3}{2} + \binom{2}{2}\binom{3}{1}] = c(1 + 6 + 3) = 10c = 1 \implies c =$ <span class="ans">1/10</span></li>
+      </ol>
+      <div class="note rev" data-kind="Possible error in source" data-where="Section 6 · Ex 3.5(a) (page 5)">The handwritten sheet writes $9 + 4$ and then accidentally writes $16$ on the next line, while still summing $4 + 5 + 8 + 13 = 30$ to get the right answer $c = 1/30$.</div>
+      </details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">3.13</span><div>
+      <p>Given $f(0)=0.41,\ f(1)=0.37,\ f(2)=0.16,\ f(3)=0.05,\ f(4)=0.01$, construct $F(x)$ and find $P(X \le 1.5)$, $P(X > 1.5)$, $P(X \ge 3)$, and $P(2.5 \le X \le 3.5)$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Running sums: $F(0)=0.41,\ F(1)=0.78,\ F(2)=0.94,\ F(3)=0.99,\ F(4)=1$.</li>
+        <li>$P(X \le 1.5) = F(1) =$ <span class="ans">0.78</span> · $P(X > 1.5) = 1 - 0.78 =$ <span class="ans">0.22</span></li>
+        <li>$P(X \ge 3) = 1 - F(2) = 1 - 0.94 =$ <span class="ans">0.06</span> · $P(2.5 \le X \le 3.5) = F(3) - F(2) = f(3) =$ <span class="ans">0.05</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">3.12</span><div>
+      <p>Given step CDF $F(t) = 0\ (t<1),\ \tfrac14\ (1\le t<3),\ \tfrac12\ (3\le t<5),\ \tfrac34\ (5\le t<7),\ 1\ (t\ge 7)$, find (a) $f(t)$, (b) $P(T = 5)$, (c) $P(T > 3)$, (d) $P(1.4 < T < 6)$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(a)</b> Jumps at $t = 1, 3, 5, 7$ are each $\tfrac14 \implies f(t) =$ <span class="ans">1/4</span> for $t = 1, 3, 5, 7$.</li>
+        <li><b>(b)</b> $P(T = 5) = f(5) =$ <span class="ans">1/4</span> · <b>(c)</b> $1 - F(3) = 1 - \tfrac12 =$ <span class="ans">1/2</span> · <b>(d)</b> $f(3) + f(5) = F(5) - F(1) =$ <span class="ans">1/2</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">3.14</span><div>
+      <p>Waiting time (in hours) has CDF $F(x) = 1 - e^{-8x}$ for $x > 0$ ($0$ otherwise). Find $P(X < 12\text{ min})$ using (a) $F(x)$ and (b) $f(x)$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Convert $12\text{ min} = 12/60 = 0.2\text{ hr}$.</li>
+        <li><b>(a)</b> $P(X < 0.2) = F(0.2) = 1 - e^{-8(0.2)} = 1 - e^{-1.6} =$ <span class="ans">0.7981</span></li>
+        <li><b>(b)</b> $f(x) = F'(x) = 8e^{-8x}$ ($x \ge 0$), so $\displaystyle\int_0^{0.2} 8e^{-8x}\,dx = [-e^{-8x}]_0^{0.2} = 1 - e^{-1.6} =$ <span class="ans">0.7981</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">3.3</span><div>
+      <p>Let $W$ be the number of heads minus the number of tails in 3 coin tosses. List the possible values of $W$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>3H: $3-0=3$ · 2H,1T: $2-1=1$ · 1H,2T: $1-2=-1$ · 3T: $0-3=-3 \implies W \in$ <span class="ans">{−3, −1, 1, 3}</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">3.8</span><div>
+      <p>Find the PMF of $W$ in Ex 3.3 if the coin is biased so a head is twice as likely as a tail.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>$P(H) = 2P(T)$ and $P(H) + P(T) = 1 \implies P(T) = \tfrac13,\ P(H) = \tfrac23$.</li>
+        <li>$f(-3) = (\tfrac13)^3 = \tfrac{1}{27}$ · $f(-1) = 3(\tfrac13)^2(\tfrac23) = \tfrac{6}{27}$ · $f(1) = 3(\tfrac23)^2(\tfrac13) = \tfrac{12}{27}$ · $f(3) = (\tfrac23)^3 = \tfrac{8}{27}$. <span class="ans">1/27, 6/27, 12/27, 8/27</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">3.11</span><div>
+      <p>A shipment of 7 TVs contains 2 defective. If 3 are purchased at random, find the PMF of $X$ (number of defectives).</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>$f(x) = \dfrac{\binom{2}{x}\binom{5}{3-x}}{\binom{7}{3}}$ for $x = 0, 1, 2$ ($\binom{7}{3} = 35$).</li>
+        <li>$f(0) = \tfrac{10}{35} = \tfrac{2}{7}$ · $f(1) = \tfrac{20}{35} = \tfrac{4}{7}$ · $f(2) = \tfrac{5}{35} = \tfrac{1}{7}$. <span class="ans">2/7, 4/7, 1/7</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">3.30</span><div>
+      <p>$f(x) = k(3 - x^2)$ for $-1 \le x \le 1$ ($0$ otherwise). Find (a) $k$, (b) $P(X < \tfrac12)$, (c) $P(|X| > 0.8)$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(a)</b> $k\left[3x - \tfrac{x^3}{3}\right]_{-1}^{1} = k\left(\tfrac83 - (-\tfrac83)\right) = \tfrac{16}{3}k = 1 \implies k =$ <span class="ans">3/16</span></li>
+        <li><b>(b)</b> $\tfrac{3}{16}\left[3x - \tfrac{x^3}{3}\right]_{-1}^{1/2} = \tfrac{3}{16}\left(\tfrac{35}{24} + \tfrac{8}{3}\right) = \tfrac{3}{16}\cdot\tfrac{99}{24} =$ <span class="ans">99/128</span> ($0.7734$)</li>
+        <li><b>(c)</b> $P(X < -0.8) + P(X > 0.8) = 2\int_{0.8}^{1} \tfrac{3}{16}(3 - x^2)\,dx =$ <span class="ans">0.164</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">3.29</span><div>
+      <p>$f(x) = 3x^{-4}$ for $x > 1$ ($0$ otherwise). (a) Verify it is a valid PDF, (b) find $F(x)$, (c) find $P(X > 4)$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(a)</b> $\displaystyle\int_1^{\infty} 3x^{-4}\,dx = \left[-x^{-3}\right]_1^{\infty} = 0 - (-1) =$ <span class="ans">1 (valid)</span></li>
+        <li><b>(b)</b> $F(x) = \displaystyle\int_1^x 3t^{-4}\,dt = \left[-t^{-3}\right]_1^x =$ <span class="ans">1 − x⁻³</span> ($x > 1$)</li>
+        <li><b>(c)</b> $P(X > 4) = 1 - F(4) = 4^{-3} =$ <span class="ans">1/64</span> ($0.0156$)</li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">3.22</span><div>
+      <p>Three cards are drawn without replacement from a 52-card deck. Find the PMF for $X$ (number of spades).</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>13 spades, 39 non-spades. $f(x) = \dfrac{\binom{13}{x}\binom{39}{3-x}}{\binom{52}{3}}$ for $x = 0, 1, 2, 3$:</li>
+        <li>$f(0) = \tfrac{703}{1700}$, $f(1) = \tfrac{741}{1700}$, $f(2) = \tfrac{117}{850}$, $f(3) = \tfrac{11}{850}$. <span class="ans">703/1700, 741/1700, 117/850, 11/850</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">3.25</span><div>
+      <p>A box has 4 dimes (10¢) and 2 nickels (5¢). Three coins are drawn without replacement. Find the PMF of their total value $T$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Possible totals: 2N+1D → $20$¢, 1N+2D → $25$¢, 0N+3D → $30$¢ ($\binom{6}{3} = 20$).</li>
+        <li>$f(20) = \dfrac{\binom{2}{2}\binom{4}{1}}{20} = \tfrac{1}{5}$ · $f(25) = \dfrac{\binom{2}{1}\binom{4}{2}}{20} = \tfrac{3}{5}$ · $f(30) = \dfrac{\binom{2}{0}\binom{4}{3}}{20} = \tfrac{1}{5}$. <span class="ans">1/5, 3/5, 1/5</span></li>
+      </ol>
+      <div class="note rev" data-kind="Possible error in source" data-where="Section 6 · Ex 3.25 (pages 17–18)">The handwritten sheet swaps the numerators of $f(20)$ and $f(30)$, though both equal $4/20 = 1/5$.</div>
+      </details>
+    </div></div></div>
+
+  </section>
+
+</main>
+</div>
+
+</body>
+</html>

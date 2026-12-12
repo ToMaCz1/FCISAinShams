@@ -47,5 +47,14 @@ window.GLOSSARY = { terms: [
   { en:['posterior probability','posterior'], ar:'الاحتمال البعدي', sym:'P(A_j|B)' },
   { en:['hypertension'], ar:'ارتفاع ضغط الدم' },
   { en:['diagnosis','diagnoses','diagnosed'], ar:'تشخيص' },
-  { en:['radar trap','radar traps'], ar:'كمين رادار' }
+  { en:['radar trap','radar traps'], ar:'كمين رادار' },
+  /* ---- Lecture 5 · Random Variables + Section 6 ---- */
+  { en:['random variable'], ar:'المتغير العشوائي', sym:'X' },
+  { en:['discrete random variable','discrete'], ar:'متغير عشوائي منفصل' },
+  { en:['continuous random variable','continuous'], ar:'متغير عشوائي متصل' },
+  { en:['probability mass function','p.m.f','PMF'], ar:'دالة الكتلة الاحتمالية', sym:'f(x) = P(X=x)' },
+  { en:['probability density function','p.d.f','PDF'], ar:'دالة الكثافة الاحتمالية', sym:'\\int f(x)\\,dx = 1' },
+  { en:['cumulative distribution function','CDF'], ar:'دالة التوزيع التراكمي', sym:'F(x) = P(X \\le x)' },
+  { en:['biased','unfair'], ar:'غير متزن / متحيز' },
+  { en:['fair','unbiased','balanced'], ar:'متزن / عادل' }
 ] };
