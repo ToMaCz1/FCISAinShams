@@ -46,9 +46,11 @@ window.COURSE = {
                answers: ["1wHC-rMogjLRDyOHpbho--eMbZUSJRlO-", "Section 8 · handwritten solutions"] },
       topics: [ ["t-ext", "Absolute & local extrema, critical points"], ["t-mvt", "Mean Value Theorem (MVT)"],
                 ["t-first", "Increasing/decreasing & First Derivative Test"], ["t-conc", "Concavity, inflection points & Second Derivative Test"], ["t-section", "Section 8 · step by step"] ] },
-    { n: 9, title: "Symmetry & Graphing Functions", ch: "Ch. 4",
+    { n: 9, title: "Symmetry, Graphing & L'Hôpital's Rule", ch: "Ch. 4", page: "calc1/lecture-09/",
       files: { video: ["1w0OuUOYq6raUROK2EnIBMl7P169RbDCP", "Recording (earlier year)"], slides: ["1MzOPvJME1auExh6aYI1iVr9KxSrSMkKK", "Slides"],
-               answers: ["1C6JfDC5__wkyCJ0MwgKxx1OcsP-UuE44", "Section 9 · handwritten solutions"] } }
+               answers: ["1C6JfDC5__wkyCJ0MwgKxx1OcsP-UuE44", "Section 9 · handwritten solutions"] },
+      topics: [ ["t-sym", "Symmetry: even & odd functions"], ["t-graph", "9-step curve sketching & slant asymptotes"],
+                ["t-lhop", "L'Hôpital's Rule: 0/0 and ∞/∞"], ["t-other", "Other indeterminate forms: 0·∞ and ∞−∞"], ["t-section", "Section 9 · step by step"] ] }
   ],
   pastExams: [ ["1T6Kcpl1N7uatP32ERxcvzgpexB2W49E_", "Midterm 2027 (no answers)"] ],
   extrasTitle: "Assignment",

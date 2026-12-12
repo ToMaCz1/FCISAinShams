@@ -62,5 +62,11 @@ window.GLOSSARY = { terms: [
   { en:['decreasing'], ar:'متناقصة', sym:"f'(x) < 0" },
   { en:['concave up'], ar:'مقعرة لأعلى', sym:"f''(x) > 0" },
   { en:['concave down'], ar:'مقعرة لأسفل', sym:"f''(x) < 0" },
-  { en:['inflection point','inflection points'], ar:'نقطة انقلاب' }
+  { en:['inflection point','inflection points'], ar:'نقطة انقلاب' },
+  /* ---- Lecture 9 · Symmetry, Graphing & L'Hôpital ---- */
+  { en:['even function','even'], ar:'دالة زوجية', sym:'f(-x) = f(x)' },
+  { en:['odd function','odd'], ar:'دالة فردية', sym:'f(-x) = -f(x)' },
+  { en:['symmetry','symmetric'], ar:'التماثل' },
+  { en:['slant asymptote','slant'], ar:'خط تقارب مائل', sym:'y = mx + c' },
+  { en:["L'Hôpital's Rule","L'Hôpital"], ar:'قاعدة لوبيتال', sym:"\\lim \\frac{f'(x)}{g'(x)}" }
 ] };

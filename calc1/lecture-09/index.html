@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculus 1 · Lecture 9 · Symmetry, Graphing &amp; L'Hôpital's Rule — FCIS Study Hub</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="../../assets/course.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../course.js"></script>
+<script defer src="../../assets/mathbasics.js"></script>
+<script defer src="../../assets/labs.js"></script>
+<script defer src="../../assets/lesson.js"></script>
+<script defer src="../../assets/course.js"></script>
+<link rel="stylesheet" href="../../assets/learn.css">
+<script defer src="../glossary.js"></script>
+<script defer src="tutorial-data.js"></script>
+<script defer src="../../assets/difficulty.js"></script>
+<script defer src="../../assets/glossary-ui.js"></script>
+<script defer src="../../assets/thinkcard.js"></script>
+<script defer src="../../assets/practice.js"></script>
+</head>
+<body data-lecture="9">
+
+<header class="top">
+  <a class="brand" href="../../" style="text-decoration:none">FCIS <b>/</b> Study Hub</a>
+  <div class="crumbs">Year 1 · <span>Calculus 1</span> · Lecture 9</div>
+  <div class="ctools" style="margin-left:auto;display:flex;gap:8px"></div>
+</header>
+
+<div class="cwrap">
+<nav class="cside" aria-label="Course"></nav>
+
+<main class="cmain">
+
+  <div class="lhead">
+    <div><div class="kicker">Lecture 9 · Chapter 4 (4.4 &amp; 4.7)</div><h1>Symmetry, Graphing &amp; L'Hôpital's Rule</h1></div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="notes-intro"><h2>Key notes</h2><span>Only from the lecture slides + Section 9 · even/odd symmetry, 9-step curve sketching, slant asymptotes, and L'Hôpital's Rule (0/0, ∞/∞, 0·∞, ∞−∞) · solved Section 9</span></div>
+
+  <!-- 1 ─────────────────────────────── -->
+  <section class="topic" id="t-sym">
+    <h2><span class="tn">01</span>Symmetry: even &amp; odd functions</h2>
+    <span class="src">Slides 2–7 · Section 9 p. 1</span>
+    <div class="eqs">
+      <div class="eq"><b>Even ($y$-axis symmetry)</b>$$f(-x) = f(x)$$</div>
+      <div class="eq"><b>Odd (origin symmetry)</b>$$f(-x) = -f(x)$$</div>
+    </div>
+    <ul class="pts">
+      <li><b>Examples (slides 5–7):</b> $x^4 - 2x^2 - 20$ is <b>even</b> (only even powers, including $x^0$); $\dfrac{1}{x^3 - x}$ is <b>odd</b>; $x^3 - 3x + 1$ has <b>no symmetry</b> (mixes odd and even powers).</li>
+    </ul>
+
+    <div class="qc" data-title="Topic 1">
+      <div class="qc-q"><p>What symmetry does $f(x) = \dfrac{2x^2}{x^2 - 1}$ have (Section 9 p. 2)?</p><ol>
+        <li data-ok data-why="f(−x) = 2(−x)²/((−x)² − 1) = f(x) ⇒ even function (symmetric about the y-axis).">Even — symmetric about the $y$-axis</li>
+        <li data-why="f(−x) = +f(x), not −f(x).">Odd — symmetric about the origin</li>
+        <li data-why="All powers of x are even (2 and 0), so f(−x) = f(x).">No symmetry</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 2 ─────────────────────────────── -->
+  <section class="topic" id="t-graph">
+    <h2><span class="tn">02</span>9-step curve sketching &amp; slant asymptotes</h2>
+    <span class="src">Slides 8–25 · Section 9 p. 1–7</span>
+    <ul class="pts">
+      <li><b>9-step graphing checklist (slides 9–12, Section 9 p. 1):</b>
+        (1) Domain · (2) Symmetry · (3) $f'$ &amp; $f''$ · (4) Critical &amp; inflection points · (5) Inc/dec &amp; concavity sign charts · (6) Local extrema · (7) Asymptotes (VA, HA, Slant) &amp; end behavior · (8) $x$- and $y$-intercepts · (9) Sketch (draw asymptotes first, then extrema, then connect using inc/dec + concavity).</li>
+      <li><b>Slant (oblique) asymptote (slides 11, 23 · Section 9 p. 1, 7):</b> for a rational function where $\deg(\text{num}) = \deg(\text{den}) + 1$, divide numerator by denominator via <b>long division</b>: $f(x) = (mx + c) + \frac{r(x)}{q(x)} \implies$ slant asymptote is $y = mx + c$.</li>
+    </ul>
+
+    <details class="ex"><summary><span class="ex-n">Slide 18–25</span>Example 3: $f(x) = \dfrac{10x^3}{x^2 - 1}$ — slant asymptote &amp; extrema</summary><div class="ex-body">
+      <p>Odd function, domain $\mathbb{R}\setminus\{\pm 1\}$, VAs $x = \pm 1$. Long division gives $f(x) = 10x + \dfrac{10x}{x^2 - 1} \implies$ <b>slant asymptote $y = 10x$</b>.</p>
+      <p>$f'(x) = \dfrac{10x^2(x^2-3)}{(x^2-1)^2} \implies$ local max $(-\sqrt{3}, -15\sqrt{3})$, local min $(\sqrt{3}, 15\sqrt{3})$, inflection point $(0, 0)$.</p>
+    </div></details>
+
+    <div class="qc" data-title="Topic 2">
+      <div class="qc-q"><p>When does a rational function $P(x)/Q(x)$ have a <b>slant asymptote</b>?</p><ol>
+        <li data-why="Equal degrees give a horizontal asymptote y = a_m / b_n.">When $\deg(P) = \deg(Q)$</li>
+        <li data-ok data-why="When deg(P) = deg(Q) + 1, polynomial long division yields a linear quotient y = mx + c.">When $\deg(P) = \deg(Q) + 1$</li>
+        <li data-why="When deg(P) < deg(Q), the horizontal asymptote is y = 0.">When $\deg(P) &lt; \deg(Q)$</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 3 ─────────────────────────────── -->
+  <section class="topic" id="t-lhop">
+    <h2><span class="tn">03</span>L'Hôpital's Rule: 0/0 and ∞/∞</h2>
+    <span class="src">Slides 26–32 · Section 9 p. 9–10</span>
+    <div class="eqs">
+      <div class="eq"><b>Theorems 4.12–4.13 (L'Hôpital's Rule)</b>$$\text{If } \frac{f(x)}{g(x)} \to \frac{0}{0} \text{ or } \frac{\pm\infty}{\pm\infty}, \quad \lim_{x\to a}\frac{f(x)}{g(x)} = \lim_{x\to a}\frac{f'(x)}{g'(x)}$$</div>
+    </div>
+    <ul class="pts">
+      <li>Differentiate top and bottom <b>separately</b> (NOT the quotient rule!). Always check that the form is still $0/0$ or $\infty/\infty$ before applying L'Hôpital's Rule a second time.</li>
+    </ul>
+
+    <details class="ex"><summary><span class="ex-n">Slide 30 &amp; 32</span>Examples 1 &amp; 3: single and repeated L'Hôpital's Rule</summary><div class="ex-body">
+      <p><b>Ex 1a:</b> $\lim_{x\to 1}\dfrac{x^3+x^2-2x}{x-1} \stackrel{0/0}{=} \lim_{x\to 1}\dfrac{3x^2+2x-2}{1} = 3$.</p>
+      <p><b>Ex 3:</b> $\lim_{x\to\infty}\dfrac{4x^3-6x^2+1}{2x^3-10x+3} \stackrel{\infty/\infty}{=} \lim\dfrac{12x^2-12x}{6x^2-10} \stackrel{\infty/\infty}{=} \lim\dfrac{24x-12}{12x} \stackrel{\infty/\infty}{=} \dfrac{24}{12} = 2$.</p>
+    </div></details>
+
+    <div class="qc" data-title="Topic 3">
+      <div class="qc-q"><p>Evaluate $\lim_{x \to 0} \dfrac{3x - \sin x}{x}$ using L'Hôpital's Rule (Section 9 p. 9):</p><ol>
+        <li data-why="Differentiate top and bottom separately: (3 − cos x) / 1 → 3 − 1 = 2.">3</li>
+        <li data-ok data-why="0/0 form ⇒ lim (3 − cos x)/1 = 3 − cos(0) = 3 − 1 = 2.">2</li>
+        <li data-why="cos(0) = 1, so 3 − 1 = 2, not 4.">4</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 4 ─────────────────────────────── -->
+  <section class="topic" id="t-other">
+    <h2><span class="tn">04</span>Other indeterminate forms: 0·∞ and ∞−∞</h2>
+    <span class="src">Slides 33–36 · Section 9 p. 11–12</span>
+    <ul class="pts">
+      <li>Never apply L'Hôpital directly to $0 \cdot \infty$ or $\infty - \infty$ — convert them into $0/0$ or $\infty/\infty$ first:
+        <b>$0 \cdot \infty$:</b> move one factor to the denominator as its reciprocal ($f \cdot g = \frac{f}{1/g}$);
+        <b>$\infty - \infty$:</b> combine into one fraction or factor out the dominant term.</li>
+    </ul>
+
+    <details class="ex"><summary><span class="ex-n">Slide 36</span>Example 5: $\lim_{x\to\infty}\left(x - \sqrt{x^2 - 3x}\right)$ ($\infty - \infty$)</summary><div class="ex-body">
+      <p>Factor out $x$ and set $t = 1/x \to 0^+$:</p>
+      $$\lim_{x\to\infty} \frac{1 - \sqrt{1 - 3/x}}{1/x} = \lim_{t\to 0^+} \frac{1 - \sqrt{1 - 3t}}{t} \stackrel{\text{L.H.}}{=} \lim_{t\to 0^+} \frac{3}{2\sqrt{1 - 3t}} = \frac{3}{2}$$
+    </div></details>
+
+    <div class="qc" data-title="Topic 4">
+      <div class="qc-q"><p>To apply L'Hôpital's Rule to $\lim_{x \to \infty} x \sin(1/x)$ (form $\infty \cdot 0$), how should you rewrite it?</p><ol>
+        <li data-ok data-why="Rewriting x sin(1/x) as sin(1/x) / (1/x) gives 0/0 form (or let h = 1/x → 0⁺ ⇒ sin h / h → 1).">$\dfrac{\sin(1/x)}{1/x}$ (giving $0/0$ form)</li>
+        <li data-why="Differentiating x and sin(1/x) directly as a product is NOT L'Hôpital's Rule.">Differentiate $x$ and $\sin(1/x)$ immediately</li>
+        <li data-why="∞ · 0 is indeterminate — its limit here is 1, not 0.">It is always $0$</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 5 ─────────────────────────────── -->
+  <section class="topic" id="t-section">
+    <h2><span class="tn">05</span>Section 9 · step by step</h2>
+    <span class="src">Section 9 · 5 problem sets (pages 2–12)</span>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">S9.1</span><div>
+      <p><b>[1] Sketch $f(x) = \dfrac{2x^2}{x^2 - 1}$ (p. 2–3):</b> full 9-step analysis.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Domain $\mathbb{R}\setminus\{\pm 1\}$ · Even ($y$-axis symmetry) · $f'(x) = \frac{-4x}{(x^2-1)^2}$, $f''(x) = \frac{12x^2+4}{(x^2-1)^3}$.</li>
+        <li>CP $x = 0$ (local max $(0, 0)$); no inflection points ($\pm 1 \notin D$).</li>
+        <li>VAs <span class="ans">x = ±1</span> · HA <span class="ans">y = 2</span> · intercept <span class="ans">(0, 0)</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">S9.2</span><div>
+      <p><b>[2] Sketch $f(x) = \dfrac{x^3}{3} - 400x$ (p. 4–5):</b> full 9-step analysis.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Domain $\mathbb{R}$ · Odd (origin symmetry) · $f'(x) = x^2 - 400$, $f''(x) = 2x$ · No asymptotes.</li>
+        <li>Local max <span class="ans">(−20, 5333.3)</span> · Local min <span class="ans">(20, −5333.3)</span> · Inflection <span class="ans">(0, 0)</span> · $x$-intercepts $0, \pm 34.6$.</li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">S9.3</span><div>
+      <p><b>[3] Sketch $f(x) = \dfrac{x^2}{x + 1}$ (p. 6–7):</b> full 9-step analysis with slant asymptote.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Domain $\mathbb{R}\setminus\{-1\}$ · No symmetry · $f'(x) = \frac{x(x+2)}{(x+1)^2}$, $f''(x) = \frac{2}{(x+1)^3}$.</li>
+        <li>Local max <span class="ans">(−2, −4)</span> · Local min <span class="ans">(0, 0)</span> · VA <span class="ans">x = −1</span></li>
+        <li>Long division $x^2 \div (x+1) = x - 1 + \frac{1}{x+1} \implies$ Slant asymptote <span class="ans">y = x − 1</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">S9.4</span><div>
+      <p><b>[4] Mean Value Theorem review (p. 8):</b> verify MVT and find $c \in (0, 2)$ for $f(x) = x^3 - x$ on $[0, 2]$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Polynomial $\implies$ continuous on $[0, 2]$ and differentiable on $(0, 2)$.</li>
+        <li>$f'(c) = 3c^2 - 1 = \frac{f(2)-f(0)}{2-0} = 3 \implies c^2 = \frac{4}{3} \implies$ <span class="ans">c = +√(4/3)</span> (reject $-\sqrt{4/3} \notin (0, 2)$).</li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">S9.5</span><div>
+      <p><b>[5] L'Hôpital's Rule (8 limits, p. 9–12):</b> (1) $\frac{3x-\sin x}{x}$, (2) $\frac{\sqrt{1+x}-1}{x}$, (3) $\frac{\sqrt{1+x}-1-x/2}{x^2}$, (4) $\frac{x-\sin x}{x^3}$, (5) $\lim_\infty\frac{x^3+1}{x^2-1}$, (6) $\lim_\infty x\sin\frac{1}{x}$, (7) $\lim_0(\frac{1}{\sin x}-\frac{1}{x})$, (8) $\lim_\infty(x-\sqrt{x^2-1})$.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li><b>(1)</b> $3 - \cos 0 =$ <span class="ans">2</span> · <b>(2)</b> $\frac{1}{2\sqrt{1+0}} =$ <span class="ans">1/2</span> · <b>(3)</b> L.H. twice $\implies$ <span class="ans">−1/8</span></li>
+        <li><b>(4)</b> L.H. 3 times: $\frac{1-\cos x}{3x^2} \to \frac{\sin x}{6x} \to \frac{\cos x}{6} =$ <span class="ans">1/6</span> · <b>(5)</b> <span class="ans">+∞</span></li>
+        <li><b>(6)</b> Let $h = 1/x \to 0^+$: $\frac{\sin h}{h} \to$ <span class="ans">1</span> · <b>(7)</b> $\frac{x-\sin x}{x\sin x}$, L.H. twice $\implies$ <span class="ans">0</span> · <b>(8)</b> Factor $x$, L.H. $\implies$ <span class="ans">0</span></li>
+      </ol></details>
+    </div></div></div>
+
+  </section>
+
+</main>
+</div>
+
+</body>
+</html>

@@ -2,6 +2,14 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · Calculus 1 Lecture 9 (Symmetry, Graphing & L'Hôpital's Rule) + Section 9 (2026-12-12)
+**Why:** Final Calculus 1 lecture in sequence! Completes all 9 Calculus 1 lectures &amp; Sections 1–9 for Year 1 · Term 1. Covers Ch. 4.4 &amp; 4.7 (even/odd symmetry, 9-step curve sketching, slant asymptotes, L'Hôpital's Rule for $0/0, \infty/\infty, 0\cdot\infty, \infty-\infty$) and solves Section 9.
+- **New page `calc1/lecture-09/`**, course layout: 4 lecture topics + **Section 9 (all 5 problem sets)** solved step by step. 4 quick checks.
+- **Section 9 learning support** (`calc1/lecture-09/tutorial-data.js` + `calc1/glossary.js` +5 terms): difficulty badges, Arabic translations, 2 "Solve it with me" cards (S9.3, S9.5), and 5 "Your turn" generators (each tested 2000× in Node, 0 NaNs).
+- `calc1/course.js`, `assets/catalog.js`, and `skills/fcis-calc1/SKILL.md` updated.
+
+**What to check:** https://fcis-ultimate.github.io/calc1/lecture-09/?review=1 — answer a quick check, try `عربي` and `Your turn`, and check the mobile layout.
+
 ## `main` · Calculus 1 Lecture 8 (Maxima, Minima & What Derivatives Tell Us) + Section 8 (2026-12-12)
 **Why:** Next Calculus 1 lecture in sequence. Covers Ch. 4.1–4.3 (absolute/local extrema, critical points, Mean Value Theorem, First &amp; Second Derivative Tests, concavity &amp; inflection points) and solves Section 8.
 - **New page `calc1/lecture-08/`**, course layout: 4 lecture topics + **Section 8 (all 4 problem sets)** solved step by step. 4 quick checks.

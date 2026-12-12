@@ -59,12 +59,10 @@ Sections match lectures **by number** for Section 1 (checked). For the others, c
   - `Lab.domainRange`: graph in a window with a domain bar (white) and range bar (red), holes and asymptotes. `presets: [{label, f:"js in x", win:[…], dom, ran, asym:[…]}]`.
   - `Anim.functionMachine`: inputs → f(x) = x² → outputs; stops at "each input gets one output", "two inputs can share an output", "one input with two outputs is NOT a function".
   - Physics' `Lab.tangentSlope` (any `x(t)`, tangent + secant) fits the derivative lectures (L6–L8).
-- Likely next (build once, reuse):
-  - L2: piecewise functions, transformations (shift/stretch sliders), composite functions.
-  - L3: unit circle → sin/cos graphs; inverse trig (restricted domain).
-  - L4–L5: limit from the left/right (a point sliding toward $a$ from both sides, holes and jumps); limits at infinity and horizontal asymptotes.
-  - L6–L7: slope of the secant → tangent as $h \to 0$ (reuse `tangentSlope`); chain rule as nested machines.
-  - L8–L9: critical points, increasing/decreasing from the sign of $f'$, concavity, graph sketching.
+  - `Lab.transformGraph` (L2): interactive $y = c\,f(a(x-b)) + d$ vs. base $f(x) \in \{x^2, |x|, \sqrt{x}, x^3\}$.
+  - `Lab.unitCircle` (L3): interactive unit circle $(\cos\theta, \sin\theta)$ + live sine wave.
+  - `Anim.powerRule` (L6): reused with `data-opts='{"v":"x"}'`.
+- **All 9 Calculus 1 lectures (L1–L9) and Sections 1–9 are complete.** Course-wide Arabic glossary lives in `calc1/glossary.js`. Never place inline KaTeX (`$...$`) inside `<h2>` (causes mobile flex overflow).
 - Caption stops (key moments): a sign change at a root, a hole/denominator = 0, 2+ hits on one vertical line, the left and right limits agree or differ, $f' = 0$ at a max/min.
 
 ## Lecture 1 decisions (keep the same style)
