@@ -2,6 +2,15 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · P&S Lecture 3 (Probability of an Event & Additive Rules) + Section 4 (2026-12-12)
+**Why:** Next P&S lecture in sequence. Covers Ch. 2.4–2.5 (probability rules, Venn identities, sampling with &amp; without replacement) and solves Section 4.
+- **New page `ps/lecture-03/`**, course layout: 3 lecture topics (probability $P(A) = n/N$ &amp; loaded die · additive rules &amp; Venn identities with `vennDie` practical · sampling with &amp; without replacement) + **Section 4 (6 exercises)** solved step by step. 5 quick-check questions in 3 quick checks, 1 tip.
+- **Tutorial learning support** (`ps/lecture-03/tutorial-data.js` + `ps/glossary.js` +11 terms): difficulty badges, Arabic translations, 2 "Solve it with me" cards (2.65, 2.62), and 6 "Your turn" generators (each tested 2000× in Node, 0 NaNs).
+- `ps/course.js` and `assets/catalog.js` updated.
+- Notes: **correction** (1) — Section 4 Ex 2.63(a) writes the right formula $\frac{\binom{4}{3}\binom{48}{2}}{\binom{52}{5}}$ but evaluates it as $0.000905$ (true value $0.001736$).
+
+**What to check:** https://fcis-ultimate.github.io/ps/lecture-03/?review=1 — open Practical 1 (`vennDie`), try `عربي` and `Your turn` on 2.65, and check the Ex 2.63(a) correction note.
+
 ## `main` · P&S Lecture 2 (Counting Sample Points) + Sections 2 & 3 (2026-12-12)
 **Why:** First remaining P&S lecture after completing all 9 Physics 1 lectures. Covers Counting Sample Points (Ch. 2.3) and solves both Section 2 (Counting I) and Section 3 (Counting II).
 - **New page `ps/lecture-02/`**, course layout: 4 topics (multiplication rule · permutations without &amp; with repetition · circular permutations · combinations &amp; multinomial coefficients) + **Section 2 (5 exercises)** and **Section 3 (13 exercises)** solved step by step. 7 quick-check questions in 4 quick checks, 2 tips.

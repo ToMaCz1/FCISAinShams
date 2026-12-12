@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probability &amp; Statistics · Lecture 3 · Probability of an Event &amp; Additive Rules — FCIS Study Hub</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="../../assets/course.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../course.js"></script>
+<script defer src="../../assets/mathbasics.js"></script>
+<script defer src="../../assets/labs.js"></script>
+<script defer src="../../assets/lesson.js"></script>
+<script defer src="../../assets/course.js"></script>
+<link rel="stylesheet" href="../../assets/learn.css">
+<script defer src="../glossary.js"></script>
+<script defer src="tutorial-data.js"></script>
+<script defer src="../../assets/difficulty.js"></script>
+<script defer src="../../assets/glossary-ui.js"></script>
+<script defer src="../../assets/thinkcard.js"></script>
+<script defer src="../../assets/practice.js"></script>
+</head>
+<body data-lecture="3">
+
+<header class="top">
+  <a class="brand" href="../../" style="text-decoration:none">FCIS <b>/</b> Study Hub</a>
+  <div class="crumbs">Year 1 · <span>Probability &amp; Statistics</span> · Lecture 3</div>
+  <div class="ctools" style="margin-left:auto;display:flex;gap:8px"></div>
+</header>
+
+<div class="cwrap">
+<nav class="cside" aria-label="Course"></nav>
+
+<main class="cmain">
+
+  <div class="lhead">
+    <div><div class="kicker">Lecture 3 · Chapter 2 (2.4–2.5) · Dr. Soad Bakry</div><h1>Probability of an Event &amp; Additive Rules</h1></div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="notes-intro"><h2>Key notes</h2><span>Only from the lecture slides + Section 4 · probability rules, Venn identities, sampling with &amp; without replacement · solved Section 4</span></div>
+
+  <!-- 1 ─────────────────────────────── -->
+  <section class="topic" id="t-prob">
+    <h2><span class="tn">01</span>Probability of an event: P(A) = n / N</h2>
+    <span class="src">Slides 4–13, 23–25</span>
+    <ul class="pts">
+      <li>When all $N$ outcomes in sample space $S$ are equally likely and event $A$ has $n$ outcomes: $P(A) = \dfrac{n}{N}$ (slide 5).</li>
+      <li><b>Basic rules</b> (slide 6): $0 \le P(A) \le 1$ · impossible event $P(\varnothing) = 0$ · sure event $P(S) = 1$.</li>
+      <li><b>AND</b> = intersection ($A \cap B$) · <b>OR</b> = union ($A \cup B$, at least one happens) (slides 7–8).</li>
+      <li><b>Three key relationships</b> (slides 9–13):
+        <b>Mutually exclusive (disjoint):</b> $A \cap B = \varnothing \Rightarrow P(A \cap B) = 0$ ·
+        <b>Independent</b> (one doesn't affect the other): $P(A \cap B) = P(A)\,P(B)$ ·
+        <b>Dependent</b> (first affects second): $P(A \cap B) = P(A)\,P(B \mid A)$.</li>
+    </ul>
+    <div class="eqrow">
+      <div class="eq"><div class="lbl">Classical probability (slide 5)</div>$$P(A) = \frac{n}{N}, \qquad 0 \le P(A) \le 1$$</div>
+      <div class="eq"><div class="lbl">Independent vs. dependent (slides 10, 13)</div>$$P(A \cap B) = P(A)\,P(B) \quad\text{vs.}\quad P(A)\,P(B \mid A)$$</div>
+    </div>
+    <details class="more"><summary>Slides 24–25: loaded die (even is twice as likely as odd)</summary><div class="in">
+      <p>Let each odd number have probability $w$, so each even number has $2w$. Total probability $= 3(w) + 3(2w) = 9w = 1 \implies w = \tfrac19$.</p>
+      <ol class="steps">
+        <li>$E = \{1, 2, 3\}$ (less than 4): $P(E) = \tfrac19 + \tfrac29 + \tfrac19 =$ <span class="ans">4/9</span></li>
+        <li>$A$ = even ($\tfrac69$), $B$ = divisible by 3 $\{3, 6\}$ ($\tfrac19 + \tfrac29 = \tfrac39$), $A \cap B = \{6\}$ ($\tfrac29$):
+          $$P(A \cup B) = \frac{6}{9} + \frac{3}{9} - \frac{2}{9} =$$ <span class="ans">7/9</span></li>
+      </ol>
+    </div></details>
+    <div class="tip">Don't confuse <b>mutually exclusive</b> ($P(A \cap B) = 0$) with <b>independent</b> ($P(A \cap B) = P(A)P(B)$)! If $P(A) > 0$ and $P(B) > 0$, mutually exclusive events can NEVER be independent.</div>
+    <div class="qc" data-title="Topic 1">
+      <div class="qc-q"><p>A fair coin is tossed and a fair die is rolled (slides 11–12). What is $P(\text{Head and } 6)$?</p><ol>
+        <li data-why="Adding 1/2 + 1/6 is for 'or' (mutually exclusive), not 'and'.">1/2 + 1/6 = 2/3</li>
+        <li data-ok data-why="Coin and die are independent: P(H ∩ 6) = (1/2)(1/6) = 1/12 (slide 12).">(1/2)(1/6) = 1/12</li>
+        <li data-why="1/8 uses 2 + 6 instead of 2 × 6.">1/8</li></ol></div>
+      <div class="qc-q"><p>On the loaded die (even = $2w$, odd = $w$, slide 24), what is $w$?</p><ol>
+        <li data-why="All 6 faces sum to 3w + 3(2w) = 9w = 1, not 6w = 1.">1/6</li>
+        <li data-ok data-why="3(w) + 3(2w) = 9w = 1 → w = 1/9 (slide 24).">1/9</li>
+        <li data-why="2/9 is the probability of an even face, not an odd face w.">2/9</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 2 ─────────────────────────────── -->
+  <section class="topic" id="t-add">
+    <h2><span class="tn">02</span>Additive rules &amp; Venn probability identities</h2>
+    <span class="src">Slides 14–22, 26–39</span>
+    <ul class="pts">
+      <li>When adding $P(A) + P(B)$, the overlap $P(A \cap B)$ is counted twice — subtract it once (slide 15).</li>
+    </ul>
+    <div class="tablewrap"><table class="cmp">
+      <thead><tr><th>Meaning in words</th><th>Notation</th><th>Formula (slides 15–22)</th></tr></thead>
+      <tbody>
+        <tr><td>$A$ or $B$ (at least one)</td><td>$P(A \cup B)$</td><td>$P(A) + P(B) - P(A \cap B)$</td></tr>
+        <tr><td>$A$ or $B$ (mutually exclusive)</td><td>$P(A \cup B)$</td><td>$P(A) + P(B)$</td></tr>
+        <tr><td>Not $A$ (complement)</td><td>$P(A')$</td><td>$1 - P(A)$</td></tr>
+        <tr><td>Neither $A$ nor $B$</td><td>$P(A' \cap B')$</td><td>$1 - P(A \cup B)$</td></tr>
+        <tr><td>$A$ but not $B$</td><td>$P(A \cap B')$</td><td>$P(A) - P(A \cap B)$</td></tr>
+        <tr><td>Exactly one of $A$ or $B$</td><td>$P(A \cap B') + P(A' \cap B)$</td><td>$P(A) + P(B) - 2P(A \cap B)$</td></tr>
+      </tbody>
+    </table></div>
+    <div class="eq"><div class="lbl">Three events (slide 16)</div>$$P(A \cup B \cup C) = P(A) + P(B) + P(C) - P(A \cap B) - P(A \cap C) - P(B \cap C) + P(A \cap B \cap C)$$</div>
+    <div data-lab="vennDie" data-num="1" data-title="Venn explorer on a die (S = {1..6})" data-what="Pick events A and B and switch between ∩, ∪, ′, and − to see why P(A ∪ B) subtracts the overlap once and why A ∩ B′ is the crescent of A outside B."></div>
+    <details class="more"><summary>Slides 26–39: worked lecture examples (offers, dice, cars, mechanic, independent X &amp; Y)</summary><div class="in">
+      <ol class="steps">
+        <li><b>Engineering class</b> (25 I, 10 M, 10 E, 8 C; $N = 53$, slides 26–28): $P(I) = \tfrac{25}{53}$, $P(C \cup E) = \tfrac{8}{53} + \tfrac{10}{53} =$ <span class="ans">18/53</span></li>
+        <li><b>5-card hand: 2 aces &amp; 3 jacks</b> (slide 30): $\dfrac{\binom{4}{2}\binom{4}{3}}{\binom{52}{5}} =$ <span class="ans">0.00000923</span></li>
+        <li><b>Job offers</b> ($P(A)=0.8, P(B)=0.6, P(A \cap B)=0.5$, slides 31–32): $P(A \cup B) = 0.8 + 0.6 - 0.5 =$ <span class="ans">0.9</span></li>
+        <li><b>Two dice: sum 7 or 11</b> (disjoint, slide 33): $\tfrac{6}{36} + \tfrac{2}{36} = \tfrac{8}{36} =$ <span class="ans">2/9</span></li>
+        <li><b>Mechanic servicing at least 5 cars</b> (slides 36–37): $1 - P(3 \text{ or } 4) = 1 - (0.12 + 0.19) =$ <span class="ans">0.69</span></li>
+        <li><b>Independent $X, Y$</b> ($P(X)=0.3, P(Y)=0.7$, slides 38–39): $P(X \cap Y) = 0.21$, $P(X \cup Y) = 0.79$, $P(Y \cap X') = 0.49$, $P(\text{neither}) = 1 - 0.79 =$ <span class="ans">0.21</span></li>
+      </ol>
+    </div></details>
+    <div class="qc" data-title="Topic 2">
+      <div class="qc-q"><p>If $P(A) = 0.8$, $P(B) = 0.6$, and $P(A \cap B) = 0.5$ (slide 32), what is $P(\text{neither } A \text{ nor } B)$?</p><ol>
+        <li data-why="0.9 is P(A ∪ B), i.e. at least one offer.">0.9</li>
+        <li data-ok data-why="P(A' ∩ B') = 1 − P(A ∪ B) = 1 − 0.9 = 0.1 (slide 20).">0.1</li>
+        <li data-why="0.3 is P(A ∩ B'), A but not B.">0.3</li></ol></div>
+      <div class="qc-q"><p>Which formula gives the probability of <b>exactly one</b> of $A$ or $B$ happening (slide 22)?</p><ol>
+        <li data-why="That is P(A ∪ B), which includes both A and B happening together.">$P(A) + P(B) - P(A \cap B)$</li>
+        <li data-ok data-why="Slide 22: subtract P(A ∩ B) twice (once from A, once from B) so the overlap is completely excluded.">$P(A) + P(B) - 2P(A \cap B)$</li>
+        <li data-why="That is P(A ∩ B'), only A without B.">$P(A) - P(A \cap B)$</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 3 ─────────────────────────────── -->
+  <section class="topic" id="t-sample">
+    <h2><span class="tn">03</span>Sampling with &amp; without replacement</h2>
+    <span class="src">Slides 40–49 · Section 4 pages 5–6</span>
+    <ul class="pts">
+      <li><b>With replacement</b> (slides 40–42): put each item back before drawing the next → draws are <b>independent</b> and probabilities stay constant: $P(\text{all } r \text{ in target}) = \left(\dfrac{n}{N}\right)^r$.</li>
+      <li><b>Without replacement</b> (slides 43–49): do <b>not</b> put items back → draws are <b>dependent</b> and both numerator and denominator drop by 1 each draw:
+        $$P = \frac{n}{N} \cdot \frac{n-1}{N-1} \cdots \frac{n-r+1}{N-r+1} = \frac{\binom{n}{r}}{\binom{N}{r}}$$</li>
+    </ul>
+    <details class="more"><summary>Slides 41–49: balls, 3 hearts, heart + king + ace of spades, fuses &amp; 3 cards</summary><div class="in">
+      <ol class="steps">
+        <li><b>Bag (5G, 2R, 8B; $N = 15$), with replacement</b> (slides 41–42):
+          3 green $= (5/15)^3 =$ <span class="ans">1/27</span> · G then B then R $= \tfrac{5}{15}\cdot\tfrac{8}{15}\cdot\tfrac{2}{15} =$ <span class="ans">16/675</span></li>
+        <li><b>3 hearts without replacement</b> (slide 44): $\tfrac{13}{52}\cdot\tfrac{12}{51}\cdot\tfrac{11}{50} =$ <span class="ans">11/850</span></li>
+        <li><b>Heart, then King, then Ace of Spades without replacement</b> (slides 45–46, split because King of Hearts is both!):
+          Case 1 (1st = K♥): $\tfrac{1}{52}\cdot\tfrac{3}{51}\cdot\tfrac{1}{50} = \tfrac{1}{44\,200}$ · Case 2 (1st = other ♥): $\tfrac{12}{52}\cdot\tfrac{4}{51}\cdot\tfrac{1}{50} = \tfrac{2}{5525}$ · Sum $=$ <span class="ans">1/2600</span></li>
+        <li><b>2 defective fuses from 20 (5 defective)</b> (slide 47): $\tfrac{5}{20}\cdot\tfrac{4}{19} =$ <span class="ans">1/19</span></li>
+        <li><b>Red ace, then 10 or J, then 4/5/6</b> (slides 48–49): $\tfrac{2}{52}\cdot\tfrac{8}{51}\cdot\tfrac{12}{50} =$ <span class="ans">8/5525</span></li>
+      </ol>
+    </div></details>
+    <div class="qc" data-title="Topic 3">
+      <div class="qc-q"><p>A box has 4 white and 6 black balls ($N = 10$). What is $P(\text{all 3 white})$ <b>without</b> replacement (Section 4 page 5)?</p><ol>
+        <li data-why="(4/10)³ = 8/125 is WITH replacement.">$(4/10)^3 = 8/125$</li>
+        <li data-ok data-why="Without replacement: (4/10)(3/9)(2/8) = C(4,3)/C(10,3) = 1/30.">$(4/10)(3/9)(2/8) = 1/30$</li>
+        <li data-why="You multiply across the 3 draws, not add.">4/10 + 3/9 + 2/8</li></ol></div>
+    </div>
+  </section>
+
+  <!-- 4 ─────────────────────────────── -->
+  <section class="topic" id="t-tutorial">
+    <h2><span class="tn">04</span>Section 4 (Probability of Events) · step by step</h2>
+    <span class="src">Section 4 · 6 exercises</span>
+    <p class="muted">Sheet: <a class="src" href="https://drive.google.com/file/d/1LLj2-AAEX1NPQzNSFipoPOzt9ZQnx7C7/view" target="_blank" rel="noopener">Section 4 · Probability of events ↗</a>. Final answers match the official sheet (with one correction note on Ex 2.63a).</p>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">2.59</span><div>
+      <p>A coded item in a catalog begins with 3 distinct letters followed by 4 distinct non-zero digits. Find the probability of randomly selecting a coded item whose first letter is a vowel and whose last digit is even.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Total codes: $N = (26)(25)(24)(9)(8)(7)(6) = {}_{26}P_3 \times {}_9P_4 = 47\,174\,400$.</li>
+        <li>Favourable codes: 1st letter is a vowel (5: a, e, i, o, u), then $25 \times 24$; last digit is even non-zero (4: 2, 4, 6, 8), other 3 digits $8 \times 7 \times 6$:
+          $$n = (5 \times 25 \times 24)(8 \times 7 \times 6 \times 4) = 4\,032\,000$$</li>
+        <li>$P(A) = \dfrac{4\,032\,000}{47\,174\,400} = \dfrac{5 \times 4}{26 \times 9} = \dfrac{10}{117} =$ <span class="ans">0.0855</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">2.62</span><div>
+      <p>Three books are picked at random from a shelf containing 5 novels, 3 books of poems, and 1 dictionary ($9$ books total). Find the probability that (a) the dictionary is selected, (b) 2 novels and 1 book of poems are selected.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Total ways to choose 3 books from 9: $N = \binom{9}{3} = 84$.</li>
+        <li><b>(a)</b> Choose the 1 dictionary and 2 from the other 8 books: $P(A) = \dfrac{\binom{1}{1}\binom{8}{2}}{\binom{9}{3}} = \dfrac{28}{84} = \dfrac{1}{3} =$ <span class="ans">0.333</span></li>
+        <li><b>(b)</b> Choose 2 of 5 novels and 1 of 3 poem books: $P(B) = \dfrac{\binom{5}{2}\binom{3}{1}}{\binom{9}{3}} = \dfrac{10 \times 3}{84} = \dfrac{5}{14} =$ <span class="ans">0.357</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">2.61</span><div>
+      <p>Two cards are drawn from a standard 52-card deck without replacement. What is the probability that both cards are greater than 2 and less than 8?</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Cards strictly between 2 and 8 are $\{3, 4, 5, 6, 7\}$: $5 \times 4 = 20$ cards.</li>
+        <li>Without replacement: $P(A) = \dfrac{20}{52} \times \dfrac{19}{51} = \dfrac{\binom{20}{2}}{\binom{52}{2}} = \dfrac{95}{663} =$ <span class="ans">0.1433</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">2.64</span><div>
+      <p>Five fair dice are tossed. Find the probability of getting 4 of a kind (exactly 4 dice show the same face and the 5th shows a different face).</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Total outcomes: $N = 6^5 = 7776$.</li>
+        <li>Favourable: 6 choices for the repeated face $\times$ 5 choices for the different face $\times$ 5 positions for the different die $= 6 \times 5 \times 5 = 150$.</li>
+        <li>$P(A) = \dfrac{150}{7776} = \dfrac{25}{1296} =$ <span class="ans">0.0193</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">2.65</span><div>
+      <p>In a class of 100 students, 54 studied Math, 69 studied History, and 35 studied both. Find the probability that a random student (a) took Math or History, (b) did not take either, (c) took History but not Math.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>$P(M) = 0.54$, $P(H) = 0.69$, $P(M \cap H) = 0.35$.</li>
+        <li><b>(a)</b> $P(M \cup H) = 0.54 + 0.69 - 0.35 =$ <span class="ans">0.88</span></li>
+        <li><b>(b)</b> $P(M' \cap H') = 1 - P(M \cup H) = 1 - 0.88 =$ <span class="ans">0.12</span></li>
+        <li><b>(c)</b> $P(H \cap M') = P(H) - P(H \cap M) = 0.69 - 0.35 =$ <span class="ans">0.34</span></li>
+      </ol></details>
+    </div></div></div>
+
+    <div class="tq"><div class="tq-h"><span class="tq-n">2.63</span><div>
+      <p>In a 5-card hand dealt from a standard 52-card deck, find the probability of holding (a) 3 aces, (b) 4 hearts and 1 club.</p>
+      <details class="sol"><summary>Solution</summary><ol class="steps">
+        <li>Total 5-card hands: $N = \binom{52}{5} = 2\,598\,960$.</li>
+        <li><b>(a)</b> Choose 3 of 4 aces and 2 of the other 48 cards:
+          $$P(A) = \frac{\binom{4}{3}\binom{48}{2}}{\binom{52}{5}} = \frac{4 \times 1128}{2\,598\,960} =$$ <span class="ans">0.001736</span></li>
+        <li><b>(b)</b> Choose 4 of 13 hearts and 1 of 13 clubs:
+          $$P(B) = \frac{\binom{13}{4}\binom{13}{1}}{\binom{52}{5}} = \frac{715 \times 13}{2\,598\,960} =$$ <span class="ans">0.00358</span></li>
+      </ol>
+      <div class="note fix" data-kind="Possible error in source" data-where="Section 4 · Ex 2.63(a) (page 15)">The Section 4 sheet writes the exact formula $\frac{\binom{4}{3}\binom{48}{2}}{\binom{52}{5}}$ but evaluates it as $0.000905$; the true value is $\frac{4512}{2\,598\,960} \approx 0.001736$.</div>
+      </details>
+    </div></div></div>
+
+  </section>
+
+</main>
+</div>
+
+</body>
+</html>

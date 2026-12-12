@@ -24,5 +24,17 @@ window.GLOSSARY = { terms: [
   { en:['lottery tickets','lottery'], ar:'تذاكر يانصيب' },
   { en:['true-false'], ar:'صح أو خطأ' },
   { en:['multiple-choice'], ar:'اختيار من متعدد' },
-  { en:['sightseeing tours'], ar:'جولات سياحية' }
+  { en:['sightseeing tours'], ar:'جولات سياحية' },
+  /* ---- Lecture 3 · Probability of an Event + Section 4 ---- */
+  { en:['probability'], ar:'الاحتمال', sym:'P(A) = n/N' },
+  { en:['impossible event'], ar:'الحدث المستحيل', sym:'P(\\varnothing) = 0' },
+  { en:['sure event','certain event'], ar:'الحدث المؤكد', sym:'P(S) = 1' },
+  { en:['independent events','independent'], ar:'أحداث مستقلة', sym:'P(A \\cap B) = P(A)P(B)' },
+  { en:['dependent events','dependent'], ar:'أحداث غير مستقلة / تابعة', sym:'P(A \\cap B) = P(A)P(B|A)' },
+  { en:['with replacement'], ar:'مع الإرجاع' },
+  { en:['without replacement'], ar:'بدون إرجاع' },
+  { en:['at least one'], ar:'واحد على الأقل', sym:'P(A \\cup B)' },
+  { en:['neither'], ar:'لا هذا ولا ذاك', sym:"1 - P(A \\cup B)" },
+  { en:['loaded die'], ar:'حجر نرد غير متزن' },
+  { en:['defective'], ar:'تالف / معيب' }
 ] };
