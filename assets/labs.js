@@ -3844,6 +3844,178 @@
     el.addEventListener('input', draw); addEventListener('resize', draw); draw();
   };
 
+  /* ---------- mvtParallel (Calculus 1 Lecture 8): Mean Value Theorem on f(x) = x² over [1, 3] ---------- */
+  Anim.mvtParallel = function(cv, o){
+    const CAP = [
+      'Connect the endpoints A(1, 1) and B(3, 9): the white secant line has slope (9 − 1)/(3 − 1) = 4',
+      'Slide a parallel red line down across the curve without changing its slope (= 4)',
+      'It touches tangentially at c = 2 ∈ (1, 3): f′(2) = 2(2) = 4 equals the secant slope (MVT!)'
+    ];
+    const SEG = [
+      { k: 'sec', d: 1.2 }, { k: 'stop', d: 3.6, i: 0 },
+      { k: 'slide', d: 2.0 }, { k: 'stop', d: 3.6, i: 1 },
+      { k: 'land', d: 0.7 }, { k: 'stop', d: 4.2, i: 2 },
+      { k: 'fade', d: 0.7 }
+    ];
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0);
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg, u] = findSeg(SEG, t), idx = SEG.indexOf(seg), narrow = w < 560;
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      g.globalAlpha = seg.k === 'fade' ? 1 - u : 1;
+      const L = narrow ? 36 : 52, R = w - (narrow ? 16 : 28), TP = 44, BT = h - 38;
+      const xa = 0.2, xb = 3.5, ya = -0.8, yb = 10.2;
+      const PX = x => L + (R - L) * (x - xa) / (xb - xa), PY = y => BT - (BT - TP) * (y - ya) / (yb - ya);
+
+      g.strokeStyle = C.faint; g.lineWidth = 1;
+      [1, 2, 3].forEach(x => { g.beginPath(); g.moveTo(PX(x), TP); g.lineTo(PX(x), BT); g.stroke(); });
+      [2, 4, 6, 8].forEach(y => { g.beginPath(); g.moveTo(L, PY(y)); g.lineTo(R, PY(y)); g.stroke(); });
+      g.strokeStyle = C.soft; g.lineWidth = 1.5;
+      g.beginPath(); g.moveTo(L, PY(0)); g.lineTo(R, PY(0)); g.stroke();
+      [1, 2, 3].forEach(x => txt(g, String(x), PX(x), PY(0) + 15, C.muted, 10, 'center', false, MONO));
+
+      // curve y = x²
+      g.save(); g.beginPath(); g.rect(L, TP, R - L, BT - TP); g.clip();
+      g.strokeStyle = C.ink; g.lineWidth = 2.6; g.beginPath();
+      for (let i = 0; i <= 140; i++){ const x = xa + (xb - xa) * i / 140; i ? g.lineTo(PX(x), PY(x * x)) : g.moveTo(PX(x), PY(x * x)); }
+      g.stroke();
+
+      // secant line y = 4x − 3
+      g.setLineDash([6, 5]); g.strokeStyle = C.ink; g.lineWidth = 1.8;
+      g.beginPath(); g.moveTo(PX(1), PY(1)); g.lineTo(PX(3), PY(9)); g.stroke(); g.setLineDash([]);
+
+      // sliding parallel line y = 4x − 3 − shift (tangent at shift = 1 → y = 4x − 4)
+      if (idx >= 2){
+        const shift = idx === 2 ? ease(u) : 1;
+        g.save(); g.shadowColor = C.red; g.shadowBlur = idx >= 4 ? 12 : 6;
+        g.strokeStyle = C.red; g.lineWidth = 2.4; g.beginPath();
+        g.moveTo(PX(0.6), PY(4 * 0.6 - 3 - shift)); g.lineTo(PX(3.3), PY(4 * 3.3 - 3 - shift)); g.stroke(); g.restore();
+      }
+      g.restore();
+
+      g.fillStyle = C.ink;
+      g.beginPath(); g.arc(PX(1), PY(1), 5.5, 0, 7); g.arc(PX(3), PY(9), 5.5, 0, 7); g.fill();
+      txt(g, 'A(1, 1)', PX(1) - 8, PY(1) - 8, C.ink, 11, 'right', true, MONO);
+      txt(g, 'B(3, 9)', PX(3) - 8, PY(9) - 8, C.ink, 11, 'right', true, MONO);
+      if (idx >= 4){
+        g.save(); g.shadowColor = C.red; g.shadowBlur = 14; g.fillStyle = C.red;
+        g.beginPath(); g.arc(PX(2), PY(4), 6.5, 0, 7); g.fill(); g.restore();
+        txt(g, 'c = 2 (slope 4)', PX(2) + 10, PY(4) + 14, C.red, narrow ? 11 : 12, 'left', true, MONO);
+      }
+
+      g.globalAlpha = 1;
+      const stops = SEG.filter(s => s.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, narrow ? 'Mean Value Theorem' : 'Mean Value Theorem · tangent ∥ secant', si >= 0 ? `0${si + 1} / 0${stops.length}` : '', t / TOTAL, '');
+      if (seg.k === 'stop') keyCard(g, w, CAP[seg.i]);
+    };
+  };
+
+  /* ---------- concavityInflect (Calculus 1 Lecture 8): f(x) = x³/3 − x showing max, inflection, min ---------- */
+  Anim.concavityInflect = function(cv, o){
+    const CAP = [
+      'At x = −1: horizontal tangent f′(−1) = 0 with f″(−1) = −2 < 0 (concave down ∩) → Local Maximum',
+      'At x = 0: f″(0) = 0 changes sign from − to + → Inflection Point (curve flips from ∩ to ∪)',
+      'At x = +1: horizontal tangent f′(1) = 0 with f″(1) = +2 > 0 (concave up ∪) → Local Minimum'
+    ];
+    const SEG = [
+      { k: 'mv0', d: 1.2, from: -1.6, to: -1 }, { k: 'stop', d: 3.8, i: 0, x: -1 },
+      { k: 'mv1', d: 1.6, from: -1, to: 0 },    { k: 'stop', d: 3.8, i: 1, x: 0 },
+      { k: 'mv2', d: 1.6, from: 0, to: 1 },     { k: 'stop', d: 4.0, i: 2, x: 1 },
+      { k: 'fade', d: 0.7, x: 1 }
+    ];
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0);
+    const F = x => (x * x * x) / 3 - x, DF = x => x * x - 1;
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg, u] = findSeg(SEG, t), narrow = w < 560;
+      const xc = seg.from !== undefined ? seg.from + (seg.to - seg.from) * ease(u) : seg.x;
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      g.globalAlpha = seg.k === 'fade' ? 1 - u : 1;
+      const L = narrow ? 34 : 50, R = w - (narrow ? 16 : 28), TP = 44, BT = h - 38;
+      const xa = -2.1, xb = 2.1, ya = -1.4, yb = 1.4;
+      const PX = x => L + (R - L) * (x - xa) / (xb - xa), PY = y => BT - (BT - TP) * (y - ya) / (yb - ya);
+      const ox = PX(0), oy = PY(0);
+
+      g.strokeStyle = C.faint; g.lineWidth = 1;
+      [-1, 1].forEach(x => { g.beginPath(); g.moveTo(PX(x), TP); g.lineTo(PX(x), BT); g.stroke(); });
+      g.strokeStyle = C.soft; g.lineWidth = 1.5;
+      g.beginPath(); g.moveTo(L, oy); g.lineTo(R, oy); g.moveTo(ox, TP); g.lineTo(ox, BT); g.stroke();
+      txt(g, '−1', PX(-1), oy + 15, C.muted, 10, 'center', false, MONO);
+      txt(g, '1',  PX(1),  oy - 8,  C.muted, 10, 'center', false, MONO);
+
+      // left half (concave down) vs right half (concave up)
+      g.save(); g.beginPath(); g.rect(L, TP, R - L, BT - TP); g.clip();
+      g.strokeStyle = C.ink; g.lineWidth = 2.6; g.beginPath();
+      for (let i = 0; i <= 180; i++){ const x = xa + (xb - xa) * i / 180; i ? g.lineTo(PX(x), PY(F(x))) : g.moveTo(PX(x), PY(F(x))); }
+      g.stroke();
+
+      // moving tangent bar
+      const yc = F(xc), m = DF(xc);
+      g.strokeStyle = C.red; g.lineWidth = 2.4; g.beginPath();
+      g.moveTo(PX(xc - 0.55), PY(yc - m * 0.55)); g.lineTo(PX(xc + 0.55), PY(yc + m * 0.55)); g.stroke();
+      g.restore();
+
+      g.save(); g.shadowColor = C.red; g.shadowBlur = 14; g.fillStyle = C.red;
+      g.beginPath(); g.arc(PX(xc), PY(yc), 6.5, 0, 7); g.fill(); g.restore();
+      txt(g, '∩ CD (f″ < 0)', L + 8, TP + 16, xc < 0 ? C.red : C.muted, narrow ? 10 : 12, 'left', xc < 0, MONO);
+      txt(g, '∪ CU (f″ > 0)', R - 8, TP + 16, xc > 0 ? C.red : C.muted, narrow ? 10 : 12, 'right', xc > 0, MONO);
+
+      g.globalAlpha = 1;
+      const stops = SEG.filter(s => s.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, narrow ? 'max, inflection, min' : '1st & 2nd derivative tests · f(x) = x³/3 − x', si >= 0 ? `0${si + 1} / 0${stops.length}` : '', t / TOTAL, '');
+      if (seg.k === 'stop') keyCard(g, w, CAP[seg.i]);
+    };
+  };
+
+  /* ---------- curveSignTest (Calculus 1 Lecture 8): live f'(x) & f''(x) sign tester on Section 8 curves ---------- */
+  Lab.curveSignTest = function(el, o){
+    const PRESETS = [
+      { label: 'x³/3 − 3x (cubic)', win: [-4.5, 4.5, -7, 7], x0: -1.7, fn: x => x * x * x / 3 - 3 * x, df: x => x * x - 3, d2: x => 2 * x, note: 'Critical points at x = ±√3 ≈ ±1.73 (max at −1.73, min at +1.73); inflection point at x = 0.' },
+      { label: 'x⁴ − 2x³ + 1 (Section 8)', win: [-1.2, 2.5, -1.5, 3.5], x0: 1.5, fn: x => Math.pow(x, 4) - 2 * Math.pow(x, 3) + 1, df: x => 4 * Math.pow(x, 3) - 6 * x * x, d2: x => 12 * x * x - 12 * x, note: 'Section 8 p. 11: f″(x) = 12x(x − 1) = 0 at x = 0 and x = 1 → concave down on (0, 1), inflection points at (0, 1) and (1, 0).' },
+      { label: '2x³ − 3x² + 12 (Section 8)', win: [-1.5, 2.5, 8, 16], x0: 0.5, fn: x => 2 * x * x * x - 3 * x * x + 12, df: x => 6 * x * x - 6 * x, d2: x => 12 * x - 6, note: 'Section 8 p. 12: local max at x = 0, local min at x = 1, inflection point at x = 0.5 (y = 11.5).' }
+    ];
+    let pi = 0;
+    const q = shell(el, `<div class="choices">${PRESETS.map((p, i) => `<button class="ghost" type="button" data-p="${i}">${p.label}</button>`).join('')}</div>
+      <canvas width="900" height="280" data-minh="230"></canvas>
+      <div class="ctrls">${slider('x', 'test x', -4, 4, 0.1, -1.7)}</div>
+      <div class="readout"></div><div class="anim-cap on lab-cap" data-verdict></div>`);
+    const cv = q('canvas'), sl = q('[data-k=x]');
+    function setP(i){ pi = i; const p = PRESETS[i]; sl.min = p.win[0] + 0.2; sl.max = p.win[1] - 0.2; sl.step = 0.1; sl.value = p.x0; }
+    el.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { setP(+b.dataset.p); draw(); });
+    function draw(){
+      const p = PRESETS[pi];
+      el.querySelectorAll('[data-p]').forEach(b => b.classList.toggle('on', +b.dataset.p === pi));
+      const x = +sl.value; q('[data-o=x]').textContent = x.toFixed(1);
+      const [g, w, h] = fit(cv); g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      const narrow = w < 560, L = narrow ? 38 : 52, R = w - 20, T = 20, B = h - 30;
+      const [xa, xb, ya, yb] = p.win;
+      const PX = v => L + (R - L) * (v - xa) / (xb - xa), PY = v => B - (B - T) * (v - ya) / (yb - ya);
+      g.strokeStyle = C.faint; g.lineWidth = 1;
+      for (let v = Math.ceil(xa); v <= xb; v++){ g.beginPath(); g.moveTo(PX(v), T); g.lineTo(PX(v), B); g.stroke(); }
+      g.strokeStyle = C.soft; g.lineWidth = 1.5;
+      if (ya <= 0 && yb >= 0){ g.beginPath(); g.moveTo(L, PY(0)); g.lineTo(R, PY(0)); g.stroke(); }
+      if (xa <= 0 && xb >= 0){ g.beginPath(); g.moveTo(PX(0), T); g.lineTo(PX(0), B); g.stroke(); }
+      for (let v = Math.ceil(xa); v <= xb; v++){ txt(g, String(v), PX(v), B + 14, C.muted, 10, 'center', false, MONO); }
+
+      g.save(); g.beginPath(); g.rect(L, T, R - L, B - T); g.clip();
+      g.strokeStyle = C.ink; g.lineWidth = 2.5; g.beginPath();
+      for (let i = 0; i <= 180; i++){ const vx = xa + (xb - xa) * i / 180, vy = p.fn(vx); i ? g.lineTo(PX(vx), PY(vy)) : g.moveTo(PX(vx), PY(vy)); }
+      g.stroke();
+      const y = p.fn(x), m = p.df(x), c2 = p.d2(x);
+      g.strokeStyle = C.red; g.lineWidth = 2.2; g.beginPath();
+      g.moveTo(PX(x - 0.6), PY(y - m * 0.6)); g.lineTo(PX(x + 0.6), PY(y + m * 0.6)); g.stroke();
+      g.restore();
+
+      if (y >= ya && y <= yb){
+        g.save(); g.shadowColor = C.red; g.shadowBlur = 12; g.fillStyle = C.red;
+        g.beginPath(); g.arc(PX(x), PY(y), 6, 0, 7); g.fill(); g.restore();
+      }
+      const incStr = Math.abs(m) < 0.08 ? '≈ 0 (critical)' : m > 0 ? '+ increasing ↗' : '− decreasing ↘';
+      const concStr = Math.abs(c2) < 0.08 ? '≈ 0 (inflection)' : c2 > 0 ? '+ concave up ∪' : '− concave down ∩';
+      q('.readout').innerHTML = `<div><b>x</b>${x.toFixed(1)}</div><div><b>f′(x)</b><span style="color:${C.red}">${m.toFixed(2)} (${incStr})</span></div><div><b>f″(x)</b>${c2.toFixed(2)} (${concStr})</div>`;
+      q('[data-verdict]').innerHTML = `<span class="tag">SHAPE</span><div>${p.note}</div>`;
+    }
+    setP(0); el.addEventListener('input', draw); addEventListener('resize', draw); draw();
+  };
+
   /* ---------- functionMachine: each input gets exactly one output ---------- */
   Anim.functionMachine = function(cv, o){
     const IN = {m2:{v:'−2', o:0, out:'4', oo:0}, p2:{v:'2', o:1, out:'4', oo:0}, p3:{v:'3', o:2, out:'9', oo:1}}, GI = 3;
@@ -4215,7 +4387,7 @@
     };
   };
 
-  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, chainPeel:310, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
+  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, chainPeel:310, mvtParallel:310, concavityInflect:310, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
   Anim.mount = function(box, name, opts, extra){
     const hd = document.createElement('div'); hd.className = 'anim-head';
     hd.innerHTML = (box.dataset.title ? '<b>' + box.dataset.title + '</b>' : '') + (box.dataset.what ? '<span>' + box.dataset.what + '</span>' : '');

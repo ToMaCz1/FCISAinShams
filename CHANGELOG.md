@@ -2,6 +2,15 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · Calculus 1 Lecture 8 · Live animations & practical backfill (2026-12-12)
+**Why:** Adds MVT & concavity animations plus a First/Second Derivative sign explorer to Calculus 1 Lecture 8.
+- **2 new showreel animations** in `assets/labs.js` + `calc1/lecture-08/index.html`:
+  - **`Anim.mvtParallel`** (Topic 02): slides a line parallel to the secant of $y = x^2$ on $[1, 3]$ until it touches tangentially at $c = 2$.
+  - **`Anim.concavityInflect`** (Topic 04): rides a red tangent along $f(x) = x^3/3 - x$ through local max ($x = -1$), inflection point ($x = 0$), and local min ($x = 1$).
+- **1 new hands-on practical `Lab.curveSignTest`** (Topic 04 · `PRACTICAL 1`): drag $x$ on 3 Section 8 curves to read live $f'(x)$ (inc/dec) and $f''(x)$ (CU/CD).
+
+**What to check:** https://fcis-ultimate.github.io/calc1/lecture-08/ — watch both animations, open Practical 1, and check 375 px mobile layout.
+
 ## `main` · Calculus 1 Lecture 7 · Live animation & practical backfill (2026-12-12)
 **Why:** Adds a multi-layer Chain Rule animation and an interactive implicit-curve tangent practical to Calculus 1 Lecture 7.
 - **New showreel animation `Anim.chainPeel`** (Topic 01): peels the 3 nested layers of $\tan^3(4x)$ outside-in (Slide 12), building $3\tan^2(4x)\cdot\sec^2(4x)\cdot 4 = 12\tan^2(4x)\sec^2(4x)$.
