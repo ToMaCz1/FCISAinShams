@@ -2,6 +2,13 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · P&S Lecture 8 · Live animation backfill (2026-12-12)
+**Why:** Adds `Anim.zStandardize` to P&S Lecture 8 (Normal Distribution) alongside its existing `Lab.normalCurve` practical.
+- **New showreel animation `Anim.zStandardize`** (Topic 02): shifts and rescales $X \sim N(50, 10^2)$ onto $Z \sim N(0, 1)$ while keeping the shaded area $P(X < 60) = P(Z < 1.00) = 0.8413$ invariant.
+- Upgraded `Lab.normalCurve` with `PRACTICAL 1` numbering and a `Predict first` / `Reveal` prompt.
+
+**What to check:** https://fcis-ultimate.github.io/ps/lecture-08/ — watch `Anim.zStandardize` in Topic 2 and check 375 px mobile layout.
+
 ## `main` · P&S Lecture 7 · Live animation backfill (2026-12-12)
 **Why:** Adds `Anim.binomialFormula` to P&S Lecture 7 alongside its existing `Lab.discreteDist` practical.
 - **New showreel animation `Anim.binomialFormula`** (Topic 02): animates Slide 16's shock test ($n=4, p=3/4, x=2$) building all $\binom{4}{2} = 6$ patterns of weight $9/256$ to reach $27/128 \approx 0.2109$.

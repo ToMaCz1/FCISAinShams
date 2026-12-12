@@ -4688,6 +4688,64 @@
     };
   };
 
+  /* ---------- zStandardize (P&S Lecture 8): morph X ~ N(50, 10²) into Z ~ N(0, 1) keeping shaded area = 0.8413 ---------- */
+  Anim.zStandardize = function(cv, o){
+    const CAP = [
+      'Start with X ~ N(μ = 50, σ = 10): we want P(X < 60), the red shaded area to the left of 60',
+      'Step 1 (subtract μ = 50): shift the entire bell so its center sits at 0 (60 becomes +10)',
+      'Step 2 (divide by σ = 10): rescale width to σ = 1 → Z ~ N(0, 1), where z = (60 − 50)/10 = +1.00',
+      'The shaded area NEVER changes: P(X < 60) = P(Z < 1.00) = 0.8413 straight from the Z-table!'
+    ];
+    const SEG = [
+      { k: 'stop',  d: 3.4, i: 0, sh: 0, sc: 0 },
+      { k: 'shift', d: 1.5 }, { k: 'stop', d: 3.4, i: 1, sh: 1, sc: 0 },
+      { k: 'scale', d: 1.5 }, { k: 'stop', d: 3.6, i: 2, sh: 1, sc: 1 },
+      { k: 'stop',  d: 4.0, i: 3, sh: 1, sc: 1 },
+      { k: 'fade',  d: 0.7, sh: 1, sc: 1 }
+    ];
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0);
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg, u] = findSeg(SEG, t), narrow = w < 560;
+      const sh = seg.k === 'shift' ? ease(u) : seg.sh, sc = seg.k === 'scale' ? ease(u) : seg.sc;
+      // visual center shifts from +1.2 to 0, visual spread shrinks from 1.6 to 1.0
+      const muV = 1.2 * (1 - sh), sigV = 1.6 - 0.6 * sc, cutV = muV + sigV;
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      g.globalAlpha = seg.k === 'fade' ? 1 - u : 1;
+
+      const L = narrow ? 26 : 44, R = w - L, base = h - 44, maxH = h - 112, xa = -4.2, xb = 4.6;
+      const PX = x => L + (R - L) * (x - xa) / (xb - xa);
+      const pdf = x => Math.exp(-0.5 * Math.pow((x - muV) / sigV, 2)) / sigV;
+      const PY = y => base - y * maxH * 0.92;
+
+      g.strokeStyle = C.soft; g.lineWidth = 1.5; g.beginPath(); g.moveTo(L, base); g.lineTo(R, base); g.stroke();
+      // shaded left tail up to cutV
+      g.fillStyle = 'rgba(231,119,111,.28)'; g.beginPath(); g.moveTo(PX(xa), base);
+      for (let i = 0; i <= 120; i++){ const x = xa + (cutV - xa) * i / 120; g.lineTo(PX(x), PY(pdf(x))); }
+      g.lineTo(PX(cutV), base); g.closePath(); g.fill();
+      // bell curve
+      g.strokeStyle = C.ink; g.lineWidth = 2.5; g.beginPath();
+      for (let i = 0; i <= 160; i++){ const x = xa + (xb - xa) * i / 160; i ? g.lineTo(PX(x), PY(pdf(x))) : g.moveTo(PX(x), PY(pdf(x))); }
+      g.stroke();
+
+      // vertical cutoff & center lines
+      g.save(); g.setLineDash([4, 4]); g.strokeStyle = 'rgba(196,205,215,.4)';
+      g.beginPath(); g.moveTo(PX(muV), base); g.lineTo(PX(muV), PY(pdf(muV))); g.stroke();
+      g.strokeStyle = C.red; g.lineWidth = 1.8;
+      g.beginPath(); g.moveTo(PX(cutV), base); g.lineTo(PX(cutV), PY(pdf(cutV))); g.stroke(); g.restore();
+
+      const muLab = sh < 0.5 ? 'μ = 50' : '0';
+      const cutLab = sc > 0.5 ? 'z = +1.00' : sh > 0.5 ? 'x − μ = +10' : 'x = 60';
+      txt(g, muLab, PX(muV), base + 17, C.muted, 11, 'center', true, MONO);
+      txt(g, cutLab, PX(cutV) + 6, base + 17, C.red, 11, 'left', true, MONO);
+      txt(g, 'area = 0.8413', PX(muV - sigV * 0.4), base - maxH * 0.24, C.red, narrow ? 11 : 13, 'center', true, MONO);
+
+      g.globalAlpha = 1;
+      const stops = SEG.filter(s => s.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, narrow ? 'X → Z score' : 'standardising X → Z = (X − μ) / σ', si >= 0 ? `0${si + 1} / 0${stops.length}` : '', t / TOTAL, '');
+      if (seg.k === 'stop') keyCard(g, w, CAP[seg.i]);
+    };
+  };
+
   /* ---------- functionMachine: each input gets exactly one output ---------- */
   Anim.functionMachine = function(cv, o){
     const IN = {m2:{v:'−2', o:0, out:'4', oo:0}, p2:{v:'2', o:1, out:'4', oo:0}, p3:{v:'3', o:2, out:'9', oo:1}}, GI = 3;
@@ -5059,7 +5117,7 @@
     };
   };
 
-  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, permVsComb:290, additiveRule:290, condShrink:270, pmfToCdf:290, balanceMean:280, binomialFormula:280, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, chainPeel:310, mvtParallel:310, concavityInflect:310, lhopitalZoom:310, frictionBars:310, binaryDivision:290, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
+  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, permVsComb:290, additiveRule:290, condShrink:270, pmfToCdf:290, balanceMean:280, binomialFormula:280, zStandardize:290, functionMachine:300, compositePipe:290, transformSteps:320, inverseTrigSlice:320, rightTriangleTrig:300, limitApproach:340, squeeze:330, twoAsymptotes:310, ivtCrossing:310, secantToTangent:320, chainPeel:310, mvtParallel:310, concavityInflect:310, lhopitalZoom:310, frictionBars:310, binaryDivision:290, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
   Anim.mount = function(box, name, opts, extra){
     const hd = document.createElement('div'); hd.className = 'anim-head';
     hd.innerHTML = (box.dataset.title ? '<b>' + box.dataset.title + '</b>' : '') + (box.dataset.what ? '<span>' + box.dataset.what + '</span>' : '');

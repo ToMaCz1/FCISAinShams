@@ -66,21 +66,26 @@
   <section class="topic" id="t-zscore">
     <h2><span class="tn">02</span>Standardising to Z &amp; reading the Z-table</h2>
     <span class="src">Slides 10–19</span>
-    <ul class="pts">
-      <li>Because the normal integral has no simple closed form, we convert any normal variable $X \sim N(\mu, \sigma)$ into the <b>standard normal</b> $Z \sim N(0, 1)$ (mean $0$, variance $1$) and look up $P(Z &lt; z)$ in a single $Z$-table (slides 10–11).</li>
-    </ul>
-    <div class="eqs">
-      <div class="eq"><b>Step 1 · Standardise ($Z$-score)</b>$$z = \frac{x - \mu}{\sigma}$$</div>
-      <div class="eq"><b>Step 2 · Three $Z$-table rules</b>$$P(Z &gt; a) = 1 - P(Z &lt; a)$$</div>
+    <div class="pair">
+      <div>
+        <ul class="pts">
+          <li>Because the normal integral has no simple closed form, we convert any normal variable $X \sim N(\mu, \sigma)$ into the <b>standard normal</b> $Z \sim N(0, 1)$ (mean $0$, variance $1$) and look up $P(Z &lt; z)$ in a single $Z$-table (slides 10–11).</li>
+        </ul>
+        <div class="eqs">
+          <div class="eq"><b>Step 1 · Standardise ($Z$-score)</b>$$z = \frac{x - \mu}{\sigma}$$</div>
+          <div class="eq"><b>Step 2 · Three $Z$-table rules</b>$$P(Z &gt; a) = 1 - P(Z &lt; a)$$</div>
+        </div>
+        <ul class="pts">
+          <li><b>Left tail:</b> $P(Z &lt; a)$ = read directly from the $Z$-table (round $z$ to 2 decimal places, slide 15).</li>
+          <li><b>Right tail:</b> $P(Z &gt; a) = 1 - P(Z &lt; a)$ (slide 13).</li>
+          <li><b>Between two values:</b> $P(a &lt; Z &lt; b) = P(Z &lt; b) - P(Z &lt; a)$ (slide 14).</li>
+          <li><b>Symmetry (if using a positive-only table):</b> $P(Z &lt; -a) = 1 - P(Z &lt; a)$ (slide 14).</li>
+        </ul>
+      </div>
+      <figure><div data-anim="zStandardize" data-title="Standardising X ~ N(50, 10²) onto Z ~ N(0, 1)" data-what="Watch X shift by −50 and rescale by 1/10 onto the standard normal bell Z. Notice the red shaded area stays 0.8413 the whole time."></div><figcaption>white = bell curve · red area = preserved probability 0.8413</figcaption></figure>
     </div>
-    <ul class="pts">
-      <li><b>Left tail:</b> $P(Z &lt; a)$ = read directly from the $Z$-table (round $z$ to 2 decimal places, slide 15).</li>
-      <li><b>Right tail:</b> $P(Z &gt; a) = 1 - P(Z &lt; a)$ (slide 13).</li>
-      <li><b>Between two values:</b> $P(a &lt; Z &lt; b) = P(Z &lt; b) - P(Z &lt; a)$ (slide 14).</li>
-      <li><b>Symmetry (if using a positive-only table):</b> $P(Z &lt; -a) = 1 - P(Z &lt; a)$ (slide 14).</li>
-    </ul>
 
-    <div class="lab" data-lab="normalCurve" data-title="Normal Curve &amp; Z-Score Explorer" data-what="Adjust μ, σ, a, and b to see the bell curve reshape, the z-scores update, and the shaded area P(a &lt; X &lt; b) computed live"></div>
+    <div class="lab" data-lab="normalCurve" data-num="1" data-title="Normal Curve &amp; Z-Score Explorer" data-what="Adjust μ, σ, a, and b to see the bell curve reshape, the z-scores update, and the shaded area P(a &lt; X &lt; b) computed live." data-predict="For X ~ N(50, 10²), what is P(40 < X < 60) (within ±1σ of the mean)?" data-reveal="z₁ = −1, z₂ = +1 → P(−1 < Z < 1) ≈ 0.6827 (about 68.3%)."></div>
 
     <details class="ex"><summary><span class="ex-n">Question 1</span>Standard normal areas — (a) right of $z = 1.843$, (b) between $-1.97$ and $0.86$ (slides 15–19)</summary><div class="ex-body">
       <p><b>(a)</b> Round $z = 1.843 \to 1.84$:</p>
