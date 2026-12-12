@@ -2,6 +2,15 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · Calculus 1 Lecture 2 · Live animations backfill (2026-12-12)
+**Why:** Adds live animations to Calculus 1 Lecture 2 (Representing Functions) alongside its existing `Lab.transformGraph` practical.
+- **2 new showreel animations** in `assets/labs.js` + `calc1/lecture-02/index.html`:
+  - **`Anim.compositePipe`** (Topic 03): two-stage pipeline $x \to g(x) = \sqrt{x} \to f(u) = u^2 - 16$ illustrating the Slides 40–41 domain trap ($x = -4$ blocked at the inner gate, so $D_{f\circ g} = [0, \infty)$).
+  - **`Anim.transformSteps`** (Topic 04): builds $y = -(x - 2)^2 + 3$ step by step from $y = x^2$ (shift right 2 → reflect across $x$-axis → shift up 3).
+- Upgraded `Lab.transformGraph` on Lecture 2 with `PRACTICAL 1` numbering and a `Predict first` / `Reveal` prompt; fixed raw subscript in Topic 3 quick-check explanation.
+
+**What to check:** https://fcis-ultimate.github.io/calc1/lecture-02/ — watch both animations reach their caption stops, open Practical 1, and check 375 px mobile layout.
+
 ## `main` · Calculus 1 Lecture 4 · Live animations & practicals backfill (2026-12-12)
 **Why:** First single-lecture visual backfill for review (`build-lectures.md` · "Visuals are REQUIRED"). Gives every topic in Calculus 1 Lecture 4 (Limits: Definitions, Laws & Techniques) its own focused visual in the Soft Slate white/grey/coral-red palette (no amber).
 - **2 new showreel animations** in `assets/labs.js` + `calc1/lecture-04/index.html`:

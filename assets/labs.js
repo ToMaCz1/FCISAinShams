@@ -2507,7 +2507,7 @@
       }
       plot(fn, '#788492', 1.8, [6, 5]);
       plot(x => c * fn(a * (x - b)) + d, C.red, 2.6, null);
-      txt(g, 'dashed grey = f(x) · red = c f(a(x − b)) + d', L + 6, T + 14, C.muted, 11, 'left', false, MONO);
+      txt(g, w < 420 ? 'grey = f(x) · red = transformed' : 'dashed grey = f(x) · red = c f(a(x − b)) + d', L + 6, T + 14, C.muted, 11, 'left', false, MONO);
       const parts = [];
       if (a < 0) parts.push('reflect across y-axis');
       if (Math.abs(a) !== 1) parts.push(Math.abs(a) > 1 ? `horiz compress (|a|=${Math.abs(a)})` : `horiz stretch (|a|=${Math.abs(a)})`);
@@ -3051,6 +3051,155 @@
     setP(0); el.addEventListener('input', draw); addEventListener('resize', draw); draw();
   };
 
+  /* ---------- compositePipe (Calculus 1 Lecture 2): x → g(x) = √x → f(u) = u² − 16 (Slides 40–41 domain trap) ---------- */
+  Anim.compositePipe = function(cv, o){
+    const CAP = [
+      'Input x = 9 passes through inner g(x) = √x → 3, then outer f(u) = u² − 16 → −7',
+      'Input x = 0 is valid: g(0) = 0, then f(0) = −16',
+      'Input x = −4 is BLOCKED at the inner gate g(x) = √x (negative under square root)',
+      'Even though (√x)² − 16 simplifies to x − 16, x must enter g first: D_{f∘g} = [0, ∞)'
+    ];
+    const SEG = [
+      { k: 'run9',  d: 2.8 }, { k: 'stop', d: 3.6, i: 0 },
+      { k: 'run0',  d: 2.2 }, { k: 'stop', d: 3.2, i: 1 },
+      { k: 'block', d: 2.2 }, { k: 'stop', d: 4.0, i: 2 },
+      { k: 'stop',  d: 4.2, i: 3 },
+      { k: 'fade',  d: 0.7 }
+    ];
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0);
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg, u] = findSeg(SEG, t), idx = SEG.indexOf(seg), narrow = w < 560;
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      g.globalAlpha = seg.k === 'fade' ? 1 - u : 1;
+      const cy = h * 0.52, bw = Math.min(w * (narrow ? 0.31 : 0.22), 146), bh = narrow ? 64 : 74;
+      const gx = w * (narrow ? 0.32 : 0.34), fx = w * (narrow ? 0.70 : 0.68), xIn = w * 0.08, xOut = w * 0.92;
+
+      // pipes
+      g.strokeStyle = C.soft; g.lineWidth = 2;
+      g.beginPath(); g.moveTo(xIn, cy); g.lineTo(gx - bw / 2, cy);
+      g.moveTo(gx + bw / 2, cy); g.lineTo(fx - bw / 2, cy);
+      g.moveTo(fx + bw / 2, cy); g.lineTo(xOut, cy); g.stroke();
+
+      const drawBox = (cx, title, eq, col, glow) => {
+        g.save(); if (glow){ g.shadowColor = col; g.shadowBlur = 18; }
+        g.fillStyle = glow ? 'rgba(231,119,111,.16)' : '#1D242D';
+        g.strokeStyle = col; g.lineWidth = 2;
+        g.fillRect(cx - bw / 2, cy - bh / 2, bw, bh); g.strokeRect(cx - bw / 2, cy - bh / 2, bw, bh); g.restore();
+        txt(g, title, cx, cy - bh / 2 - 10, C.muted, narrow ? 10 : 11, 'center', false, MONO);
+        txt(g, eq, cx, cy + 5, C.ink, narrow ? 12 : 15, 'center', true, MONO);
+      };
+
+      const isBlock = idx === 4 || idx === 5;
+      const gActive = (idx === 0 && u > 0.2 && u < 0.55) || (idx === 2 && u > 0.2 && u < 0.55) || isBlock;
+      const fActive = (idx === 0 && u > 0.6 && u < 0.9) || (idx === 2 && u > 0.6 && u < 0.9);
+      drawBox(gx, 'INNER g', 'g(x) = √x', isBlock ? C.red : gActive ? C.ink : '#596574', gActive);
+      drawBox(fx, 'OUTER f', 'f(u) = u² − 16', fActive ? C.red : '#596574', fActive);
+
+      const chip = (x, label, col) => {
+        g.save(); g.shadowColor = col; g.shadowBlur = 12;
+        g.fillStyle = col; g.beginPath(); g.arc(x, cy, 7, 0, 7); g.fill(); g.restore();
+        txt(g, label, x, cy - 16, col, narrow ? 12 : 14, 'center', true, MONO);
+      };
+
+      if (idx === 0 || idx === 1){
+        const p = idx === 0 ? ease(u) : 1;
+        const px = xIn + (xOut - xIn) * p;
+        const lab = px < gx ? 'x = 9' : px < fx ? 'g(9) = 3' : '−7';
+        chip(px, lab, px > fx ? C.red : C.ink);
+      } else if (idx === 2 || idx === 3){
+        const p = idx === 2 ? ease(u) : 1;
+        const px = xIn + (xOut - xIn) * p;
+        const lab = px < gx ? 'x = 0' : px < fx ? 'g(0) = 0' : '−16';
+        chip(px, lab, px > fx ? C.red : C.ink);
+      } else if (idx === 4 || idx === 5){
+        const p = idx === 4 ? ease(Math.min(1, u * 1.4)) : 1;
+        const stopX = gx - bw / 2 - 14;
+        const px = xIn + (stopX - xIn) * p;
+        chip(px, 'x = −4', C.red);
+        if (p > 0.85){
+          txt(g, '✗ blocked (x < 0)', gx - bw / 2, cy + bh / 2 + 22, C.red, narrow ? 11 : 12, 'center', true, MONO);
+        }
+      } else if (idx === 6){
+        txt(g, 'D_{f∘g} = [0, ∞)', w / 2, cy + bh / 2 + 28, C.red, narrow ? 14 : 16, 'center', true, MONO);
+      }
+
+      g.globalAlpha = 1;
+      const stops = SEG.filter(s => s.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, narrow ? 'composite f(g(x))' : 'composite function · f(g(x)) = (√x)² − 16', si >= 0 ? `0${si + 1} / 0${stops.length}` : '', t / TOTAL, '');
+      if (seg.k === 'stop') keyCard(g, w, CAP[seg.i]);
+    };
+  };
+
+  /* ---------- transformSteps (Calculus 1 Lecture 2): build y = −(x − 2)² + 3 step by step from y = x² ---------- */
+  Anim.transformSteps = function(cv, o){
+    const CAP = [
+      'Start with the base parabola y = x²: vertex at (0, 0), opening upward',
+      'Step 1 (horizontal shift): y = (x − 2)² shifts RIGHT 2 units → vertex moves to (2, 0)',
+      'Step 2 (reflect across x-axis): y = −(x − 2)² flips downward, vertex stays at (2, 0)',
+      'Step 3 (vertical shift): y = −(x − 2)² + 3 shifts UP 3 units → final vertex at (2, 3)'
+    ];
+    const SEG = [
+      { k: 'stop',  d: 3.4, i: 0 },
+      { k: 'shiftX', d: 1.8 }, { k: 'stop', d: 3.8, i: 1 },
+      { k: 'flip',   d: 1.8 }, { k: 'stop', d: 3.8, i: 2 },
+      { k: 'shiftY', d: 1.8 }, { k: 'stop', d: 4.2, i: 3 },
+      { k: 'fade',   d: 0.7 }
+    ];
+    const TOTAL = SEG.reduce((s, x) => s + x.d, 0);
+    return function draw(T){
+      const [g, w, h] = fit(cv), t = T % TOTAL, [seg, u] = findSeg(SEG, t), idx = SEG.indexOf(seg), narrow = w < 560;
+      g.fillStyle = C.bg2; g.fillRect(0, 0, w, h);
+      g.globalAlpha = seg.k === 'fade' ? 1 - u : 1;
+      const L = narrow ? 36 : 52, R = w - (narrow ? 18 : 30), TP = 44, BT = h - 38;
+      const xa = -3.5, xb = 6.5, ya = -4.5, yb = 5.5;
+      const PX = x => L + (R - L) * (x - xa) / (xb - xa), PY = y => BT - (BT - TP) * (y - ya) / (yb - ya);
+      const ax = PX(0), ay = PY(0);
+
+      g.strokeStyle = C.faint; g.lineWidth = 1;
+      for (let x = -3; x <= 6; x++){ g.beginPath(); g.moveTo(PX(x), TP); g.lineTo(PX(x), BT); g.stroke(); }
+      for (let y = -4; y <= 5; y++){ g.beginPath(); g.moveTo(L, PY(y)); g.lineTo(R, PY(y)); g.stroke(); }
+      g.strokeStyle = C.soft; g.lineWidth = 1.5;
+      g.beginPath(); g.moveTo(L, ay); g.lineTo(R, ay); g.moveTo(ax, TP); g.lineTo(ax, BT); g.stroke();
+      for (let x = -2; x <= 6; x += 2){ if (x) txt(g, String(x), PX(x), ay + 15, C.muted, 10, 'center', false, MONO); }
+      for (let y = -4; y <= 4; y += 2){ if (y) txt(g, String(y), ax - 7, PY(y) + 4, C.muted, 10, 'right', false, MONO); }
+
+      const plotP = (fn, col, wd, dash) => {
+        g.save(); g.beginPath(); g.rect(L, TP, R - L, BT - TP); g.clip();
+        g.strokeStyle = col; g.lineWidth = wd; if (dash) g.setLineDash(dash); g.beginPath();
+        let pen = false;
+        for (let i = 0; i <= 200; i++){
+          const x = xa + (xb - xa) * i / 200, y = fn(x);
+          if (y < ya - 4 || y > yb + 4){ pen = false; continue; }
+          pen ? g.lineTo(PX(x), PY(y)) : g.moveTo(PX(x), PY(y)); pen = true;
+        }
+        g.stroke(); g.restore();
+      };
+
+      // base y = x² faint dashed reference
+      plotP(x => x * x, '#596574', 1.6, [5, 5]);
+
+      const b = idx === 0 ? 0 : idx === 1 ? 2 * ease(u) : 2;
+      const c = idx <= 2 ? 1 : idx === 3 ? 1 - 2 * ease(u) : -1;
+      const d = idx <= 4 ? 0 : idx === 5 ? 3 * ease(u) : 3;
+
+      plotP(x => c * (x - b) * (x - b) + d, idx === 0 ? C.ink : C.red, 2.6, null);
+      // vertex dot
+      g.save(); g.shadowColor = idx === 0 ? C.ink : C.red; g.shadowBlur = 12;
+      g.fillStyle = idx === 0 ? C.ink : C.red;
+      g.beginPath(); g.arc(PX(b), PY(d), 6, 0, 7); g.fill(); g.restore();
+      const vLab = `(${b.toFixed(0)}, ${d.toFixed(0)})`;
+      txt(g, vLab, PX(b) + 10, PY(d) - 8, idx === 0 ? C.ink : C.red, 12, 'left', true, MONO);
+
+      const eqText = idx === 0 ? 'y = x²' : idx <= 2 ? 'y = (x − 2)²' : idx <= 4 ? 'y = −(x − 2)²' : 'y = −(x − 2)² + 3';
+      txt(g, eqText, R - 8, TP + 16, idx === 0 ? C.ink : C.red, narrow ? 12 : 14, 'right', true, MONO);
+
+      g.globalAlpha = 1;
+      const stops = SEG.filter(s => s.k === 'stop'), si = stops.indexOf(seg);
+      frame(g, w, h, narrow ? 'transformations' : 'graph transformations · step by step', si >= 0 ? `0${si + 1} / 0${stops.length}` : '', t / TOTAL, '');
+      if (seg.k === 'stop') keyCard(g, w, CAP[seg.i]);
+    };
+  };
+
   /* ---------- functionMachine: each input gets exactly one output ---------- */
   Anim.functionMachine = function(cv, o){
     const IN = {m2:{v:'−2', o:0, out:'4', oo:0}, p2:{v:'2', o:1, out:'4', oo:0}, p3:{v:'3', o:2, out:'9', oo:1}}, GI = 3;
@@ -3422,7 +3571,7 @@
     };
   };
 
-  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, functionMachine:300, limitApproach:340, squeeze:330, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
+  const MINH = { projectile:390, quadrantAngle:310, headToTail:270, dotAngle:320, powerRule:260, constantAcceleration:470, treeDiagram:320, vennOps:290, functionMachine:300, compositePipe:290, transformSteps:320, limitApproach:340, squeeze:330, clickToScreen:340, freeBody:400, elevator:360, pulley:360, circular:380, tangentRadial:400, whoPulls:400, verticalCircle:420, workAngle:360, workKE:360, energySwap:360 };
   Anim.mount = function(box, name, opts, extra){
     const hd = document.createElement('div'); hd.className = 'anim-head';
     hd.innerHTML = (box.dataset.title ? '<b>' + box.dataset.title + '</b>' : '') + (box.dataset.what ? '<span>' + box.dataset.what + '</span>' : '');
