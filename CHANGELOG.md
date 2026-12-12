@@ -2,6 +2,14 @@
 
 Every change is explained here (newest first), so everyone knows what happened.
 
+## `main` · Calculus 1 Lecture 6 · Live animation & practical backfill (2026-12-12)
+**Why:** Adds a secant-to-tangent animation and an interactive tangent/differentiability practical to Calculus 1 Lecture 6 alongside its existing `Anim.powerRule`.
+- **New showreel animation `Anim.secantToTangent`** (Topic 01): slides $Q(1+h, (1+h)^2)$ toward $P(1, 1)$ on $y = x^2$ as $h \to 0$, rotating the red secant line into the tangent line of slope $f'(1) = 2$.
+- **New hands-on practical `Lab.derivativeExplorer`** (Topic 01 · `PRACTICAL 1`): slide $x$ across 4 presets (`3x² − 12x + 8`, `x² − 5`, `sin x`, and `|x|`) to see live tangent lines, horizontal tangents, and the sharp corner where $|x|$ fails to be differentiable.
+- Cleaned two raw `lim_{x→0}` strings in quick-check explanations into proper KaTeX subscripts.
+
+**What to check:** https://fcis-ultimate.github.io/calc1/lecture-06/ — watch `Anim.secantToTangent` and `Anim.powerRule`, open Practical 1, and check 375 px mobile layout.
+
 ## `main` · Calculus 1 Lecture 5 · Live animations & practical backfill (2026-12-12)
 **Why:** Adds live animations and a hands-on practical to Calculus 1 Lecture 5 (Limits at Infinity & Continuity).
 - **2 new showreel animations** in `assets/labs.js` + `calc1/lecture-05/index.html`:

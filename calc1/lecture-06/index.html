@@ -47,16 +47,23 @@
   <section class="topic" id="t-def">
     <h2><span class="tn">01</span>Definition of the derivative &amp; tangent line</h2>
     <span class="src">Slides 3–16 · Section 6 p. 1, 3–6</span>
-    <div class="eqs">
-      <div class="eq"><b>Limit definition of $f'(a)$</b>$$f'(a) = \lim_{x \to a} \frac{f(x) - f(a)}{x - a} = \lim_{h \to 0} \frac{f(a + h) - f(a)}{h}$$</div>
-      <div class="eq"><b>Tangent line at $(a, f(a))$</b>$$y - f(a) = f'(a)(x - a)$$</div>
+    <div class="pair">
+      <div>
+        <div class="eqs">
+          <div class="eq"><b>Limit definition of $f'(a)$</b>$$f'(a) = \lim_{x \to a} \frac{f(x) - f(a)}{x - a} = \lim_{h \to 0} \frac{f(a + h) - f(a)}{h}$$</div>
+          <div class="eq"><b>Tangent line at $(a, f(a))$</b>$$y - f(a) = f'(a)(x - a)$$</div>
+        </div>
+        <ul class="pts">
+          <li><b>Horizontal tangent (slide 12):</b> occurs where the slope is zero, $f'(x) = 0$.</li>
+          <li><b>Theorem 3.1 (slide 13):</b> <b>Differentiable $\implies$ Continuous</b> (contrapositive: Not continuous $\implies$ Not differentiable). The converse is FALSE: $f(x) = |x|$ is continuous at $0$ but has a sharp corner (left slope $-1 \ne$ right slope $+1$, slides 15–16).</li>
+          <li><b>Three ways $f'(a)$ fails to exist (slide 14):</b> (1) discontinuity, (2) sharp corner, (3) vertical tangent (e.g., $\sqrt[3]{x}$ at $0$).</li>
+        </ul>
+      </div>
+      <figure><div data-anim="secantToTangent" data-title="Secant line → tangent line as h → 0" data-what="On y = x², point Q(1+h, (1+h)²) slides toward P(1, 1). Watch the red secant line rotate smoothly into the tangent line with slope f′(1) = 2."></div><figcaption>white = y = x² · red = secant line becoming the tangent at P(1, 1)</figcaption></figure>
     </div>
-    <ul class="pts">
-      <li><b>Horizontal tangent (slide 12):</b> occurs where the slope is zero, $f'(x) = 0$.</li>
-      <li><b>Theorem 3.1 (slide 13):</b> <b>Differentiable $\implies$ Continuous</b> (contrapositive: Not continuous $\implies$ Not differentiable). The converse is FALSE: $f(x) = |x|$ is continuous at $0$ but has a sharp corner (left slope $-1 \ne$ right slope $+1$, slides 15–16).</li>
-      <li><b>Three ways $f'(a)$ fails to exist (slide 14):</b> (1) discontinuity, (2) sharp corner, (3) vertical tangent (e.g., $\sqrt[3]{x}$ at $0$).</li>
-    </ul>
     <div class="note fix" data-kind="Error in source" data-where="Section 6 · p. 1">The handwritten summary on Section 6 p. 1 writes <code>Continuity ⇒ Differentiability</code>. As stated in Lecture 6 Slide 13 (Theorem 3.1), the true direction is <b>Differentiability $\implies$ Continuity</b> (not the converse).</div>
+
+    <div data-lab="derivativeExplorer" data-num="1" data-title="Tangent Line &amp; Differentiability Explorer" data-what="Pick a function from the slides or Section 6 and slide x along the curve to watch the red tangent line, its slope f′(x), and where |x| loses its tangent at the sharp corner." data-predict="For f(x) = 3x² − 12x + 8 (Slide 9), at what x-value is the tangent line completely horizontal?" data-reveal="f′(x) = 6x − 12 = 0 at x = 2 (the vertex (2, −4)), where the tangent slope hits 0.00." data-opts="{}"></div>
 
     <details class="ex"><summary><span class="ex-n">Slide 9–12</span>$f(x) = 3x^2 - 12x + 8$ via limit definition — slope &amp; horizontal tangent</summary><div class="ex-body">
       $$f'(x) = \lim_{h\to 0}\frac{6xh + 3h^2 - 12h}{h} = 6x - 12$$
@@ -67,7 +74,7 @@
       <div class="qc-q"><p>Which statement about $f(x) = |x|$ at $x = 0$ is true (slides 13–16)?</p><ol>
         <li data-why="The left slope is −1 and the right slope is +1, so f'(0) does not exist.">Differentiable and continuous at $x = 0$</li>
         <li data-ok data-why="|x| has no break at 0 (continuous), but a sharp corner prevents a unique tangent slope.">Continuous at $x = 0$, but NOT differentiable there</li>
-        <li data-why="lim_{x→0} |x| = 0 = |0|, so it IS continuous at 0.">Neither continuous nor differentiable at $x = 0$</li></ol></div>
+        <li data-why="$\lim_{x\to 0} |x| = 0 = |0|$, so it IS continuous at 0.">Neither continuous nor differentiable at $x = 0$</li></ol></div>
     </div>
   </section>
 
@@ -132,7 +139,7 @@
     <div class="qc" data-title="Topic 4">
       <div class="qc-q"><p>Evaluate $\lim_{x \to 0} \dfrac{\sin 3x}{\sin 5x}$ (slide 31):</p><ol>
         <li data-why="Match each argument: (3 sin(3x)/(3x)) / (5 sin(5x)/(5x)) = 3/5.">1</li>
-        <li data-ok data-why="lim_{x→0} sin(ax)/sin(bx) = a/b = 3/5.">$\frac{3}{5}$</li>
+        <li data-ok data-why="$\lim_{x\to 0} \sin(ax)/\sin(bx) = a/b = 3/5$.">$\frac{3}{5}$</li>
         <li data-why="Don't flip the fraction — 3 is in the numerator, 5 in the denominator.">$\frac{5}{3}$</li></ol></div>
     </div>
   </section>
